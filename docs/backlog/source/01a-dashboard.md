@@ -1,5 +1,6 @@
 # DASH-001 — Accueillir l’utilisateur sur son tableau de bord personnel
 
+- **Identifiant :** `DASH-001`.
 - **Epic / Feature parente :** EPIC-001 / FEAT-001 — Accéder de manière authentifiée au produit.
 - **User story :** en tant qu’utilisateur connecté, je veux retrouver mon identité, mon contexte,
   mon apparence et les dernières actions d’évaluation accessibles pour reprendre mon activité.

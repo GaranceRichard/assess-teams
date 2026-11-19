@@ -1,4 +1,4 @@
-﻿## EPIC-001 — Identités, coachs et habilitations
+## EPIC-001 — Identités, coachs et habilitations
 
 Cet Epic applique les définitions canoniques d’[Organisation et des rôles métier](00-concepts-transverses.md). Il porte l’identité, l’accès et les capacités, tandis que `FEAT-037` et `FEAT-038` portent les rattachements organisationnels des `Admin` et des `Coach`. Toute lecture de donnée métier exige une identité authentifiée.
 
@@ -140,7 +140,8 @@ Les [frontières et écarts consolidés](08-ecarts-et-qualifications.md#produit-
   - FK, COMPLETED, auteurs/dates, révisions, résultats et snapshots préservés.
 - **Principaux refus :** droit ou scope, cible inconnue, dernier Admin actif, conflit mail/identité, appartenance multiple.
 - **Arbitrage :** `ARB-ORG-008` résolu avec la règle conservatoire de l’Admin actif.
-- **Dépendances :** `FEAT-001`, `FEAT-004` ; les détails/noms de `USER-002/003` restent ouverts.
+- **Dépendances :** `FEAT-001`, `FEAT-004`.
+- **Limite de périmètre :** les détails/noms de `USER-002` et `USER-003` restent ouverts.
 - **Priorité :** P0.
 - **Domaine métier cible :** Identités et habilitations.
 - **Notes d’implémentation :** [audit, API, concurrence et responsabilités](../../architecture/user-lifecycle.md).

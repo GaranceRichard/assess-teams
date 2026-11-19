@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
 État courant du 2026-11-19 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **33 PBI non réalisés** ; les 63 réalisés
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **32 PBI non réalisés** ; les 64 réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -26,7 +26,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude de chacun des 33 PBI non réalisés
+## Aptitude de chacun des 32 PBI non réalisés
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -44,21 +44,20 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [MEP-055 — Prérequis](../source/mess/f11.md) | Prêt : requalification Ouvert/N/A explicitement approuvée le 2026-11-14 ; aucune attente d’accord MESS | Cohérence/refus du profil et limites de compatibilité ; clôture distincte |
 | [MEP-023 — Entrées README/architecture](../source/mess/f11.md) | Prêt : 021 et 022 réalisés | Liens et information exacte sur les capacités effectivement livrées |
 | [MEP-056 — Cohérence du suivi](../source/mess/f11.md) | Prêt : 021 et 022 réalisés ; C12 n’est pas un prérequis | Sources/registre/synthèse alignés dans les documents existants, pas de rapport autonome |
-| [MEP-058 — Build frontend](../source/mess/f12.md) | Réalisé le 2026-11-19 : clôture approuvée ; I02 traitée | Build normal, routes et assets locaux dont Swagger, empreintes/version |
-| [MEP-024 — Package](../source/mess/f12.md) | Non prêt : 058 ; 021, 059 et 022 réalisés, I01–I03 conservées | Assemblage reproductible SHA/manifeste/notices et refus d’altération, puis réassemblage final |
+| [MEP-024 — Package](../source/mess/f12.md) | [Assemblage partiel publié](../../operations/autonomous-package/qualification.md). I01 empêche la remise installable, I03 reste à qualifier. | Qualifier le runtime puis réassembler et vérifier le package complet |
 | [MEP-060 — Préflight](../source/mess/f13.md) | Non prêt : 024 ; 021 réalisé | Profil/ACL/chemins/empreintes vérifiés et relance sans destruction |
 | [MEP-061 — Pose composants](../source/mess/f13.md) | Non prêt : 060 | Pose locale et relance, absence de faux succès/résolution réseau |
 | [MEP-062 — SQLite/bootstrap](../source/mess/f13.md) | Non prêt : 061 | Migrations/bootstrap explicites sans doublon ni perte, base persistante protégée |
 | [MEP-025 — Diagnostic installation](../source/mess/f13.md) | Non prêt : 062 | Health/API/assets/commandes workers, diagnostic expurgé et codes non nuls sur échec |
 | [MEP-063 — Services](../source/mess/f14.md) | Non prêt : 025 ; 004 acquis | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
 | [MEP-026 — Upgrade](../source/mess/f14.md) | Non prêt : 063/064 | Package/backup avant migration, persistance, arrêt sûr sur erreur |
-| [MEP-064 — Sauvegarde](../source/mess/f15.md) | Prêt : 021 et 022 réalisés, sans attente 025 | Point cohérent sous écritures, manifeste/version/schéma/intégrité et refus destination |
+| [MEP-064 — Sauvegarde](../source/mess/f15.md) | [Réalisation et preuves publiées](../../operations/sqlite-backup-validation.md). Décision de clôture attendue. | Examiner le point cohérent sous écritures, le manifeste et les refus. La reprise se qualifie en MEP-027/072. |
 | [MEP-027 — Restauration](../source/mess/f15.md) | Non prêt : 064/063 | Clone restauré au point choisi, provenance, durée et refus sans écrasement |
 | [MEP-065 — Rollback](../source/mess/f15.md) | Non prêt : 026/027 | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
 | [MEP-028 — Guide installation](../source/mess/f16.md) | Non prêt : 025 ; n’attend plus 023 | Commandes réellement rejouables et diagnostics, aucun téléchargement cible |
 | [MEP-066 — Guide exploitation](../source/mess/f16.md) | Non prêt : 026/065 ; 020 acquis ; n’attend plus 023 | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
 | [MEP-029 — Fork/transfert](../source/mess/f16.md) | Non prêt : 024 ; 006 acquis | Reconstruction du package et droits/notices, aucune migration d’hébergement imposée |
-| [MEP-031 — Cahier technique](../source/mess/f17.md) | Prêt : 022 et 039 réalisés ; finaliser le cahier, sans PV anticipé | Scénarios/refus/invariants/mesures reproductibles, aucun PV anticipé |
+| [MEP-031 — Cahier technique](../source/mess/f17.md) | [Cahier préparatoire publié](../../quality/technical-acceptance.md) ; finaliser depuis 022/039, qualification distincte, aucun PV | Scénarios/refus/invariants/mesures reproductibles, aucun PV anticipé |
 | [MEP-032 — Installation vierge](../source/mess/f18.md) | Non prêt : 025/028/031 et environnement vierge disponible | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
 | [MEP-068 — Usage hors Internet](../source/mess/f18.md) | Non prêt : 032/063 et environnement ; 030 acquis | Parcours/assets/commandes sans sortie Internet, SMTP interne distingué |
 | [MEP-033 — Recette administration](../source/mess/f19.md) | Non prêt : 068/environnement et politique destructive ARB-ORG-005 réellement appliquée | PV par rôle, intégrité et refus ; aucun contournement par masquage de scénario |
@@ -86,7 +85,7 @@ approbation externe supplémentaire n’est créée. Le jalon MEP-035 reste Ouve
 
 Les clôtures approuvées du 2026-11-16 (054/057/022) et leurs preuves figurent au [registre E03](../tracking/mess-e03.md).
 MEP-059 est clôturé le 2026-11-17 sur les wheels qualifiées au banc, avec I01 et I03 conservées.
-I01 reste à traiter avant acceptation du runtime de distribution en 024, et I02 sur les assets de 058/024 ;
+I01 reste à traiter avant acceptation du runtime de distribution en 024, et I02 est traitée sur le sous-artefact qualifié 058, à préserver dans 024 ;
 les vérifications d'hôte et d'intégration restent à l'installation et aux recettes, sans nouvel arc ajouté.
 
 MEP-021 est clôturé sur approbation le 2026-11-19 : [décision et preuves](../../operations/configuration/unique-closure.md).

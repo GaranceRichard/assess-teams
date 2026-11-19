@@ -32,21 +32,20 @@ Un banc qualifié ne qualifie que ce banc ; l’accès au site réel reste néce
 
 <a id="actions-immédiatement-exécutables-et-porte-de-sélection"></a>
 
-## Les huit prochains PBI par valeur
+## Les sept prochains PBI par valeur
 
 Tous gardent la priorité canonique P1. L’ordre combine réduction du risque, capacité débloquée et coût
 recommandé ; XS/S ne sont pas des engagements. Les Non prêts sont la suite prévue une fois leurs entrées livrées.
 
 | Rang | PBI / capacité livrable | Aptitude actuelle et raison | Valeur / coût recommandé |
 | ---: | --- | --- | --- |
-| 1 | [MEP-058 — Frontend et assets locaux de distribution](../source/mess/f12.md) | **Réalisé le 2026-11-19** : clôture approuvée ; I02 traitée pour les octets reconstruits | Artefact normal sans CDN ni build cible ; S |
-| 2 | [TEAM-006 — Consultation séparée des archives](../source/02-equipes.md) | **Prêt** : TEAM-005 réalisé et droits C04 décidés | Valeur utilisateur indépendante de l'installation ; S |
-| 3 | [MEP-055 — Prérequis d'installation](../source/mess/f11.md) | **Prêt** : Ouvert/N/A sur décision du 2026-11-14 ; aucune clôture déduite | Vérifier le contrat de référence et ses refus ; XS |
-| 4 | [MEP-031 — Scénarios de recette technique](../source/mess/f17.md) | **Prêt** : MEP-022 et MEP-039 réalisés ; finaliser le cahier | Attentes mesurables, sans PV cible anticipé ; S |
-| 5 | [MEP-024 — Assemblage reproductible du package](../source/mess/f12.md) | **Non prêt** : attend 058 ; 021, 059 et 022 réalisés, I01–I03 conservées | Package exact et manifeste, outils livrés seulement ; S |
-| 6 | [MEP-060 — Préflight et chemins persistants](../source/mess/f13.md) | **Non prêt** : package 024 manquant ; configuration 021 réalisée | Refus avant effet destructif ; S |
-| 7 | [MEP-061 — Pose locale des composants](../source/mess/f13.md) | **Non prêt** : préflight 060 à livrer | Installation sans résolution réseau ; S |
-| 8 | [MEP-064 — Sauvegarde cohérente SQLite](../source/mess/f15.md) | **Prêt** : 021 et 022 réalisés, sans attente 025 | Snapshot cohérent et refus, indépendants de l'installateur ; S |
+| 1 | [TEAM-006 — Consultation séparée des archives](../source/02-equipes.md) | **Prêt** : TEAM-005 réalisé et droits C04 décidés | Valeur utilisateur indépendante de l'installation ; S |
+| 2 | [MEP-055 — Prérequis d'installation](../source/mess/f11.md) | **Prêt** : Ouvert/N/A sur décision du 2026-11-14 ; aucune clôture déduite | Vérifier le contrat de référence et ses refus ; XS |
+| 3 | [MEP-031 — Scénarios de recette technique](../source/mess/f17.md) | **Cahier préparatoire publié** : [17 scénarios](../../quality/technical-acceptance.md) à finaliser depuis 022/039 acquis, sans PV anticipé | Attentes mesurables, sans PV cible anticipé ; S |
+| 4 | [MEP-024 — Assemblage reproductible du package](../source/mess/f12.md) | **[Assemblage partiel publié](../../operations/autonomous-package/qualification.md)**. I01 empêche la remise installable. I03 reste à qualifier. | Package exact et manifeste, outils livrés seulement ; S |
+| 5 | [MEP-060 — Préflight et chemins persistants](../source/mess/f13.md) | **Non prêt** : package 024 manquant ; configuration 021 réalisée | Refus avant effet destructif ; S |
+| 6 | [MEP-061 — Pose locale des composants](../source/mess/f13.md) | **Non prêt** : préflight 060 à livrer | Installation sans résolution réseau ; S |
+| 7 | [MEP-064 — Sauvegarde cohérente SQLite](../source/mess/f15.md) | **[Outil publié](../../operations/sqlite-backup-validation.md)**. Qualification documentée et décision de clôture attendue. | Snapshot cohérent et refus, indépendants de l'installateur ; S |
 
 MEP-055 : **Ouvert / N/A sur approbation explicite du responsable produit le 2026-11-14**, sans clôture.
 Prêt pour vérifier la cohérence du contrat et ses refus, puis proposer sa clôture distinctement. MEP-012 attend la décision
@@ -54,10 +53,10 @@ C06 sur son dossier publié ; aucune nouvelle investigation Git/CI n’est une t
 
 ## Chemin technique et travaux parallèles
 
-1. **Dès maintenant en parallèle** : 058 (frontend) et TEAM-006 (archives) ; 021 est clôturé.
+1. **Dès maintenant en parallèle** : TEAM-006 (archives), revue de clôture 064 et qualification du runtime manquant pour 024. Les clôtures 021/058 sont acquises.
    Limiter les éditions concurrentes de documentation commune ; intégrer chaque PBI prêt sans attendre les autres.
-2. **054/057/022/059/021 réalisés** : 058 peut avancer, I01–I03 sans résolution présumée.
-   064 est prêt indépendamment de l’installateur ; 031 peut finaliser le cahier technique. 023/056 sont prêts pour aligner les sources
+2. **054/057/022/059/021/058 réalisés** : I02 traitée sur C2, I01/I03 conservées ; aucun runtime refusé distribué par déduction.
+   064 est publié indépendamment de l’installateur. 031 peut finaliser le cahier technique. 023/056 sont prêts pour aligner les sources
    de 021/022 dans leurs documents existants, sans nouveau dossier ni campagne d’audit.
 3. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
    workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
@@ -139,3 +138,11 @@ MEP-024 attend encore 058 et 021, avec les réserves du candidat de distribution
 Le responsable produit approuve la [qualification finale](../../operations/configuration/unique-closure.md).
 Seul MEP-021 passe à Réalisé, au 2026-11-19 ; 63/96 réalisés, MESS 35/62, E03 5/19, F10 2/2.
 023/056/064 deviennent prêts sans changement de statut, de périmètre ou de dépendance.
+
+## Rapprochement global — 2026-11-19
+
+[96 PBI examinés, divergences et arbitrages](reconciliation-20261119/README.md).
+MEP-058 est Réalisé sur décision publiée dans f9cf91f ; ses preuves C2 et limites sont conservées.
+I02 est traitée pour ces octets, sans package complet ni cible MESS qualifiée. MEP-031 a un cahier
+préparatoire publié ; sa finalisation/qualification ne se déduit pas de la seule rédaction.
+Les anciens constats et décomptes datés de ce plan restent historiques.

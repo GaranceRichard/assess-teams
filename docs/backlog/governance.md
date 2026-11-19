@@ -137,3 +137,6 @@ Toute évolution suit cet ordre : source détaillée, registre canonique si néc
 La synthèse principale reste limitée à 200 lignes. Si la croissance des PBIs menace cette limite, elle conserve la vue globale, le scoring et les liens de navigation à son emplacement actuel. Seuls les détails nécessaires peuvent être déportés dans des fichiers secondaires explicitement liés ; ces fichiers ne deviennent jamais une synthèse concurrente ni une nouvelle source de vérité.
 
 Le contrôle de cohérence recherche les identifiants absents ou dupliqués, rattachements manquants, dépendances inconnues ou circulaires, doublons fonctionnels évidents, divergences avec la synthèse et données de suivi présentes seulement dans cette vue dérivée.
+
+Le gate dépôt exécute désormais le [contrôle structurel du backlog](../quality/backlog-consistency.md).
+Il refuse les divergences déterministes ; la revue code/tests/preuves/README reste explicite et ne clôt aucun PBI.

@@ -7,6 +7,7 @@ déclarer réalisées. Le [registre PBI](../tracking/pbis.md) porte statut et da
 
 ## STEER-001 — Piloter la couverture et les échéances des équipes actives
 
+- **Identifiant :** `STEER-001`.
 - **Feature parente :** `FEAT-035 — Obtenir une vue globale du dispositif` (déclinaison limitée,
   avec portefeuille actif et états provenant de `FEAT-033`/`FEAT-034`).
 - **Priorité :** P0 pour ce premier incrément ; les priorités des Features larges restent inchangées.
@@ -32,7 +33,7 @@ déclarer réalisées. Le [registre PBI](../tracking/pbis.md) porte statut et da
   cinq SELECT au maximum, aucune mutation métier ni reconstruction de snapshots.
 - **Preuves :** API/ORM, sécurité, OpenAPI, React et Playwright `steering.spec.ts`, dont clavier,
   mobile, thèmes/palettes et recharge du drill-down ; [contrat détaillé](../../architecture/steering-api.md).
-- **Dépendances :** `COACH-001`, `PLAN-001`, `PASS-001`, `EVAL-003`, `RESULT-001/002`.
+- **Dépendances :** `COACH-001`, `PLAN-001`, `PASS-001`, `EVAL-003`, `RESULT-001`, `RESULT-002`.
 - **Limites :** seulement équipes actives et attentes persistées ; pas de reconstitution des cycles
   omis, vue archives/filtres, score/moyenne/classement, performance Coachs, objectifs, tendances,
   prédiction, comparaison interorganisation, export, notifications ou configuration. Aucune nouvelle

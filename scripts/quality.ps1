@@ -91,6 +91,7 @@ if ($Scope -in @('all', 'repository', 'documentation')) {
             $python = Get-PythonExecutable
             & $python -m unittest discover -s scripts/distribution -p test_python_wheelhouse.py -v
         }
+        Invoke-QualityStep 'Tests de coherence du backlog' { & node --test scripts/quality/tests/backlog*.test.mjs }
         Invoke-PowerShellCheck 'Tests du socle qualite' 'scripts\quality\tests\run-tests.ps1'
         Invoke-PowerShellCheck 'Tests des scopes qualite' 'scripts\quality\tests\scopes.tests.ps1'
         Invoke-PowerShellCheck 'Tests du bootstrap local' 'scripts\bootstrap\tests\run-tests.ps1'

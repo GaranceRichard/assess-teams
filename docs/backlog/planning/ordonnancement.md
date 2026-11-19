@@ -3,7 +3,7 @@
 Le [plan pré-MEP MESS](pre-mep.md) organise la livraison par Epic → Feature → PBI, selon les dépendances réelles, et le jalon GO/NO-GO séparé.
 MEP-021 est clôturé sur approbation le 2026-11-19. MEP-058 est également clôturé sur approbation le 2026-11-19 ;
 TEAM-006 peut avancer indépendamment. I01–I03 restent aux consommateurs de l’inventaire 057 réalisé.
-Le [plan courant](pre-mep.md) donne les huit prochains PBI et
+Le [plan courant](pre-mep.md) donne les sept prochains PBI et
 l’[aptitude des 32 non réalisés](mess-dependances.md). Les décisions produit précises restent réservées ;
 D01–D09 ne sont plus des approbations externes préalables au développement.
 La séquence métier ci-dessous reste une orientation générale, sans réouverture des acquis ni ajout

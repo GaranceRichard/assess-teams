@@ -2,8 +2,8 @@
 
 Complément des sources d’Epics, actualisé au 2026-11-19. Les [96 diagnostics historiques](../planning/audit-20261027/matrice.md)
 restent analytiques ; les [registres](../tracking/pbis.md) portent statuts et dates. Le [plan courant](../planning/pre-mep.md)
-et les [33 aptitudes](../planning/mess-dependances.md) remplacent leurs conseils de lancement obsolètes.
-Aucun identifiant/parent nouveau ; 63 réalisés, 32 ouverts, 1 bloqué ; dernière clôture : MEP-021, approuvée le 2026-11-19.
+et les [32 aptitudes](../planning/mess-dependances.md) remplacent leurs conseils de lancement obsolètes.
+Aucun identifiant/parent nouveau ; 64 réalisés, 31 ouverts, 1 bloqué ; dernières clôtures : MEP-021 et MEP-058, approuvées le 2026-11-19.
 
 ## Produit : acquis et deltas bornés
 
@@ -45,10 +45,10 @@ acceptation utilisateur et inclusion au candidat à décider. CI et mesures ne v
 | MEP-055 | Ouvert/N/A sur approbation explicite du 2026-11-14, sans clôture ; vérifier contrat/refus du profil, pas obtenir neuf signatures |
 | MEP-054 / MEP-022 | **Réalisés le 2026-11-16** : [preuves et décision](../tracking/mess-e03.md), contrat et définition seulement ; aucun SLA ni outil futur acquis |
 | MEP-021 | **Réalisé le 2026-11-19** : [qualification et clôture approuvée](../../operations/configuration/unique-closure.md), source commune et refus avant effet ; aucune recette de site MESS déduite |
-| MEP-057/058/059/024 | 057 **Réalisé le 2026-11-16** : inventaire et refus, I01–I03 conservées ; 059 **Réalisé le 2026-11-17** sur `695f2be`, I01/I03 conservées ; 058 prêt à engager, puis 024 après ses prérequis ; aucun package acquis |
+| MEP-057/058/059/024 | 057 **Réalisé le 2026-11-16** : inventaire et refus, I01–I03 conservées ; 059 **Réalisé le 2026-11-17** sur `695f2be`, I01/I03 conservées ; 058 **Réalisé le 2026-11-19** : [clôture approuvée et preuves C2](../../operations/frontend-distribution/qualification.md#clôture-fonctionnelle-approuvée--2026-11-19), puis 024 après ses prérequis ; aucun package acquis |
 | MEP-060/061/062/025 | Préflight, pose hors ligne, migrations/bootstrap et diagnostic ; bootstrap développeur ne prouve aucune installation cible |
 | MEP-063/064/026/027/065 | Services, sauvegarde cohérente, upgrade, restauration et rollback ; 064 après 021/022 sans attente 025 ; aucun RPO/RTO réel inventé |
-| MEP-023/028/066/029/031 | Documents des commandes réelles, reconstruction du package et cahier mesurable ; guides sans attente technique d’une réécriture README |
+| MEP-023/028/066/029/031 | Documents des commandes réelles et reconstruction du package ; [cahier technique 031 préparatoire publié](../../quality/technical-acceptance.md), finalisation/qualification distinctes ; guides sans attente artificielle du README |
 | MEP-056 | Contrôle sources/registre/synthèse après 021/022 dans les documents existants ; C12 facultatif, aucun rapport ni PBI supplémentaire |
 | MEP-032/068 | PV d’installation vierge puis autonomie hors Internet sur profil/hôte/candidat identifiés ; site MESS absent jamais qualifié |
 | MEP-033/069/070 | Recettes métier/UX par rôle et vrais refus ; 033 vérifie la politique destructive effectivement décidée et appliquée |
@@ -75,3 +75,6 @@ Les **19 Features sans PBI propre restent non raffinées**. Affectations courant
 planning courant ≠ calendrier général ; snapshots/longitudinal par lignée ≠ tendance ou évolution calculée.
 Partage, agrégation et politiques de destruction ne sont pas décidés par le présent mandat.
 Aucune extension implicite de la première MEP ni suppression d’exigence de sécurité/intégrité/hors ligne.
+
+[Rapprochement global du 19 novembre](../planning/reconciliation-20261119/README.md) : les constats
+code/tests/preuves et les décisions attendues sont explicités pour les 96 PBI, sans clôture supplémentaire.

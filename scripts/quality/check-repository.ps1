@@ -24,6 +24,9 @@ if ($conflicts.Count -gt 0) {
     $failed = $true
 }
 
+& node (Join-Path $PSScriptRoot 'check-backlog.mjs') $Root
+if ($LASTEXITCODE -ne 0) { $failed = $true }
+
 if ($failed) { exit 1 }
 Write-Host '[PASS] Aucun defaut structurel evident detecte.' -ForegroundColor Green
 exit 0

@@ -1,7 +1,7 @@
 # Backlog produit
 
 > **Suivi courant :** consulter la [synthèse du backlog](synthese.md), vue humaine complète de l’avancement.
-> **Prochain travail :** [MEP-058 — Préparer le frontend compilé pour la distribution](source/mess/f12.md) ; MEP-021 clôturé le 2026-11-19 ; [huit prochains PBI, aptitudes et parallèles](planning/pre-mep.md). D01–D09 ne conditionnent plus le développement ; aucune qualification MESS réelle anticipée.
+> **Prochain travail :** [TEAM-006 — Consultation séparée des archives](source/02-equipes.md) et [autres aptitudes courantes](planning/pre-mep.md) ; MEP-021/058 clôturés sur approbations distinctes du 2026-11-19. Aucune qualification MESS réelle anticipée.
 > **Préparation MESS :** [Epic → Feature → PBI](source/07-pre-mep.md), [livraison progressive](planning/pre-mep.md), [suivi des capacités](tracking/pre-mep-view.md) et [GO/NO-GO](tracking/mess-jalon.md).
 
 ## Direction et sources de référence
@@ -92,3 +92,5 @@ Ces documents détaillés constituent la source de vérité fonctionnelle des Ep
 - [Jalon décisionnel MEP-035 — GO/NO-GO](tracking/mess-jalon.md)
 
 - [Audit contradictoire : 61 annoncés, 63 points couverts, 62 PBI actifs](planning/mess-audit.md).
+
+[Réconciliation globale du 19 novembre : 96 PBI, écarts et décisions](planning/reconciliation-20261119/README.md).

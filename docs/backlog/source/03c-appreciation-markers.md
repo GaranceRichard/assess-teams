@@ -1,5 +1,6 @@
 # EVAL-004 — Configurer les repères d’appréciation par question
 
+- **Identifiant :** `EVAL-004`.
 - **Feature parente :** `FEAT-012 — Définir les modalités de notation`.
 - **User story :** en tant qu’Admin, je veux associer des appréciations à certains scores
   d’une question pour guider le Coach pendant la passation.

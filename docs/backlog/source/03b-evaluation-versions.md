@@ -1,5 +1,6 @@
 # EVAL-003 — Versionner les modèles d’évaluation
 
+- **Identifiant :** `EVAL-003`.
 - **Feature parente :** `FEAT-014 — Versionner un modèle sans réécrire le passé`.
 - **Nature :** évolution du référentiel local ; réalisée le 2026-10-05.
 - **Acteurs :** Superadmin global et Admin uniquement dans son organisation.

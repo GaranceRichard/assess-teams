@@ -5,13 +5,13 @@ font autorité pour le périmètre ; le [registre canonique](tracking/pbis.md) f
 Les PBIs signalés comme régularisations décrivent des comportements déjà livrés sans prétendre qu’ils avaient été
 planifiés avant leur implémentation. L’avancement mesure les PBIs raffinés, pas la complétude du produit entier.
 
-## Produit réellement disponible au 2026-10-13
+## Produit réellement disponible — revue du 2026-11-19
 
 - session par login/logout, reprise de session, invitations et choix du mot de passe ;
 - récupération publique et modification personnelle depuis Mon profil, avec politique des sessions et remise différée ;
 - liste et administration hiérarchique des comptes, avec désactivation/réactivation et écarts restant dans `USER-002/003` ;
-- organisations : création, liste/détail Admin-Superadmin, renommage et gestion des membres ;
-- équipes : liste active Admin-Superadmin, création, renommage, archivage et Coachs courants ;
+- organisations : création, liste/détail Admin-Superadmin, renommage, membres et suppression Superadmin protégée ;
+- équipes : liste active Admin-Superadmin, lectures Coach affecté selon C04, création, renommage et archivage ;
 - modèles locaux : brouillon modifiable, validation immuable, archive, versions et repères facultatifs par question/score ;
 - planification locale : équipe, modèle, responsable, immédiat/ponctuel/mensuel/trimestriel et échéances ;
 - [courriels fiables — MEP-004](../architecture/email-notifications.md) : file locale durable, reprises SMTP bornées, suivi et distinction du succès métier ;
@@ -71,42 +71,43 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 
 ## Suivi des PBIs raffinés
 
-| PBI | Statut | Écart ou preuve principale |
-| --- | --- | --- |
-| AUTH-001 — Ouvrir et fermer une session produit | Réalisé | API, UI et E2E d’authentification ; 2026-09-22 |
-| AUTH-002 — Récupérer son accès après oubli du mot de passe | Réalisé | API/ORM/OpenAPI, non-énumération, tokens, worker et parcours E2E ; 2026-10-08 |
-| AUTH-003 — Modifier son mot de passe depuis Mon profil | Réalisé | session personnelle, refus, conservation/invalidation des sessions et E2E ; 2026-10-08 |
-| DASH-001 — Accueillir l’utilisateur sur son tableau de bord personnel | Réalisé | provenance EvaluationRun, scopes Results, API/UI/E2E et palettes ; 2026-10-06 |
-| USER-001 — Créer un utilisateur | Réalisé | contrat historique ; 2026-09-21 |
-| USER-002 — Consulter les utilisateurs | Ouvert | liste livrée ; détail/identité manquants après décisions C01/C02 |
-| USER-003 — Modifier un utilisateur | Ouvert | édition présente ; C02 champs/cibles/droits à réconcilier avant correction |
-| USER-004 — Désactiver et réactiver un utilisateur | Réalisé | lifecycle préservant historique ; dernier Admin actif protégé ; 2026-10-06 |
-| ORG-001 — Créer une organisation | Réalisé | création et rattachements atomiques ; 2026-09-24 |
-| ORG-002 — Consulter les organisations | Ouvert | Superadmin/Admin livrés ; projection Coach C03 à décider ; Viewer selon concepts |
-| ORG-003 — Modifier une organisation | Réalisé | renommage cloisonné ; 2026-09-24 |
-| ORG-004 — Supprimer une organisation | Ouvert | `ARB-ORG-005` A/R01–R09 approuvées le 2026-11-14 ; [réalisation/preuves](planning/realisation-org-004/README.md), clôture fonctionnelle explicite attendue |
-| ORG-005 — Gérer le rattachement courant des Admins | Réalisé | scope et protection des pairs ; 2026-09-28 |
-| ORG-006 — Gérer le rattachement courant d’un Coach | Réalisé | cardinalité et scope ; 2026-09-28 |
-| TEAM-001 — Créer une équipe | Réalisé | API/UI/tests et unicité organisationnelle ; 2026-09-27 |
-| TEAM-002 — Lister les équipes | Réalisé | [Clôture distincte approuvée](../quality/c04/cloture-team-002.md), critères/refus/DoD et deux CI conformes ; 2026-11-13 |
-| TEAM-003 — Consulter une équipe | Réalisé | [Clôture distincte approuvée](../quality/c04/cloture-team-003.md), critères/refus/DoD et deux CI conformes ; 2026-11-13 |
-| TEAM-004 — Modifier une équipe | Réalisé | renommage cloisonné ; 2026-09-27 |
-| TEAM-005 — Archiver une équipe | Réalisé | [Clôture approuvée](planning/qualification-team-005/cloture.md), critères/DoD et deux CI conformes ; 2026-11-13 |
-| TEAM-006 — Consulter les équipes archivées | Ouvert | archives disponibles pour le filtre Logs ; écran dédié absent |
-| TEAM-007 — Réactiver une équipe | Ouvert | absent ; effets de reprise C05 à décider |
-| COACH-001 — Affecter les Coachs courants d’une équipe | Réalisé | affectation locale multi-Coachs ; 2026-09-27 |
-| EVAL-001 — Administrer un modèle local et ses questions ordonnées | Réalisé | CRUD local sans publication/version ; 2026-09-28 |
-| PLAN-001 — Planifier un modèle local pour une équipe | Réalisé | quatre modes, responsable et CRUD ; 2026-09-29 |
-| EVAL-002 — Sécuriser le cycle de vie des modèles locaux | Réalisé | validation/archivage audités, immutabilité et planification validée ; 2026-10-05 |
-| EVAL-003 — Versionner les modèles d’évaluation | Réalisé | familles, versions immuables, historique conservé, concurrence et E2E ; 2026-10-05 |
-| EVAL-004 — Configurer les repères d’appréciation par question | Réalisé | repères facultatifs 0–10, versions/snapshots, API/UI/mobile/démo ; 2026-10-08 |
-| PASS-001 — Passer et réviser les évaluations planifiées | Réalisé | reprise, finalisation, provenance, révision Admin et tableau ; scope revérifié à la mutation, sauvegarde avant navigation ; 2026-10-05 |
-| RESULT-001 — Comparer les dernières passations des équipes sur un radar | Réalisé | snapshots, récence métier, scope, sélection React et E2E ; 2026-10-05 |
-| RESULT-002 — Suivre les observations historiques d’un critère | Réalisé | lignée explicite, migration conservatrice, observations snapshotées, API/UI/E2E ; 2026-10-06 |
-| STEER-001 — Piloter la couverture et les échéances des équipes actives | Réalisé | API/UI cloisonnées, attentes en retard, snapshots, drill-down Results et E2E ; 2026-10-06 |
-| NOTIF-001 — Remettre les notifications de planification par courriel | Réalisé | confirmation, échéance et récurrence ; 2026-09-28 |
-| JOURNAL-001 — Consulter les activités métier réussies | Réalisé | journal cloisonné et testé ; 2026-09-28 |
-| JOURNAL-002 — Consulter les logs applicatifs | Réalisé | capture HTTP exhaustive, contexte sûr, dix filtres et cloisonnement ; extension 2026-10-05 |
+| PBI | Statut | Date de réalisation | Écart ou preuve principale |
+| --- | --- | --- | --- |
+| AUTH-001 — Ouvrir et fermer une session produit | Réalisé | 2026-09-22 | API, UI et E2E d’authentification ; 2026-09-22 |
+| AUTH-002 — Récupérer son accès après oubli du mot de passe | Réalisé | 2026-10-08 | API/ORM/OpenAPI, non-énumération, tokens, worker et parcours E2E ; 2026-10-08 |
+| AUTH-003 — Modifier son mot de passe depuis Mon profil | Réalisé | 2026-10-08 | session personnelle, refus, conservation/invalidation des sessions et E2E ; 2026-10-08 |
+| DASH-001 — Accueillir l’utilisateur sur son tableau de bord personnel | Réalisé | 2026-10-06 | provenance EvaluationRun, scopes Results, API/UI/E2E et palettes ; 2026-10-06 |
+| USER-001 — Créer un utilisateur | Réalisé | 2026-09-21 | contrat historique ; 2026-09-21 |
+| USER-002 — Consulter les utilisateurs | Ouvert | N/A | liste livrée ; détail/identité manquants après décisions C01/C02 |
+| USER-003 — Modifier un utilisateur | Ouvert | N/A | édition présente ; C02 champs/cibles/droits à réconcilier avant correction |
+| USER-004 — Désactiver et réactiver un utilisateur | Réalisé | 2026-10-06 | lifecycle préservant historique ; dernier Admin actif protégé ; 2026-10-06 |
+| ORG-001 — Créer une organisation | Réalisé | 2026-09-24 | création et rattachements atomiques ; 2026-09-24 |
+| ORG-002 — Consulter les organisations | Ouvert | N/A | Superadmin/Admin livrés ; projection Coach C03 à décider ; Viewer selon concepts |
+| ORG-003 — Modifier une organisation | Réalisé | 2026-09-24 | renommage cloisonné ; 2026-09-24 |
+| ORG-004 — Supprimer une organisation | Ouvert | N/A | `ARB-ORG-005` A/R01–R09 approuvées le 2026-11-14 ; [réalisation/preuves](planning/realisation-org-004/README.md), clôture fonctionnelle explicite attendue |
+| ORG-005 — Gérer le rattachement courant des Admins | Réalisé | 2026-09-28 | scope et protection des pairs ; 2026-09-28 |
+| ORG-006 — Gérer le rattachement courant d’un Coach | Réalisé | 2026-09-28 | cardinalité et scope ; 2026-09-28 |
+| TEAM-001 — Créer une équipe | Réalisé | 2026-09-27 | API/UI/tests et unicité organisationnelle ; 2026-09-27 |
+| TEAM-002 — Lister les équipes | Réalisé | 2026-11-13 | [Clôture distincte approuvée](../quality/c04/cloture-team-002.md), critères/refus/DoD et deux CI conformes ; 2026-11-13 |
+| TEAM-003 — Consulter une équipe | Réalisé | 2026-11-13 | [Clôture distincte approuvée](../quality/c04/cloture-team-003.md), critères/refus/DoD et deux CI conformes ; 2026-11-13 |
+| TEAM-004 — Modifier une équipe | Réalisé | 2026-09-27 | renommage cloisonné ; 2026-09-27 |
+| TEAM-005 — Archiver une équipe | Réalisé | 2026-11-13 | [Clôture approuvée](planning/qualification-team-005/cloture.md), critères/DoD et deux CI conformes ; 2026-11-13 |
+| TEAM-006 — Consulter les équipes archivées | Ouvert | N/A | archives disponibles pour le filtre Logs ; écran dédié absent |
+| TEAM-007 — Réactiver une équipe | Ouvert | N/A | absent ; effets de reprise C05 à décider |
+| COACH-001 — Affecter les Coachs courants d’une équipe | Réalisé | 2026-09-27 | affectation locale multi-Coachs ; 2026-09-27 |
+| EVAL-001 — Administrer un modèle local et ses questions ordonnées | Réalisé | 2026-09-28 | CRUD local sans publication/version ; 2026-09-28 |
+| PLAN-001 — Planifier un modèle local pour une équipe | Réalisé | 2026-09-29 | quatre modes, responsable et CRUD ; 2026-09-29 |
+| EVAL-002 — Sécuriser le cycle de vie des modèles locaux | Réalisé | 2026-10-05 | validation/archivage audités, immutabilité et planification validée ; 2026-10-05 |
+| EVAL-003 — Versionner les modèles d’évaluation | Réalisé | 2026-10-05 | familles, versions immuables, historique conservé, concurrence et E2E ; 2026-10-05 |
+| EVAL-004 — Configurer les repères d’appréciation par question | Réalisé | 2026-10-08 | repères facultatifs 0–10, versions/snapshots, API/UI/mobile/démo ; 2026-10-08 |
+| PASS-001 — Passer et réviser les évaluations planifiées | Réalisé | 2026-10-05 | reprise, finalisation, provenance, révision Admin et tableau ; scope revérifié à la mutation, sauvegarde avant navigation ; 2026-10-05 |
+| RESULT-001 — Comparer les dernières passations des équipes sur un radar | Réalisé | 2026-10-05 | snapshots, récence métier, scope, sélection React et E2E ; 2026-10-05 |
+| RESULT-002 — Suivre les observations historiques d’un critère | Réalisé | 2026-10-06 | lignée explicite, migration conservatrice, observations snapshotées, API/UI/E2E ; 2026-10-06 |
+| STEER-001 — Piloter la couverture et les échéances des équipes actives | Réalisé | 2026-10-06 | API/UI cloisonnées, attentes en retard, snapshots, drill-down Results et E2E ; 2026-10-06 |
+| NOTIF-001 — Remettre les notifications de planification par courriel | Réalisé | 2026-09-28 | confirmation, échéance et récurrence ; 2026-09-28 |
+| JOURNAL-001 — Consulter les activités métier réussies | Réalisé | 2026-09-28 | journal cloisonné et testé ; 2026-09-28 |
+| JOURNAL-002 — Consulter les logs applicatifs | Réalisé | 2026-09-29 | capture HTTP exhaustive, contexte sûr, dix filtres et cloisonnement ; extension 2026-10-05 |
+
 
 ## Préparation MESS — suivi au 2026-11-19
 
@@ -161,7 +162,7 @@ MEP-012 — [Protections GitHub et CI](../quality/mep-012/README.md) : Bloqué, 
 | Objet | `Superadmin` | `Admin` | `Coach` | `Viewer` |
 | --- | --- | --- | --- | --- |
 | Organisation | CRUD global | lecture/mise à jour de son organisation | aucun endpoint Organisation | aucun endpoint Organisation |
-| Équipe | création/liste/mise à jour/archivage global | mêmes actions dans son organisation | liste active et détail actif/archivé affectés, organisation courante et compte actif (C04) | liste active et détail actif/archivé affectés, organisation courante et compte actif (C04) |
+| Équipe | création/liste/mise à jour/archivage global | mêmes actions dans son organisation | liste active et détail actif/archivé affectés, organisation courante et compte actif (C04) | aucun endpoint Équipes ; contexte autorisé dans Results seulement |
 | Utilisateur | liste/édition/désactivation/réactivation hors soi-même | Coach/Viewer de son organisation | Viewers de son organisation, fonction inchangée | refus |
 | Modèle/planification | gestion globale | gestion dans son organisation | aucune gestion | aucune gestion |
 | Passation | accès global, complétion et révision | mêmes actions dans son organisation | ses assignations dans son organisation ; complétions read-only | refus |
@@ -193,3 +194,5 @@ FEAT-042 à FEAT-048 archivées et le jalon MEP-035 sont exclus des indicateurs 
 Diagnostic historique du 2026-10-27, sans valeur de blocage actuel : **47 déjà couverts, 20 partiels, 22 non couverts, 2 insuffisamment définis, 5 bloqués** ; aucun doublon actif intégral démontré. Ces catégories datées ne remplacent pas les statuts ; les 19 Features sans PBI restent non raffinées.
 
 [Prochains PBI et aptitudes courantes](planning/pre-mep.md) : MEP-058 réalisé le 2026-11-19 ; TEAM-006, MEP-055, MEP-031, MEP-023, MEP-056 et MEP-064 prêts selon leurs sources ; I01–I03 conservées pour leurs consommateurs. [Historique des 63 points](planning/mess-audit.md).
+
+[Réconciliation globale : 96 PBI confrontés aux critères, code, tests et preuves](planning/reconciliation-20261119/README.md).
