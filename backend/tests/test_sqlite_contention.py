@@ -1,3 +1,6 @@
+import sqlite3
+from contextlib import closing
+
 import pytest
 
 from tests.sqlite_probe_helpers import measure_in_process
@@ -14,7 +17,6 @@ def test_separate_processes_wait_read_or_refuse_without_partial_writes(tmp_path,
         journal=journal,
         timeout=0.1,
         scenario=scenario,
-        hold=0.03,
     )
     if scenario == "writer_times_out":
         assert result["outcome"] == "locked"
@@ -25,6 +27,23 @@ def test_separate_processes_wait_read_or_refuse_without_partial_writes(tmp_path,
         assert result["outcome"] == "ok"
         assert result["value"] == result["audit"] == (2 if scenario == "writer_waits" else 0)
     assert result["integrity"] == "ok"
+
+
+@pytest.mark.parametrize("journal", ["DELETE", "WAL"])
+def test_writer_handoff_remains_atomic_when_the_holder_is_descheduled(tmp_path, journal):
+    path = tmp_path / "probe.sqlite3"
+    result = measure_in_process(
+        "probe", path, pause_holder=True, journal=journal, timeout=0.1, scenario="writer_waits"
+    )
+    assert result["outcome"] == "ok"
+    assert result["code"] is None
+    assert result["value"] == result["audit"] == 2
+    assert result["integrity"] == "ok"
+    with closing(sqlite3.connect(path)) as connection:
+        assert connection.execute("SELECT value FROM audit ORDER BY rowid").fetchall() == [
+            (1,),
+            (2,),
+        ]
 
 
 @pytest.mark.parametrize("journal, outcome", [("DELETE", "locked"), ("WAL", "ok")])

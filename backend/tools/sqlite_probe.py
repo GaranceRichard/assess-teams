@@ -1,4 +1,4 @@
-"""Controlled contention on disposable files; no retries or application lock management."""
+"""Controlled contention on disposable files with explicit writer handoff."""
 
 import multiprocessing
 import sqlite3
@@ -21,11 +21,31 @@ def initialize(path, journal):
         )
 
 
-def actor(path, journal, timeout, channel):
+def wait_for_writer_release(connection, channel):
+    # Observe the existing write lock without starting the timed transaction.
+    timeout_ms = connection.execute("PRAGMA busy_timeout").fetchone()[0]
+    connection.execute("PRAGMA busy_timeout=0")
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+    except sqlite3.OperationalError as error:
+        if error.sqlite_errorcode != sqlite3.SQLITE_BUSY:
+            raise
+    else:
+        raise AssertionError("Expected SQLite contention before releasing the writer")
+    channel.send("writer_blocked")
+    if receive(channel) != "writer_released":
+        raise AssertionError("Writer release was not confirmed")
+    connection.execute(f"PRAGMA busy_timeout={timeout_ms}")
+
+
+def actor(path, journal, timeout, channel, handoff):
     with closing(connect(path, journal, timeout)) as connection:
         channel.send("ready")
-        sql = channel.recv()
-        channel.send("started")
+        sql = receive(channel)
+        if handoff:
+            wait_for_writer_release(connection, channel)
+        else:
+            channel.send("started")
         start = time.perf_counter()
         try:
             for statement in sql:
@@ -45,10 +65,10 @@ def receive(channel, timeout=20):
 
 
 @contextmanager
-def peer(path, journal, timeout):
+def peer(path, journal, timeout, handoff):
     context = multiprocessing.get_context("spawn")
     parent, child = context.Pipe()
-    process = context.Process(target=actor, args=(path, journal, timeout, child))
+    process = context.Process(target=actor, args=(path, journal, timeout, child, handoff))
     process.start()
     child.close()
     try:
@@ -63,11 +83,12 @@ def peer(path, journal, timeout):
     assert process.exitcode == 0
 
 
-def probe(path, journal, timeout, scenario, hold=0.2):
+def probe(path, journal, timeout, scenario):
     initialize(path, journal)
+    handoff = scenario == "writer_waits"
     with (
         closing(connect(path, journal, timeout)) as connection,
-        peer(path, journal, timeout) as channel,
+        peer(path, journal, timeout, handoff) as channel,
     ):
         if scenario == "reader_blocks_commit":
             connection.execute("BEGIN")
@@ -85,10 +106,12 @@ def probe(path, journal, timeout, scenario, hold=0.2):
         if scenario == "read_during_write":
             statements = ["SELECT * FROM counter"]
         channel.send(statements)
-        assert receive(channel) == "started"
-        if scenario == "writer_waits":
-            time.sleep(hold)
+        expected = "writer_blocked" if handoff else "started"
+        if receive(channel) != expected:
+            raise AssertionError(f"Expected SQLite probe signal: {expected}")
+        if handoff:
             connection.execute("COMMIT")
+            channel.send("writer_released")
         result = receive(channel, timeout + 10)
         if connection.in_transaction:
             connection.execute("ROLLBACK")

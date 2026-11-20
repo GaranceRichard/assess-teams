@@ -18,6 +18,7 @@ on:
         type: string
 permissions:
   contents: read
+  actions: read
 jobs:
   identity:
     runs-on: ubuntu-latest
@@ -35,15 +36,33 @@ jobs:
         env:
           CANDIDATE: ${{ inputs.candidate || github.sha }}
         run: node scripts/quality/qualification.mjs identify "$CANDIDATE"
+      - name: Recuperer le perimetre du push du candidat exact
+        if: ${{ !inputs.base && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        env:
+          CANDIDATE: ${{ inputs.candidate || github.sha }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          IMPACT_PLAN_DIR: ${{ runner.temp }}/published-impact
+        run: |
+          set -eu
+          run=$(gh run list --workflow quality.yml --branch main --event push --commit "$CANDIDATE" \
+            --limit 2 --json databaseId --jq '.[].databaseId')
+          if ! [[ "$run" =~ ^[0-9]+$ ]]; then
+            echo 'Run de publication du candidat absent ou ambigu' >&2
+            exit 1
+          fi
+          echo "Plan de publication du candidat : run $run"
+          gh run download "$run" --name impact-plan --dir "$IMPACT_PLAN_DIR"
       - name: Etablir la base documentaire du candidat exact
         id: diff
         env:
           CANDIDATE: ${{ inputs.candidate || github.sha }}
           QUALITY_DIFF_BASE: ${{ inputs.base || github.event.pull_request.base.sha || github.event.before }}
+          PUBLISHED_IMPACT_PLAN: ${{ runner.temp }}/published-impact/plan.json
         run: |
           node --input-type=module <<'JS'
           import { execFileSync } from 'node:child_process';
-          import { appendFileSync } from 'node:fs';
+          import { appendFileSync, existsSync, readFileSync } from 'node:fs';
           const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
           const commit = (ref) => {
             if (!ref || ref.startsWith('-')) throw new Error('Reference Git invalide');
@@ -51,21 +70,26 @@ jobs:
           };
           const candidate = commit(process.env.CANDIDATE);
           const event = process.env.GITHUB_EVENT_NAME;
-          const explicit = process.env.QUALITY_DIFF_BASE;
-          let reference;
-          if (['push', 'pull_request', 'workflow_call'].includes(event) && explicit) {
-            reference = explicit;
-          } else if (['workflow_dispatch', 'schedule', 'workflow_call'].includes(event)) {
-            reference = `${candidate}^1`;
-          } else {
+          if (!['push', 'pull_request', 'workflow_call', 'workflow_dispatch', 'schedule'].includes(event)) {
+            throw new Error('Base Git explicite requise pour cet evenement');
+          }
+          let reference = process.env.QUALITY_DIFF_BASE;
+          if (!reference && ['workflow_dispatch', 'schedule'].includes(event)) {
+            const path = process.env.PUBLISHED_IMPACT_PLAN;
+            if (!path || !existsSync(path)) throw new Error('Plan de publication absent');
+            const plan = JSON.parse(readFileSync(path, 'utf8'));
+            if (plan.candidate !== candidate) throw new Error('Plan de publication pour un candidat different');
+            reference = plan.base;
+          } else if (!reference) {
             throw new Error('Base Git explicite requise pour cet evenement');
           }
           let base;
           try {
+            if (!/^[a-f0-9]{40}$/.test(reference)) throw new Error('SHA complet requis');
             base = commit(reference);
             git('merge-base', '--is-ancestor', base, candidate);
           } catch {
-            throw new Error('Base Git ou parent du candidat inutilisable ; controle refuse');
+            throw new Error('Base Git de publication inutilisable ; controle refuse');
           }
           if (base === candidate) throw new Error('Base Git identique au candidat ; controle vide refuse');
           if (!process.env.GITHUB_OUTPUT) throw new Error('Sortie GitHub absente');

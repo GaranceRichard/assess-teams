@@ -28,10 +28,18 @@ détectent un enfant bloqué. La durée d’une opération inclut BEGIN/SQL/COMM
 Les connexions de charge rouvertes incluent leur coût après la première opération.
 
 Probes : un processus tient un verrou, l’autre tente une lecture ou une transaction d’écriture.
-Le signal `started` précède la tentative ; le détenteur libère après 200 ms (`writer_waits`),
+Pour les mesures historiques ci-dessous, le signal `started` précédait la tentative et le détenteur
+libérait après 200 ms (`writer_waits`),
 ou conserve le verrou jusqu’au résultat (`writer_times_out`). `reader_blocks_commit` conserve une
 lecture transactionnelle jusqu’à la fin de la tentative de commit du pair. Modes DELETE/WAL,
 `synchronous=FULL`, timeouts 0,1/1/5 s ; aucune reprise après refus.
+
+Depuis le correctif de la qualification #40, `writer_waits` vérifie le transfert entre écrivains :
+l’enfant constate `SQLITE_BUSY` sur `BEGIN IMMEDIATE` avec attente nulle, le parent commite,
+puis l’enfant démarre sa transaction à la réception de la confirmation. La durée de cette sonde
+couvre la transaction finale ; les mesures historiques ci-dessous reposent sur le protocole temporisé.
+`writer_times_out` conserve le verrou durant toute la tentative et vérifie le refus natif au timeout.
+La sonde n’ajoute aucune reprise au code applicatif.
 
 Charge : 1/2/4 processus, vingt opérations chacun, démarrage commun, sans temps de réflexion.
 Chaque transaction incrémente un compteur et insère une ligne d’audit, puis conserve le verrou

@@ -88,7 +88,15 @@ def test_exhaustive_resolves_documentation_base_from_the_tested_candidate_before
     resolver = identity["steps"][-1]
     assert resolver["id"] == "diff"
     assert "node --input-type=module" in resolver["run"]
-    assert "`${candidate}^1`" in resolver["run"]
+    discovery = identity["steps"][-2]
+    assert discovery["env"]["CANDIDATE"] == resolver["env"]["CANDIDATE"]
+    assert "gh run list --workflow quality.yml --branch main --event push" in discovery["run"]
+    assert '--commit "$CANDIDATE"' in discovery["run"]
+    assert 'gh run download "$run" --name impact-plan' in discovery["run"]
+    assert resolver["env"]["PUBLISHED_IMPACT_PLAN"].endswith("/published-impact/plan.json")
+    assert (
+        config["permissions"]["actions"] == workflow("quality")["permissions"]["actions"] == "read"
+    )
     assert resolver["env"]["CANDIDATE"] == "${{ inputs.candidate || github.sha }}"
     assert resolver["env"]["QUALITY_DIFF_BASE"] == (
         "${{ inputs.base || github.event.pull_request.base.sha || github.event.before }}"

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -11,12 +11,22 @@ const shell = process.platform === "win32" ? "powershell.exe" : "pwsh";
 const workflow = readFileSync(new URL("../../../.github/workflows/exhaustive.yml", import.meta.url), "utf8");
 const resolver = workflow.match(/node --input-type=module <<'JS'\r?\n([\s\S]*?)          JS/)[1].replace(/^          /gm, "");
 
-function resolveDiffBase(root, { candidate, event, base = "" }) {
+function resolveDiffBase(root, { candidate, event, base = "", plan }) {
   const output = join(root, ".git/ci-base-output");
   writeFileSync(output, "");
+  const planPath = join(root, ".git/impact-plan.json");
+  if (plan) writeFileSync(planPath, JSON.stringify(plan));
+  else rmSync(planPath, { force: true });
   const result = spawnSync(process.execPath, ["--input-type=module", "-e", resolver], {
     cwd: root, encoding: "utf8",
-    env: { ...process.env, CANDIDATE: candidate, GITHUB_EVENT_NAME: event, QUALITY_DIFF_BASE: base, GITHUB_OUTPUT: output },
+    env: {
+      ...process.env,
+      CANDIDATE: candidate,
+      GITHUB_EVENT_NAME: event,
+      QUALITY_DIFF_BASE: base,
+      GITHUB_OUTPUT: output,
+      PUBLISHED_IMPACT_PLAN: planPath,
+    },
   });
   if (result.status !== 0) throw new Error(result.stderr);
   return readFileSync(output, "utf8").trim().replace(/^base=/, "");
@@ -64,14 +74,31 @@ test("push, PR and reusable callers preserve the entire explicit range", () => r
   }
 }));
 
-test("manual, daily and reusable qualification resolve a historical candidate's own parent", () => repository((root, git, base) => {
+test("manual and daily qualify the published range of a historical candidate", () => repository((root, git, base) => {
+  const parent = change(root, git, "first");
   const candidate = change(root, git, "candidate");
-  change(root, git, "newer-main");
-  for (const event of ["workflow_dispatch", "schedule", "workflow_call"]) {
-    assert.equal(resolveDiffBase(root, { candidate, event }), base);
-    assert.throws(() => resolveDiffBase(root, { candidate: base, event }), /inutilisable/);
+  const later = change(root, git, "newer-main");
+  for (const event of ["workflow_dispatch", "schedule"]) {
+    assert.throws(() => resolveDiffBase(root, { candidate, event }), /Plan de publication absent/);
+    assert.equal(resolveDiffBase(root, { candidate, event, plan: { base, candidate } }), base);
+    assert.throws(
+      () => resolveDiffBase(root, { candidate, event, plan: { base, candidate: parent } }),
+      /candidat different/,
+    );
+    for (const invalid of [later, "missing"]) {
+      assert.throws(
+        () => resolveDiffBase(root, { candidate, event, plan: { base: invalid, candidate } }),
+        /inutilisable/,
+      );
+    }
+    assert.throws(
+      () => resolveDiffBase(root, { candidate, event, plan: { base: candidate, candidate } }),
+      /vide refuse/,
+    );
   }
-  assert.throws(() => resolveDiffBase(root, { candidate, event: "unknown" }), /explicite requise/);
+  for (const event of ["workflow_call", "unknown"]) {
+    assert.throws(() => resolveDiffBase(root, { candidate, event }), /explicite requise/);
+  }
 }));
 
 test("a divergent explicit base never creates an empty or unrelated check", () => repository((root, git, base) => {
@@ -96,7 +123,12 @@ for (const kind of ["valid", "absent", "insufficient", "unattached"]) {
     let trace = preparation;
     if (kind === "insufficient") trace = trace.replace(/- Risques.*\n/, "- Risques : aucun\n");
     if (kind === "unattached") trace = trace.replace("example.mjs", "other.mjs");
-    if (kind !== "absent") writeFileSync(join(root, "docs/quality/change.md"), trace);
+    if (kind !== "absent") {
+      writeFileSync(join(root, "docs/quality/change.md"), trace);
+      git("add", "docs/quality/change.md");
+      git("commit", "-qm", "prepare publication");
+    }
+    const parent = git("rev-parse", "HEAD");
     const candidate = change(root, git, "candidate");
     change(root, git, "later");
     git("checkout", "--detach", candidate);
@@ -108,16 +140,17 @@ for (const kind of ["valid", "absent", "insufficient", "unattached"]) {
       return spawnSync(shell, ["-NoProfile", ...policy, "-File", checker, "-Root", root], { env, encoding: "utf8" });
     };
     if (kind === "valid") {
-      const before = run();
+      const before = run(parent);
       assert.equal(before.status, 1, before.stdout + before.stderr);
       assert.match(before.stdout, /Preparation documentaire/, before.stderr);
     }
-    for (const event of ["workflow_dispatch", "schedule", "workflow_call"]) {
-      const resolved = resolveDiffBase(root, { candidate, event });
-      assert.equal(resolved, base);
+    const published = run(resolveDiffBase(root, { candidate, event: "push", base }));
+    assert.equal(published.status, kind === "valid" ? 0 : 1, published.stdout + published.stderr);
+    for (const event of ["workflow_dispatch", "schedule"]) {
+      const resolved = resolveDiffBase(root, { candidate, event, plan: { base, candidate } });
       const result = run(resolved);
-      assert.equal(result.status, kind === "valid" ? 0 : 1, result.stdout + result.stderr);
-      assert.match(result.stdout, kind === "valid" ? /\[PASS\]/ : /Preparation documentaire/, result.stderr);
+      assert.equal(result.status, published.status, result.stdout + result.stderr);
+      assert.equal(result.stdout, published.stdout);
     }
   }));
 }
