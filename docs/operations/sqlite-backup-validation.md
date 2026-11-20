@@ -47,3 +47,23 @@ privées du répertoire brut dans le test de refus POSIX ; aucun succès de camp
 n’est réutilisé. Le pré-push exécute le backend complet sur le candidat final commité.
 Le plan calculé sélectionne documentation + backend complet ; frontend/E2E exclus comme prévu.
 Les validations finales et la CI du SHA publié sont consignées dans le compte rendu de livraison.
+
+
+## Préparation du changement — fermeture du banc multiprocessus en CI
+
+- Périmètre : séparer le banc concurrent de la session pytest qui fusionne les données de couverture.
+- Objectif : terminer les processus SQLite et leurs auxiliaires Python avant la collecte de la partition.
+- Effets attendus : les assertions DELETE/WAL restent exécutées et le rapport de couverture reste complet.
+- Risques : laisser un auxiliaire POSIX produire un fichier tardif ou diminuer la preuve de concurrence.
+- Vérification : six cas multiprocessus ciblés, contrôle des rapports du SHA correctif et gate backend complet.
+- Fichier : `backend/tests/sqlite_backup_process.py`
+- Fichier : `backend/tests/test_sqlite_backup_concurrency.py`
+
+Le pré-push de `8b82208` a réussi avec 1 808 tests et 98 % de couverture. Les dix partitions du
+[run GitHub 44828198117](https://github.com/GaranceRichard/assess-teams/actions/runs/44828198117)
+ont réussi. La fusion a refusé le fichier `.coverage.4.<hôte>.pid…` en plus de `.coverage.4`.
+Le fichier supplémentaire est une collecte issue d’un interpréteur `-c` sous Python 3.13.
+La partition 4 contient les six scénarios MEP-064 qui démarraient des enfants `spawn` dans le parent
+pytest. Un auxiliaire POSIX peut donc écrire après la fusion. Le banc sera exécuté derrière les
+sorties capturées d’un processus dédié, comme le [banc SQLite existant](../../backend/tests/sqlite_probe_helpers.py).
+La couverture des processus et la règle d’exhaustivité de la fusion restent en vigueur.
