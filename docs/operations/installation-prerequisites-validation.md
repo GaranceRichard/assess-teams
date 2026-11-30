@@ -34,13 +34,18 @@ MEP-054/057 peuvent produire leurs sorties indépendamment de cette régularisat
 
 ## Cohérence avec les capacités et les PBI consommateurs
 
+La consolidation de MEP-055 porte sur le profil et cette grille. Elle rapproche les preuves
+MEP-021/022/057 déjà publiées et vérifie la traçabilité des cas nominaux et des refus jusqu’au préflight.
+La revue et les contrôles documentaires préservent les réserves I01/I03 et évitent d’attribuer
+au site réel les résultats du banc. Le périmètre se limite à la prose et à ses liens.
+
 | Consommateur | Entrée fournie / responsabilité conservée | Écart à ne pas masquer |
 | --- | --- | --- |
-| [MEP-054/021 — Configuration unique](../backlog/source/mess/f10.md) | Schéma et chargement commun API/workers/scripts : chemins, origine, proxies, SMTP, secrets/services | Actuellement environnement et constantes ; base fixée dans `backend`, aucune configuration unique livrée |
-| [MEP-022 — Opérations](../backlog/source/mess/f11.md) | Affecter responsables et objectifs mesurables, procédures SMTP/purge/sauvegarde/reprise | Définir protocole et rôles de référence ; ne promettre aucun SLA/RPO/RTO ni accord MESS |
-| [MEP-057 — Inventaire](../backlog/source/mess/f12.md) | Profil OS/Python, serveur/proxy, workers/ordonnanceur, assets locaux, licences et empreintes | Requirements par intervalles et aucun serveur inclus ; inventaire/verrou cible à réaliser |
-| [MEP-058/059 — Frontend et wheels](../backlog/source/mess/f12.md) | Build normal et statiques locaux, wheelhouse complet adapté OS/CPU/Python | Swagger utilise un CDN par défaut ; ne pas assimiler build démo ou bootstrap à la distribution |
-| [MEP-024 — Package](../backlog/source/mess/f12.md) | Assembler composants, dépendances, services et notices vérifiables, sans secret ni réseau | Aucun package autonome fourni par ce contrat |
+| [MEP-054/021 — Configuration unique](configuration/unique-loading.md) | Schéma v1 et chargement commun en production, dont chemins, SQLite, HTTP, SMTP et références privées | ACL, certificats, flux, identité effective et services à contrôler sur l’hôte |
+| [MEP-022 — Opérations](operations.md) | Rôles et procédures de référence pour SMTP, purge, charge, sauvegarde et reprise. Les cadences du banc sont adaptables. | Intervenants et conditions du site à préciser. Aucun SLA/RPO/RTO MESS établi. |
+| [MEP-057 — Inventaire](distribution-inventory/qualification.md) | Profil OS/CPU/ABI, serveur/proxy, ordonnanceur, assets, licences, empreintes et incompatibilités documentés | I01 et I03 ouvertes. L’inventaire seul ne vaut pas admission du runtime ni intégration Windows Server. |
+| MEP-058/059 — Frontend et wheels | [Assets locaux reconstruits](frontend-distribution/reconciliation-c2.md) et [wheelhouse contrôlé](python-wheelhouse/qualification.md) | Le précompilé Swagger refusé reste exclu. Les imports sur 3.13.17 ne qualifient pas le runtime final. |
+| [MEP-024 — Package](autonomous-package/qualification.md) | Candidat incomplet et manifeste contrôlés | Remise installable refusée tant qu’I01 reste ouverte. |
 | [MEP-060/061 — Préparation et installation](../backlog/source/mess/f13.md) | Préflight du profil/manifeste/ACL/chemins, refus avant effet destructif, installation locale | Aucun préflight ni installateur développé ici |
 | [MEP-062/025 — Initialisation et diagnostic](../backlog/source/mess/f13.md) | Migrations/bootstrap explicite, même SQLite persistante ; health, schéma, statiques et workers | Commandes existantes ≠ installation vierge prouvée ; diagnostics sans secret à démontrer |
 | [MEP-063/026 — Cycle de vie](../backlog/source/mess/f14.md) | Services, arrêt/reprise et mises à jour préservant configuration et données | Aucun mécanisme d’exploitation ni déplacement automatique de base ajouté |
@@ -58,23 +63,43 @@ La conformité ne peut être prononcée sur une valeur manquante ; conserver un 
 
 | Contrôle | Cas conforme à démontrer | Cas de refus / qualification suspendue |
 | --- | --- | --- |
-| C01 — Profil identifié | OS/build/CPU/Python/SQLite identiques au profil de référence versionné et au manifeste | OS/version non retenus, architecture ou ABI différente ou non vérifiée |
+| C01 — Profil identifié | Comparer relevé OS/build/CPU et versions Python/SQLite, ABI, provenance et empreintes au profil et au manifeste du candidat admis | OS/version hors profil, architecture ou ABI différente ou non vérifiée, runtime refusé par I01 |
 | C02 — Hors ligne | Installation puis parcours produit, admin/docs/assets, workers sans sortie Internet | Téléchargement pip/CDN, Docker, Node/npm, Vite, compilation frontend ou asset absent |
 | C03 — Serveur | Service de production et routage React/API/admin/statiques locaux, lien profond fonctionnel | Serveur dev, build démo, 404 masquée par SPA, serveur manquant ou module incompatible |
 | C04 — TLS/proxy | Chaîne reconnue hors ligne, URL HTTPS, hosts/CSRF/pairs exacts ; faux forwarded refusé | Certificat expiré/non reconnu, HTTP de mutation, wildcard/proxy universel, pair réécrit |
 | C05 — Flux | Accès client au frontal, backend limité au proxy, SMTP/DNS/temps internes du profil | Backend exposé aux clients, port occupé/non autorisé, service obligatoire hors contrat |
 | C06 — Identités/secrets | Service non administrateur, secrets forts privés, bootstrap production explicite | Credentials de développement, droits globaux, secret dans commande/rapport/assets |
 | C07 — Persistance | Chemins absolus approuvés, ACL base/répertoire auxiliaire correctes, relance sans perte | Base SMB/NFS/synchronisée/multi-hôte, répertoire non inscriptible, données écrasées |
-| C08 — SQLite | Même fichier API/workers ; DELETE/FULL, timeout 5000 ms, FK actives ; espace disponible | Autre moteur, WAL imposé, bases différentes, journal impossible ou volume insuffisant |
+| C08 — SQLite | Même fichier API/workers. DELETE/FULL, timeout 5000 ms, DEFERRED, CONN_MAX_AGE=0, FK actives et espace disponible. | Autre moteur, réglage hors contrat dont WAL imposé, bases différentes, journal impossible ou volume insuffisant |
 | C09 — SMTP | TLS/authentification/expéditeur valides, relais interne accessible ; états de remise observables | TLS/SSL simultanés, relais distant en clair, credentials partiels, fausse annonce de remise |
 | C10 — Ordonnanceur | Deux workers et génération quotidienne effectifs sous même configuration ; sorties surveillées | Worker absent, autre base/settings, exécutions en rafale, erreurs ignorées, purge non autorisée |
 
 Un refus SMTP temporaire reste compatible avec la persistance métier, mais interdit de déclarer la remise
 réussie. Absence durable de relais ou d’ordonnanceur requis : qualification d’installation non acquise.
-Les contrôles ciblés de démarrage existants ne vérifient pas certificat, droits OS, ports, service ou disponibilité
-SMTP réels : MEP-009 ne suffit pas à conclure une conformité infrastructure.
+Pour le futur préflight, contrôler avant installation l’identité du candidat, le manifeste, les
+chemins et le caractère local du volume SQLite, puis les comptes, ACL, ports, certificats, flux et
+capacités de l’hôte. Une non-conformité ou une preuve indispensable manquante empêche l’admission.
+Pour la recette, compléter la grille par les observations en service : routage et parcours hors
+ligne, persistance après relance, remise SMTP et tâches planifiées. Les validateurs de démarrage
+MEP-009/021 ne suffisent pas à attester ces observations.
 Pour une future recette, consigner profil et SHA exacts, manifeste/empreintes, configuration expurgée,
 conditions réseau, preuves conformes **et** refus, résultats/codes et réserves ; aucun faux succès partiel.
+
+## Revue d’acceptation de MEP-055
+
+| Critères et refus | Preuve documentaire et portée |
+| --- | --- |
+| CA01 | REF-WIN-01 D01–D09 couvre OS/CPU, Python/ABI, serveur/proxy, TLS, comptes/droits, chemins, ports, SMTP et ordonnanceur. |
+| CA02 | Les contraintes acquises et les conventions du banc bornent les paramètres adaptables. Les incompatibilités sont rejetées par C01–C10. |
+| CA03, CR01 | C01/C03 refusent un runtime ou serveur incompatible. MEP-057 fournit les preuves d’ABI et le refus I01 à réutiliser. |
+| CA03, CR02 | C07/C08 refusent un volume partagé, une base divergente, un journal impossible ou des réglages hors contrat. |
+| CA03, CR03 | C04–C06 et C09 refusent notamment chaîne TLS invalide, backend exposé, droits excessifs, secret exposé ou SMTP hors contrat. |
+| CA03, CR04 | C02 refuse une dépendance cible à Docker, Node/npm, la compilation frontend ou Internet. |
+| CA04 | Les références MEP-021/022/057 établissent les acquis et leurs limites. D01–D09 sont des axes de contrôle sans approbations externes requises pour le contrat. |
+| CA05, CR05 | I01 et I03 restent ouvertes. Ce dossier établit les prérequis et les refus. L’admission d’un package, la recette sur Windows Server 2022 et la conformité du site MESS demandent leurs propres preuves. |
+
+Le profil et sa grille sont proposés à l’acceptation fonctionnelle de MEP-055, sur preuves
+documentaires. La décision de clôture appartient au responsable produit.
 
 ## Revue historique des critères de MEP-055 et de la DoD
 
@@ -103,6 +128,9 @@ Registre MESS recompté : 51 Ouverts, 1 Bloqué (MEP-055), 10 Réalisés ; synth
 Le pre-push et la CI du SHA publié sont vérifiables dans Git/GitHub Actions ; aucun résultat cible revendiqué.
 
 ## Revue historique de consolidation du 2026-11-14
+
+La condition d’accord mentionnée dans cette revue décrit l’ancien mandat d’arbitrage.
+La correction du mandat ci-dessus l’a retirée des conditions d’acceptation courantes.
 
 Préparation effectuée dans ce document avant rédaction des fiches ; aucun travail technique entrepris,
 aucun écart de procédure constaté. Six documents d’exploitation concernés : contrat/validation existants,
