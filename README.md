@@ -94,33 +94,57 @@ partage interorganisation ne découle des résultats. La suppression d’une org
 au Superadmin et refusée si des données métier protégées existent. Les identités et les traces sont
 conservées selon les règles applicables.
 
-Le développement du socle et la préparation de l’exploitation **MESS** restent distincts :
-la démo et les capacités livrées ne constituent ni une installation cible qualifiée ni un GO MESS.
-Consulter la [synthèse du backlog](docs/backlog/synthese.md), le
-[registre canonique](docs/backlog/tracking/pbis.md) et les
-[prérequis d’installation](docs/operations/installation-prerequisites.md) pour le suivi faisant autorité.
+La [synthèse du backlog](docs/backlog/synthese.md) et le
+[registre canonique](docs/backlog/tracking/pbis.md) donnent l’état des travaux et des décisions.
 
 <a id="lancement-en-développement"></a>
 <a id="installation-en-développement"></a>
+<a id="installation-et-contribution"></a>
 
-## Installation et contribution
+## Lancer le produit en développement
 
-Prérequis de développement : **Python 3.12 ou 3.13, Node.js 22 ou 24, npm et PowerShell**,
-sous Windows, macOS ou Linux. Depuis un clone du dépôt :
+Utiliser **Python 3.12 ou 3.13, Node.js 22 ou 24, npm et PowerShell**
+(PowerShell 7 sous macOS et Linux). La première préparation télécharge les dépendances manquantes.
+Depuis la racine du clone, lancer la commande suivante.
 
 ```powershell
 npm run dev:all
 ```
 
 Sous Windows, utiliser `npm.cmd` si la politique PowerShell l’exige.
-Le lancement prépare les dépendances et l’environnement Python, applique les migrations locales,
-puis démarre Django sur `http://127.0.0.1:8000` et React/Vite sur `http://127.0.0.1:5173`.
-Le [guide de développement](docs/development-environments.md) décrit comptes fictifs, bootstrap,
-commandes séparées et configuration. Le backend utilise SQLite ; l’interface est en React/TypeScript.
+Le lancement prépare les dépendances et l’environnement Python, applique les migrations locales
+et charge les identités fictives de développement. Ouvrir <http://127.0.0.1:5173> pour l’interface
+React/Vite. Le backend Django écoute sur `http://127.0.0.1:8000` et utilise la base locale
+`backend/db.sqlite3`. Le [guide de développement](docs/development-environments.md) indique
+les identifiants fictifs, les commandes séparées et la configuration locale.
 
-Pour contribuer, lire [AGENTS.md](AGENTS.md) et les [règles détaillées](docs/quality/agent-rules.md) :
-branche et worktree dédiés depuis `origin/main`, préparation dans le document propriétaire, contrôles selon
-l’impact, puis `npm run publish`. La contribution et la publication suivent le circuit direct vers `main`.
+## Préparer une installation MESS hors ligne
+
+**REF-WIN-01** est le profil de référence sur un hôte Windows Server. Les assets compilés et les
+dépendances Python sont préparés en amont. L’installation et l’exploitation visées se font sur site
+sans Internet, Docker, Node.js, npm ni serveur Vite. SQLite est la base permanente, sur disque local,
+partagée par l’API et les workers de cet hôte. Les [limites SQLite mesurées](docs/operations/sqlite/README.md)
+décrivent le banc et les conditions d’exploitation.
+
+- [Prérequis REF-WIN-01](docs/operations/installation-prerequisites.md) pour l’hôte, le réseau, TLS,
+  les comptes, les chemins et les adaptations de site.
+- [Configuration de production MEP-021](docs/operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité)
+  pour le fichier JSON v1 désigné par `ASSESS_CONFIG_FILE`, utilisé par Django et ses commandes.
+- [Contrat d’exploitation MEP-022](docs/operations/operations.md) pour le démarrage, la surveillance,
+  SMTP, la purge et les protocoles de charge et de reprise.
+- [Architecture et hébergement](docs/architecture/fundamentals.md#frontière-dhébergement-ref-win-01)
+  pour les responsabilités respectives du produit et du site.
+
+L’[assemblage MEP-024](docs/operations/autonomous-package/qualification.md) reste un candidat partiel.
+L’[admission du runtime I01](docs/operations/distribution-inventory/runtime-i01-20261130.md)
+et la qualification du site I03 restent ouvertes. L’installation, les services et la reprise restent à
+qualifier. Le GO MESS et les éventuels engagements de disponibilité et de reprise relèvent du site réel.
+
+## Contribuer
+
+Chaque contribution part d’`origin/main` dans une branche et un worktree dédiés. Consigner la préparation
+dans le document propriétaire et appliquer les contrôles selon l’impact avant la publication directe vers
+`main` avec `npm run publish`. [AGENTS.md](AGENTS.md) · [Règles détaillées](docs/quality/agent-rules.md).
 
 <a id="approche-quality-first"></a>
 <a id="commandes-qualité"></a>

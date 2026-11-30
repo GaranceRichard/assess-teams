@@ -1,6 +1,7 @@
 # Fondamentaux architecturaux
 
-Ce dossier fixe les fondamentaux architecturaux de **Assess teams**. Ils définissent une direction et des règles de conception ; les détails complets des quality gates restent dans les documents qualité du projet.
+Ce document présente le fonctionnement d’**Assess Teams**, ses frontières d’hébergement et ses
+règles de conception. Les [règles qualité](../quality/agent-rules.md) encadrent les évolutions.
 
 ## Navigation par responsabilité
 
@@ -15,6 +16,20 @@ Ce dossier fixe les fondamentaux architecturaux de **Assess teams**. Ils défini
 
 - [Dates et heures](date-time-presentation.md) : formats de présentation uniformes et fuseaux conservés.
 - [Dashboard personnel](dashboard-api.md) : profil, apparence, activité prouvée et raccourcis par rôle.
+
+## Composants et flux implémentés
+
+| Composant | Responsabilité et dépendances |
+| --- | --- |
+| Navigateur et interface React/TypeScript | Présente les parcours métier, appelle l’API par HTTP et conserve l’état d’interface. En développement, Vite transmet `/api` à Django. En production, le navigateur charge une build statique et accède à l’API sur la même origine HTTPS. |
+| Django et Django REST Framework | Les vues et serializers exposent l’API. Django applique sessions, CSRF, autorisations et périmètres d’organisation. `identities` porte identités et organisations, `teams` les équipes, `assessments` les modèles, la planification, les passations et leurs projections. `journals` conserve l’activité métier et les logs techniques. |
+| ORM Django et SQLite | L’ORM persiste les données sur un fichier SQLite local. Les mutations et leurs écritures métier associées respectent les [frontières transactionnelles](sqlite-transactions.md). Les processus API et workers utilisent chacun leurs connexions au même fichier. |
+| Notifications et commandes Django | Les transactions métier persistent les intentions d’envoi. La commande d’échéances alimente la file de notifications et les deux workers de remise traitent les demandes conservées par `notifications` et `identities`. La remise utilise le relais SMTP hors transaction métier. La commande de purge traite les logs techniques selon le contrat MEP-020. |
+
+Le [contrat HTTP et OpenAPI](backend-api.md) décrit l’interface consommée par React.
+Le [contrat de notifications](email-notifications.md) décrit la séparation entre mise en file,
+traitement différé et remise. Le découpage hexagonal s’applique progressivement dans les domaines
+Django ; les adapters API et l’ORM portent encore des validations et des transactions.
 
 ## Complémentarité
 
@@ -74,8 +89,9 @@ répond à « qui a fait quoi ? » après un succès métier. Les Logs réponden
 Les deux modèles conservent leurs snapshots historiques sans former un framework d’audit, d’Event Sourcing ou
 une plateforme d’observabilité.
 
-Une passation commencée protège ses références de la suppression physique. Les autres dépendances d’une
-organisation restent supprimées par cascade ; leur arbitrage produit reste suivi par `ARB-ORG-005`.
+Une passation commencée protège ses références de la suppression physique. La suppression d’une
+organisation est réservée au Superadmin et refusée en présence de données protégées, selon le
+[contrat API](backend-api.md) et l’[arbitrage ARB-ORG-005](../backlog/source/00-arbitrages-organisations.md#arb-org-005--états-et-cycle-de-vie-dune-organisation).
 
 La [traçabilité HTTP](journals-api.md) est un adapter transverse Django : elle centralise la réponse HTTP
 et reçoit uniquement le contexte autorisé des vues, indépendamment des activités métier transactionnelles.
@@ -100,22 +116,54 @@ avec intentions persistées, deux workers locaux, reprises bornées et suivi Sup
 La [frontière HTTP de production](http-security.md) impose HTTPS, valide les hôtes et origines,
 accepte le protocole forwarded uniquement des pairs proxy explicitement autorisés et protège les cookies.
 
-## Préparation de l’exploitation MESS
+<a id="préparation-de-lexploitation-mess"></a>
 
-Le [backlog de préparation MESS](../backlog/source/07-pre-mep.md) organise les travaux restants par
-Epic → Feature → PBI ; le socle fonctionnel et les preuves livrées restent distincts de la qualification cible.
-SQLite demeure la base permanente en production. La [référence MEP-039](../operations/sqlite/README.md)
-fixe DELETE/FULL, timeout 5 s, connexions API/workers et limites mesurées sur fichier réel.
-[MEP-010](../operations/sqlite/contention.md) ajoute les reprises sûres bornées et les refus diagnostiqués.
-La cible on-premise MESS doit être installable et
-exploitable hors ligne sans Docker ni Node/npm ; build React et dépendances Python se préparent ailleurs.
-Le [contrat des prérequis MEP-055](../operations/installation-prerequisites.md) distingue exigences démontrées, propositions et décisions MESS en attente ; aucune cible approuvée ni installation qualifiée.
-Le [chargeur MEP-021](../operations/configuration/unique-loading.md) et la
-[sauvegarde cohérente MEP-064](../operations/sqlite-backup.md) sont disponibles pour le profil documenté.
-Package autonome, installation et reprise restent à livrer/qualifier selon le contrat MESS.
-Les journaux HTTP et métier, transactions, contrôles d’accès et workers SMTP existants sont réutilisés.
-La [matrice MEP-011](organization-isolation.md) distingue rôle, scope courant et contexte historique,
-avec refus des références croisées et exceptions Superadmin explicitement bornées.
+## Frontière d’hébergement REF-WIN-01
+
+Le [profil de référence MEP-055](../operations/installation-prerequisites.md) place le frontal et
+l’application sur un hôte Windows Server 2022 AMD64. Les flux ci-dessous décrivent ce profil,
+dont l’intégration sur cible reste à qualifier.
+
+| Fourni par le produit | À fournir et à configurer sur l’hôte ou le réseau du site |
+| --- | --- |
+| Build React normal préparé en amont. Django fournit les statiques admin/DRF et les ressources locales de Swagger UI. | Caddy termine TLS, sert les assets statiques et transmet API et admin à Waitress en loopback. L’hébergement fournit la PKI, la résolution interne et la configuration des flux. |
+| Point d’entrée Django `config.wsgi:application` et commandes de maintenance et de traitement différé. | Runtime privé CPython 3.13 Windows AMD64 et serveur WSGI Waitress. Comptes de service non administrateurs, ACL, services et tâches planifiées du site. |
+| Chargeur JSON v1 et validation des paramètres effectifs au démarrage de l’API et des commandes. | Même chemin absolu `ASSESS_CONFIG_FILE` pour tous les consommateurs, secrets dans des fichiers privés, répertoires et relais SMTP interne disponibles selon le profil. |
+| SQLite permanente, avec journal rollback DELETE, mode FULL, attente de 5 s et transactions DEFERRED. | Disque local et droits sur la base, son répertoire et son journal. API et workers partagent un hôte, sans fichier réseau SMB/NFS ni dossier synchronisé. |
+
+Le [chargeur MEP-021](../operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité)
+applique notamment `sqlite.file`, `STATIC_ROOT`, l’origine HTTPS, les pairs de proxy, SMTP et la
+rétention. Il résout les chemins relatifs depuis le dossier du JSON et refuse la configuration invalide
+ou les variables historiques concurrentes. Le lancement coordonné fournit le même sélecteur à tous
+les consommateurs. Un changement de configuration demande leur redémarrage coordonné.
+
+Le [contrat MEP-022](../operations/operations.md) décrit les opérations et les contrôles. Les commandes
+de remise et d’échéances sont disponibles. Le profil prévoit une passe par worker de remise chaque
+minute, sans chevauchement pour un même worker et sans `--watch`, et un déclenchement quotidien des échéances.
+La [purge technique](../operations/journal-purge.md) est simulée par défaut et son exécution exige
+une autorisation. Les procédures de maintenance et de reprise restent soumises aux contrôles d’exploitation.
+
+### Limites mesurées et qualifications restantes
+
+SQLite autorise un seul écrivain à la fois et `select_for_update()` ne verrouille pas les lignes sur
+ce moteur. Les [mesures MEP-039 sur fichiers locaux](../operations/sqlite/measurements.md) documentent
+l’attente et les refus observés sur le banc. Les [reprises MEP-010](../operations/sqlite/contention.md)
+sont bornées. La capacité du site dépend de sa charge et de son stockage et reste à mesurer.
+
+L’outil de [sauvegarde cohérente MEP-064](../operations/sqlite-backup.md) est présent dans la base
+publiée. Sa clôture fonctionnelle est ouverte dans le [registre E03](../backlog/tracking/mess-e03.md).
+La restauration MEP-027, le retour de version MEP-065 et la recette de reprise MEP-072 conservent
+leurs preuves propres à produire.
+
+Le profil prévoit un fonctionnement sans Internet, Docker, Node.js, npm ou Vite sur la cible.
+Le [candidat de distribution](../operations/autonomous-package/qualification.md) reste partiel.
+L’[admission du runtime I01](../operations/distribution-inventory/runtime-i01-20261130.md) reste
+ouverte, ainsi que l’[intégration du profil sur site I03](../operations/installation-prerequisites.md#compatibilité-réelle-et-qualification).
+Les mesures de charge et de reprise définies par MEP-022 sont des mesures de banc. Les éventuels
+engagements MESS de disponibilité, de capacité, de RPO et de RTO restent à établir sur le site réel.
+
+La [matrice MEP-011](organization-isolation.md) décrit rôle, scope courant et contexte historique,
+avec les refus des références croisées et les exceptions Superadmin bornées.
 
 [MEP-036 — Inventaire des paramètres](../operations/configuration/README.md) recense sources, défauts,
 obligations et risques de production pour MEP-009, sans modifier les réglages existants.

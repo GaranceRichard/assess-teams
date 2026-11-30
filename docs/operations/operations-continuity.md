@@ -27,7 +27,7 @@ Le contenu exact d'une campagne est inventorié avant essai depuis le package/co
   cohérent et fichiers requis présents ; qualification seulement après une restauration O08 réussie.
 - **Diagnostic et échec :** destination refusée, espace insuffisant, interruption, intégrité KO,
   fichier/configuration manquant ou provenance incompatible → pas de copie qualifiée, diagnostic
-  sûr et code d'échec de l'outil à livrer. Garder l'original et les copies valides intacts ; isoler
+  sûr et code d’échec documenté par l’outil O07. Garder l'original et les copies valides intacts ; isoler
   l'incomplet, ne jamais remplacer un backup valide par celui-ci. En cas de contention/progression
   interrompue, arrêter l'essai et réessayer dans un créneau moins chargé après diagnostic.
 

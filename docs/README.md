@@ -15,7 +15,7 @@ Ce dossier regroupe toute la documentation du dépôt par responsabilité. Le [R
 
 - [Permissions par rôle](architecture/role-permissions.md), [équipes](architecture/teams-api.md) et [passation](architecture/evaluation-taking.md) : contrats effectivement livrés.
 - [Démo publique interactive](architecture/public-demo.md) : composants réutilisés, fixtures, limites et GitHub Pages.
-- [Fondamentaux architecturaux](architecture/fundamentals.md) : navigation des principes structurants.
+- [Fondamentaux architecturaux](architecture/fundamentals.md) : composants, flux et frontière d’hébergement.
 - [Architecture hexagonale](architecture/hexagonal-architecture.md) et [Clean Code](architecture/clean-code.md).
 - [Repères d’appréciation](architecture/appreciation-markers.md) : configuration, snapshots et accès au clavier/mobile.
 - [Versionnement des modèles](architecture/evaluation-versioning.md) : données, lifecycle actif, migration et historique.
@@ -58,6 +58,10 @@ Ce dossier regroupe toute la documentation du dépôt par responsabilité. Le [R
 - [Notifications fiables — MEP-004](architecture/email-notifications.md) : file, reprises et exploitation SMTP interne.
 
 ## Préparation MESS
+
+- [MEP-055 — Prérequis du profil REF-WIN-01](operations/installation-prerequisites.md).
+- [MEP-021 — Chargement de la configuration de production](operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité).
+- [MEP-022 — Contrat d’exploitation et protocoles de charge et de reprise](operations/operations.md).
 
 - [MEP-036 — Inventaire des paramètres, défauts, risques et preuves](operations/configuration/README.md).
 - [MEP-009 — Configuration sûre, protection des secrets, rotation et preuves](operations/configuration/startup-security.md).

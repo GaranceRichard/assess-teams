@@ -20,10 +20,10 @@ Le README public et le statut canonique restent inchangés ; la découverte publ
 ## Portée et lecture
 
 Ce contrat définit les opérations du [profil REF-WIN-01](installation-prerequisites.md).
-Il ne livre ni service Windows, ni ordonnanceur, ni outil de sauvegarde/restauration, ni recette sur cible.
-Les commandes métier déjà livrées restent utilisables ; les gestes de service sont des séquences à
-réaliser avec MEP-063. Les protocoles sont exécutables en recette lorsque leurs consommateurs sont livrés.
-Aucun accès au site MESS, aucune installation ou homologation n'est attesté.
+Le périmètre approuvé de MEP-022 est la définition des opérations. Les gestes de service relèvent
+de MEP-063. La [continuité](operations-continuity.md) renvoie à l’outil MEP-064 pour O07 et conserve
+les contrôles de restauration et de retour au service à exercer en recette. L’installation et
+l’homologation MESS requièrent des preuves sur le site cible.
 
 | Procédure | Opérations et sorties |
 | --- | --- |
@@ -57,8 +57,9 @@ Le rôle Admin produit ne donne accès ni à la base ni aux files globales.
 Avant un geste, relever instance et environnement, SHA/package, profil/version, chemins absolus réellement
 consommés, module settings, compte et périmètre d'accès, déclencheur, exécutant et décision requise.
 Sur REF-WIN-01 : un hôte, SQLite locale en DELETE/FULL ; aucun partage SMB/NFS ou dossier synchronisé.
-Les chemins du profil sont paramétrables ; aujourd'hui la base est fixée sous `backend`.
-Leur déplacement et le chargement commun relèvent de MEP-021, pas de ce contrat.
+Le [chargeur MEP-021](configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité)
+applique en production le chemin `sqlite.file` issu du JSON v1. L’API et les commandes doivent recevoir
+le même `ASSESS_CONFIG_FILE`. Le provisionnement des chemins et les contrôles d’ACL relèvent de l’installation.
 
 Conserver dans un suivi protégé : référence d'intervention, début/fin UTC, durée monotone, actions,
 résultats observés, codes/états, diagnostic sûr, refus, reprise décidée et liens aux preuves.
