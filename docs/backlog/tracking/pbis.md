@@ -17,7 +17,7 @@ Les valeurs sont explicites : aucune ne doit être complétée depuis le code ou
 | ORG-001 — Créer une organisation | FEAT-036 — Gérer le cycle de vie d’une organisation | M | Sol — puissance élevée | Réalisé | aucun | 2026-09-24 |
 | ORG-002 — Consulter les organisations | FEAT-036 — Gérer le cycle de vie d’une organisation | M | Sol — puissance élevée | Ouvert | lecture Superadmin/Admin livrée ; projection Coach C03 à décider ; Viewer limité aux résultats selon concepts | N/A |
 | ORG-003 — Modifier une organisation | FEAT-036 — Gérer le cycle de vie d’une organisation | M | Sol — puissance élevée | Réalisé | aucun | 2026-09-24 |
-| ORG-004 — Supprimer une organisation | FEAT-036 — Gérer le cycle de vie d’une organisation | M | Sol — puissance élevée | Ouvert | `ARB-ORG-005` décidé le 2026-11-14 ; réalisation autorisée, clôture fonctionnelle explicite attendue | N/A |
+| ORG-004 — Supprimer une organisation | FEAT-036 — Gérer le cycle de vie d’une organisation | M | Sol — puissance élevée | Ouvert | `ARB-ORG-005` A/R01–R09 décidées le 2026-11-14 et implémentées ; [S01–S11 qualifiés](../planning/realisation-org-004/preuves.md), clôture fonctionnelle explicite attendue | N/A |
 | ORG-005 — Gérer le rattachement courant des Admins | FEAT-037 — Rattacher un Admin à une organisation | M | Sol — puissance élevée | Réalisé | aucun dans le périmètre courant | 2026-09-28 |
 | ORG-006 — Gérer le rattachement courant d’un Coach | FEAT-038 — Rattacher un Coach à une organisation | M | Sol — puissance élevée | Réalisé | aucun dans le périmètre courant | 2026-09-28 |
 | TEAM-001 — Créer une équipe | FEAT-005 — Constituer une équipe | M | Sol — puissance élevée | Réalisé | aucun | 2026-09-27 |
@@ -25,7 +25,7 @@ Les valeurs sont explicites : aucune ne doit être complétée depuis le code ou
 | TEAM-003 — Consulter une équipe | FEAT-007 — Consulter les équipes | S | Sol — puissance moyenne | Réalisé | aucun | 2026-11-13 |
 | TEAM-004 — Modifier une équipe | FEAT-006 — Faire évoluer les informations d’une équipe | M | Sol — puissance élevée | Réalisé | aucun | 2026-09-27 |
 | TEAM-005 — Archiver une équipe | FEAT-010 — Gérer la sortie et la reprise du suivi actif | M | Sol — puissance élevée | Réalisé | aucun | 2026-11-13 |
-| TEAM-006 — Consulter les équipes archivées | FEAT-010 — Gérer la sortie et la reprise du suivi actif | S | Sol — puissance moyenne | Ouvert | Prêt : TEAM-005 et C04 satisfaits ; consultation séparée des archives à livrer, filtre Logs conservé | N/A |
+| TEAM-006 — Consulter les équipes archivées | FEAT-010 — Gérer la sortie et la reprise du suivi actif | S | Sol — puissance moyenne | Ouvert | Archives dédiées publiées et qualifiées sur `8520e98` ; [proposition de clôture](../../architecture/teams-api.md#proposition-de-clôture-team-006), décision fonctionnelle attendue | N/A |
 | TEAM-007 — Réactiver une équipe | FEAT-010 — Gérer la sortie et la reprise du suivi actif | M | Sol — puissance élevée | Ouvert | capacité absente ; effets affectations/planning C05 à décider | N/A |
 | COACH-001 — Affecter les Coachs courants d’une équipe | FEAT-008 — Affecter un coach à une équipe | M | Sol — puissance élevée | Réalisé | aucun dans le périmètre courant | 2026-09-27 |
 | EVAL-001 — Administrer un modèle local et ses questions ordonnées | FEAT-011 — Composer un modèle d’évaluation ordonné | M | Sol — puissance élevée | Réalisé | aucun dans le périmètre local | 2026-09-28 |
@@ -55,7 +55,7 @@ les dix filtres structurés, le contexte Évaluation et les preuves de confident
 **MEP-045 réalisé le 2026-10-31 : [preuves et clôture](../planning/qualification-mep-045/cloture.md).**
 **MEP-047 réalisé le 2026-11-01 : [qualification et clôture approuvée](../../quality/mep-047/README.md), sans nouveau code.** MEP-015 réalisé le 2026-11-02 : labels corrigés et qualification radar complète. [MEP-016 réalisé le 2026-11-02](../../quality/mep-016/README.md) : clôture lexicale approuvée sans développement.
 [MEP-048 réalisé le 2026-11-03](../planning/qualification-mep-048/cloture.md) : clôture approuvée sur le rapport consolidé et le correctif `79efb0d`, CI verte ; [acquis, deltas et décisions](../source/08-ecarts-et-qualifications.md).
-[MEP-049 réalisé le 2026-11-03](../../quality/mep-049/cloture.md) : clôture fonctionnelle approuvée sur preuves acquises, sans nouveau développement. MEP-055 est Ouvert/N/A sur approbation explicite du 2026-11-14 ; aucune clôture, profil de référence distinct du site MESS réel.
+[MEP-049 réalisé le 2026-11-03](../../quality/mep-049/cloture.md) : clôture fonctionnelle approuvée sur preuves acquises, sans nouveau développement. Le [registre E03](mess-e03.md) suit MEP-055 et les limites du profil, dont I01 et I03.
 [MEP-050 réalisé le 2026-11-05](../../quality/mep-050/cloture.md) : clôture fonctionnelle approuvée sur le rapport, les preuves et le correctif `4793611`, sans nouveau développement.
 [MEP-051 réalisé le 2026-11-09](../../quality/mep-051/cloture.md) : clôture approuvée sans dérogation sur `5c1faf1` ; FEAT-056 5/5 et EPIC-012 17/17 PBI raffinés, sans GO MESS.
 [Ordre complet UX/installation, critères de passage et GO](../planning/pre-mep.md) ;

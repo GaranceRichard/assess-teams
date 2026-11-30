@@ -192,9 +192,9 @@ rejoués avant le pré-push applicable au candidat final. Cette préparation pr�
 - Fichier : `frontend/e2e/coach-team-reads.spec.ts`
 - Fichier : `frontend/e2e/team-archives.spec.ts`
 
-Le contrat prévoit `GET /api/admin/teams/archived/` et la route produit `/teams/archived`.
-Le dossier reprend les quatre champs de TEAM-003, y compris l’identifiant de l’organisation.
-Les validations locales ciblent les composants, leur intégration et les parcours ci-dessus.
-Le routage Django partagé et les contrôles de permissions déclenchent les gates conservateurs prescrits.
-
 Revue avant publication. Préparation écrite avant le code, puis étendue aux matrices de tests de navigation et de permissions avant leur adaptation. Le README expose cette capacité et les contrats Équipes, API backend et permissions décrivent ses droits. Les règles agents, la charte, la DoD, la stratégie de tests et les fondamentaux ont été relus. C04 et les preuves historiques sont conservés. Les tests ciblés valident la projection, les refus, la transition TEAM-005, l’absence d’écriture métier en lecture, le filtre Logs et les parcours navigateur. Le plan de publication exige dépôt, backend, frontend et E2E. L’approbation fonctionnelle reste réservée au responsable produit.
+
+## Proposition de clôture TEAM-006
+
+Le [SHA publié `8520e98`](https://github.com/GaranceRichard/assess-teams/commit/8520e986c747ceb2d8db7b9b6b3f66a1602dfdf5) et sa [CI complète, impact gate compris](https://github.com/GaranceRichard/assess-teams/actions/runs/46343378830) qualifient la liste dédiée aux Superadmins, Admins et Coachs selon C04. `test_team_archive_list` vérifie le scope, l’exclusion des actifs et les refus Viewer, anonyme et hors périmètre. `test_team_archive_list_openapi` vérifie le contrat. `TeamArchivesPage.test.tsx` couvre le rendu et l’état vide. `team-archives.spec.ts`, `teams.spec.ts` et `coach-team-reads.spec.ts` couvrent les lectures autorisées et le parcours archivage → archives → détail.
+La proposition couvre la lecture dédiée et conserve le filtre Logs. La réactivation relève de TEAM-007 et C05. La décision fonctionnelle TEAM-006 appartient au responsable produit.

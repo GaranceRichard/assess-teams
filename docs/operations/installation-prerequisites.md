@@ -4,8 +4,8 @@ Contrat courant de MEP-055, consolidé à partir des livraisons MEP-021, MEP-022
 [Source F11](../backlog/source/mess/f11.md) · [contrôles et limites](installation-prerequisites-validation.md).
 Les neuf approbations externes D01–D09 ne sont pas un processus produit demandé et ne conditionnent
 plus le développement. Leurs analyses restent accessibles dans le [dossier historique](installation-prerequisites-arbitration.md).
-Le profil ci-dessous est une **convention technique du projet à réaliser et qualifier**, pas un choix
-homologué par MESS, une preuve d’installation ou une clôture de MEP-055.
+Le profil ci-dessous fixe la **convention technique publiée** pour les contrôles d’hôte et de candidat.
+La [revue et la décision documentaire](installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) couvrent cette convention. L’installation et l’homologation MESS demandent des preuves sur la cible.
 
 ## Contraintes acquises
 

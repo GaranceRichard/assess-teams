@@ -1,7 +1,7 @@
 # Backlog produit
 
 > **Suivi courant :** consulter la [synthèse du backlog](synthese.md), vue humaine complète de l’avancement.
-> **Prochain travail :** [TEAM-006 — Consultation séparée des archives](source/02-equipes.md) et [autres aptitudes courantes](planning/pre-mep.md) ; MEP-021/058 clôturés sur approbations distinctes du 2026-11-19. Aucune qualification MESS réelle anticipée.
+> **Plan courant :** consulter les [capacités publiées, décisions et prérequis restants](planning/pre-mep.md). La décision GO/NO-GO MESS reste à rendre.
 > **Préparation MESS :** [Epic → Feature → PBI](source/07-pre-mep.md), [livraison progressive](planning/pre-mep.md), [suivi des capacités](tracking/pre-mep-view.md) et [GO/NO-GO](tracking/mess-jalon.md).
 
 ## Direction et sources de référence

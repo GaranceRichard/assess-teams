@@ -1,10 +1,7 @@
 # Backlog opérationnel — chemin vers une version installable MESS
 
-Suivi actualisé le 2026-11-19 ; refonte du 2026-11-14 sur `c82f4e4` ; [sources](../README.md#source-fonctionnelle-détaillée),
-[registre canonique](../tracking/pbis.md), [dépendances et disponibilité des 32 non réalisés](mess-dependances.md).
-Les **96 PBI actifs** comptent 64 réalisés et 32 non réalisés après les clôtures MEP-058 et MEP-021 approuvées
-le 2026-11-19, après MEP-059 le 2026-11-17 et les clôtures du 2026-11-16 (054/057/022). Le rapprochement du 14 novembre et ses décisions restent historiques.
-Les huit PBI Job 1, MEP-041 archivé et MEP-035 hors dénominateur restent conservés.
+Suivi actualisé le 2026-11-30 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
+Les huit PBI Job 1, MEP-041 archivé et le jalon MEP-035 restent hors du dénominateur actif.
 
 ## Préparation de la remise en cohérence — 2026-11-14
 
@@ -32,35 +29,26 @@ Un banc qualifié ne qualifie que ce banc ; l’accès au site réel reste néce
 
 <a id="actions-immédiatement-exécutables-et-porte-de-sélection"></a>
 
-## Les sept prochains PBI par valeur
+## Capacités publiées et entrées encore nécessaires
 
-Tous gardent la priorité canonique P1. L’ordre combine réduction du risque, capacité débloquée et coût
-recommandé ; XS/S ne sont pas des engagements. Les Non prêts sont la suite prévue une fois leurs entrées livrées.
+Le [cahier technique MEP-031](../../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30) et le [profil MEP-055](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ont leurs décisions documentaires. Les PV cible et l’admission du package restent à établir.
+Les [archives TEAM-006](../../architecture/teams-api.md#proposition-de-clôture-team-006), la [sauvegarde MEP-064](../../operations/sqlite-backup-validation.md) et la [suppression ORG-004](realisation-org-004/preuves.md) ont leurs preuves techniques. Leurs décisions fonctionnelles restent attendues.
 
-| Rang | PBI / capacité livrable | Aptitude actuelle et raison | Valeur / coût recommandé |
-| ---: | --- | --- | --- |
-| 1 | [TEAM-006 — Consultation séparée des archives](../source/02-equipes.md) | **Prêt** : TEAM-005 réalisé et droits C04 décidés | Valeur utilisateur indépendante de l'installation ; S |
-| 2 | [MEP-055 — Prérequis d'installation](../source/mess/f11.md) | **Prêt** : Ouvert/N/A sur décision du 2026-11-14 ; aucune clôture déduite | Vérifier le contrat de référence et ses refus ; XS |
-| 3 | [MEP-031 — Scénarios de recette technique](../source/mess/f17.md) | **Cahier préparatoire publié** : [17 scénarios](../../quality/technical-acceptance.md) à finaliser depuis 022/039 acquis, sans PV anticipé | Attentes mesurables, sans PV cible anticipé ; S |
-| 4 | [MEP-024 — Assemblage reproductible du package](../source/mess/f12.md) | **[Assemblage partiel publié](../../operations/autonomous-package/qualification.md)**. I01 empêche la remise installable. I03 reste à qualifier. | Package exact et manifeste, outils livrés seulement ; S |
-| 5 | [MEP-060 — Préflight et chemins persistants](../source/mess/f13.md) | **Non prêt** : package 024 manquant ; configuration 021 réalisée | Refus avant effet destructif ; S |
-| 6 | [MEP-061 — Pose locale des composants](../source/mess/f13.md) | **Non prêt** : préflight 060 à livrer | Installation sans résolution réseau ; S |
-| 7 | [MEP-064 — Sauvegarde cohérente SQLite](../source/mess/f15.md) | **[Outil publié](../../operations/sqlite-backup-validation.md)**. Qualification documentée et décision de clôture attendue. | Snapshot cohérent et refus, indépendants de l'installateur ; S |
-
-MEP-055 : **Ouvert / N/A sur approbation explicite du responsable produit le 2026-11-14**, sans clôture.
-Prêt pour vérifier la cohérence du contrat et ses refus, puis proposer sa clôture distinctement. MEP-012 attend la décision
-C06 sur son dossier publié ; aucune nouvelle investigation Git/CI n’est une tâche préalable.
+| PBI / capacité | Aptitude actuelle |
+| --- | --- |
+| [MEP-024 — Assemblage reproductible](../../operations/autonomous-package/qualification.md) | Assemblage partiel publié. I01 empêche la remise installable. I03 reste à qualifier. |
+| [MEP-060 — Préflight et chemins persistants](../source/mess/f13.md) | Attend le package 024 admis. Configuration 021 acquise. |
+| [MEP-061 — Pose locale des composants](../source/mess/f13.md) | Attend le préflight 060. |
+| [MEP-023 — Actualiser le README et l’architecture](../source/mess/f11.md) | Entrées 021/022 acquises. Suivi ouvert. |
+| [MEP-056 — Actualiser le backlog](../source/mess/f11.md) | Entrées 021/022 acquises. Proposition distincte ci-dessous. |
 
 ## Chemin technique et travaux parallèles
 
-1. **Dès maintenant en parallèle** : TEAM-006 (archives), revue de clôture 064 et qualification du runtime manquant pour 024. Les clôtures 021/058 sont acquises.
-   Limiter les éditions concurrentes de documentation commune ; intégrer chaque PBI prêt sans attendre les autres.
-2. **054/057/022/059/021/058 réalisés** : I02 traitée sur C2, I01/I03 conservées ; aucun runtime refusé distribué par déduction.
-   064 est publié indépendamment de l’installateur. 031 peut finaliser le cahier technique. 023/056 sont prêts pour aligner les sources
-   de 021/022 dans leurs documents existants, sans nouveau dossier ni campagne d’audit.
+1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.
+2. **Décisions fonctionnelles**. Examiner les preuves TEAM-006, MEP-064 et ORG-004 pour leurs décisions respectives. MEP-023 et MEP-056 utilisent les entrées 021/022 dans les documents existants.
 3. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
    workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
-4. **Exploitation** : 064 et 063 convergent vers 026 (upgrade) et 027 (restauration), parallélisables sur
+4. **Exploitation** : l’admission de 064 et la capacité 063 alimentent 026 (upgrade) et 027 (restauration), parallélisables sur
    clones distincts ; 026 + 027 → 065 (rollback). 028 suit les commandes d’installation livrées ; 066 suit
    les opérations réelles ; 029 complète le fork/package, sans migration d’hébergement imposée.
 5. **Candidat final** : réassembler 024 avec le build courant, services et outils de reprise désormais
@@ -84,13 +72,20 @@ recommandé ou la préparation d’un guide ne crée aucune attente supplémenta
 | C03 | Projection Coach minimale dédiée ou contexte existant seulement ; données et accès précis à choisir | ORG-002 complet non prêt ; Viewer conserve Results selon concepts |
 | C05 | Reprise automatique ou explicite des affectations/plans/échéances après réactivation, avec historique préservé | TEAM-007 non prêt ; TEAM-006 indépendant |
 | C06 | Approuver le verdict/date proposé de MEP-012 selon les décisions Git acquises | Statut Bloqué conservé, aucun chantier PR/CI ni nouvel audit Apps |
-| MEP-055 — décidé | Bloqué→Ouvert explicitement approuvé le 2026-11-14, réalisation N/A ; clôture non approuvée | Suivi régularisé ; ne bloque plus 054/057 ni ne qualifie MESS |
 | C21 | Acceptation visuelle et inclusion au candidat du correctif déjà publié `eede631` | Aucun nouveau PBI ou développement présumé ; CI ne décide pas l’esthétique |
 
 C11 : objectifs contractuels éventuels et titulaires du **site réel** à établir avant promesse de service
 ou exploitation de ce site ; protocoles techniques de référence et outils ne les attendent pas.
 C12 : absorption de MEP-056 demeure une option facultative ; conserver le contrôle existant ne demande
 aucune décision nouvelle. Les 19 Features sans PBI restent non raffinées ; aucun ajout au périmètre de MEP.
+
+## Proposition de clôture MEP-056
+
+MEP-021 et MEP-022 fournissent le contrat publié. Le lot du 30 novembre rapproche les capacités et preuves
+avec le registre et ses vues, conserve les identifiants, les décisions et les dépendances, et maintient les limites
+d’installation et de recette. Le contrôle structurel vérifie la cohérence des vues et du registre.
+La clôture MEP-056 est proposée après le pré-push et la CI du SHA documentaire, pour décision distincte
+du responsable produit. Son statut et sa date relèvent du [registre E03](../tracking/mess-e03.md).
 
 ## Revue documentaire et livraison — refonte du 2026-11-14
 

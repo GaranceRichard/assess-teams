@@ -1,6 +1,6 @@
 ﻿## EPIC-002 — Gestion des équipes
 
-Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organisation, selon les [concepts transverses](00-concepts-transverses.md). Le Superadmin est le superuser Django global. TEAM-001/004 et la liste Admin/Superadmin sont livrés ; le [GET minimal Admin/Superadmin](../planning/qualification-team-003/preuves.md) est publié. [C04 décidé le 2026-11-12](00-arbitrage-c04-equipes-coach.md) autorise les lectures Coach des seules équipes actuellement affectées dans son organisation, compte actif requis : TEAM-002 liste les actifs et TEAM-003 lit un détail actif ou archivé. Les clôtures distinctes [TEAM-002](../../quality/c04/cloture-team-002.md) et [TEAM-003](../../quality/c04/cloture-team-003.md) sont approuvées le 2026-11-13 ; le registre porte leur réalisation, sans la déduire de la seule décision C04. TEAM-006 (liste séparée des archives) et TEAM-007 restent distincts. C05 conserve les effets de reprise ; TEAM-005 ajoute le refus explicite 400 du second archivage selon le [contrat approuvé](../planning/qualification-team-005/rapport.md), sans changement de mutation dans C04 ; sa [clôture fonctionnelle est approuvée le 2026-11-13](../planning/qualification-team-005/cloture.md), selon le registre canonique. Le filtre Logs Admin inclut déjà les archives. Affectations courantes multiples et historique éventuel relèvent de l’Epic Accompagnement, sans historique daté déduit de l’état courant.
+Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organisation, selon les [concepts transverses](00-concepts-transverses.md). Le Superadmin est le superuser Django global. TEAM-001/004 et la liste Admin/Superadmin sont livrés ; le [GET minimal Admin/Superadmin](../planning/qualification-team-003/preuves.md) est publié. [C04 décidé le 2026-11-12](00-arbitrage-c04-equipes-coach.md) autorise les lectures Coach des seules équipes actuellement affectées dans son organisation, compte actif requis : TEAM-002 liste les actifs et TEAM-003 lit un détail actif ou archivé. Les clôtures distinctes [TEAM-002](../../quality/c04/cloture-team-002.md) et [TEAM-003](../../quality/c04/cloture-team-003.md) sont approuvées le 2026-11-13 ; le registre porte leur réalisation, sans la déduire de la seule décision C04. [TEAM-006 publie la consultation dédiée des archives](../../architecture/teams-api.md#liste-des-archives--team-006). La réactivation TEAM-007 dépend de C05 ; TEAM-005 ajoute le refus explicite 400 du second archivage selon le [contrat approuvé](../planning/qualification-team-005/rapport.md), sans changement de mutation dans C04 ; sa [clôture fonctionnelle est approuvée le 2026-11-13](../planning/qualification-team-005/cloture.md), selon le registre canonique. Le filtre Logs Admin inclut déjà les archives. Affectations courantes multiples et historique éventuel relèvent de l’Epic Accompagnement, sans historique daté déduit de l’état courant.
 
 ### FEAT-005 — Constituer une équipe
 
@@ -152,13 +152,13 @@ Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organis
   - aucune équipe active n’apparaît dans cette liste ;
   - lorsqu’aucune équipe n’est archivée, le résultat est une liste vide valide et l’interface présente un état vide explicite ;
   - une équipe archivée par `TEAM-005` apparaît dans cette liste lors de la consultation suivante.
-- **Principaux cas de refus :** acteur non authentifié ; périmètre absent ou tentative de consulter une équipe archivée hors du périmètre autorisé.
+- **Principaux cas de refus :** Viewer ou acteur non authentifié, périmètre absent, tentative de consulter une équipe archivée hors du périmètre autorisé.
 - **Décision produit :** [C04 adopté le 2026-11-12](00-arbitrage-c04-equipes-coach.md) ; Viewer reste limité aux consultations déjà autorisées dans Results, sans écran Équipes ni droit de mutation.
 - **Dépendances :** `TEAM-005` ; `FEAT-004` pour l’autorisation.
 - **Priorité :** P1.
 - **Domaine métier cible :** Gestion des équipes.
 - **Valeur apportée :** permet de retrouver une équipe inactive et d’accéder à son suivi conservé.
-- **Preuves / limites :** API et UI des seules archives, vide explicite, parcours archivage→archives→détail et refus de scope ; Logs inchangés. C04 et TEAM-005 satisfaits : prêt, sans nouvel audit ni recherche avancée.
+- **Capacité publiée :** Liste des seules archives selon C04, état vide explicite et parcours archivage → archives → détail. Le filtre Logs conserve son usage. [Contrat, tests et proposition de clôture](../../architecture/teams-api.md#proposition-de-clôture-team-006).
 
 #### TEAM-007 — Réactiver une équipe
 

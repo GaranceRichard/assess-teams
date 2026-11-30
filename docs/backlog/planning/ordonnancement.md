@@ -1,11 +1,7 @@
 # Planification du backlog
 
 Le [plan pré-MEP MESS](pre-mep.md) organise la livraison par Epic → Feature → PBI, selon les dépendances réelles, et le jalon GO/NO-GO séparé.
-MEP-021 est clôturé sur approbation le 2026-11-19. MEP-058 est également clôturé sur approbation le 2026-11-19 ;
-TEAM-006 peut avancer indépendamment. I01–I03 restent aux consommateurs de l’inventaire 057 réalisé.
-Le [plan courant](pre-mep.md) donne les sept prochains PBI et
-l’[aptitude des 32 non réalisés](mess-dependances.md). Les décisions produit précises restent réservées ;
-D01–D09 ne sont plus des approbations externes préalables au développement.
+Le [plan courant](pre-mep.md) distingue capacités publiées, décisions fonctionnelles et entrées encore manquantes. Les [aptitudes](mess-dependances.md) suivent les dépendances canoniques. I01/I03 restent à traiter dans les périmètres consommateurs.
 La séquence métier ci-dessous reste une orientation générale, sans réouverture des acquis ni ajout
 d’automatisme exigeant tous les compléments fonctionnels avant la MEP ; ses arbitrages restent applicables.
 
@@ -25,8 +21,8 @@ Le bootstrap du premier `Superadmin` par Django est un prérequis opératoire de
 ## Ordonnancement global recommandé
 
 1. **Contrats Utilisateurs :** compléter `USER-002` et `USER-003`; `USER-004` est livré avec désactivation/réactivation explicites.
-2. **Cycle Organisation :** compléter `ORG-002` selon C03 ; `ARB-ORG-005` A/R01–R09 décidées le 2026-11-14 autorisent la [réalisation et qualification ORG-004](realisation-org-004/README.md), sans clôture fonctionnelle implicite.
-3. **Cycle Équipes :** `TEAM-001` et `TEAM-004` sont livrés ; `TEAM-005` est [clôturé le 2026-11-13](qualification-team-005/cloture.md) ; [TEAM-002](../../quality/c04/cloture-team-002.md) et [TEAM-003](../../quality/c04/cloture-team-003.md) sont clôturés séparément le 2026-11-13. La suite prévue reste `TEAM-006` et `TEAM-007`, sans changement de périmètre ni d’arbitrage.
+2. **Cycle Organisation :** compléter `ORG-002` selon C03 ; `ARB-ORG-005` A/R01–R09 décidées le 2026-11-14 sont mises en œuvre et [qualifiées par S01–S11](realisation-org-004/preuves.md) ; la décision fonctionnelle ORG-004 reste attendue.
+3. **Cycle Équipes :** `TEAM-001` et `TEAM-004` sont livrés ; `TEAM-005` est [clôturé le 2026-11-13](qualification-team-005/cloture.md) ; [TEAM-002](../../quality/c04/cloture-team-002.md) et [TEAM-003](../../quality/c04/cloture-team-003.md) sont clôturés séparément le 2026-11-13. `TEAM-006` est publié et qualifié, avec décision fonctionnelle attendue. `TEAM-007` reste soumis à C05.
 4. **Rattachements historiques :** les états courants `ORG-005`, `ORG-006` et `COACH-001` sont livrés ; l’historisation de `FEAT-008`, `FEAT-009`, `FEAT-037` et `FEAT-038` reste à raffiner.
 5. **Référentiel d’évaluation :** `EVAL-001` livre le CRUD local, `EVAL-002` la validation immuable et l’archivage, `EVAL-003` les familles et versions ; modalités et partage éventuel restent à raffiner/arbitrer.
 6. **Planification :** `PLAN-001` livre le planning courant ; périodes d’association, historique et calcul piloté par les finalisations restent dans `FEAT-015`, `FEAT-016` et `FEAT-018`.

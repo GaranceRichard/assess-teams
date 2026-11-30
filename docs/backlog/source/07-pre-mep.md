@@ -52,11 +52,9 @@ Une recommandation XS/S ne permet pas d’élargir la fiche : un écart dépassa
 
 ## Suivi, dépendances et décision
 
-MEP-021 est [clôturé sur approbation le 2026-11-19](../../operations/configuration/unique-closure.md). Prochain recommandé :
-**MEP-058 — Préparer le frontend compilé pour la distribution** ; TEAM-006 peut avancer indépendamment. Les 17 PBI UX sont réalisés ; aucune qualification
-préalable supplémentaire de ces acquis. [Plan courant](../planning/pre-mep.md) et [aptitudes](../planning/mess-dependances.md).
-MEP-055 est Ouvert/N/A par décision explicite du 2026-11-14, sans clôture. Le profil de référence peut
-être défini et qualifié par le projet ; D01–D09 ne sont pas des approbations externes obligatoires.
+Les sorties MEP-021/022, MEP-055 et MEP-058 sont publiées. REF-WIN-01 définit les axes techniques
+D01–D09 et les limites du banc. Les PV d’installation, d’usage hors ligne et de reprise relèvent de leurs scénarios consommateurs.
+Le [plan courant](../planning/pre-mep.md) organise les entrées requises et le [registre](../tracking/pbis.md) porte statuts et dates.
 
 - [Ordonnancement par dépendances réelles et livraison progressive](../planning/pre-mep.md).
 - [Audit contradictoire et matrice des 63 points initiaux](../planning/mess-audit.md).

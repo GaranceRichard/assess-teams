@@ -6,10 +6,9 @@ Le préparatoire du 2026-11-12 a été rédigé depuis `origin/main` au SHA suiv
 [registre canonique](../backlog/tracking/mess-e04.md),
 [fiche de qualification](../backlog/planning/audit-20261027/fiches/MEP-031.md).
 
-**MEP-031 reste Ouvert / N/A. Tous les verdicts TEC restent `Non exécuté`.**
+**Tous les verdicts TEC restent `Non exécuté`.**
 Le cahier intègre le [contrat MEP-022](../operations/operations.md) et la [référence MEP-039](../operations/sqlite/README.md).
-La définition des scénarios est prête pour revue. Le candidat, les outils et les accès propres à chaque variante
-sont vérifiés dans P0 avant exécution.
+P0 impose de vérifier le candidat, les outils et les accès propres à chaque variante avant exécution.
 D01–D09 sont des axes de contrôle, sans approbations externes obligatoires ; la clôture de MEP-031
 reste à proposer distinctement au responsable produit. Les commandes futures sont finalisées avant
 leur exécution par leur consommateur, sans dépendance du cahier à tous les outils.
@@ -106,6 +105,10 @@ et le suivi canonique inchangés. Les contrôles de livraison couvrent les règl
 Les tests applicatifs, les migrations, OpenAPI, les mesures de charge et les exercices de reprise sont hors de
 ce contrôle documentaire : le lot ne modifie aucun composant ni parcours exécutable.
 
-Proposer la clôture documentaire au responsable produit après publication et CI du SHA exact. MEP-031 reste
-Ouvert / N/A jusqu'à son accord. Le choix du candidat, les outils requis, les paramètres et habilitations du site
-et ses PV relèvent des scénarios consommateurs.
+### Clôture fonctionnelle approuvée le 2026-11-30
+
+CA01–CA05 et CR01–CR04 sont couverts par le [cahier consolidé](https://github.com/GaranceRichard/assess-teams/commit/b7d08314870d3d090e8aa35820adb2eddc462582) et les [correctifs de revue](https://github.com/GaranceRichard/assess-teams/commit/d9a1993fd8b6100fff7ea5c0c8092ba1e80ee54e). La [CI du SHA final](https://github.com/GaranceRichard/assess-teams/actions/runs/46336740917) est réussie.
+Le 30 novembre 2026, le responsable produit d’Assess Teams a confirmé explicitement dans l’échange
+sur le mandat que les critères d’acceptation et les cas de refus sont satisfaits. Il a autorisé le
+passage de MEP-031 à `Réalisé` avec la date du `2026-11-30`.
+La clôture couvre la définition de TEC-01 à TEC-17, tous `Non exécuté`. Les scénarios consommateurs portent le choix du candidat, les outils et habilitations requis ainsi que les PV du site. La recette MESS reste à exécuter.

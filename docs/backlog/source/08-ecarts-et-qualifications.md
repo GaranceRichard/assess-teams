@@ -1,9 +1,9 @@
 # Périmètres livrés, écarts et qualifications
 
-Complément des sources d’Epics, actualisé au 2026-11-19. Les [96 diagnostics historiques](../planning/audit-20261027/matrice.md)
+Complément des sources d’Epics, actualisé au 2026-11-30. Les [96 diagnostics historiques](../planning/audit-20261027/matrice.md)
 restent analytiques ; les [registres](../tracking/pbis.md) portent statuts et dates. Le [plan courant](../planning/pre-mep.md)
-et les [32 aptitudes](../planning/mess-dependances.md) remplacent leurs conseils de lancement obsolètes.
-Aucun identifiant/parent nouveau ; 64 réalisés, 31 ouverts, 1 bloqué ; dernières clôtures : MEP-021 et MEP-058, approuvées le 2026-11-19.
+et les [aptitudes](../planning/mess-dependances.md) remplacent leurs conseils de lancement obsolètes.
+Les [indicateurs courants](../synthese.md) sont calculés depuis le registre.
 
 ## Produit : acquis et deltas bornés
 
@@ -13,10 +13,10 @@ Aucun identifiant/parent nouveau ; 64 réalisés, 31 ouverts, 1 bloqué ; derni�
 | USER-002 — Consultation | Liste et scopes livrés | Détail/identité complète après C01/C02 ; choix produit explicites, pas nouvel audit |
 | USER-003 — Modification | Édition et autorisations FEAT-004 livrées | C02 réconcilie les critères de delta proposés avec la matrice ; aucune capacité supprimée par inférence |
 | ORG-002 — Consultation | Admin/Superadmin livrés, Viewer via Results | Projection minimale Coach C03 à décider ; aucun serializer administratif ouvert implicitement |
-| ORG-004 — Suppression | A/R01–R09 approuvées par le responsable produit le 2026-11-14 ; [registre](00-arbitrages-organisations.md#arb-org-005--états-et-cycle-de-vie-dune-organisation) | [Réalisation et qualification](../planning/realisation-org-004/README.md) autorisées, statut Ouvert/N/A ; clôture fonctionnelle explicite attendue |
+| ORG-004 — Suppression | A/R01–R09 approuvées par le responsable produit le 2026-11-14 ; [registre](00-arbitrages-organisations.md#arb-org-005--états-et-cycle-de-vie-dune-organisation) | [Implémentation et qualification S01–S11](../planning/realisation-org-004/preuves.md) publiées ; décision fonctionnelle attendue |
 | TEAM-002/003 — Liste et détail | C04 décidé ; clôtures distinctes approuvées le 2026-11-13 | Aucun travail supplémentaire déduit de ce mandat |
 | TEAM-005 — Archivage | Clôture approuvée le 2026-11-13, refus du second archivage et historique prouvés | Aucun changement, acquis utilisable par TEAM-006 |
-| TEAM-006 — Archives | Scope C04 décidé, TEAM-005 réalisé, filtre Logs acquis | **Prêt** : liste séparée des seules archives, vide, détail et vrais refus ; aucune préparation supplémentaire requise |
+| TEAM-006 — Archives | [Liste dédiée publiée et qualifiée](../../architecture/teams-api.md#proposition-de-clôture-team-006) selon C04, avec vide, détail et vrais refus | Décision fonctionnelle attendue ; filtre Logs conservé |
 | TEAM-007 — Réactivation | Identité/historique et archivage acquis | C05 décide les effets sur affectations/plans/échéances ; aucune relance automatique implicite |
 
 Les critères de delta USER-003 contradictoires avec FEAT-004 sont marqués **proposés, non approuvés**
@@ -37,18 +37,19 @@ Les mesures et tests locaux ne remplacent pas les recettes MEP-069/070 ni les es
 C21 reste un suivi visuel distinct, sans PBI nouveau : correctif technique publié dans main `eede631`,
 acceptation utilisateur et inclusion au candidat à décider. CI et mesures ne valent pas acceptation esthétique.
 
-## MESS : résultats à livrer
+## MESS : acquis, limites et résultats attendus
 
 | PBI / groupe | Sortie opérationnelle et limite |
 | --- | --- |
 | MEP-012 / MEP-043 | Dossier C06 publié : verdict/date 012 à approuver ; 043 réalisé, push direct et CI après intégration acquis, G05 accepté non bloquant ; aucune nouvelle barrière |
-| MEP-055 | Ouvert/N/A sur approbation explicite du 2026-11-14, sans clôture ; vérifier contrat/refus du profil, pas obtenir neuf signatures |
+| MEP-055 | [Contrat REF-WIN-01, contrôle et refus publiés](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ; I01/I03 bornent l’admission et la qualification de site |
 | MEP-054 / MEP-022 | **Réalisés le 2026-11-16** : [preuves et décision](../tracking/mess-e03.md), contrat et définition seulement ; aucun SLA ni outil futur acquis |
 | MEP-021 | **Réalisé le 2026-11-19** : [qualification et clôture approuvée](../../operations/configuration/unique-closure.md), source commune et refus avant effet ; aucune recette de site MESS déduite |
-| MEP-057/058/059/024 | 057 **Réalisé le 2026-11-16** : inventaire et refus, I01–I03 conservées ; 059 **Réalisé le 2026-11-17** sur `695f2be`, I01/I03 conservées ; 058 **Réalisé le 2026-11-19** : [clôture approuvée et preuves C2](../../operations/frontend-distribution/qualification.md#clôture-fonctionnelle-approuvée--2026-11-19), puis 024 après ses prérequis ; aucun package acquis |
+| MEP-057/058/059/024 | 057 **Réalisé le 2026-11-16** : inventaire et refus, I01–I03 conservées ; 059 **Réalisé le 2026-11-17** sur `695f2be`, I01/I03 conservées ; 058 **Réalisé le 2026-11-19** : [clôture approuvée et preuves C2](../../operations/frontend-distribution/qualification.md#clôture-fonctionnelle-approuvée--2026-11-19), 024 partiel publié ; I01 empêche la remise installable |
 | MEP-060/061/062/025 | Préflight, pose hors ligne, migrations/bootstrap et diagnostic ; bootstrap développeur ne prouve aucune installation cible |
-| MEP-063/064/026/027/065 | Services, sauvegarde cohérente, upgrade, restauration et rollback ; 064 après 021/022 sans attente 025 ; aucun RPO/RTO réel inventé |
-| MEP-023/028/066/029/031 | Documents des commandes réelles et reconstruction du package ; [cahier technique 031 préparatoire publié](../../quality/technical-acceptance.md), finalisation/qualification distinctes ; guides sans attente artificielle du README |
+| MEP-063/064/026/027/065 | [Sauvegarde MEP-064 publiée](../../operations/sqlite-backup-validation.md), décision fonctionnelle attendue. Restauration MEP-027, exercice MEP-072, services, upgrade et rollback gardent leurs propres preuves et prérequis |
+| MEP-023/028/066/029 | Documents des commandes réelles et reconstruction du package ; guides indépendants de MEP-023 |
+| MEP-031 | [Cahier publié et accepté](../../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30). Les 17 verdicts TEC restent `Non exécuté`. |
 | MEP-056 | Contrôle sources/registre/synthèse après 021/022 dans les documents existants ; C12 facultatif, aucun rapport ni PBI supplémentaire |
 | MEP-032/068 | PV d’installation vierge puis autonomie hors Internet sur profil/hôte/candidat identifiés ; site MESS absent jamais qualifié |
 | MEP-033/069/070 | Recettes métier/UX par rôle et vrais refus ; 033 vérifie la politique destructive effectivement décidée et appliquée |

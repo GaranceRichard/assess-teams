@@ -98,8 +98,14 @@ conditions réseau, preuves conformes **et** refus, résultats/codes et réserve
 | CA04 | Les références MEP-021/022/057 établissent les acquis et leurs limites. D01–D09 sont des axes de contrôle sans approbations externes requises pour le contrat. |
 | CA05, CR05 | I01 et I03 restent ouvertes. Ce dossier établit les prérequis et les refus. L’admission d’un package, la recette sur Windows Server 2022 et la conformité du site MESS demandent leurs propres preuves. |
 
-Le profil et sa grille sont proposés à l’acceptation fonctionnelle de MEP-055, sur preuves
-documentaires. La décision de clôture appartient au responsable produit.
+### Clôture fonctionnelle approuvée le 2026-11-30
+
+Le [contrat publié](https://github.com/GaranceRichard/assess-teams/commit/31cf07a305767e56a141b4af4cafc80e83a822ae) établit REF-WIN-01, les axes D01–D09 et les contrôles C01–C10. La [CI du SHA exact](https://github.com/GaranceRichard/assess-teams/actions/runs/46336260286) est réussie.
+Le 30 novembre 2026, le responsable produit d’Assess Teams a accepté explicitement dans l’échange
+sur le mandat le contrat REF-WIN-01 et sa grille de conformité. Il a autorisé le passage de MEP-055
+à `Réalisé` avec la date du `2026-11-30`.
+La clôture couvre le profil et ses refus. I01 maintient le refus du runtime final et de la remise
+installable. I03 maintient l’intégration Windows Server 2022 et le site MESS hors du périmètre qualifié.
 
 ## Revue historique des critères de MEP-055 et de la DoD
 

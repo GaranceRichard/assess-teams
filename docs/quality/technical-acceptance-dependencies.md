@@ -1,10 +1,10 @@
 # MEP-031 — Traçabilité, dépendances et décisions
 
 [Index](technical-acceptance.md) · [Qualification et DoD](technical-acceptance-review.md).
-MEP-031 reste Ouvert / N/A. [MEP-022 est réalisé, clôture approuvée le 2026-11-16](../operations/operations-validation.md#clôture-fonctionnelle-approuvée--2026-11-16).
-MEP-055 reste **Ouvert/N/A sur approbation explicite**, sans clôture ; MEP-039 est réalisé. Les axes D01–D09 ne sont plus des décisions externes
-obligatoires. [Profil et C11](../operations/installation-prerequisites.md) : paramètres techniques du projet,
-limites et engagements éventuels du site réel distincts. Tous les verdicts TEC restent **Non exécuté**.
+[MEP-022](../operations/operations-validation.md#clôture-fonctionnelle-approuvée--2026-11-16) et MEP-039 fournissent les entrées du cahier consolidé.
+Le [profil REF-WIN-01](../operations/installation-prerequisites.md) fournit les axes techniques D01–D09.
+C11 distingue les paramètres du projet des engagements éventuels du site réel.
+Tous les verdicts TEC restent **Non exécuté**.
 
 ## Dépendances canoniques et ordonnancement
 
