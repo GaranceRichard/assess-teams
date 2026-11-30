@@ -39,13 +39,13 @@ Les [archives TEAM-006](../../architecture/teams-api.md#proposition-de-clôture-
 | [MEP-024 — Assemblage reproductible](../../operations/autonomous-package/qualification.md) | Assemblage partiel publié. I01 empêche la remise installable. I03 reste à qualifier. |
 | [MEP-060 — Préflight et chemins persistants](../source/mess/f13.md) | Attend le package 024 admis. Configuration 021 acquise. |
 | [MEP-061 — Pose locale des composants](../source/mess/f13.md) | Attend le préflight 060. |
-| [MEP-023 — Actualiser le README et l’architecture](../source/mess/f11.md) | Entrées 021/022 acquises. Suivi ouvert. |
-| [MEP-056 — Actualiser le backlog](../source/mess/f11.md) | Entrées 021/022 acquises. Proposition distincte ci-dessous. |
+| [MEP-023 — Actualiser le README et l’architecture](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
+| [MEP-056 — Actualiser le backlog](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
 
 ## Chemin technique et travaux parallèles
 
 1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.
-2. **Décisions fonctionnelles**. Examiner les preuves TEAM-006, MEP-064 et ORG-004 pour leurs décisions respectives. MEP-023 et MEP-056 utilisent les entrées 021/022 dans les documents existants.
+2. **Décisions fonctionnelles**. Examiner les preuves TEAM-006, MEP-064 et ORG-004 pour leurs décisions respectives.
 3. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
    workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
 4. **Exploitation** : l’admission de 064 et la capacité 063 alimentent 026 (upgrade) et 027 (restauration), parallélisables sur
@@ -79,7 +79,18 @@ ou exploitation de ce site ; protocoles techniques de référence et outils ne l
 C12 : absorption de MEP-056 demeure une option facultative ; conserver le contrôle existant ne demande
 aucune décision nouvelle. Les 19 Features sans PBI restent non raffinées ; aucun ajout au périmètre de MEP.
 
+## Clôtures fonctionnelles approuvées le 2026-11-30
+
+Le responsable produit approuve les clôtures de MEP-023 et MEP-056 le 2026-11-30. Le [registre E03](../tracking/mess-e03.md) consigne les deux décisions.
+
+- **MEP-023.** Alignement du README et de l’architecture publié dans `560eae2`, puis ajusté dans `e00f25df58812a1fb692a91e0a5f07fdf620ffcd`. [Qualification documentaire](../../quality/mep-023-validation.md) · [Quality Gate 46433338146](https://github.com/GaranceRichard/assess-teams/actions/runs/46433338146).
+- **MEP-056.** Rapprochement du suivi publié dans `df076b1f03ff837352eb50b91d32e277cc4584cc`. [Quality Gate 46433114748](https://github.com/GaranceRichard/assess-teams/actions/runs/46433114748).
+
+La [qualification exhaustive 46505253366](https://github.com/GaranceRichard/assess-teams/actions/runs/46505253366) a réussi sur `e00f25df58812a1fb692a91e0a5f07fdf620ffcd`, qui contient les deux réalisations. I01 et I03 restent ouvertes. La décision fonctionnelle de MEP-064 reste attendue.
+
 ## Proposition de clôture MEP-056
+
+Cette proposition retrace le suivi avant l’approbation du 2026-11-30.
 
 MEP-021 et MEP-022 fournissent le contrat publié. Le lot du 30 novembre rapproche les capacités et preuves
 avec le registre et ses vues, conserve les identifiants, les décisions et les dépendances, et maintient les limites

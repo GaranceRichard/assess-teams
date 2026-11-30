@@ -110,3 +110,8 @@ renvoie aux contrats adoptés. Le statut et les dates du registre font toujours 
 **Verdict.** Candidat documentaire conforme à l’arbitrage et soumis à validation fonctionnelle MEP-023.
 L’aptitude de la chaîne de continuité à l’exploitation reste à démontrer. La publication et la
 clôture MEP-023 attendent la validation fonctionnelle de ce candidat.
+
+## Clôture fonctionnelle approuvée le 2026-11-30
+
+Ce verdict retrace la soumission du candidat. Le responsable produit a depuis approuvé la clôture
+sur les deux commits publiés et leurs preuves. [Décision et runs audités](../backlog/planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) · [Statut et date au registre E03](../backlog/tracking/mess-e03.md).
