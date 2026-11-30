@@ -11,7 +11,7 @@ planifiés avant leur implémentation. L’avancement mesure les PBIs raffinés,
 - récupération publique et modification personnelle depuis Mon profil, avec politique des sessions et remise différée ;
 - liste et administration hiérarchique des comptes, avec désactivation/réactivation et écarts restant dans `USER-002/003` ;
 - organisations : création, liste/détail Admin-Superadmin, renommage, membres et suppression Superadmin protégée ;
-- équipes : liste active Admin-Superadmin, lectures Coach affecté selon C04, création, renommage et archivage ;
+- équipes : liste active Admin-Superadmin, lectures Coach affecté selon C04, création, renommage, archivage et liste dédiée des archives selon les droits courants ;
 - modèles locaux : brouillon modifiable, validation immuable, archive, versions et repères facultatifs par question/score ;
 - planification locale : équipe, modèle, responsable, immédiat/ponctuel/mensuel/trimestriel et échéances ;
 - [courriels fiables — MEP-004](../architecture/email-notifications.md) : file locale durable, reprises SMTP bornées, suivi et distinction du succès métier ;
@@ -31,7 +31,7 @@ Les Features larges de pilotage restent incomplètes.
 | Epic | Features | PBI | Réalisés | Avancement |
 | --- | ---: | ---: | ---: | ---: |
 | EPIC-001 — Identités, coachs et habilitations | 4 | 8 | 6 | 75 % |
-| EPIC-002 — Gestion des équipes | 4 | 7 | 5 | 71 % |
+| EPIC-002 — Gestion des équipes | 4 | 7 | 6 | 86 % |
 | EPIC-002A — Accompagnement des équipes | 2 | 1 | 1 | 100 % |
 | EPIC-003 — Référentiel des modèles d’évaluation | 4 | 4 | 4 | 100 % |
 | EPIC-004 — Affectations et planification des évaluations | 5 | 1 | 1 | 100 % |
@@ -92,7 +92,7 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | TEAM-003 — Consulter une équipe | Réalisé | 2026-11-13 | [Clôture distincte approuvée](../quality/c04/cloture-team-003.md), critères/refus/DoD et deux CI conformes ; 2026-11-13 |
 | TEAM-004 — Modifier une équipe | Réalisé | 2026-09-27 | renommage cloisonné ; 2026-09-27 |
 | TEAM-005 — Archiver une équipe | Réalisé | 2026-11-13 | [Clôture approuvée](planning/qualification-team-005/cloture.md), critères/DoD et deux CI conformes ; 2026-11-13 |
-| TEAM-006 — Consulter les équipes archivées | Ouvert | N/A | [Archives dédiées qualifiées](../architecture/teams-api.md#proposition-de-clôture-team-006) selon C04 ; filtre Logs conservé ; décision fonctionnelle attendue |
+| TEAM-006 — Consulter les équipes archivées | Réalisé | 2026-11-30 | [Clôture approuvée](../architecture/teams-api.md#clôture-fonctionnelle-team-006), archives dédiées qualifiées selon C04 et filtre Logs conservé |
 | TEAM-007 — Réactiver une équipe | Ouvert | N/A | absent ; effets de reprise C05 à décider |
 | COACH-001 — Affecter les Coachs courants d’une équipe | Réalisé | 2026-09-27 | affectation locale multi-Coachs ; 2026-09-27 |
 | EVAL-001 — Administrer un modèle local et ses questions ordonnées | Réalisé | 2026-09-28 | CRUD local sans publication/version ; 2026-09-28 |
@@ -182,17 +182,17 @@ MEP-012 — [Protections GitHub et CI](../quality/mep-012/README.md) : Bloqué, 
 | Features raffinées | 42 |
 | Features non raffinées | 19 |
 | Nombre total de PBIs | 96 |
-| PBIs ouverts | 26 |
+| PBIs ouverts | 25 |
 | PBIs en cours | 0 |
 | PBIs bloqués | 1 |
-| PBIs non réalisés | 27 |
-| PBIs réalisés | 69 |
-| Avancement global | 72 % |
+| PBIs non réalisés | 26 |
+| PBIs réalisés | 70 |
+| Avancement global | 73 % |
 
-Scoring recalculé depuis le registre : 34 PBI fonctionnels + 62 PBI MESS ; 69 réalisés (28 fonctionnels, dont TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 41 MESS, dont MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; MEP-012 reste Bloqué ; ORG-004 reste Ouvert/N/A, décision ARB-ORG-005 acquise et clôture fonctionnelle distincte attendue. MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
+Scoring recalculé depuis le registre : 34 PBI fonctionnels + 62 PBI MESS ; 70 réalisés (29 fonctionnels, dont [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 41 MESS, dont MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; MEP-012 reste Bloqué ; ORG-004 reste Ouvert/N/A, décision ARB-ORG-005 acquise et clôture fonctionnelle distincte attendue. MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
 FEAT-042 à FEAT-048 archivées et le jalon MEP-035 sont exclus des indicateurs actifs selon la gouvernance.
 Diagnostic historique du 2026-10-27, sans valeur de blocage actuel : **47 déjà couverts, 20 partiels, 22 non couverts, 2 insuffisamment définis, 5 bloqués** ; aucun doublon actif intégral démontré. Ces catégories datées ne remplacent pas les statuts ; les 19 Features sans PBI restent non raffinées.
 
-[Plan et aptitudes courantes](planning/pre-mep.md) : TEAM-006 et ORG-004 sont publiés, avec décision fonctionnelle attendue. La [clôture MEP-064](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) porte FEAT-063 à 1/3. Les [clôtures approuvées de MEP-023 et MEP-056](planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) portent FEAT-059 à 4/4. Le package MEP-024 reste partiel avec I01. [Historique des 63 points](planning/mess-audit.md).
+[Plan et aptitudes courantes](planning/pre-mep.md) : ORG-004 est publié, avec décision fonctionnelle attendue. La [clôture MEP-064](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) porte FEAT-063 à 1/3. Les [clôtures approuvées de MEP-023 et MEP-056](planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) portent FEAT-059 à 4/4. Le package MEP-024 reste partiel avec I01. [Historique des 63 points](planning/mess-audit.md).
 
 [Réconciliation globale : 96 PBI confrontés aux critères, code, tests et preuves](planning/reconciliation-20261119/README.md).

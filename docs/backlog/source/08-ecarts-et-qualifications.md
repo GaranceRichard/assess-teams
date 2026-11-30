@@ -16,7 +16,7 @@ Les [indicateurs courants](../synthese.md) sont calculés depuis le registre.
 | ORG-004 — Suppression | A/R01–R09 approuvées par le responsable produit le 2026-11-14 ; [registre](00-arbitrages-organisations.md#arb-org-005--états-et-cycle-de-vie-dune-organisation) | [Implémentation et qualification S01–S11](../planning/realisation-org-004/preuves.md) publiées ; décision fonctionnelle attendue |
 | TEAM-002/003 — Liste et détail | C04 décidé ; clôtures distinctes approuvées le 2026-11-13 | Aucun travail supplémentaire déduit de ce mandat |
 | TEAM-005 — Archivage | Clôture approuvée le 2026-11-13, refus du second archivage et historique prouvés | Aucun changement, acquis utilisable par TEAM-006 |
-| TEAM-006 — Archives | [Liste dédiée publiée et qualifiée](../../architecture/teams-api.md#proposition-de-clôture-team-006) selon C04, avec vide, détail et vrais refus | Décision fonctionnelle attendue ; filtre Logs conservé |
+| TEAM-006 — Archives | [Liste dédiée publiée et qualifiée](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) selon C04, avec vide, détail et vrais refus | Clôture approuvée le 2026-11-30, filtre Logs conservé |
 | TEAM-007 — Réactivation | Identité/historique et archivage acquis | C05 décide les effets sur affectations/plans/échéances ; aucune relance automatique implicite |
 
 Les critères de delta USER-003 contradictoires avec FEAT-004 sont marqués **proposés, non approuvés**

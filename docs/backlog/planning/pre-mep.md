@@ -32,7 +32,7 @@ Un banc qualifié ne qualifie que ce banc ; l’accès au site réel reste néce
 ## Capacités publiées et entrées encore nécessaires
 
 Le [cahier technique MEP-031](../../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30) et le [profil MEP-055](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ont leurs décisions documentaires. Les PV cible et l’admission du package restent à établir.
-Les [archives TEAM-006](../../architecture/teams-api.md#proposition-de-clôture-team-006) et la [suppression ORG-004](realisation-org-004/preuves.md) ont leurs preuves techniques. Leurs décisions fonctionnelles restent attendues.
+La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) est approuvée le 2026-11-30. La [suppression ORG-004](realisation-org-004/preuves.md) a ses preuves techniques et attend sa décision fonctionnelle.
 
 | PBI / capacité | Aptitude actuelle |
 | --- | --- |
@@ -45,7 +45,7 @@ Les [archives TEAM-006](../../architecture/teams-api.md#proposition-de-clôture-
 ## Chemin technique et travaux parallèles
 
 1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.
-2. **Décisions fonctionnelles**. Examiner les preuves TEAM-006 et ORG-004 pour leurs décisions respectives.
+2. **Décision fonctionnelle**. Examiner les preuves ORG-004 pour sa clôture.
 3. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
    workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
 4. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent

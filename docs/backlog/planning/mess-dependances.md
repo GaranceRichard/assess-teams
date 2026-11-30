@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
 État courant du 2026-11-30 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **27 PBI non réalisés** ; les 69 réalisés
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **26 PBI non réalisés** ; les 70 réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -26,7 +26,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude de chacun des 27 PBI non réalisés
+## Aptitude de chacun des 26 PBI non réalisés
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -38,7 +38,6 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [USER-003 — Modification](../source/01-identites.md) | Non prêt : C02 et delta USER-002 ; critères divergents explicitement proposés | Champs approuvés, atomiques, absence d’élévation et régression API/UI |
 | [ORG-002 — Consultation](../source/05-organisations.md) | Non prêt : projection Coach C03 ; Admin/Superadmin livrés | Projection décidée et refus, sans serializer administratif divulgué |
 | [ORG-004 — Suppression](../source/05-organisations.md) | A/R01–R09 décidées le 2026-11-14 par le responsable produit et implémentées | [S01–S11 et preuves](realisation-org-004/preuves.md), protection effective et clôture fonctionnelle explicite attendue ; aucun repli D |
-| [TEAM-006 — Archives](../source/02-equipes.md) | Publié sur `8520e98` et qualifié selon C04 | [Preuves et proposition de clôture](../../architecture/teams-api.md#proposition-de-clôture-team-006) |
 | [TEAM-007 — Réactivation](../source/02-equipes.md) | Non prêt : effets de reprise C05 ; TEAM-005 acquis | Même identité/historique, listes correctes et scénarios de reprise décidés |
 | [MEP-012 — Conformité Git/CI](../source/mess/f04.md) | Bloqué : décision C06 sur dossier déjà publié | Verdict/date explicitement approuvés, critères révisés reliés aux preuves acquises |
 | [MEP-024 — Package](../source/mess/f12.md) | [Assemblage partiel publié](../../operations/autonomous-package/qualification.md). I01 empêche la remise installable, I03 reste à qualifier. | Qualifier le runtime puis réassembler et vérifier le package complet |

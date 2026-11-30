@@ -158,7 +158,7 @@ Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organis
 - **Priorité :** P1.
 - **Domaine métier cible :** Gestion des équipes.
 - **Valeur apportée :** permet de retrouver une équipe inactive et d’accéder à son suivi conservé.
-- **Capacité publiée :** Liste des seules archives selon C04, état vide explicite et parcours archivage → archives → détail. Le filtre Logs conserve son usage. [Contrat, tests et proposition de clôture](../../architecture/teams-api.md#proposition-de-clôture-team-006).
+- **Capacité publiée :** Liste des seules archives selon C04, état vide explicite et parcours archivage → archives → détail. Le filtre Logs conserve son usage. [Contrat, tests et clôture fonctionnelle approuvée le 2026-11-30](../../architecture/teams-api.md#clôture-fonctionnelle-team-006).
 
 #### TEAM-007 — Réactiver une équipe
 
