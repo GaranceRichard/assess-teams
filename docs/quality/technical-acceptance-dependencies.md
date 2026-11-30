@@ -1,15 +1,15 @@
 # MEP-031 — Traçabilité, dépendances et décisions
 
 [Index](technical-acceptance.md) · [Qualification et DoD](technical-acceptance-review.md).
-État courant au 2026-11-14 : MEP-031 et MEP-022 Ouverts ; MEP-055 **Ouvert/N/A sur approbation
-explicite**, sans clôture ; MEP-039 réalisé. Les axes D01–D09 ne sont plus des décisions externes
+MEP-031 reste Ouvert / N/A. [MEP-022 est réalisé, clôture approuvée le 2026-11-16](../operations/operations-validation.md#clôture-fonctionnelle-approuvée--2026-11-16).
+MEP-055 reste **Ouvert/N/A sur approbation explicite**, sans clôture ; MEP-039 est réalisé. Les axes D01–D09 ne sont plus des décisions externes
 obligatoires. [Profil et C11](../operations/installation-prerequisites.md) : paramètres techniques du projet,
 limites et engagements éventuels du site réel distincts. Tous les verdicts TEC restent **Non exécuté**.
 
 ## Dépendances canoniques et ordonnancement
 
 Les seules dépendances canoniques de **MEP-031** sont MEP-022 et MEP-039 ([F17](../backlog/source/mess/f17.md)).
-La préparation ne les clôture pas et n'ajoute pas d'arc depuis tous les outils futurs vers MEP-031.
+Les deux dépendances sont réalisées. Les outils de recette restent des préconditions des variantes qui les utilisent.
 Pour les PV, conserver exactement les prérequis des [sources F18](../backlog/source/mess/f18.md)
 et [F20](../backlog/source/mess/f20.md) :
 
@@ -34,8 +34,8 @@ Les rôles ci-dessous sont attendus, pas des titulaires nommés ni des accords p
 
 | Scénario / exigence → contrat → risque | Capacité disponible | Capacité manquante | Entrée de profil / politique applicable | Responsable | Consommateur |
 | --- | --- | --- | --- | --- | --- |
-| [TEC-01](technical-acceptance-installation.md#tec-01) installation → MEP-055 → pose incomplète/destructive | Matrice de prérequis, Django/migrations | MEP-057/058/059/024 package ; 060/061 préflight/pose ; 062/025 bootstrap/diagnostic ; guide 028 | D01–D09, C11 capacité/durée | Exploitation, contributeur distribution, recette | MEP-032 |
-| [TEC-02](technical-acceptance-installation.md#tec-02) hors Internet → F18/055 → dépendance externe | Build local, parcours FON ; écart CDN identifié | 058/024 assets locaux complets, 063 services ; capture réseau cible à choisir | D05/D08, C11 fenêtre | Réseau/exploitation, recette | MEP-068 |
+| [TEC-01](technical-acceptance-installation.md#tec-01) installation → MEP-055 → pose incomplète/destructive | Matrice de prérequis, Django/migrations ; inventaire MEP-057, frontend compilé et Swagger local MEP-058, wheelhouse MEP-059 réalisés ; [assemblage MEP-024 partiel](../operations/autonomous-package/qualification.md) | Package MEP-024 installable (I01 ouverte, archive REFUSED) ; 060/061 préflight/pose ; 062/025 bootstrap/diagnostic ; guide 028 | D01–D09, C11 capacité/durée | Exploitation, contributeur distribution, recette | MEP-032 |
+| [TEC-02](technical-acceptance-installation.md#tec-02) hors Internet → F18/055 → dépendance externe | Parcours FON ; [frontend compilé et ressources Swagger locales MEP-058 livrés](../operations/frontend-distribution/qualification.md) | Package MEP-024 installable (I01 ouverte) ; services MEP-063 ; capture réseau et preuve sur le candidat complet | D05/D08, C11 fenêtre | Réseau/exploitation, recette | MEP-068 |
 | [TEC-03](technical-acceptance-security.md#tec-03) TLS/proxy → MEP-002/009 → confiance usurpée | Middleware/refus et tests HTTP | Frontal/serveur/certificats réels, procédure PKI | D03–D05 ; C11 intervention | Sécurité/PKI/réseau, exploitation | MEP-034 |
 | [TEC-04](technical-acceptance-security.md#tec-04) CSRF → MEP-002 → mutation d'origine étrangère | Session/CSRF/cookies testés | Injection client et frontal cible qualifiés | D03–D05 | Recette sécurité, exploitation | MEP-034 |
 | [TEC-05](technical-acceptance-security.md#tec-05) secrets/config → MEP-009/036/042 → démarrage dangereux | Contrôles d'import/ready, rotation et chargeur 054/021 publiés | ACL et stockage effectifs sur la cible | D06/D07, C11 rotation | Sécurité/exploitation, contributeur config | MEP-034 |
