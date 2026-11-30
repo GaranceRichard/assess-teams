@@ -53,6 +53,36 @@ La version sauvegardée sera identifiée par l'empreinte des octets applicatifs 
 inventer une version de package ni annoncer une qualification de restauration MEP-027.
 
 
+## Préparation du changement — MEP-064 NC01 à NC03
+
+- Périmètre : corriger le contrôle du schéma, la provenance indépendante du site et les erreurs de saisie de la CLI O07.
+- Objectif : refuser les structures incompatibles et les divulgations, tout en vérifiant un lot intact après le déplacement de son origine.
+- Effets attendus : comparer la copie au schéma obtenu à partir de migrations locales de confiance compatibles, enregistrer les références à la capture et produire des diagnostics fixes.
+- Risques : refuser un lot historique compatible, suivre un chemin d'origine, affaiblir un contrôle existant ou perturber le banc multiprocessus.
+- Vérification : reproductions rouges puis vertes, contrôles des vrais refus, capture concurrente DELETE/WAL et gates backend selon l'impact.
+- Fichier : `backend/tools/sqlite_backup.py`
+- Fichier : `backend/tools/sqlite_backup_bundle.py`
+- Fichier : `backend/tools/sqlite_backup_checks.py`
+- Fichier : `backend/tools/sqlite_backup_inventory.py`
+- Fichier : `backend/tools/sqlite_backup_provenance.py`
+- Fichier : `backend/tools/sqlite_backup_schema.py`
+- Fichier : `backend/tests/test_sqlite_backup_schema.py`
+- Fichier : `backend/tests/test_sqlite_backup_provenance.py`
+- Fichier : `backend/tests/test_sqlite_backup_cli.py`
+
+La comparaison du schéma doit accepter les réapplications de migrations qui ne changent
+que l'ordre physique des colonnes. Le test de capture reproduit ce parcours du Journal.
+
+### Plan de validation du correctif
+
+Commencer par les régressions CLI et les scénarios sur fichiers SQLite migrés, avec contrôle du
+lot, de la source et de l'ancre. Rejouer ensuite les tests O07 de succès, refus, copie sous
+écritures multiples et vérification du backend sans `requirements.txt`. Les dépendances sont
+SQLite, le graphe de migrations Django fourni par le vérificateur de confiance, la configuration
+MEP-021 et l'inventaire des fichiers. Le contrôle renforcé couvre le backend complet, les
+statiques, la documentation et la CI du diff publié. Aucun flux HTTP ou interface ne dépend de
+la CLI O07. Les suites frontend et E2E propres à ces flux sont donc hors du plan de feedback local.
+
 ## Exécuter O07
 
 Sur un banc isolé, utiliser le `backend` de la même release immuable et le même runtime que l’API de recette.
@@ -73,8 +103,11 @@ Son répertoire parent doit aussi être protégé et inscriptible pour la copie 
 `--inventory-confirmed` atteste que configuration, release, runtime, ressources et producteurs de
 fichiers externes sont figés. Les écritures SQLite peuvent continuer. Toute autre donnée persistante
 nécessaire doit être fournie par `--required-file CHEMIN` (répétable), après inventaire de l'instance.
-Le runtime configuré doit comprendre les dépendances effectivement utilisées ; son acquisition et
-sa qualification restent celles du package approuvé. L'outil ne remplace pas la qualification I01.
+Le runtime configuré doit comprendre les dépendances effectivement utilisées. L'exploitant
+confirme que le répertoire déclaré couvre ce runtime et que le lancement utilise le runtime
+de l'API. L'inventaire conserve les octets du répertoire déclaré et consigne séparément les
+versions chargées par la commande. L'acquisition et la qualification du runtime restent celles
+du package approuvé.
 Aucun intervalle, nettoyage, écrasement, réparation, démarrage SMTP ou restauration n'est effectué.
 
 ## Contenu et restitution
@@ -93,7 +126,7 @@ Les contrôles ne portent que sur un fichier copié dans un répertoire temporai
 | Application | Sources Python/migrations, schéma JSON et requirements si présents dans le backend exécutant l'outil ; frontend et statiques configurés |
 | Runtime | Tous les fichiers du répertoire `paths.runtime`, plus versions réellement chargées Python/Django/SQLite |
 | Autres fichiers | Tous les `--required-file` de l'inventaire ; aucune référence seule considérée comme restitution |
-| Inventaire privé | `private-inventory.json` : origine réelle SQLite, chemins d'origine et de restitution, tailles et SHA-256 individuels, durée SQLite, nonce aléatoire |
+| Inventaire privé | `private-inventory.json` : format 2, références déclarées et résolues à la capture, chemins de restitution, tailles et SHA-256 individuels, durée SQLite et nonce aléatoire |
 | Manifeste | `manifest.json` : UUID, méthode, UTC de capture, SHA-256 SQLite/application/schéma/migrations/inventaire et `restore_qualified=false` |
 
 Les fichiers capturés sont stockés sous `files/NNNNN` pour éviter les chemins Windows excessifs.
@@ -101,8 +134,26 @@ L'inventaire privé associe ces noms courts aux chemins de restitution ; aucune 
 n'est livrée ici. La version applicative est **adressée par contenu** : `application_sha256` agrège
 les chemins de restitution, tailles et empreintes des sources, frontend, statiques et runtime conservés.
 Elle identifie les octets sauvegardés, sans confondre un numéro de version déclaré avec une preuve.
-Les migrations appliquées et le schéma SQL sont relus depuis la copie SQLite, puis hachés ; les
-migrations du produit doivent correspondre exactement aux fichiers applicatifs sauvegardés.
+Les migrations appliquées et le schéma SQL sont relus depuis la copie et hachés. Le vérificateur
+compare les empreintes des migrations sauvegardées, des modèles et des réglages Django de base aux
+fichiers du backend de confiance, ainsi que la version Django enregistrée. Il rejoue ces
+migrations locales dans une base de référence en mémoire. Le jeu de migrations appliquées
+et les objets gérés doivent correspondre à la référence. Les définitions SQL couvrent les
+tables, colonnes, contraintes et relations, ainsi que les index des tables gérées. La comparaison
+ignore l'ordre physique des colonnes, en conservant leurs définitions et celles des contraintes.
+L'empreinte du manifeste porte toujours sur le schéma observé sans normalisation. Les tables
+indépendantes supplémentaires restent admises. `SCHEMA_INCOMPATIBLE` refuse un écart de DDL.
+`SCHEMA_VERSION_UNSUPPORTED` demande un vérificateur de confiance dont les entrées de schéma
+correspondent au lot. Aucune migration ne s'exécute sur les bases contrôlées. Le vérificateur
+lit les fichiers du lot comme des données.
+
+L'inventaire privé de format 2 associe chaque référence relative ou absolue de la configuration
+sauvegardée à sa destination effective à la capture. La vérification compare ces données
+sans consulter les chemins d'origine. Le manifeste public conserve son format 1. Un inventaire
+historique sans champ de format reste lisible lorsque les chemins résolus enregistrés
+correspondent aux références normalisées lexicalement selon la syntaxe d'origine. Une ancienne
+référence qui dépendait d'un alias de système de fichiers et dont la correspondance est
+indémontrable est refusée avec `PROVENANCE_UNSUPPORTED`. Les lots historiques sont lus tels quels.
 
 Le manifeste refuse tout champ libre supplémentaire : ni chemin privé, ni contenu de configuration,
 ni empreinte individuelle de secret. Son empreinte d'inventaire porte sur l'ensemble privé salé par
@@ -113,7 +164,8 @@ signature d'origine. Une réécriture de toutes les empreintes et de leur ancre 
 
 ## Refus et limites
 
-Un code non nul et `REFUSED CODE_FIXE` signalent l'échec sans contenu privé. Un succès affiche
+Un code non nul et `REFUSED CODE_FIXE` signalent l'échec sans contenu privé. Une erreur de saisie
+CLI renvoie `2` et `REFUSED INVALID_ARGUMENTS`. `--help` reste accessible. Un succès affiche
 seulement UUID, empreinte du manifeste et absence de qualification de restauration. `Ctrl+C` renvoie
 130 et `INTERRUPTED`. Les lots `.incomplete-*` ne sont jamais vérifiables comme lots terminés.
 Les anciens lots et la source sont préservés ; isoler les incomplets et décider leur retrait privé.

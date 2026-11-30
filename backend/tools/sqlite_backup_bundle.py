@@ -26,6 +26,8 @@ from tools.sqlite_backup_files import (
 )
 from tools.sqlite_backup_inventory import verify_inventory, verify_migrations
 from tools.sqlite_backup_manifest import application_version, manifest, validate_manifest
+from tools.sqlite_backup_provenance import capture_references
+from tools.sqlite_backup_schema import verify_schema
 
 
 def verify_bundle(root, expected_manifest, *, confirmed=False):
@@ -41,13 +43,15 @@ def verify_bundle(root, expected_manifest, *, confirmed=False):
     require(
         digest(root / "private-inventory.json") == public["inventory_sha256"], "INVENTORY_ALTERED"
     )
-    records = verify_inventory(root, read_document(root / "private-inventory.json"))
+    private = read_document(root / "private-inventory.json")
+    records = verify_inventory(root, private)
     require(digest(root / "database.sqlite3") == public["database_sha256"], "DATABASE_ALTERED")
     require(application_version(records) == public["application_sha256"], "APPLICATION_ALTERED")
     schema = inspect_database(root / "database.sqlite3", root.parent)
     verify_migrations(schema, records)
     for key in ("schema_sha256", "migrations_sha256"):
         require(schema[key] == public[key], "SCHEMA_MISMATCH")
+    verify_schema(schema, records, private["runtime"])
     return public
 
 
@@ -85,6 +89,13 @@ def create_bundle(
     check_frozen(inventory(settings, extras, application), records)
     schema = inspect_database(staging / "database.sqlite3", destination)
     verify_migrations(schema, records)
+    runtime = {
+        "python": platform.python_version(),
+        "sqlite": sqlite3.sqlite_version,
+        "django": django.get_version(),
+    }
+    verify_schema(schema, records, runtime)
+    original = read_document(staging / records[0]["path"])
     write_json(
         staging / "private-inventory.json",
         {
@@ -92,11 +103,9 @@ def create_bundle(
             "files": records,
             "backup_milliseconds": round(elapsed * 1000),
             "nonce": secrets.token_hex(32),
-            "runtime": {
-                "python": platform.python_version(),
-                "sqlite": sqlite3.sqlite_version,
-                "django": django.get_version(),
-            },
+            "runtime": runtime,
+            "format": 2,
+            "references": capture_references(original, document),
         },
     )
     public = manifest(

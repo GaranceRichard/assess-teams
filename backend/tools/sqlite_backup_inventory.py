@@ -1,18 +1,23 @@
 """Private completeness, safe inventory paths and migration compatibility."""
 
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 
 from jsonschema import Draft202012Validator
 
 from config.installation import read_document
-from config.installation_paths import resolve_path
 from tools.sqlite_backup_files import APP_FOLDERS, digest, regular, require, tree_files
+from tools.sqlite_backup_provenance import LEGACY_FIELDS, verify_provenance
 
 
 def verify_inventory(root, private):
+    require(isinstance(private, dict), "INVENTORY_REFUSED")
     require(
-        isinstance(private, dict)
-        and private.keys() == {"files", "source", "runtime", "backup_milliseconds", "nonce"},
+        private.keys() == LEGACY_FIELDS
+        or (
+            private.keys() == LEGACY_FIELDS | {"format", "references"}
+            and type(private["format"]) is int
+            and private["format"] == 2
+        ),
         "INVENTORY_REFUSED",
     )
     records = private["files"]
@@ -72,21 +77,7 @@ def verify_inventory(root, private):
     require(len(schema_records) == 1, "INCOMPLETE_APPLICATION")
     schema = read_document(root / schema_records[0]["path"])
     require(Draft202012Validator(schema).is_valid(document), "INCOMPLETE_CONFIGURATION")
-    base = Path(config["source"]).parent
-    required = [
-        *document["secrets"].values(),
-        document["http"]["certificate_file"],
-        document["http"]["private_key_file"],
-    ]
-    require(
-        {str(resolve_path(p, base)) for p in required}
-        == {r["source"] for r in records if r["kind"] == "private"},
-        "INCOMPLETE_CONFIGURATION",
-    )
-    require(
-        str(resolve_path(document["sqlite"]["file"], base)) == private["source"],
-        "PROVENANCE_MISMATCH",
-    )
+    verify_provenance(document, config, private, records)
     require(
         all(
             any(r["kind"] == k for r in records)

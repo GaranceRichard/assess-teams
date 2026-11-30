@@ -12,6 +12,11 @@ from tools.sqlite_backup_bundle import create_bundle, verify_bundle
 from tools.sqlite_backup_files import BackupError, digest
 
 
+class PrivateArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        self.exit(2, "REFUSED INVALID_ARGUMENTS\n")
+
+
 def progress_reporter():
     last_report = float("-inf")
 
@@ -29,7 +34,7 @@ def progress_reporter():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = PrivateArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     create = commands.add_parser(
         "create", help="Capture the configured instance into private storage"

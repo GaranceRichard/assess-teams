@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 from tools.sqlite_backup_business import check_business
 from tools.sqlite_backup_files import fingerprint, require
+from tools.sqlite_backup_schema import read_migrations, read_schema
 
 
 def connect_readonly(path):
@@ -49,14 +50,11 @@ def inspect_database(path, scratch_parent):
             )
             require(not connection.execute("PRAGMA foreign_key_check").fetchall(), "FOREIGN_KEYS")
             check_business(connection)
-            schema = connection.execute(
-                "SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name"
-            ).fetchall()
-            migrations = connection.execute(
-                "SELECT app,name FROM django_migrations ORDER BY app,name"
-            ).fetchall()
+            schema = read_schema(connection)
+            migrations = read_migrations(connection)
             return {
                 "schema_sha256": fingerprint(schema),
                 "migrations_sha256": fingerprint(migrations),
                 "migrations": migrations,
+                "objects": schema,
             }
