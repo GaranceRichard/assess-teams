@@ -2,9 +2,9 @@
 
 [Contrat et habilitations](operations.md) · [cycle O01–O06](operations-lifecycle.md).
 O07 et O08 décrivent des essais sur banc isolé, avec un inventaire du package et de la configuration
-effectifs avant chaque campagne. L’outil [MEP-064](sqlite-backup.md) existe dans le code publié.
-La qualification de la sauvegarde (MEP-064) est en cours. La qualification de la restauration (MEP-027)
-et celle du rollback après mise à jour (MEP-065) restent à réaliser séparément. La recette MEP-072 doit
+effectifs avant chaque campagne. L’outil [MEP-064](sqlite-backup.md) couvre la sauvegarde O07,
+dont la [qualification fonctionnelle est approuvée le 2026-11-30](sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30).
+La restauration (MEP-027) et le rollback après mise à jour (MEP-065) restent à qualifier. La recette MEP-072 doit
 encore établir l’aptitude de la chaîne. Pour une intervention réelle, appliquer uniquement une
 procédure déjà validée pour l’instance par l’autorité habilitée.
 [État de la sauvegarde et de la reprise](../architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).

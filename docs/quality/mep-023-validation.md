@@ -43,10 +43,13 @@ I01 et I03 restent des réserves sur la distribution et la cible, extérieures �
 **Arbitrage fonctionnel reçu.** La mention de l’outil est autorisée si elle reflète `origin/main`.
 La référence distante et l’arbre Git confirment `backend/tools/sqlite_backup.py` à la base ci-dessus.
 `8b82208` (outil O07) et `670158f` (correctif du banc de tests) sont des ancêtres de cette base.
-La qualification de sauvegarde MEP-064 reste en cours. La restauration MEP-027 et le rollback
-MEP-065 gardent des qualifications distinctes et la chaîne attend sa recette MEP-072. Cette décision
-porte sur la rédaction de MEP-023. [Critères F15](../backlog/source/mess/f15.md) ·
+À la date de cette preuve MEP-023, la qualification de sauvegarde MEP-064 était en cours. La restauration
+MEP-027 et le rollback MEP-065 gardent des qualifications distinctes et la chaîne attend sa recette MEP-072.
+Cette décision porte sur la rédaction de MEP-023. [Critères F15](../backlog/source/mess/f15.md) ·
 [Registre E03](../backlog/tracking/mess-e03.md).
+
+La [clôture MEP-064 du 2026-11-30](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30)
+porte sur la sauvegarde cohérente et vérifiable sur banc.
 
 ## Traçabilité des critères
 

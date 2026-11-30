@@ -108,3 +108,21 @@ le montage fictif MEP-021 existant. Ce défaut de montage a été confirmé avec
 `--basetemp` dans le worktree, puis corrigé. Les quatre tests de provenance et le scénario
 de contention interrompu par un saut d'horloge passent sur ce même montage de test. Les
 quatre échecs de la campagne interrompue ne sont pas réutilisés comme preuve de livraison.
+
+
+## Clôture fonctionnelle approuvée le 2026-11-30
+
+Le responsable produit approuve la clôture de MEP-064 le 30 novembre 2026. Le [registre E03](../backlog/tracking/mess-e03.md)
+consigne le statut Réalisé et sa date. La décision s’appuie sur la [réalisation initiale `8b822087`](https://github.com/GaranceRichard/assess-teams/commit/8b8220878480f7861a60005fef0bc09f23f4bca7),
+le [correctif `507c7e0bcec95e260568bcd86cc237c8d6dd39b3`](https://github.com/GaranceRichard/assess-teams/commit/507c7e0bcec95e260568bcd86cc237c8d6dd39b3)
+et la [CI indépendante 46517408789 réussie](https://github.com/GaranceRichard/assess-teams/actions/runs/46517408789).
+Les contre-épreuves valident la levée de NC01, NC02 et NC03. Les preuves et dates historiques sont conservées ci-dessus.
+
+La décision accepte les réserves de compatibilité des lots historiques et les préconditions
+opératoires du [contrat O07](sqlite-backup.md). La restauration MEP-027, le rollback MEP-065 et la
+recette de reprise MEP-072 restent à réaliser. I01 et I03 restent ouvertes. MEP-026 et MEP-027
+conservent leur dépendance à MEP-063.
+
+La clôture actualise le registre, ses vues et les références courantes à la qualification de
+sauvegarde. La validation de ce diff documentaire vérifie les indicateurs dérivés et la cohérence
+avec les sources. La CI du correctif fournit la preuve applicative.

@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
 État courant du 2026-11-30 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **28 PBI non réalisés** ; les 68 réalisés
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **27 PBI non réalisés** ; les 69 réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -26,7 +26,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude de chacun des 28 PBI non réalisés
+## Aptitude de chacun des 27 PBI non réalisés
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -47,9 +47,8 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [MEP-062 — SQLite/bootstrap](../source/mess/f13.md) | Non prêt : 061 | Migrations/bootstrap explicites sans doublon ni perte, base persistante protégée |
 | [MEP-025 — Diagnostic installation](../source/mess/f13.md) | Non prêt : 062 | Health/API/assets/commandes workers, diagnostic expurgé et codes non nuls sur échec |
 | [MEP-063 — Services](../source/mess/f14.md) | Non prêt : 025 ; 004 acquis | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
-| [MEP-026 — Upgrade](../source/mess/f14.md) | Non prêt : 063/064 | Package/backup avant migration, persistance, arrêt sûr sur erreur |
-| [MEP-064 — Sauvegarde](../source/mess/f15.md) | [Réalisation et preuves publiées](../../operations/sqlite-backup-validation.md). Décision de clôture attendue. | Examiner le point cohérent sous écritures, le manifeste et les refus. La reprise se qualifie en MEP-027/072. |
-| [MEP-027 — Restauration](../source/mess/f15.md) | Non prêt : admission de 064 et capacité 063 | Clone restauré au point choisi, provenance, durée et refus sans écrasement |
+| [MEP-026 — Upgrade](../source/mess/f14.md) | Non prêt : MEP-063 ; MEP-064 acquis | Package/backup avant migration, persistance, arrêt sûr sur erreur |
+| [MEP-027 — Restauration](../source/mess/f15.md) | Non prêt : MEP-063 ; MEP-064 acquis | Clone restauré au point choisi, provenance, durée et refus sans écrasement |
 | [MEP-065 — Rollback](../source/mess/f15.md) | Non prêt : 026/027 | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
 | [MEP-028 — Guide installation](../source/mess/f16.md) | Non prêt : 025 ; n’attend plus 023 | Commandes réellement rejouables et diagnostics, aucun téléchargement cible |
 | [MEP-066 — Guide exploitation](../source/mess/f16.md) | Non prêt : 026/065 ; 020 acquis ; n’attend plus 023 | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
@@ -61,7 +60,7 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [MEP-070 — Recette résultats](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | PV Results/Pilotage par rôle, compatible et contextualisé sans fuite |
 | [MEP-034 — Recette sécurité](../source/mess/f20.md) | Non prêt : 068 et environnement ; 031 et acquis sécurité conservés | TLS/CSRF/secrets/scopes/SMTP/purge et refus sans effet sur candidat |
 | [MEP-071 — Recette SQLite](../source/mess/f20.md) | Non prêt : 068/063 et environnement ; 031/010/040 acquis | Protocole de référence, invariants sous charge et limites mesurées, aucune capacité MESS présumée |
-| [MEP-072 — Exercice reprise](../source/mess/f20.md) | Non prêt : 068/064/027/065 et clone isolé ; 031 acquis | Incident/upgrade/reprise exacts, intégrité/provenance et mesures ; aucun RPO/RTO réel accepté implicitement |
+| [MEP-072 — Exercice reprise](../source/mess/f20.md) | Non prêt : 068/027/065 et clone isolé ; 031 et 064 acquis | Incident/upgrade/reprise exacts, intégrité/provenance et mesures ; aucun RPO/RTO réel accepté implicitement |
 
 ## Gouvernance et décisions réservées
 
@@ -86,4 +85,4 @@ les vérifications d'hôte et d'intégration restent à l'installation et aux re
 
 MEP-021 est clôturé sur approbation le 2026-11-19 : [décision et preuves](../../operations/configuration/unique-closure.md).
 Ses sorties alimentent [MEP-023 et MEP-056, clôturés le 2026-11-30](pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30),
-et la sauvegarde MEP-064 publiée, dont la décision fonctionnelle reste attendue.
+et la [sauvegarde MEP-064, clôturée le 2026-11-30](../../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30).

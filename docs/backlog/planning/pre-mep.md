@@ -32,7 +32,7 @@ Un banc qualifié ne qualifie que ce banc ; l’accès au site réel reste néce
 ## Capacités publiées et entrées encore nécessaires
 
 Le [cahier technique MEP-031](../../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30) et le [profil MEP-055](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ont leurs décisions documentaires. Les PV cible et l’admission du package restent à établir.
-Les [archives TEAM-006](../../architecture/teams-api.md#proposition-de-clôture-team-006), la [sauvegarde MEP-064](../../operations/sqlite-backup-validation.md) et la [suppression ORG-004](realisation-org-004/preuves.md) ont leurs preuves techniques. Leurs décisions fonctionnelles restent attendues.
+Les [archives TEAM-006](../../architecture/teams-api.md#proposition-de-clôture-team-006) et la [suppression ORG-004](realisation-org-004/preuves.md) ont leurs preuves techniques. Leurs décisions fonctionnelles restent attendues.
 
 | PBI / capacité | Aptitude actuelle |
 | --- | --- |
@@ -45,11 +45,11 @@ Les [archives TEAM-006](../../architecture/teams-api.md#proposition-de-clôture-
 ## Chemin technique et travaux parallèles
 
 1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.
-2. **Décisions fonctionnelles**. Examiner les preuves TEAM-006, MEP-064 et ORG-004 pour leurs décisions respectives.
+2. **Décisions fonctionnelles**. Examiner les preuves TEAM-006 et ORG-004 pour leurs décisions respectives.
 3. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
    workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
-4. **Exploitation** : l’admission de 064 et la capacité 063 alimentent 026 (upgrade) et 027 (restauration), parallélisables sur
-   clones distincts ; 026 + 027 → 065 (rollback). 028 suit les commandes d’installation livrées ; 066 suit
+4. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent
+   la capacité 063 et pourront avancer sur des clones distincts ; 026 + 027 → 065 (rollback). 028 suit les commandes d’installation livrées ; 066 suit
    les opérations réelles ; 029 complète le fork/package, sans migration d’hébergement imposée.
 5. **Candidat final** : réassembler 024 avec le build courant, services et outils de reprise désormais
    livrés. Identifier SHA/version/manifeste/empreintes, profil mesuré et configuration expurgée. Aucun outil futur déclaré présent.
@@ -81,12 +81,14 @@ aucune décision nouvelle. Les 19 Features sans PBI restent non raffinées ; auc
 
 ## Clôtures fonctionnelles approuvées le 2026-11-30
 
-Le responsable produit approuve les clôtures de MEP-023 et MEP-056 le 2026-11-30. Le [registre E03](../tracking/mess-e03.md) consigne les deux décisions.
+Le responsable produit approuve les clôtures de MEP-023, MEP-056 et MEP-064 le 2026-11-30. Le [registre E03](../tracking/mess-e03.md) consigne ces décisions.
 
 - **MEP-023.** Alignement du README et de l’architecture publié dans `560eae2`, puis ajusté dans `e00f25df58812a1fb692a91e0a5f07fdf620ffcd`. [Qualification documentaire](../../quality/mep-023-validation.md) · [Quality Gate 46433338146](https://github.com/GaranceRichard/assess-teams/actions/runs/46433338146).
 - **MEP-056.** Rapprochement du suivi publié dans `df076b1f03ff837352eb50b91d32e277cc4584cc`. [Quality Gate 46433114748](https://github.com/GaranceRichard/assess-teams/actions/runs/46433114748).
 
-La [qualification exhaustive 46505253366](https://github.com/GaranceRichard/assess-teams/actions/runs/46505253366) a réussi sur `e00f25df58812a1fb692a91e0a5f07fdf620ffcd`, qui contient les deux réalisations. I01 et I03 restent ouvertes. La décision fonctionnelle de MEP-064 reste attendue.
+- **MEP-064.** [Clôture de la sauvegarde cohérente SQLite](../../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) sur la réalisation `8b822087`, le correctif `507c7e0` et la [CI 46517408789](https://github.com/GaranceRichard/assess-teams/actions/runs/46517408789). La restauration, le rollback et la recette de reprise restent à qualifier.
+
+La [qualification exhaustive 46505253366](https://github.com/GaranceRichard/assess-teams/actions/runs/46505253366) a réussi sur `e00f25df58812a1fb692a91e0a5f07fdf620ffcd`, qui contient les deux réalisations. I01 et I03 restent ouvertes.
 
 ## Proposition de clôture MEP-056
 

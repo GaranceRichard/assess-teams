@@ -1,8 +1,8 @@
 # MEP-064 — Sauvegarde cohérente SQLite
 
-L’outil de création et de vérification de lots est présent dans `origin/main`. La qualification
-de la sauvegarde est en cours. Les commandes ci-dessous sont destinées aux essais sur banc isolé
-avec des données fictives. La restauration et le rollback relèvent de qualifications séparées.
+La [qualification de la sauvegarde cohérente SQLite](sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30)
+est approuvée le 2026-11-30. Les commandes ci-dessous sont destinées aux essais sur banc isolé
+avec des données fictives. La restauration, le rollback et la recette de reprise relèvent de MEP-027, MEP-065 et MEP-072.
 [État de la sauvegarde et de la reprise](../architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).
 
 ## Préparation du changement — MEP-064

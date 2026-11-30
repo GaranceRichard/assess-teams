@@ -142,8 +142,8 @@ de remise et d’échéances sont disponibles. Le profil prévoit une passe par 
 minute, sans chevauchement pour un même worker et sans `--watch`, et un déclenchement quotidien des échéances.
 La [purge technique](../operations/journal-purge.md) est simulée par défaut et son exécution exige
 une autorisation. Toute intervention qui exige une sauvegarde restaurable ou un retour de version
-reste conditionnée aux preuves applicables à l’instance. La présence de MEP-064 ne suffit pas à
-satisfaire ces préconditions. [Purge et maintenance](../operations/operations-lifecycle.md#o05--purge-technique).
+reste conditionnée aux preuves applicables à l’instance. MEP-064 qualifie la sauvegarde sur banc.
+Les préconditions de restauration ou de retour de version exigent leurs propres preuves. [Purge et maintenance](../operations/operations-lifecycle.md#o05--purge-technique).
 
 ### Limites mesurées et qualifications restantes
 
@@ -164,7 +164,7 @@ engagements MESS de disponibilité, de capacité, de RPO et de RTO restent à é
 | Étape | État |
 | --- | --- |
 | Présence technique | L’outil SQLite de création et de vérification d’un lot est présent dans `origin/main` depuis `8b82208`. [Preuves publiées](../operations/sqlite-backup-validation.md). |
-| Qualification de la sauvegarde (MEP-064) | En cours. Les contrôles de cohérence et d’intégrité du lot apportent des preuves de sauvegarde. L’admission fonctionnelle reste attendue. |
+| Qualification de la sauvegarde (MEP-064) | [Clôture approuvée le 2026-11-30](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30). La cohérence et l’intégrité du lot sont qualifiées sur banc de référence. |
 | Qualification de la restauration (MEP-027) | À réaliser sur une instance isolée, avec contrôle de l’intégrité, de la provenance et du couple version/schéma, et mesure du point récupéré et de la durée. |
 | Qualification du rollback (MEP-065) | À réaliser après mise à jour, par démonstration du retour au couple compatible application, configuration, schéma et données. |
 

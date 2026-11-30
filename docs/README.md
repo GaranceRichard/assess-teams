@@ -65,7 +65,7 @@ Ce dossier regroupe toute la documentation du dépôt par responsabilité. Le [R
 
 - [MEP-036 — Inventaire des paramètres, défauts, risques et preuves](operations/configuration/README.md).
 - [MEP-009 — Configuration sûre, protection des secrets, rotation et preuves](operations/configuration/startup-security.md).
-- L’outil de sauvegarde SQLite est présent dans les sources et sa qualification MEP-064 est en cours.
+- [MEP-064 — Sauvegarde cohérente SQLite](operations/sqlite-backup.md), qualifiée sur banc de référence.
   [État de la sauvegarde, de la restauration et du rollback](architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).
 - [MEP-020 — Purge technique : simulation, planification, intégrité et reprise](operations/journal-purge.md).
 - [MEP-057 — Inventaire fermé de distribution REF-WIN-01, empreintes, droits et incompatibilités](operations/distribution-inventory/README.md).

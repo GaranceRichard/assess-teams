@@ -3,7 +3,7 @@
 Détail de la [synthèse principale](../synthese.md), sans autorité concurrente.
 Statuts/dates et tailles issus des [sections du registre canonique](pbis.md) ; périmètre/dépendances dans les
 [sources MESS](../source/07-pre-mep.md). Quatre Epics, vingt Features raffinées et 62 PBI actifs, selon l’audit du 2026-10-14.
-Au 2026-11-30 : 21 Ouverts, 40 Réalisés, 0 En cours, 1 Bloqué ; avancement actif 65 %. Les acquis restent séparés.
+Au 2026-11-30 : 20 Ouverts, 41 Réalisés, 0 En cours, 1 Bloqué ; avancement actif 66 %. Les acquis restent séparés.
 Les huit réalisations historiques du Job 1 et le jalon sont séparés du dénominateur opérationnel.
 
 **MEP-047 réalisé le 2026-11-01 : [qualification et clôture approuvée](../../quality/mep-047/README.md).** MEP-015 réalisé le 2026-11-02 : [qualification radar](../../quality/mep-015/README.md) ; [MEP-016 réalisé le 2026-11-02](../../quality/mep-016/README.md), clôture lexicale approuvée sans développement ; [MEP-048 réalisé le 2026-11-03](../planning/qualification-mep-048/cloture.md), qualification et correction `79efb0d` acceptées.
@@ -33,7 +33,7 @@ Livraison calculée : tous les PBI de la Feature Réalisés selon la gouvernance
 | EPIC-013 — Installation et exploitation MESS | [F12 — FEAT-060 — Distribution autonome hors ligne](../source/mess/f12.md) | 3 / 4 | 75 % |
 | EPIC-013 — Installation et exploitation MESS | [F13 — FEAT-061 — Installation automatisée](../source/mess/f13.md) | 0 / 4 | 0 % |
 | EPIC-013 — Installation et exploitation MESS | [F14 — FEAT-062 — Cycle d’exploitation](../source/mess/f14.md) | 0 / 2 | 0 % |
-| EPIC-013 — Installation et exploitation MESS | [F15 — FEAT-063 — Sauvegarde et réversibilité](../source/mess/f15.md) | 0 / 3 | 0 % |
+| EPIC-013 — Installation et exploitation MESS | [F15 — FEAT-063 — Sauvegarde et réversibilité](../source/mess/f15.md) | 1 / 3 | 33 % |
 | EPIC-014 — Documentation, transfert et recette | [F16 — FEAT-064 — Documentation et transfert](../source/mess/f16.md) | 0 / 3 | 0 % |
 | EPIC-014 — Documentation, transfert et recette | [F17 — FEAT-065 — Préparation des recettes](../source/mess/f17.md) | 3 / 3 | 100 % |
 | EPIC-014 — Documentation, transfert et recette | [F18 — FEAT-066 — Recette d’installation hors ligne](../source/mess/f18.md) | 0 / 2 | 0 % |
@@ -99,7 +99,7 @@ Livraison calculée : tous les PBI de la Feature Réalisés selon la gouvernance
 | 13.04 | [MEP-025 — Vérifier l’installation et diagnostiquer les échecs](../source/mess/f13.md) | S | Ouvert — N/A | MEP-062 |
 | 14.01 | [MEP-063 — Automatiser le démarrage et l’arrêt de l’application](../source/mess/f14.md) | S | Ouvert — N/A | MEP-025, MEP-004 |
 | 14.02 | [MEP-026 — Automatiser la mise à jour de l’application](../source/mess/f14.md) | S | Ouvert — N/A | MEP-063, MEP-064 |
-| 15.01 | [MEP-064 — Réaliser une sauvegarde cohérente de SQLite](../source/mess/f15.md) | S | Ouvert — N/A | MEP-021, MEP-022 |
+| 15.01 | [MEP-064 — Réaliser une sauvegarde cohérente de SQLite](../source/mess/f15.md) | S | Réalisé — 2026-11-30 | MEP-021, MEP-022 |
 | 15.02 | [MEP-027 — Restaurer les données SQLite](../source/mess/f15.md) | S | Ouvert — N/A | MEP-064, MEP-063 |
 | 15.03 | [MEP-065 — Revenir à la version précédente après une mise à jour](../source/mess/f15.md) | S | Ouvert — N/A | MEP-026, MEP-027 |
 
