@@ -101,3 +101,24 @@ Le périmètre documentaire comprend aussi `runtime-i01-security.md`, `runtime-i
 ## Décision C3 — 2026-11-17
 
 **I01 reste ouverte (verdict B).** Le [rapport dédié](runtime-i01-report.md) consigne les canaux officiels vérifiés, les octets/signatures, les avis actuels et les refus réellement reproduits. Le [protocole de reprise](runtime-i01-protocol.md) exige un candidat corrigé complet avant qualification ; aucune acceptation du banc 3.13.17 n’en découle.
+
+## Préparation du changement — reprise I01 (2026-11-30)
+
+- Périmètre : CPython 3.13 standard AMD64 pour REF-WIN-01, entrées natives, mode privé et transfert à MEP-024.
+- Objectif : obtenir les octets d’un binaire corrigé, ou établir la voie de construction contrôlée et ses prérequis manquants.
+- Effets attendus : décision d’admission motivée, preuves exécutées et, si tous les contrôles réussissent, manifeste utilisable par MEP-024.
+- Risques : dépendances incorporées vulnérables, provenance incomplète, différences de chargement Windows et droits Microsoft non établis.
+- Vérification : delta des canaux PSF et tiers, sources/attestations/hashes, inventaire et revue de sécurité, ABI, wheelhouse inchangé et qualification hors ligne selon C3. Les essais d’exploitation et de répétition exigent un banc approprié.
+- Périmètre Git : documents de l’inventaire uniquement. Les outils de diagnostic et les pièces d’acquisition restent dans un espace de préparation hors Git.
+
+Le plan de validation Git couvre les contrôles documentaires. Les essais du binaire sont distincts :
+CPython et ses DLL d’abord, puis les dépendances MEP-059, puis Django/SQLite, Waitress, TLS local et les workers.
+Aucune suite applicative générale n’est justifiée par les seuls changements de prose.
+
+## Reprise I01 — 2026-11-30
+
+**Verdict B, I01 reste ouverte.** La [décision du 30 novembre](runtime-i01-20261130.md)
+documente deux distributions Windows 3.13.18 tierces effectivement examinées et les composants
+qui bloquent leur admission. Les [preuves](runtime-i01-20261130-evidence.md) identifient les octets
+et l’instantané OpenSSL contrôlé. La [recette de reprise](runtime-i01-20261130-build.md) décrit
+les entrées et le banc nécessaires à une construction corrigée si aucun fournisseur ne la livre.
