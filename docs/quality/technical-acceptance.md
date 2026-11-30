@@ -1,13 +1,15 @@
-# MEP-031 — Cahier préparatoire de recette technique MESS
+# MEP-031 — Cahier de recette technique MESS
 
-Préparé le 2026-11-12 sur le dernier `origin/main` récupéré :
+Le préparatoire du 2026-11-12 a été rédigé depuis `origin/main` au SHA suivant :
 `ec4c3a535065c54e3c25abea8f52b722f5bef5be`. Ce SHA est la base de rédaction, pas un candidat MESS.
 [Exigence FEAT-065 / MEP-031](../backlog/source/mess/f17.md),
 [registre canonique](../backlog/tracking/mess-e04.md),
 [fiche de qualification](../backlog/planning/audit-20261027/fiches/MEP-031.md).
 
 **MEP-031 reste Ouvert / N/A. Tous les verdicts TEC restent `Non exécuté`.**
-Ce cahier reste à finaliser après MEP-022 : paramètres et mesures de référence définis par le projet.
+Le cahier intègre le [contrat MEP-022](../operations/operations.md) et la [référence MEP-039](../operations/sqlite/README.md).
+La définition des scénarios est prête pour revue. Le candidat, les outils et les accès propres à chaque variante
+sont vérifiés dans P0 avant exécution.
 D01–D09 sont des axes de contrôle, sans approbations externes obligatoires ; la clôture de MEP-031
 reste à proposer distinctement au responsable produit. Les commandes futures sont finalisées avant
 leur exécution par leur consommateur, sans dépendance du cahier à tous les outils.
@@ -61,16 +63,49 @@ L'[inventaire de qualification](technical-acceptance-review.md) distingue capaci
 couvertures partielles et capacités absentes ; aucune de ces preuves n'est un PV cible.
 Les [commandes vérifiées](technical-acceptance-protocol.md#commandes-présentes) sont séparées des opérations futures.
 
-L'investigation CI du **11 novembre 2026** reste autonome : origine non conclue, aucun test déclaré flaky,
-aucun critère SQLite modifié. Son rapport dédié devra être référencé à sa publication ; aucun rapport correspondant
-n'a été trouvé dans `docs/` à la base de rédaction. Les contrats MEP-010/039/040 restent les oracles.
+À la rédaction du préparatoire, l'investigation CI du **11 novembre 2026** était autonome : origine non conclue, aucun test déclaré flaky,
+aucun critère SQLite modifié. Le [rapport publié](ci-incident-20261111/sqlite.md) documente séparément l'incident.
+Les contrats MEP-010/039/040 restent les références pour les verdicts SQLite.
 Aucune intervention dans son worktree, dans TEAM-003, ni dans les workflows de publication.
 
-## Sortie du préparatoire et finalisation
+## Couverture des critères MEP-031
 
-La [revue DoD et le registre de publication](technical-acceptance-review.md) portent exclusivement sur ce lot documentaire.
-Les dépendances canoniques restent MEP-022 et MEP-039 ; les autres capacités/décisions sont des entrées
-des scénarios consommateurs, sans nouvel arc de dépendance ni nouveau PBI.
-Après livraison MEP-022 : remplacer les inconnues du protocole de référence et vérifier attentes/refus,
-soumettre le cahier final au responsable produit ; clôturer et recalculer les indicateurs seulement après son accord.
-Aucun PV sur un site MESS absent ni engagement de service réel n’est déduit d’un essai de référence.
+| Critère | Vérification documentaire et preuve attendue |
+| --- | --- |
+| CA01 | Index TEC-01–17 : hors ligne 01–02, TLS/CSRF 03–04, secrets 05, droits/cloisonnement 06–07, SQLite/concurrence/charge 08–10, SMTP/services/purge 11–13, sauvegarde/reprise 14–16 ; gate de promotion 17. |
+| CA02 | P0, jeux G, R0 et rubriques de chaque fiche ; commandes, étapes, mesures et pièces d'un PV par variante. |
+| CA03 | Seuils des fiches ; invariants vérifiés avant/après ; paliers et mesures CHG-REF-01, bornes REP-REF-01. |
+| CA04 | Matrice par TEC dans les dépendances et correspondance O01–O08 ci-dessous ; les reprises d'un contrôle renvoient à son scénario de référence. |
+| CA05 | 17 verdicts Non exécuté ; préconditions absentes à consigner Bloqué dans le PV de la variante. |
+| CR01 | Revue du scénario refusée si attendu, méthode ou pièce ne permet pas de trancher ; règle de verdict du protocole commun. |
+| CR02 | TEC-08/09/10 et 14/15/16 : contrôles SQLite, métier, Journal et files ; absence ou incohérence non autorisée = Échoué. |
+| CR03 | P0 et PV identifient le banc ; TEC-17 contrôle le candidat exact. Un PV de référence ne qualifie pas le site MESS. |
+| CR04 | TEC-03–07 : refus observé sans accès, mutation ou divulgation ; TEC-11/13/14 : preuves expurgées et artefacts protégés. Tout accès indu ou secret exposé = Échoué. |
+
+## Correspondance avec les opérations MEP-022
+
+| Opération canonique | Scénario de référence et réutilisation |
+| --- | --- |
+| [O01 / O02 / O03](../operations/operations-lifecycle.md) — démarrage, arrêt, supervision | TEC-12 ; TEC-10 réutilise les contrôles et mesures sous charge, TEC-15 au retour de service. |
+| [O04](../operations/operations-lifecycle.md#o04--smtp-et-échéances) — SMTP et échéances | TEC-11 ; TEC-12 vérifie l'ordonnancement ; TEC-14–16 reprennent les règles de remise des files. |
+| [O05](../operations/operations-lifecycle.md#o05--purge-technique) — purge | TEC-13 ; renvoi à TEC-14/15 pour l'aptitude à restaurer avant destruction. |
+| [O06](../operations/operations-lifecycle.md#o06--maintenance) — maintenance | TEC-16 pour l'upgrade et son retour ; TEC-12 pour le cycle hors upgrade, TEC-03/05 pour TLS et secrets. |
+| [O07 / O08](../operations/operations-continuity.md) — sauvegarde et reprise | TEC-14 vérifie le lot et TEC-15 exerce sa restauration ; TEC-16 réutilise O08 avec le couple pré-upgrade. |
+| [CHG-REF-01](../operations/operations-load-protocol.md) — charge | TEC-10 pour les paliers ; TEC-08 pour les verrous, TEC-09 pour les conflits métier, TEC-14 pour la sauvegarde en écriture. |
+
+## Revue de consolidation et décision
+
+Les dépendances canoniques restent MEP-022 et MEP-039. Les outils propres aux variantes sont des
+préconditions d'exécution des scénarios consommateurs.
+
+La revue a repris les 17 fiches, les opérations O01–O08 et les acquis SQLite. La [revue historique](technical-acceptance-review.md)
+conserve les preuves du préparatoire. Les écarts corrigés portent sur les paramètres de référence, les frontières
+de verdict, les gestes O01–O08 et l'état des outils effectivement documentés. Les fiches TEC-04/07/17
+conservent leurs critères existants. Le périmètre de prose laisse les contrats applicatifs, le README public
+et le suivi canonique inchangés. Les contrôles de livraison couvrent les règles du dépôt, les liens, les champs obligatoires et les verdicts des 17 fiches.
+Les tests applicatifs, les migrations, OpenAPI, les mesures de charge et les exercices de reprise sont hors de
+ce contrôle documentaire : le lot ne modifie aucun composant ni parcours exécutable.
+
+Proposer la clôture documentaire au responsable produit après publication et CI du SHA exact. MEP-031 reste
+Ouvert / N/A jusqu'à son accord. Le choix du candidat, les outils requis, les paramètres et habilitations du site
+et ses PV relèvent des scénarios consommateurs.

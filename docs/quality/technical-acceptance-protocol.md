@@ -17,14 +17,15 @@ Retour au [cahier](technical-acceptance.md). P0, G et R0 sont normatifs pour tou
   point de sauvegarde cohérent, contrôles d'intégrité et espace disponible. Documenter l'état spécifique de la fiche.
 - Paramètres : protocole de référence versionné, valeur/unité, instrument/version, source et formule de mesure,
   fenêtre, bornes de début/fin, critère d'échec et condition d'arrêt fixés avant toute injection sur clone.
-  Les entrées manquantes restent `À définir — C11 / MEP-022` selon la [matrice](technical-acceptance-dependencies.md).
+  Reprendre [CHG-REF-01](../operations/operations-load-protocol.md) et [REP-REF-01](../operations/operations-continuity.md)
+  lorsqu'ils s'appliquent. Identifier le banc ou le site MESS réel, et consigner tout écart comme variante.
 - Réseau et sécurité : isoler cible/clones, limiter SMTP à la boîte de recette ; autoriser les injections
   seulement dans ce périmètre. Ne jamais désactiver la vérification TLS pour fabriquer un succès.
 
 Précondition absente : variante non lançable, à consigner Bloqué dans un futur PV ; le cahier reste Non exécuté.
 Un scénario conditionnel n'est pas une procédure d'exploitation livrée. Son consommateur finalise
 les commandes après livraison de l’outil et avant exécution ; cela ne crée pas un prérequis de clôture
-de MEP-031 à tous les outils futurs. Un paramètre du protocole 022 manquant bloque bien le cahier concerné.
+de MEP-031 à tous les outils futurs. Une entrée requise manquante bloque la variante concernée.
 
 ## G — Jeux fictifs reproductibles
 
@@ -67,7 +68,7 @@ Sources : [manage.py](../../backend/manage.py),
 [échéances](../../backend/assessments/management/commands/send_due_evaluation_notifications.py),
 [purge et options](../operations/journal-purge.md).
 Les commandes SQL de diagnostic `PRAGMA journal_mode`, `synchronous`, `busy_timeout`, `foreign_keys`,
-`quick_check(1)` et `foreign_key_check` proviennent des [contrats SQLite](../operations/sqlite/README.md)
+`locking_mode`, `read_uncommitted`, `quick_check(1)` et `foreign_key_check` proviennent des [contrats SQLite](../operations/sqlite/README.md)
 et de [purge](../operations/journal-purge.md) ; les lire sur une connexion Django au fichier désigné,
 jamais sur une base créée implicitement par une erreur de chemin.
 
@@ -85,7 +86,8 @@ npm run publish
 `SHA_COMPLET` et `RUN_ID` sont des champs à remplacer par les valeurs réelles ; les autres commandes
 ne comportent aucun paramètre futur inventé. Sources : [package.json](../../package.json),
 [validation](validation-costs.md), [qualification](../../scripts/quality/qualification.mjs).
-Installateur/préflight, service OS, backup/restore/rollback et générateur de charge cible : commandes finales
+Pour la sauvegarde, suivre les commandes [create/verify MEP-064](../operations/sqlite-backup.md#exécuter-o07).
+Installateur/préflight, service OS, restauration/rollback et générateur de charge cible : commandes finales
 absentes, propriétaires dans la matrice ; aucune commande `npm dev`, Vite ou bootstrap local ne les remplace.
 
 ## R0 — Remise en état et refus
@@ -118,5 +120,9 @@ Conserver logs expurgés, compteurs, mesures, états et captures demandés par l
 `X-Correlation-ID` quand disponible. Expurger cookies, headers sensibles, credentials, liens signés,
 adresses réelles et traces réseau brutes contenant des secrets. Sauvegardes/configuration privées restent
 hors dépôt ; le PV conserve leurs références protégées et empreintes des artefacts non secrets.
-Durée/accès des preuves : décision MEP-022 requise. Un refus n'est conforme que si son diagnostic attendu
+Appliquer les règles d'accès et de conservation de l'environnement selon le [contrat MEP-022](../operations/operations.md).
+Refuser à la revue toute fiche dont le résultat ne permet pas de trancher à partir de l'attendu et des pièces.
+Attribuer Passé uniquement après observation de tous les contrôles requis et de la remise en état ; une
+preuve manquante empêche ce verdict. Une perte ou incohérence non autorisée, un accès indu ou un secret
+exposé impose Échoué. Un refus n'est conforme que si son diagnostic attendu
 et l'absence d'effet interdit sont observés ; une CI verte ne change aucun verdict de ce cahier.
