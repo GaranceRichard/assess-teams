@@ -1,14 +1,19 @@
 # MEP-022 — Sauvegarde, reprise et mesures
 
 [Contrat et habilitations](operations.md) · [cycle O01–O06](operations-lifecycle.md).
-Méthode de référence ; [MEP-064](sqlite-backup.md) automatise O07 avec vérification isolée.
-Restauration et retour de version restent MEP-027/065 ; aucun exercice cible déduit.
-Le contenu exact d'une campagne est inventorié avant essai depuis le package/configuration effectifs.
+O07 et O08 décrivent des essais sur banc isolé, avec un inventaire du package et de la configuration
+effectifs avant chaque campagne. L’outil [MEP-064](sqlite-backup.md) existe dans le code publié.
+La qualification de la sauvegarde (MEP-064) est en cours. La qualification de la restauration (MEP-027)
+et celle du rollback après mise à jour (MEP-065) restent à réaliser séparément. La recette MEP-072 doit
+encore établir l’aptitude de la chaîne. Pour une intervention réelle, appliquer uniquement une
+procédure déjà validée pour l’instance par l’autorité habilitée.
+[État de la sauvegarde et de la reprise](../architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).
 
 ## O07 — Sauvegarde cohérente
 
-- **Déclencheur :** exercice de référence, avant purge/maintenance destructive/upgrade, ou départ
-  d'une planification explicitement configurée. Aucun intervalle MESS par défaut.
+- **Déclencheur :** exercice de référence sur clone, éventuellement dans un scénario de purge,
+  de maintenance destructive ou de mise à jour simulée. La planification en exploitation reste
+  hors de cet exercice.
 - **Rôle requis :** exploitant habilité en lecture source et écriture dans la destination protégée ;
   compte de service seulement si ces droits lui ont été explicitement attribués.
 - **Entrées :** même SQLite locale que l'API, version/package et schéma/migrations, inventaire des
@@ -24,7 +29,8 @@ Le contenu exact d'une campagne est inventorié avant essai depuis le package/co
 - **Sortie observable :** copie fermée, empreinte SHA-256 de l'artefact fermé, manifeste non secret
   indiquant identifiant, version, schéma, contenu, UTC début/fin, méthode et point vérifié.
   Sur copie isolée : `quick_check(1)=ok`, `foreign_key_check` sans ligne, état métier/Journal/files
-  cohérent et fichiers requis présents ; qualification seulement après une restauration O08 réussie.
+  cohérent et fichiers requis présents. Ces preuves concernent la qualification MEP-064. La
+  restauration O08 produit des preuves distinctes pour MEP-027.
 - **Diagnostic et échec :** destination refusée, espace insuffisant, interruption, intégrité KO,
   fichier/configuration manquant ou provenance incompatible → pas de copie qualifiée, diagnostic
   sûr et code d’échec documenté par l’outil O07. Garder l'original et les copies valides intacts ; isoler
@@ -41,7 +47,7 @@ les inventorier et figer leurs mutations ou mettre au repos leurs producteurs pe
 
 ## O08 — Restauration et retour au service
 
-- **Déclencheur :** exercice isolé, incident ou retour autorisé au couple sauvegardé.
+- **Déclencheur :** incident simulé ou retour au couple sauvegardé testé sur un clone isolé.
 - **Rôle requis :** exploitant habilité et autorité autorisant explicitement destination et point ;
   installateur si pose du runtime/package. Aucune perte réelle n'est autorisée par un essai fictif.
 - **Entrées :** copie cohérente vérifiée, manifeste/empreintes et provenance, package/runtime/configuration
@@ -63,8 +69,9 @@ les inventorier et figer leurs mutations ou mettre au repos leurs producteurs pe
 Le retour après upgrade restaure le **couple application/configuration/schéma/données** compatible.
 L'ancien code sur un nouveau schéma n'est pas un retour démontré. Ne pas réintroduire un secret révoqué :
 rétablir une configuration compatible avec des secrets actuellement valides et consigner cette adaptation.
-Une bascule sur instance réelle exige une décision référencée tenant compte de tous les changements
-postérieurs au backup, de leurs effets externes et des preuves requises ; aucune perte n'est implicite.
+Une bascule sur instance réelle exige une procédure validée pour cette instance et une décision
+référencée qui couvre les changements postérieurs au backup, leurs effets externes et les pertes
+explicitement autorisées.
 
 ## Protocole de référence REP-REF-01
 

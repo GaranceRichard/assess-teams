@@ -21,9 +21,10 @@ Le README public et le statut canonique restent inchangés ; la découverte publ
 
 Ce contrat définit les opérations du [profil REF-WIN-01](installation-prerequisites.md).
 Le périmètre approuvé de MEP-022 est la définition des opérations. Les gestes de service relèvent
-de MEP-063. La [continuité](operations-continuity.md) renvoie à l’outil MEP-064 pour O07 et conserve
-les contrôles de restauration et de retour au service à exercer en recette. L’installation et
-l’homologation MESS requièrent des preuves sur le site cible.
+de MEP-063. Les séquences O07 et O08 définissent des essais de continuité. Leur emploi comme
+procédures d’exploitation dépend encore des qualifications de sauvegarde, de restauration et de
+rollback et de la recette de la chaîne. L’installation et l’homologation MESS requièrent des preuves
+sur le site cible. [État des qualifications](operations-continuity.md).
 
 | Procédure | Opérations et sorties |
 | --- | --- |
@@ -71,9 +72,10 @@ nouvelle n'est imposée. Une commande réussie ne remplace pas le contrôle de s
 
 Les fréquences du profil (workers chaque minute sans `--watch` ; échéances à 02:00 America/Toronto)
 sont des conventions de banc, paramétrables, sans chevauchement ni rattrapage en rafale.
-Elles ne sont pas des SLA. Purge et sauvegarde n'acquièrent aucune fréquence MESS par défaut :
-pour un exercice, les déclencher aux étapes définies dans les protocoles ; en exploitation, consigner
-fréquence/conservation et autorisations avant activation, sans supprimer implicitement des copies.
+Ces cadences décrivent le banc. Déclencher les exercices de purge et de sauvegarde aux étapes des
+protocoles. Toute activation en exploitation requiert les qualifications applicables, une fréquence
+et une conservation documentées, ainsi que les autorisations correspondantes. Le profil fixe ces
+préconditions et laisse les fréquences du site à décider.
 
 Les durées observées, latences, interruptions et points récupérés décrivent le banc exact.
 Aucun RPO/RTO, taux de disponibilité ou capacité MESS n'est convenu ni déduit.

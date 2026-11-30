@@ -137,8 +137,14 @@ décrivent le banc et les conditions d’exploitation.
 
 L’[assemblage MEP-024](docs/operations/autonomous-package/qualification.md) reste un candidat partiel.
 L’[admission du runtime I01](docs/operations/distribution-inventory/runtime-i01-20261130.md)
-et la qualification du site I03 restent ouvertes. L’installation, les services et la reprise restent à
-qualifier. Le GO MESS et les éventuels engagements de disponibilité et de reprise relèvent du site réel.
+et la qualification du site I03 restent ouvertes. L’installation et les services restent à qualifier.
+
+L’outil de sauvegarde SQLite figure dans le code publié. La qualification de la sauvegarde (MEP-064)
+est en cours. La restauration (MEP-027) et le retour à la version précédente après mise à jour (rollback,
+MEP-065) restent à qualifier séparément. La chaîne reste à démontrer en exploitation.
+[État de la sauvegarde et de la reprise](docs/architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).
+
+Le GO MESS et les éventuels engagements de disponibilité et de reprise relèvent du site réel.
 
 ## Contribuer
 

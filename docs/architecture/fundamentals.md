@@ -141,7 +141,9 @@ Le [contrat MEP-022](../operations/operations.md) décrit les opérations et les
 de remise et d’échéances sont disponibles. Le profil prévoit une passe par worker de remise chaque
 minute, sans chevauchement pour un même worker et sans `--watch`, et un déclenchement quotidien des échéances.
 La [purge technique](../operations/journal-purge.md) est simulée par défaut et son exécution exige
-une autorisation. Les procédures de maintenance et de reprise restent soumises aux contrôles d’exploitation.
+une autorisation. Toute intervention qui exige une sauvegarde restaurable ou un retour de version
+reste conditionnée aux preuves applicables à l’instance. La présence de MEP-064 ne suffit pas à
+satisfaire ces préconditions. [Purge et maintenance](../operations/operations-lifecycle.md#o05--purge-technique).
 
 ### Limites mesurées et qualifications restantes
 
@@ -150,17 +152,25 @@ ce moteur. Les [mesures MEP-039 sur fichiers locaux](../operations/sqlite/measur
 l’attente et les refus observés sur le banc. Les [reprises MEP-010](../operations/sqlite/contention.md)
 sont bornées. La capacité du site dépend de sa charge et de son stockage et reste à mesurer.
 
-L’outil de [sauvegarde cohérente MEP-064](../operations/sqlite-backup.md) est présent dans la base
-publiée. Sa clôture fonctionnelle est ouverte dans le [registre E03](../backlog/tracking/mess-e03.md).
-La restauration MEP-027, le retour de version MEP-065 et la recette de reprise MEP-072 conservent
-leurs preuves propres à produire.
-
 Le profil prévoit un fonctionnement sans Internet, Docker, Node.js, npm ou Vite sur la cible.
 Le [candidat de distribution](../operations/autonomous-package/qualification.md) reste partiel.
 L’[admission du runtime I01](../operations/distribution-inventory/runtime-i01-20261130.md) reste
 ouverte, ainsi que l’[intégration du profil sur site I03](../operations/installation-prerequisites.md#compatibilité-réelle-et-qualification).
 Les mesures de charge et de reprise définies par MEP-022 sont des mesures de banc. Les éventuels
 engagements MESS de disponibilité, de capacité, de RPO et de RTO restent à établir sur le site réel.
+
+### État de la sauvegarde et de la reprise
+
+| Étape | État |
+| --- | --- |
+| Présence technique | L’outil SQLite de création et de vérification d’un lot est présent dans `origin/main` depuis `8b82208`. [Preuves publiées](../operations/sqlite-backup-validation.md). |
+| Qualification de la sauvegarde (MEP-064) | En cours. Les contrôles de cohérence et d’intégrité du lot apportent des preuves de sauvegarde. L’admission fonctionnelle reste attendue. |
+| Qualification de la restauration (MEP-027) | À réaliser sur une instance isolée, avec contrôle de l’intégrité, de la provenance et du couple version/schéma, et mesure du point récupéré et de la durée. |
+| Qualification du rollback (MEP-065) | À réaliser après mise à jour, par démonstration du retour au couple compatible application, configuration, schéma et données. |
+
+L’aptitude à exploiter la chaîne complète reste à démontrer par la recette MEP-072.
+Les [protocoles O07 et O08](../operations/operations-continuity.md) décrivent des essais de référence.
+[Critères F15](../backlog/source/mess/f15.md) · [Registre E03](../backlog/tracking/mess-e03.md).
 
 La [matrice MEP-011](organization-isolation.md) décrit rôle, scope courant et contexte historique,
 avec les refus des références croisées et les exceptions Superadmin bornées.

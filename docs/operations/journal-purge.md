@@ -9,7 +9,9 @@ La commande consomme sa [politique](configuration/journal-retention.md) et les c
 L'exploitant habilité utilise le Python du service, son répertoire `backend`, la même base SQLite
 et les mêmes settings de production que l'API. Appliquer les migrations du package avant exécution :
 `journals.0010` ajoute uniquement les reçus `JournalPurgeRun`, sans toucher aux collecteurs ni aux entrées.
-Une sauvegarde cohérente et sa procédure de restauration doivent être disponibles avant destruction.
+Une purge destructive exige une sauvegarde cohérente et une procédure de restauration éprouvée
+pour l’instance. La vérification d’un lot MEP-064 porte sur sa cohérence et son intégrité. La capacité
+à le restaurer exige sa propre preuve. [État des qualifications](operations-continuity.md).
 L'activation du planificateur et les ACL réelles restent à vérifier dans l'installation MESS.
 
 Conserver dans le suivi d'exploitation l'approbateur, l'exécutant, la décision de conservation approuvée,

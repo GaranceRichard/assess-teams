@@ -96,6 +96,8 @@ Ne jamais programmer `--watch` chaque minute. Les limites, états et droits rest
 - **Rôle requis :** exploitant habilité ; autorité compétente pour la conservation et l'exécution.
 - **Entrées :** [MEP-042](configuration/journal-retention.md), durée technique approuvée, sauvegarde
   cohérente restaurable, référence réelle d'autorisation, périmètre et bornes du reçu.
+  Avant toute purge destructive, exiger une preuve de restauration applicable à l’instance.
+  La vérification de lot MEP-064 contrôle son intégrité. La preuve de restauration est distincte.
 - **Geste :** suivre exclusivement la [procédure MEP-020](journal-purge.md) : simuler par défaut,
   examiner le reçu puis exécuter avec `--execute --authorization` et lots bornés ; planifier sans
   chevauchement seulement après autorisation. Une référence syntaxiquement valide ne prouve pas l'accord.
@@ -114,14 +116,16 @@ Ne jamais programmer `--watch` chaque minute. Les limites, états et droits rest
 - **Rôle requis :** exploitant habilité ; installateur pour migrations/package/ACL ;
   autorité requise avant tout remplacement destructif.
 - **Entrées :** diagnostic, changement précisément autorisé, couple version/configuration/schéma,
-  sauvegarde vérifiée, point de retour et contrôles de sortie identifiés.
+  sauvegarde vérifiée, point de retour et contrôles de sortie identifiés. Pour un changement qui
+  exige un retour, vérifier au préalable que la procédure de retour a été éprouvée pour ce couple.
 - **Geste :** consigner l'état initial, arrêter selon O02 si nécessaire, préserver configuration/données,
   appliquer uniquement la procédure du changement, puis O01/O03. Pour un upgrade, suivre MEP-026
   lorsqu'il sera livré ; aucune commande de downgrade ou de modification de schéma improvisée.
 - **Sortie observable :** version/configuration attendues, migrations compatibles, contrôles métier
   et intégrité satisfaits, pas de processus résiduel/double effet, durée d'interruption mesurée.
 - **Diagnostic et échec :** arrêter si incompatibilité, migration échouée, sauvegarde absente ou
-  perte non autorisée ; conserver les fichiers en place et les preuves. Revenir uniquement à un
-  couple compatible selon la [reprise](operations-continuity.md), sans lancer un ancien code sur
-  le schéma modifié. Ne pas supprimer base/journal/sauvegardes pour libérer de l'espace, ni imposer
-  WAL, VACUUM ou une purge métier sous couvert de maintenance.
+  perte non autorisée. Conserver les fichiers en place et les preuves. Un retour réel exige
+  une procédure validée pour le couple concerné. Le [protocole de reprise](operations-continuity.md)
+  sert à la recette de cette procédure. Ne pas lancer un ancien code sur le schéma modifié, supprimer
+  base/journal/sauvegardes pour libérer de l'espace, ni imposer WAL, VACUUM ou une purge métier sous
+  couvert de maintenance.

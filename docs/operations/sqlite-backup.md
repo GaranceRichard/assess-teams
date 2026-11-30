@@ -1,5 +1,10 @@
 # MEP-064 — Sauvegarde cohérente SQLite
 
+L’outil de création et de vérification de lots est présent dans `origin/main`. La qualification
+de la sauvegarde est en cours. Les commandes ci-dessous sont destinées aux essais sur banc isolé
+avec des données fictives. La restauration et le rollback relèvent de qualifications séparées.
+[État de la sauvegarde et de la reprise](../architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).
+
 ## Préparation du changement — MEP-064
 
 - Périmètre : automatiser O07 de MEP-022 sur la base configurée par MEP-021, sans restauration ni planification implicite.
@@ -50,7 +55,7 @@ inventer une version de package ni annoncer une qualification de restauration ME
 
 ## Exécuter O07
 
-Depuis le `backend` de la même release immuable et avec le même runtime que l'API :
+Sur un banc isolé, utiliser le `backend` de la même release immuable et le même runtime que l’API de recette.
 
 ```powershell
 python -m tools.sqlite_backup create --config C:\ProgramData\AssessTeams\config\instance.json --private-storage-confirmed --inventory-confirmed
@@ -121,9 +126,9 @@ sont vérifiés sans réparation. Les noms historiques et utilisateurs légitime
 admis. Aucun contrôle ne peut reconstruire un événement métier arbitrairement supprimé avant capture ;
 la preuve transactionnelle sous écritures est apportée par le banc concurrent.
 
-Une copie locale ne couvre pas la perte physique du disque. Transférer le lot complet vers un stockage
-séparé protégé, avec le même régime de confidentialité, puis exécuter `verify` avec l'ancre antérieure.
-La qualification de reprise exige encore O08/MEP-027 ; décisions de point, effets externes SMTP,
-mesures de reprise et recette MESS restent à leurs PBI. Les essais automatisés ne sont pas un PV MESS.
+L’essai de transfert vérifie la copie complète du lot vers un stockage séparé et protégé, avec le
+même régime de confidentialité, puis exécute `verify` avec l’ancre antérieure. Une copie sur le
+même disque reste exposée à sa perte physique. La restauration O08 relève de MEP-027, le rollback
+de MEP-065 et la recette de la chaîne de MEP-072. Une vérification réussie du lot couvre son intégrité.
 
 [Preuves et revue documentaire](sqlite-backup-validation.md) · [O07/O08 de MEP-022](operations-continuity.md).
