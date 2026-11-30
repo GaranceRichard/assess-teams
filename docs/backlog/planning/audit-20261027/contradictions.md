@@ -59,3 +59,9 @@ Les [fiches](raffinement.md) donnent pour chaque PBI les critères et refus cond
 Les décisions C01/C02/C03/C05/C06 (C04 décidé le 2026-11-12), ARB-ORG-005, D01–D09/C11, le choix C12 et le portage C21
 restent ouverts selon leur portée. C08/C09/C13 ne bloquent que l’extension réellement demandée ;
 ils ne créent pas de nouvelles règles pour maintenir artificiellement les PBI couverts ouverts.
+
+## Résolution ultérieure de C06 — 2026-11-30
+
+Le responsable produit a approuvé la [clôture de MEP-012 selon les critères révisés](../../../quality/mep-012/cloture.md).
+Cette décision résout la divergence de suivi décrite dans l’instantané ci-dessus et fixe la date canonique au 2026-11-30.
+Le verdict historique du 20 octobre, la clôture de MEP-043 et la réserve G05 non vérifiée restent traçables.

@@ -1,7 +1,10 @@
 ﻿# MEP-012 — Proposition d’arbitrage C06 et de clôture
 
-**Soumise au responsable du dépôt/produit ; aucune approbation enregistrée.**
+**État à la soumission du 6 novembre 2026 : aucune approbation enregistrée.**
 [Qualification](qualification.md) · [matrice et preuves](reconciliation.md).
+
+Cette proposition décrit le dossier soumis en novembre. Le responsable produit a depuis approuvé
+la [décision C06 du 2026-11-30](cloture.md).
 
 ## Décision proposée
 

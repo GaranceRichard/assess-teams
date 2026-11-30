@@ -5,6 +5,8 @@ worktree `C:\Users\garan\Desktop\Projets\Assess-teams-MEP-012`.
 **Proposition non approuvée : C06 ouvert ; MEP-012 Bloqué, date N/A.**
 La publication de ce dossier ne vaut ni approbation C06 ni clôture du PBI.
 
+Ce constat décrit la situation du 6 novembre. La [décision du 2026-11-30](cloture.md) consigne l’approbation ultérieure.
+
 ## Périmètre et autorité
 
 - [Matrice critère initial → décision → preuve → traitement](reconciliation.md).

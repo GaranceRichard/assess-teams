@@ -71,7 +71,6 @@ recommandé ou la préparation d’un guide ne crée aucune attente supplémenta
 | C01/C02 | Collecte/reprise nom/prénom et lien mail/login ; conserver ou réviser explicitement champs mutables et droits actuels FEAT-004 | USER-002/003 complets non prêts ; USER-001 historique conservé |
 | C03 | Projection Coach minimale dédiée ou contexte existant seulement ; données et accès précis à choisir | ORG-002 complet non prêt ; Viewer conserve Results selon concepts |
 | C05 | Reprise automatique ou explicite des affectations/plans/échéances après réactivation, avec historique préservé | TEAM-007 non prêt ; TEAM-006 indépendant |
-| C06 | Approuver le verdict/date proposé de MEP-012 selon les décisions Git acquises | Statut Bloqué conservé, aucun chantier PR/CI ni nouvel audit Apps |
 | C21 | Acceptation visuelle et inclusion au candidat du correctif déjà publié `eede631` | Aucun nouveau PBI ou développement présumé ; CI ne décide pas l’esthétique |
 
 C11 : objectifs contractuels éventuels et titulaires du **site réel** à établir avant promesse de service
@@ -83,6 +82,7 @@ aucune décision nouvelle. Les 19 Features sans PBI restent non raffinées ; auc
 
 Le responsable produit approuve les clôtures de MEP-023, MEP-056 et MEP-064 le 2026-11-30. Le [registre E03](../tracking/mess-e03.md) consigne ces décisions.
 
+- **MEP-012.** [C06 approuvé et clôture fonctionnelle](../../quality/mep-012/cloture.md) selon les critères Git/CI révisés, avec G05 non vérifié et accepté comme non bloquant. F04 reste requise au GO.
 - **MEP-023.** Alignement du README et de l’architecture publié dans `560eae2`, puis ajusté dans `e00f25df58812a1fb692a91e0a5f07fdf620ffcd`. [Qualification documentaire](../../quality/mep-023-validation.md) · [Quality Gate 46433338146](https://github.com/GaranceRichard/assess-teams/actions/runs/46433338146).
 - **MEP-056.** Rapprochement du suivi publié dans `df076b1f03ff837352eb50b91d32e277cc4584cc`. [Quality Gate 46433114748](https://github.com/GaranceRichard/assess-teams/actions/runs/46433114748).
 

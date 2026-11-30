@@ -19,10 +19,11 @@ les PBI non satisfaits restent ouverts/bloqués. Une nouvelle décision est hist
 Le [plan de lancement](../planning/pre-mep.md) mène de MEP-067 (cahier UX) aux deux chantiers parallèles,
 puis au candidat convergé, à MEP-032/068 et aux recettes MEP-033/069/070 et MEP-034/071/072.
 [Blocages et arbitrages](../planning/mess-dependances.md) : D01–D09, seuils/responsables d’exploitation,
-suivi MEP-012 et protection de la politique ARB-ORG-005, décidée par le responsable produit le
+protection de la politique ARB-ORG-005, décidée par le responsable produit le
 2026-11-14 sans validation externe MESS. [ORG-004 : réalisation/preuves](../planning/realisation-org-004/README.md).
-La recette MEP-034 peut avancer sans MEP-043 ; F04 reste exigée ici.
-MEP-043 est Réalisé selon les critères expressément révisés ; sa réserve G05 acceptée n’est pas réouverte.
+La recette MEP-034 peut avancer sans MEP-043. F04 reste exigée au GO. Ses deux PBI sont réalisés depuis
+la [résolution de C06](../../quality/mep-012/cloture.md) le 2026-11-30. La réserve G05 reste acceptée.
+I01 et I03 restent ouvertes ; les preuves du candidat et du site restent requises.
 Toute limitation de périmètre exige décision explicite et effet vérifiable ; aucun retrait n’est acté ici.
 
 ## Intention et critères

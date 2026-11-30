@@ -3,7 +3,7 @@
 Détail de la [synthèse principale](../synthese.md), sans autorité concurrente.
 Statuts/dates et tailles issus des [sections du registre canonique](pbis.md) ; périmètre/dépendances dans les
 [sources MESS](../source/07-pre-mep.md). Quatre Epics, vingt Features raffinées et 62 PBI actifs, selon l’audit du 2026-10-14.
-Au 2026-11-30 : 20 Ouverts, 41 Réalisés, 0 En cours, 1 Bloqué ; avancement actif 66 %. Les acquis restent séparés.
+Au 2026-11-30 : 20 Ouverts, 42 Réalisés, 0 En cours, 0 Bloqué ; avancement actif 68 %. Les acquis restent séparés.
 Les huit réalisations historiques du Job 1 et le jalon sont séparés du dénominateur opérationnel.
 
 **MEP-047 réalisé le 2026-11-01 : [qualification et clôture approuvée](../../quality/mep-047/README.md).** MEP-015 réalisé le 2026-11-02 : [qualification radar](../../quality/mep-015/README.md) ; [MEP-016 réalisé le 2026-11-02](../../quality/mep-016/README.md), clôture lexicale approuvée sans développement ; [MEP-048 réalisé le 2026-11-03](../planning/qualification-mep-048/cloture.md), qualification et correction `79efb0d` acceptées.
@@ -22,7 +22,7 @@ Livraison calculée : tous les PBI de la Feature Réalisés selon la gouvernance
 | EPIC-011 — Sécurité et robustesse | [F01 — FEAT-049 — Sécurité de production](../source/mess/f01.md) | 5 / 5 | 100 % |
 | EPIC-011 — Sécurité et robustesse | [F02 — FEAT-050 — SQLite en exploitation](../source/mess/f02.md) | 3 / 3 | 100 % |
 | EPIC-011 — Sécurité et robustesse | [F03 — FEAT-051 — Journalisation et conservation](../source/mess/f03.md) | 2 / 2 | 100 % |
-| EPIC-011 — Sécurité et robustesse | [F04 — FEAT-052 — Gouvernance Git et intégration continue](../source/mess/f04.md) | 1 / 2 | 50 % |
+| EPIC-011 — Sécurité et robustesse | [F04 — FEAT-052 — Gouvernance Git et intégration continue](../source/mess/f04.md) | 2 / 2 | 100 % |
 | EPIC-012 — Expérience utilisateur | [F05 — FEAT-053 — Expérience de notation](../source/mess/f05.md) | 3 / 3 | 100 % |
 | EPIC-012 — Expérience utilisateur | [F06 — FEAT-054 — Résultats et comparaisons](../source/mess/f06.md) | 4 / 4 | 100 % |
 | EPIC-012 — Expérience utilisateur | [F07 — FEAT-055 — Pilotage et tableau de bord](../source/mess/f07.md) | 2 / 2 | 100 % |
@@ -54,7 +54,7 @@ Livraison calculée : tous les PBI de la Feature Réalisés selon la gouvernance
 | 02.03 | [MEP-040 — Gérer les conflits sur les opérations critiques](../source/mess/f02.md) | S | Réalisé — 2026-10-18 | MEP-010, EVAL-003, USER-004, AUTH-002 |
 | 03.02 | [MEP-042 — Configurer les durées de conservation des journaux](../source/mess/f03.md) | XS | Réalisé — 2026-10-19 | JOURNAL-001, JOURNAL-002 |
 | 03.03 | [MEP-020 — Automatiser la purge des journaux](../source/mess/f03.md) | S | Réalisé — 2026-10-19 | MEP-042 |
-| 04.01 | [MEP-012 — Vérifier les protections de branche et les contrôles CI](../source/mess/f04.md) | XS | Bloqué — N/A | aucune |
+| 04.01 | [MEP-012 — Vérifier les protections de branche et les contrôles CI](../source/mess/f04.md) | XS | Réalisé — 2026-11-30 | aucune |
 | 04.02 | [MEP-043 — Mettre en place les protections manquantes](../source/mess/f04.md) | S | Réalisé — 2026-10-21 | MEP-012 |
 
 ## E02 — EPIC-012 — Expérience utilisateur

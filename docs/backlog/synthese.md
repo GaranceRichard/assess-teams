@@ -41,7 +41,7 @@ Les Features larges de pilotage restent incomplètes.
 | EPIC-008 — Pilotage du dispositif | 5 | 1 | 1 | 100 % |
 | EPIC-009 — Gestion des organisations | 3 | 6 | 4 | 67 % |
 | EPIC-010 — Traçabilité opérationnelle | 2 | 2 | 2 | 100 % |
-| EPIC-011 — Sécurité et robustesse MESS | 4 | 12 | 11 | 92 % |
+| EPIC-011 — Sécurité et robustesse MESS | 4 | 12 | 12 | 100 % |
 | EPIC-012 — Expérience utilisateur MESS | 5 | 17 | 17 | 100 % |
 | EPIC-013 — Installation et exploitation MESS | 6 | 19 | 10 | 53 % |
 | EPIC-014 — Documentation, transfert et recette MESS | 5 | 14 | 3 | 21 % |
@@ -133,7 +133,7 @@ MEP-020 — [Purge des journaux](../operations/journal-purge-validation.md) est 
 
 | Périmètre | PBI | Réalisés | Ouverts | En cours | Bloqués | Avancement |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MESS actif — E01 à E04 | 62 | 41 | 20 | 0 | 1 | 66 % |
+| MESS actif — E01 à E04 | 62 | 42 | 20 | 0 | 0 | 68 % |
 | Historique Job 1 — MEP-001 à MEP-008 | 8 | 8 | 0 | 0 | 0 | 100 % historique |
 
 03.01 référence les acquis JOURNAL-001/002, sans PBI supplémentaire ; MEP-041 reste archivé avec sa date du 2026-10-05.
@@ -145,7 +145,7 @@ Les rapports d’audit externes ne sont pas disponibles localement ; aucun défa
 
 [MEP-055](../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) et [MEP-031](../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30) : clôtures documentaires approuvées le 2026-11-30. Le profil garde I01/I03 ouvertes et les 17 verdicts TEC restent `Non exécuté`.
 
-MEP-012 — [Protections GitHub et CI](../quality/mep-012/README.md) : Bloqué, N/A ; audit distant du 2026-10-20, aucune protection/check obligatoire, pré-push local distinct de la CI après push et inventaire Apps refusé. Constat historique conservé ; [MEP-043 livré selon critères révisés et réserve G05 acceptée](../quality/mep-043/closure.md). L’écart entre son récit de clôture de MEP-012 et le statut canonique encore Bloqué est [signalé](planning/mess-dependances.md), sans nouvelle clôture déduite.
+MEP-012 — [clôture approuvée le 2026-11-30](../quality/mep-012/cloture.md) : C06 résolu, critères révisés appliqués, G05 non vérifié et accepté comme non bloquant. Le [verdict historique du 20 octobre](../quality/mep-012/README.md) est conservé. FEAT-052 atteint 2/2 et EPIC-011 atteint 12/12 des PBI raffinés. F04 reste exigée au GO.
 
 ## Écarts et décisions encore ouverts
 
@@ -155,7 +155,7 @@ MEP-012 — [Protections GitHub et CI](../quality/mep-012/README.md) : Bloqué, 
 - `ARB-ORG-006`, `ARB-ORG-007` et `ARB-ORG-013` restent ouverts pour historique des rattachements, transfert d’équipe et partage/agrégation.
 - partage, historique général, calculs d’évolution/tendance, alertes et pilotage élargi restent non réalisés.
 - les préférences de canal et les nouveaux types de notifications restent hors du périmètre livré.
-- [Consolidation : acquis, écarts et décisions attribuables](source/08-ecarts-et-qualifications.md) : C01/C02, C03/C05, C06 et C21 restent ouverts ; C11 sépare mesures du projet et engagements éventuels du site réel, C12 reste facultatif ; C04 est décidé et TEAM-002/003 clôturés séparément ; correctif transitions publié `eede631`, acceptation visuelle utilisateur non acquise, sans nouveau PBI ni verdict esthétique déduit de CI.
+- [Consolidation : acquis, écarts et décisions attribuables](source/08-ecarts-et-qualifications.md) : C01/C02, C03/C05 et C21 restent ouverts ; C11 sépare mesures du projet et engagements éventuels du site réel, C12 reste facultatif ; C04 est décidé et TEAM-002/003 clôturés séparément ; correctif transitions publié `eede631`, acceptation visuelle utilisateur non acquise, sans nouveau PBI ni verdict esthétique déduit de CI.
 
 ## Matrices CRUD réellement protégées par le backend
 
@@ -171,7 +171,7 @@ MEP-012 — [Protections GitHub et CI](../quality/mep-012/README.md) : Bloqué, 
 | Pilotage | lecture d’une organisation choisie | lecture de son organisation imposée | refus | refus |
 | Journaux | lecture globale | lecture de son organisation | refus | refus |
 
-[Rattrapage du 2026-11-09](planning/reconciliation-mep-20261109.md) : MEP-017 clôturé à la date de formalisation confirmée ; [MEP-018 clôturé ensuite avec dérogation D01](../quality/mep-018/cloture.md). [MEP-051 clôturé ensuite sans dérogation](../quality/mep-051/cloture.md) sur décision explicite du 2026-11-09 ; MEP-012 Bloqué ; MEP-055 requalifié Ouvert le 2026-11-14, sans clôture. FEAT-056 : 5/5 et EPIC-012 : 17/17 (100 % des PBI raffinés) ; aucun GO MESS déduit.
+[Rattrapage du 2026-11-09](planning/reconciliation-mep-20261109.md) : MEP-017 clôturé à la date de formalisation confirmée ; [MEP-018 clôturé ensuite avec dérogation D01](../quality/mep-018/cloture.md). [MEP-051 clôturé ensuite sans dérogation](../quality/mep-051/cloture.md) sur décision explicite du 2026-11-09 ; MEP-012 alors Bloqué (C06 résolu le 2026-11-30) ; MEP-055 requalifié Ouvert le 2026-11-14, sans clôture. FEAT-056 : 5/5 et EPIC-012 : 17/17 (100 % des PBI raffinés) ; aucun GO MESS déduit.
 
 ## Scoring global
 
@@ -184,12 +184,12 @@ MEP-012 — [Protections GitHub et CI](../quality/mep-012/README.md) : Bloqué, 
 | Nombre total de PBIs | 96 |
 | PBIs ouverts | 25 |
 | PBIs en cours | 0 |
-| PBIs bloqués | 1 |
-| PBIs non réalisés | 26 |
-| PBIs réalisés | 70 |
-| Avancement global | 73 % |
+| PBIs bloqués | 0 |
+| PBIs non réalisés | 25 |
+| PBIs réalisés | 71 |
+| Avancement global | 74 % |
 
-Scoring recalculé depuis le registre : 34 PBI fonctionnels + 62 PBI MESS ; 70 réalisés (29 fonctionnels, dont [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 41 MESS, dont MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; MEP-012 reste Bloqué ; ORG-004 reste Ouvert/N/A, décision ARB-ORG-005 acquise et clôture fonctionnelle distincte attendue. MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
+Scoring recalculé depuis le registre : 34 PBI fonctionnels + 62 PBI MESS ; 71 réalisés (29 fonctionnels, dont [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 42 MESS, dont MEP-012, MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; ORG-004 reste Ouvert/N/A, décision ARB-ORG-005 acquise et clôture fonctionnelle distincte attendue. MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
 FEAT-042 à FEAT-048 archivées et le jalon MEP-035 sont exclus des indicateurs actifs selon la gouvernance.
 Diagnostic historique du 2026-10-27, sans valeur de blocage actuel : **47 déjà couverts, 20 partiels, 22 non couverts, 2 insuffisamment définis, 5 bloqués** ; aucun doublon actif intégral démontré. Ces catégories datées ne remplacent pas les statuts ; les 19 Features sans PBI restent non raffinées.
 

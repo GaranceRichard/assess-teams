@@ -41,7 +41,7 @@ acceptation utilisateur et inclusion au candidat à décider. CI et mesures ne v
 
 | PBI / groupe | Sortie opérationnelle et limite |
 | --- | --- |
-| MEP-012 / MEP-043 | Dossier C06 publié : verdict/date 012 à approuver ; 043 réalisé, push direct et CI après intégration acquis, G05 accepté non bloquant ; aucune nouvelle barrière |
+| MEP-012 / MEP-043 | [C06 résolu le 2026-11-30](../../quality/mep-012/cloture.md) : MEP-012 réalisé selon les critères révisés ; push direct, CI après intégration et G05 non vérifié accepté comme non bloquant |
 | MEP-055 | [Contrat REF-WIN-01, contrôle et refus publiés](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ; I01/I03 bornent l’admission et la qualification de site |
 | MEP-054 / MEP-022 | **Réalisés le 2026-11-16** : [preuves et décision](../tracking/mess-e03.md), contrat et définition seulement ; aucun SLA ni outil futur acquis |
 | MEP-021 | **Réalisé le 2026-11-19** : [qualification et clôture approuvée](../../operations/configuration/unique-closure.md), source commune et refus avant effet ; aucune recette de site MESS déduite |
@@ -67,7 +67,7 @@ Versions exactes, ABI et droits sont figés par 057 ; protocole de mesure par 02
 | ARB-ORG-005 — décidé | Responsable produit le 2026-11-14 : A/R01–R09 sous rétentions existantes, sans validation externe MESS ni repli D ; ORG-004 autorisé puis 033/034 et GO vérifient la politique effective sur candidat |
 | C01/C02 | Produit : collecte/reprise identité, lien mail/login, champs/cibles/droits ; USER-002/003 complets non prêts |
 | C03/C05 | Produit : projection Organisation Coach et effets de réactivation ; ORG-002 et TEAM-007 concernés ; C04 déjà décidé |
-| C06 | Produit/dépôt : verdict/date de MEP-012 à approuver sur le dossier publié ; aucun nouvel audit Git/Apps ou circuit PR |
+| C06 — décidé | Responsable produit le 2026-11-30 : [critères et clôture de MEP-012 approuvés](../../quality/mep-012/cloture.md) ; F04 reste requise au GO |
 | C11 | Le projet définit les opérations et mesures de référence ; seuls engagements éventuels et titulaires du site réel restent à décider avant promesse/exploitation réelle |
 | C12 | Absorption éventuelle de 056 non approuvée ; conserver le contrôle existant ne bloque aucun développement |
 | C21 | Produit/UX avec utilisateur : acceptation visuelle et inclusion du correctif déjà publié ; aucun rattachement PBI inventé |

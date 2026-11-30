@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
 État courant du 2026-11-30 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **26 PBI non réalisés** ; les 70 réalisés
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **25 PBI non réalisés** ; les 71 réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -18,7 +18,7 @@ s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitu
 | MEP-024 → services futurs | Cycle logique évité dans les critères | Assemble les outils livrés au SHA ; réassemblage final avec 063/065, aucun outil absent présumé présent |
 | MEP-031 → tous les outils futurs | Aucun arc ajouté | Cahier après 022/039 ; procédures exactes finalisées avant essai par leur consommateur |
 | MEP-034 → MEP-043 | Retrait antérieur conservé | Qualification applicative indépendante de la gouvernance Git ; F04 au GO selon décision acquise |
-| MEP-012 / C06 | Décision de suivi réellement requise | Dossier publié déjà disponible, Bloqué/N/A conservé ; ni PR, barrière CI distante, nouvel audit ou réserve G05 réouverte |
+| MEP-012 / C06 | [Décision du responsable produit le 2026-11-30](../../quality/mep-012/cloture.md) | MEP-012 réalisé selon les critères révisés, G05 non vérifié accepté ; F04 reste exigée au GO |
 | C12 / MEP-056 | Option de restructuration, aucun blocage | Conserver son contrôle de cohérence après 021/022 ; absorption seulement sur décision explicite |
 | UX → installation entière | Ordre recommandé, pas dépendance | Les 17 PBI UX réalisés ne sont pas relancés ; CI sélective et qualification exhaustive restent distinctes |
 
@@ -26,7 +26,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude de chacun des 26 PBI non réalisés
+## Aptitude de chacun des 25 PBI non réalisés
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -39,7 +39,6 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [ORG-002 — Consultation](../source/05-organisations.md) | Non prêt : projection Coach C03 ; Admin/Superadmin livrés | Projection décidée et refus, sans serializer administratif divulgué |
 | [ORG-004 — Suppression](../source/05-organisations.md) | A/R01–R09 décidées le 2026-11-14 par le responsable produit et implémentées | [S01–S11 et preuves](realisation-org-004/preuves.md), protection effective et clôture fonctionnelle explicite attendue ; aucun repli D |
 | [TEAM-007 — Réactivation](../source/02-equipes.md) | Non prêt : effets de reprise C05 ; TEAM-005 acquis | Même identité/historique, listes correctes et scénarios de reprise décidés |
-| [MEP-012 — Conformité Git/CI](../source/mess/f04.md) | Bloqué : décision C06 sur dossier déjà publié | Verdict/date explicitement approuvés, critères révisés reliés aux preuves acquises |
 | [MEP-024 — Package](../source/mess/f12.md) | [Assemblage partiel publié](../../operations/autonomous-package/qualification.md). I01 empêche la remise installable, I03 reste à qualifier. | Qualifier le runtime puis réassembler et vérifier le package complet |
 | [MEP-060 — Préflight](../source/mess/f13.md) | Non prêt : 024 ; 021 réalisé | Profil/ACL/chemins/empreintes vérifiés et relance sans destruction |
 | [MEP-061 — Pose composants](../source/mess/f13.md) | Non prêt : 060 | Pose locale et relance, absence de faux succès/résolution réseau |
@@ -64,7 +63,7 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 ## Gouvernance et décisions réservées
 
 Les décisions produit précises et options restent dans le [plan](pre-mep.md#décisions-qui-restent-réellement-nécessaires).
-C01/C02/C03/C05 et C06 ne sont pas résolus par une convention technique. ARB-ORG-005 a été décidé
+C01/C02/C03/C05 restent des décisions produit distinctes. ARB-ORG-005 a été décidé
 séparément par le responsable produit le 2026-11-14, sans validation externe MESS, sous rétentions existantes.
 La recette 033/034 et le GO vérifient la politique réellement protégée sur leur candidat ; aucune clôture implicite.
 C04 est décidé, TEAM-002/003/005 réalisés ; aucune qualification supplémentaire de ces PBI n’est relancée.
