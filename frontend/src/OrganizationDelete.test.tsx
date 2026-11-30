@@ -90,6 +90,12 @@ it("explains protected data and retention and cancels without deleting", async (
   const dialog = screen.getByRole("dialog");
   expect(dialog).toHaveTextContent("quel que soit leur état");
   expect(dialog).toHaveTextContent("durées de rétention applicables");
+  expect(dialog).toHaveTextContent(
+    "La suppression sera également refusée si la provenance des traces encore rattachées à l’organisation est absente ou incohérente.",
+  );
+  expect(dialog).toHaveAccessibleDescription(
+    /provenance des traces encore rattachées à l’organisation est absente ou incohérente/,
+  );
   fireEvent.click(within(dialog).getByRole("button", { name: "Annuler" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(api.deleteOrganization).not.toHaveBeenCalled();

@@ -101,3 +101,50 @@ technique n’est jamais considérée comme un succès métier. Les recettes cib
 
 **ORG-004 demeure Ouvert / N/A jusqu’à l’approbation fonctionnelle explicite du responsable produit.**
 Ce dossier et sa publication ne modifient pas automatiquement ce statut, sa date ou ceux des recettes.
+
+## Correction résiduelle CA09 — candidat local
+
+Le responsable produit a autorisé la correction de l’information préalable. L’audit initial portait
+sur `68655302c2f2bf3bf2980fe31701a81ad7a03088`. Le chantier a démarré sur
+`b099b181035c3957c32b01f4fc047ce8b44adc2e`, après la clôture documentaire TEAM-006,
+puis a été resynchronisé sur `031a734fa271d2f782131b01b8ab953b01d1d8de`, après celle de MEP-012.
+Le contrôle d’impact de `9e71d455937ceed4a540052acaa9cfbfd135d5a3` a réussi les contrôles
+documentaires, lint, formatage et typage, 111 tests React, 57 parcours applicatifs et 10 parcours de démo.
+[Préparation CA09](README.md#préparation-du-changement--information-préalable-ca09).
+
+| Contrôle | Résultat |
+| --- | --- |
+| Contre-épreuve React | Avant correction, 1 échec sur la phrase manquante et 4 tests réussis. Après correction, 5 tests réussis, dont le texte visible et la description accessible avant annulation. |
+| Restitution du refus | Chromium avec serveur réel reçoit un 400 pour une trace liée sans origine sur SQLite jetable. Le dialogue affiche le détail exact, l’organisation reste visible et les deux seules actions sont Annuler et Supprimer. |
+| Lisibilité et interactions | Quatre parcours réussis. Les captures 1280 × 844 et 390 × 844 ont été relues en clair et sombre. Le texte et les actions sont entièrement visibles, avec un contraste du nouveau texte d’au moins 4,5:1. Échap rend le focus au bouton d’ouverture. Vitest couvre l’annulation et le blocage des soumissions multiples. |
+| Non-régression | Les parcours rejouent le 204 admissible, la conservation du compte et des traces et le refus pour une équipe apparue pendant la confirmation, active puis archivée. |
+
+### Matrice de l’audit initial
+
+| Critère | Règles et scénarios | Conclusion sur le candidat |
+| --- | --- | --- |
+| CA01 | R01, R06, R07 · S01 | Conforme, 204 et disparition physique rejoués. Preuve d’activité de succès conservée. |
+| CA02 | R06 · S08 | Conforme, preuves des refus de rôle, session et CSRF reconduites. |
+| CA03 | R01 · S01, S07 | Conforme, compte conservé en E2E et preuves des autres rattachements reconduites. |
+| CA04 | R02, R05, R06 · S02–S07, S09 | Conforme, refus pour équipe active et archivée rejoués. Autres catégories et états couverts par les preuves existantes. |
+| CA05 | R03, R05, R07 · S01, S07 | Conforme, origine après suppression relue en E2E. Preuves historiques et de rétention reconduites. |
+| CA06 | R04 · S07, S08 | Conforme, preuves des droits résiduels et du filtrage reconduites. |
+| CA07 | R06, R07 · S08, S09 | Conforme, aucune activité de succès après refus dans le parcours rejoué. Preuves de rollback reconduites. |
+| CA08 | R03, R07, R08 · S10 | Conforme, preuves de concurrence, de contention et de provenance tardive reconduites. |
+| CA09 | R06, R09 · S11 | Conforme sur le candidat, condition de provenance annoncée avant envoi et refus réel correctement présenté. |
+| CA10 | R03 · S07 | Conforme, preuves de la migration 0011, de l’intégrité et du rollback reconduites. |
+| CA11 | R02, R05, R07, R08 · S02–S06, S09, S10 | Conforme pour le modèle actuel. L’exigence de protection des futurs modèles historiques demeure. |
+| CA12 | R01–R09 · S01–S11 | Conforme sur le candidat, seul le complément CA09 a nécessité une nouvelle contre-épreuve. |
+
+### Revue documentaire et décision attendue
+
+La préparation dédiée a précédé les modifications des tests et du dialogue. Le dossier ORG-004
+porte la preuve du changement, et les règles agents, la charte, la DoD et la stratégie de tests
+restent applicables. Le README produit couvre déjà la suppression et ses limites. Les textes
+canoniques et les contrats API et Journal continuent de décrire le comportement serveur audité.
+Le diff applicatif se limite au dialogue React. Le plan d’impact sélectionne dépôt, statiques
+frontend, intégrations React et parcours navigateur, avec backend réel sur base jetable.
+
+Proposition au responsable produit. Valider fonctionnellement l’information et le refus sur le
+candidat local. **ORG-004 demeure Ouvert / N/A.** La publication et la clôture attendent chacune
+une autorisation explicite. Les qualifications et décisions MESS suivent leur circuit propre.

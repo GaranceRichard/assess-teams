@@ -7,6 +7,7 @@ import {
   seedIdentity,
   seedSuperadmin,
 } from "./identity-fixture";
+import { contrast } from "./palette-contrast";
 
 async function prepare(page: Page, suffix: string) {
   const owner = `org004-owner-${suffix}`;
@@ -36,8 +37,25 @@ async function prepare(page: Page, suffix: string) {
   };
 }
 
+async function expectDeleteRefusal(page: Page, id: number, reason: string) {
+  const dialog = page.getByRole("dialog");
+  const refused = page.waitForResponse(
+    (response) =>
+      response.request().method() === "DELETE" &&
+      response.url().endsWith(`/organizations/${id}/`),
+  );
+  await dialog
+    .getByRole("button", { name: "Supprimer l’organisation" })
+    .click();
+  const failure = await refused;
+  expect(failure.status()).toBe(400);
+  const { detail } = await failure.json();
+  expect(detail).toContain(reason);
+  await expect(dialog.getByRole("alert")).toHaveText(detail);
+}
+
 for (const width of [1280, 390]) {
-  test(`ORG-004 confirms and deletes only an admissible organization at ${width}px`, async ({
+  test(`ORG-004 explains and enforces provenance before allowing deletion at ${width}px`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 844 });
@@ -45,15 +63,60 @@ for (const width of [1280, 390]) {
     const row = page
       .locator(".organization-list li")
       .filter({ hasText: context.name });
-    await row.getByRole("button", { name: "Supprimer", exact: true }).click();
+    const open = row.getByRole("button", { name: "Supprimer", exact: true });
     const dialog = page.getByRole("dialog");
-    await expect(dialog).toContainText("quel que soit leur état");
-    await expect(dialog).toContainText("durées de rétention applicables");
     const confirm = dialog.getByRole("button", {
       name: "Supprimer l’organisation",
     });
-    await expect(confirm).toBeInViewport();
-    await page.screenshot({ path: testInfo.outputPath("confirmation.png") });
+    const cancel = dialog.getByRole("button", { name: "Annuler", exact: true });
+    const notice =
+      /provenance des traces encore rattachées à l’organisation est absente ou incohérente/;
+    const nightMode = page.getByRole("button", {
+      name: "Activer le mode nuit",
+    });
+    for (const theme of ["day", "night"]) {
+      if (theme === "night") await nightMode.click();
+      await open.click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await expect(dialog).toHaveAccessibleDescription(notice);
+      await expect(dialog).toContainText("quel que soit leur état");
+      await expect(dialog).toContainText("durées de rétention applicables");
+      const provenance = dialog.getByText(notice);
+      await expect(provenance).toBeInViewport({ ratio: 1 });
+      await expect(confirm).toBeInViewport({ ratio: 1 });
+      await expect(cancel).toBeInViewport({ ratio: 1 });
+      const colors = await provenance.evaluate((element) => ({
+        text: getComputedStyle(element).color,
+        surface: getComputedStyle(element.closest(".organization-dialog")!)
+          .backgroundColor,
+      }));
+      expect(contrast(colors.text, colors.surface)).toBeGreaterThanOrEqual(4.5);
+      await page.screenshot({
+        path: testInfo.outputPath("confirmation-" + theme + ".png"),
+      });
+      if (theme === "day") {
+        await page.keyboard.press("Escape");
+        await expect(open).toBeFocused();
+      }
+    }
+
+    runDjangoShell([
+      "from journals.models import LogEntry",
+      `trace, _ = LogEntry.objects.get_or_create(organization_id=${context.id}, level="INFO", source="organizations", message="CA09 fixture")`,
+      "LogEntry.objects.filter(pk=trace.pk).update(organization_origin_id=None)",
+    ]);
+    await expectDeleteRefusal(
+      page,
+      context.id,
+      "provenance des traces non garantie",
+    );
+    await expect(dialog.getByRole("button")).toHaveCount(2);
+    await expect(row).toBeVisible();
+
+    runDjangoShell([
+      "from journals.models import LogEntry",
+      `LogEntry.objects.filter(organization_id=${context.id}, message="CA09 fixture").update(organization_origin_id=${context.id})`,
+    ]);
     const deleted = page.waitForResponse(
       (response) => response.request().method() === "DELETE",
     );
@@ -61,9 +124,7 @@ for (const width of [1280, 390]) {
     expect((await deleted).status()).toBe(204);
     await expect(row).toHaveCount(0);
     await page.reload();
-    await expect(
-      page.locator(".organization-list li").filter({ hasText: context.name }),
-    ).toHaveCount(0);
+    await expect(row).toHaveCount(0);
     for (const endpoint of ["activity-journal", "logs"]) {
       const response = await page.request.get(
         `/api/admin/${endpoint}/?organization_origin_id=${context.id}`,
@@ -120,25 +181,13 @@ for (const width of [1280, 390]) {
         );
         expect(response.status()).toBe(204);
       }
-      const refused = page.waitForResponse(
-        (response) =>
-          response.request().method() === "DELETE" &&
-          response.url().endsWith(`/organizations/${context.id}/`),
-      );
-      await page
-        .getByRole("dialog")
-        .getByRole("button", { name: "Supprimer l’organisation" })
-        .click();
-      expect((await refused).status()).toBe(400);
-      await expect(page.getByRole("alert")).toContainText("équipes");
+      await expectDeleteRefusal(page, context.id, "équipes");
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(row).toBeVisible();
     }
     await page.getByRole("button", { name: "Annuler", exact: true }).click();
     await page.reload();
-    await expect(
-      page.locator(".organization-list li").filter({ hasText: context.name }),
-    ).toBeVisible();
+    await expect(row).toBeVisible();
     const journal = await page.request.get(
       `/api/admin/activity-journal/?organization_origin_id=${context.id}`,
     );

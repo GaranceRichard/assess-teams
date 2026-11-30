@@ -32,7 +32,7 @@ export function OrganizationDeleteDialog({
     <Modal
       backdropClassName="organization-dialog-backdrop"
       labelledBy="organization-delete-title"
-      describedBy="OrganizationDeleteDialog-description"
+      describedBy="OrganizationDeleteDialog-description organization-delete-provenance"
       onClose={onCancel}
       dismissible={!deleting}
     >
@@ -47,6 +47,10 @@ export function OrganizationDeleteDialog({
           La suppression sera refusée si des équipes, des référentiels, des
           planifications, des passations, des observations ou des notifications
           liées existent, quel que soit leur état, même archivé ou non commencé.
+        </p>
+        <p id="organization-delete-provenance">
+          La suppression sera également refusée si la provenance des traces
+          encore rattachées à l’organisation est absente ou incohérente.
         </p>
         <p>
           Le Journal et les Logs conserveront leur provenance et resteront

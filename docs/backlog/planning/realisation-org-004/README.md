@@ -52,6 +52,24 @@ ORG-004 est Ouvert / N/A ; la livraison technique ne vaut pas clôture fonctionn
 - Fichier : `frontend/src/OrganizationTraceProvenance.test.tsx`
 - Fichier : `frontend/e2e/organization-deletion.spec.ts`
 
+## Préparation du changement — information préalable CA09
+
+- Périmètre : compléter le texte et la description accessible du dialogue Superadmin, avec les preuves React et navigateur directement liées.
+- Objectif : annoncer avant confirmation le refus existant lorsque la provenance d’une trace encore rattachée est absente ou incohérente.
+- Effets attendus : le motif apparaît avec les conséquences existantes, et le refus HTTP 400 reste affiché dans le dialogue avec l’organisation toujours présente.
+- Risques : texte tronqué sur mobile, contraste insuffisant selon le thème ou perte d’accès clavier aux actions du dialogue partagé.
+- Vérification : reproduire l’absence de l’information en Vitest, puis vérifier sa présence accessible, le refus API réel et les actions en Chromium sur SQLite jetable.
+- Fichier : `frontend/src/OrganizationDeleteDialog.tsx`
+- Fichier : `frontend/src/OrganizationDelete.test.tsx`
+- Fichier : `frontend/e2e/organization-deletion.spec.ts`
+
+Le dialogue est ouvert par `OrganizationPage`, qui réutilise le client DELETE et restitue son détail
+d’erreur. Le modal commun porte la description et le focus, et les thèmes existants règlent le
+contraste. Rejouer d’abord la confirmation React, puis le parcours Organisation avec backend réel,
+dans les deux thèmes aux deux formats. Le contrôle d’impact du diff fixe les autres sélections.
+Les preuves serveur sont reconduites sur le diff documentaire `6865530..b099b18` et le périmètre
+frontend de ce lot. Aucune campagne pytest complémentaire n’est prévue pour ce changement de texte.
+
 ## Choix de réalisation
 
 Réutiliser `lock_identity_changes` avant la première lecture du DELETE dans sa transaction atomique.
