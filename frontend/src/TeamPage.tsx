@@ -107,6 +107,7 @@ export function TeamPage({ actor }: Props) {
           <button onClick={() => setEditing("new")}>Créer une équipe</button>
         )}
       </div>
+      <a href="/teams/archived">Équipes archivées</a>
       {error && !editing && !deleting && <p role="alert">{error}</p>}
       <label className="organization-selector" htmlFor="team-organization">
         Organisation

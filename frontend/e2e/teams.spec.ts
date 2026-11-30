@@ -73,6 +73,21 @@ test("an Admin manages an organization's team and its coaches", async ({
   await expect(
     page.getByText("Aucune équipe active pour cette organisation."),
   ).toBeVisible();
+  await page.getByRole("link", { name: "Équipes archivées" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Équipes archivées" }),
+  ).toBeVisible();
+  const archiveRow = page
+    .getByRole("listitem")
+    .filter({ hasText: "Delivery updated" });
+  await expect(archiveRow).toContainText(
+    `Équipe nº ${team.id} · Organisation nº ${organizationId} · Archivée`,
+  );
+  await archiveRow.getByRole("button", { name: /Voir le détail/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Delivery updated" }),
+  ).toBeVisible();
+
   const archived = await page.request.get(detailUrl);
   expect(archived.status()).toBe(200);
   expect(await archived.json()).toEqual({

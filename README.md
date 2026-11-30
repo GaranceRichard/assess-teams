@@ -38,7 +38,7 @@ La démo en représente une partie dans un scénario local décrit plus bas.
 | **Comprendre** | Lire les résultats par version exacte, y compris archivée, sur un radar ou dans les données détaillées. Explorer les observations d’un critère dans le temps ; la continuité entre versions exige une lignée explicite. |
 | **Accompagner** | Donner aux Coachs des résultats contextualisés sur les passations auxquelles ils ont accès pour préparer la discussion et comprendre la progression collective. Aucun parcours dédié de plan d’accompagnement n’est livré. |
 | **Piloter** | Pour Admin et Superadmin, consulter les équipes actives, la couverture, les complétions et les retards, puis ouvrir les résultats accessibles. Aucun score global ni classement individuel. |
-| **Administrer** | Gérer organisations, équipes, utilisateurs, invitations et désactivation/réactivation des identités selon le périmètre autorisé. Consulter séparément le Journal d’activité métier et les Logs techniques. |
+| **Administrer** | Gérer organisations, équipes, utilisateurs, invitations et désactivation/réactivation des identités selon le périmètre autorisé. Consulter les archives d’équipes dans une liste dédiée, selon les droits de chaque profil. Consulter séparément le Journal d’activité métier et les Logs techniques. |
 
 Les [contrats fonctionnels et techniques](docs/README.md#architecture) décrivent les règles détaillées.
 
@@ -50,7 +50,7 @@ Les responsabilités sont réparties entre trois rôles métier et une fonction 
 | Profil | Périmètre actuel |
 | --- | --- |
 | **Admin** | Organise et administre son organisation : membres Coach/Viewer, équipes, modèles, planification et Pilotage. Ne gère pas les Admins pairs. |
-| **Coach** | Réalise les passations qui lui sont assignées et consulte les résultats autorisés pour éclairer l’accompagnement. Ses lectures API d’équipe couvrent ses affectations courantes, actives ou archivées, dans son organisation et avec un compte actif. Peut gérer les Viewers de son organisation sans changer leur fonction ; ne crée pas de compte et n’administre pas les équipes ni Pilotage. |
+| **Coach** | Réalise les passations qui lui sont assignées et consulte les résultats autorisés pour éclairer l’accompagnement. Son tableau de bord donne accès à ses équipes archivées actuellement affectées dans son organisation. Peut gérer les Viewers de son organisation sans changer leur fonction ; ne crée pas de compte et n’administre pas les équipes ni Pilotage. |
 | **Viewer** | Consulte les résultats des évaluations complétées de son organisation et son tableau de bord personnel ; aucun droit de passation ou d’administration. |
 | **Superadmin** | Assure l’administration technique globale explicitement prévue, sans appartenance organisationnelle. Gère notamment les Admins ; ce n’est pas un quatrième rôle métier. |
 

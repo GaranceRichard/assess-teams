@@ -70,7 +70,7 @@ aux écritures authentifiées. Une requête anonyme est refusée avec `403`. `PO
 session et son jeton CSRF, invalide la session puis retourne `204`; une session ou un jeton absent est refusé
 avec `403`.
 
-Menus et accès directs suivent la [matrice MEP-037](role-permissions.md) : Équipes est réservé à Admin.
+Menus et accès directs suivent la [matrice MEP-037](role-permissions.md). Équipes reste réservé à l’administration. Le Coach accède aux archives depuis son tableau de bord.
 Viewer accède au [dashboard personnel](dashboard-api.md) et aux Résultats.
 
 Le [contrat Results](results-api.md) expose les versions avec complétions et les dernières passations
@@ -165,8 +165,8 @@ Elle ne choisit ni ne supprime aucun rattachement. Ces conflits doivent être r�
 
 ## Gestion des équipes d’une organisation
 
-Le [contrat Équipes](teams-api.md) décrit liste/création, GET détail actif ou archivé minimal
-Admin/Superadmin et Coach actuellement affecté, membre courant et actif selon C04 ; PUT reste Admin/Superadmin actif seulement et DELETE conserve le refus explicite 400 des archives accessibles.
+Le [contrat Équipes](teams-api.md) décrit la liste active, les archives séparées, le détail minimal actif ou archivé et les mutations.
+Le Coach actif lit seulement ses affectations courantes dans son organisation selon C04. PUT et DELETE restent réservés à l’administration. Un second DELETE sur une archive accessible renvoie 400.
 
 ## Modèles, questions et planification
 

@@ -27,6 +27,7 @@ ACTIONS = [
     ("organization-members", "put", ADMINS),
     ("team-list", "get", MANAGERS),
     ("team-list", "post", ADMINS),
+    ("team-archive-list", "get", MANAGERS),
     ("team-detail", "get", MANAGERS),
     ("team-detail", "put delete", ADMINS),
     ("evaluation-list", "get post", ADMINS),

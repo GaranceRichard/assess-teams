@@ -7,7 +7,13 @@ import { ProductShell } from "./ProductShell";
 
 const allowedPaths: Record<UserRole, string[]> = {
   Admin: routes.map((route) => route.path),
-  Coach: ["/dashboard", "/users", "/evaluations", "/results"],
+  Coach: [
+    "/dashboard",
+    "/users",
+    "/evaluations",
+    "/results",
+    "/teams/archived",
+  ],
   Viewer: ["/dashboard", "/results"],
 };
 
@@ -46,7 +52,7 @@ describe.each(["Admin", "Coach", "Viewer"] as const)("%s routes", (role) => {
 
       const menu = within(screen.getByRole("navigation"));
       expect(menu.queryByRole("link", { name: route.title }) !== null).toBe(
-        allowed,
+        allowed && route.path !== "/teams/archived",
       );
       expect(screen.queryByText("Action autorisée") !== null).toBe(allowed);
       expect(screen.queryByRole("alert") !== null).toBe(!allowed);

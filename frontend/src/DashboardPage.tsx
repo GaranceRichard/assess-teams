@@ -53,6 +53,9 @@ export function DashboardPage({
       ? [{ path: "/evaluations", label: "Mes évaluations" }]
       : []),
     { path: "/results", label: "Voir les résultats" },
+    ...(user.role === "Coach"
+      ? [{ path: "/teams/archived", label: "Équipes archivées" }]
+      : []),
     ...(user.role === "Admin"
       ? [{ path: "/steering", label: "Pilotage" }]
       : []),

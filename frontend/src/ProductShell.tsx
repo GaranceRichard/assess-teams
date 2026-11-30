@@ -14,6 +14,7 @@ import { ProductSidebar } from "./ProductSidebar";
 import { ResultsPage } from "./ResultsPage";
 import { SteeringPage } from "./SteeringPage";
 import { SuperadminDashboard } from "./SuperadminDashboard";
+import { TeamArchivesPage } from "./TeamArchivesPage";
 import { TeamPage } from "./TeamPage";
 import type { Theme } from "./theme";
 import { ThemeToggle } from "./ThemeToggle";
@@ -102,6 +103,8 @@ export function ProductShell({
             <OrganizationPage isSuperadmin={user.is_superuser} />
           ) : authorized && path === "/teams" && user.role === "Admin" ? (
             <TeamPage actor={user} />
+          ) : authorized && path === "/teams/archived" ? (
+            <TeamArchivesPage />
           ) : authorized && path === "/templates" && user.role === "Admin" ? (
             <EvaluationPage />
           ) : authorized && path === "/planning" && user.role === "Admin" ? (

@@ -3,13 +3,14 @@ import { csrfToken } from "./auth";
 
 export type TeamCoach = { id: number; identifier: string; is_active?: boolean };
 
-export type Team = {
+export type TeamIdentity = {
   id: number;
   name: string;
   organization_id: number;
   is_active: boolean;
-  coaches: TeamCoach[];
 };
+
+export type Team = TeamIdentity & { coaches: TeamCoach[] };
 
 export type TeamInput = { name: string; coach_ids: number[] };
 
@@ -47,6 +48,16 @@ export function listTeams(
     );
   const query = includeArchived ? "?include_archived=true" : "";
   return request(`/api/admin/organizations/${organizationId}/teams/${query}`);
+}
+
+export function listArchivedTeams(
+  page: number,
+): Promise<CollectionPage<TeamIdentity>> {
+  return request(`/api/admin/teams/archived/${pageQuery(page)}`);
+}
+
+export function getTeam(id: number): Promise<TeamIdentity> {
+  return request(`/api/admin/teams/${id}/`);
 }
 
 export function createTeam(

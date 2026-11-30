@@ -33,6 +33,12 @@ export const routes: ProductRoute[] = [
     minimumRole: "Admin",
   },
   {
+    path: "/teams/archived",
+    title: "Équipes archivées",
+    menuRoles: [],
+    minimumRole: "Coach",
+  },
+  {
     path: "/templates",
     title: "Modèles d’évaluation",
     menuRoles: ["Admin"],

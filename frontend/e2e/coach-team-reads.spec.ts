@@ -120,9 +120,22 @@ test("C04 bounds Coach reads to current active assignments and retained archives
     ).status(),
   ).toBe(403);
 
+  await page.getByRole("link", { name: "Équipes archivées" }).click();
+  const archives = page.getByRole("region", {
+    name: "Contenu de la collection",
+  });
+  await expect(archives.getByRole("listitem")).toHaveText([/Archived C04/]);
+  await archives
+    .getByRole("button", { name: /Voir le détail de Archived C04/ })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Archived C04" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Revenir aux archives" }).click();
+  await expect(archives.getByText("Archived C04")).toBeVisible();
+
   runDjangoShell([
     "from identities.models import User",
-    "from teams.models import Team",
     "coach = User.objects.get(username='c04-coach')",
     "coach.coached_teams.clear()",
   ]);
@@ -130,6 +143,17 @@ test("C04 bounds Coach reads to current active assignments and retained archives
     (await page.request.get(`/api/admin/teams/${archived.id}/`)).status(),
   ).toBe(404);
   expect(await (await page.request.get(collection)).json()).toEqual([]);
+  await archives
+    .getByRole("button", { name: /Voir le détail de Archived C04/ })
+    .click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Impossible de consulter le détail de cette équipe.",
+  );
+  await page.getByRole("button", { name: "Revenir aux archives" }).click();
+  await expect(
+    page.getByText("Aucune équipe archivée accessible."),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Tableau de bord" }).click();
   await page.reload();
   await expect(
     page.getByText("Aucune équipe active actuellement affectée."),

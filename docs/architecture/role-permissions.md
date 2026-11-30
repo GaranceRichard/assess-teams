@@ -43,6 +43,7 @@ GET implique HEAD ; OPTIONS ne donne ni données métier ni droit de mutation.
 | admin/organizations/{id}/teams/ | GET actifs/filtre archives | C | C | C | I | CanReadTeams ; C04 : Coach actif affecté et membre courant, actifs seulement, projection minimale ; filtre archives réservé aux admins pour Logs. |
 | admin/organizations/{id}/teams/ | POST création | C | C | I | I | CanManageOrganizations inchangée ; organisation accessible, Coachs membres et éligibles. |
 | admin/teams/{id}/ | PUT nom/Coachs ; DELETE archivage | C | C | I | I | CanManageOrganizations ; organisation immuable, PUT actif seulement ; second DELETE accessible refusé (400), hors scope/inexistant même 404. Aucune réactivation disponible. |
+| admin/teams/archived/ | GET liste des archives | A | C | C | I | CanReadTeams + readable_teams. Admin dans son organisation, Coach actif sur ses affectations courantes dans son organisation. |
 | admin/teams/{id}/ | GET identité/état, actif ou archivé | A | C | C | I | CanReadTeams + readable_team ; C04 : Coach actif actuellement affecté et membre courant ; quatre champs, même 404 hors scope/inexistant. |
 | admin/evaluations/ | GET liste ; POST brouillon | C | C | I | I | CanManageEvaluations + visible_evaluations ; organisation accessible. |
 | admin/evaluations/{id}/ | PUT édition ; DELETE brouillon | C | C | I | I | Même permission et scope ; état DRAFT requis. |
@@ -91,6 +92,7 @@ aucune session et ignore les champs de rôle/cible : ils ne sont jamais utilisé
 | /results : consultation scopée | C | C | C | C |
 | /users : liste et actions par cible selon la matrice | C | C | C | I |
 | /organization, /teams, /templates, /planning | C | C | I | I |
+| /teams/archived | A | C | C | I |
 | /evaluations : consultation/passation | C | C | C | I |
 | Bouton Réviser les notes | C | C | I | I |
 | /steering, /activity-journal, /logs | C | C | I | I |

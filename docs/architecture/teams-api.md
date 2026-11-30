@@ -50,10 +50,23 @@ Sans équipe accessible : `[]`, ou `count=0` et `results=[]` si `page=1` est dem
 Le contexte Coach existant du Dashboard présente explicitement l’absence d’équipe active affectée.
 
 `include_archived=true` conserve le filtre Admin/Superadmin des sélecteurs Logs. Pour le Coach,
-la liste reste limitée aux **actifs**, même avec ce paramètre ; ce filtre ne réalise pas TEAM-006.
+la liste reste limitée aux **actifs**, même avec ce paramètre.
 Valeur invalide : 400. La pagination optionnelle conserve le filtrage avant comptage et sélection.
 OpenAPI décrit les deux projections et leurs variantes liste simple/enveloppe paginée.
 Aucune nouvelle lecture d’organisation n’est ouverte : C03 reste distinct.
+
+## Liste des archives — TEAM-006
+
+`GET /api/admin/teams/archived/` retourne la projection TEAM-003 avec `is_active=false`.
+L’autorisation et le filtre archive s’appliquent avant comptage et pagination.
+Le Superadmin consulte toutes les organisations, l’Admin son organisation, le Coach ses affectations
+courantes dans son organisation. Sans session active ou pour Viewer, la réponse est 403 avec `detail`.
+Sans archive accessible, la réponse est `[]` ou une page 1 vide. `page` doit être un entier positif
+(400 avec `page` en cas d’erreur) et une page inexistante renvoie 404 avec `detail`.
+
+La page `/teams/archived` affiche les archives séparément, avec le numéro de l’équipe,
+son nom, son état et le numéro de l’organisation. La sélection recharge le détail TEAM-003,
+qui revérifie les droits courants. Équipes et le tableau de bord Coach donnent accès à cette page.
 
 ## Création, modification et archivage préservés
 
@@ -86,7 +99,7 @@ Le DELETE conserve d’abord `manageable_team` pour les actifs. Après son 404, 
 Il ne modifie ni `readable_team` ni `manageable_team` ; les erreurs DELETE 404 existantes sont conservées.
 Le refus 400 utilise `ValidationError`, comme les autres invariants de lifecycle backend.
 Aucun verrou ou mécanisme de concurrence nouveau, modèle, migration ou capacité annexe n'est introduit.
-Aucune liste dédiée TEAM-006 ni réactivation TEAM-007 n'est ajoutée.
+Le contrat de réactivation relève de TEAM-007.
 
 ## Validation
 
@@ -154,3 +167,34 @@ déjà propriétaire de l’union de liste ; `backend/teams/adapters/api/views.p
 Aucun traitement d’archivage, scope de mutation, champ ou statut n’est modifié par ce déplacement.
 Les contrats GET et DELETE, refus Coach, intégrité, schéma strict et parcours équipes seront
 rejoués avant le pré-push applicable au candidat final. Cette préparation précède ce déplacement.
+
+## Préparation du changement — TEAM-006
+
+- Périmètre : ajouter une collection en lecture seule et une page dédiée aux archives, liées depuis Équipes pour l’administration et depuis le tableau de bord pour les Coachs.
+- Objectif : retrouver les équipes sorties du suivi actif et ouvrir leur détail autorisé à partir d’une liste distincte.
+- Effets attendus : retourner une projection minimale paginable des archives autorisées, avec un état vide explicite et une relecture du détail TEAM-003 à la sélection.
+- Risques : préserver le scope courant de C04, le refus Viewer, les lectures Results, la liste active, le filtre Logs et les écritures TEAM-005.
+- Vérification : contrôler la requête Django sur données réelles, les permissions et le schéma, puis tester le rendu React et le parcours authentifié archivage, liste et détail. Rejouer les parcours C04, Logs et Results concernés. Aucun modèle, transaction ou migration spécifique au lot.
+- Fichier : `backend/config/urls.py`
+- Fichier : `backend/teams/adapters/api/archive_list.py`
+- Fichier : `backend/tests/test_team_archive_list.py`
+- Fichier : `backend/tests/test_team_archive_list_openapi.py`
+- Fichier : `backend/tests/role_matrix_helpers.py`
+- Fichier : `frontend/src/DashboardPage.tsx`
+- Fichier : `frontend/src/ProductShell.tsx`
+- Fichier : `frontend/src/TeamPage.tsx`
+- Fichier : `frontend/src/navigation.ts`
+- Fichier : `frontend/src/teams.ts`
+- Fichier : `frontend/src/TeamArchivesPage.tsx`
+- Fichier : `frontend/src/TeamArchivesPage.test.tsx`
+- Fichier : `frontend/src/ProductShellRolePermissions.test.tsx`
+- Fichier : `frontend/e2e/teams.spec.ts`
+- Fichier : `frontend/e2e/coach-team-reads.spec.ts`
+- Fichier : `frontend/e2e/team-archives.spec.ts`
+
+Le contrat prévoit `GET /api/admin/teams/archived/` et la route produit `/teams/archived`.
+Le dossier reprend les quatre champs de TEAM-003, y compris l’identifiant de l’organisation.
+Les validations locales ciblent les composants, leur intégration et les parcours ci-dessus.
+Le routage Django partagé et les contrôles de permissions déclenchent les gates conservateurs prescrits.
+
+Revue avant publication. Préparation écrite avant le code, puis étendue aux matrices de tests de navigation et de permissions avant leur adaptation. Le README expose cette capacité et les contrats Équipes, API backend et permissions décrivent ses droits. Les règles agents, la charte, la DoD, la stratégie de tests et les fondamentaux ont été relus. C04 et les preuves historiques sont conservés. Les tests ciblés valident la projection, les refus, la transition TEAM-005, l’absence d’écriture métier en lecture, le filtre Logs et les parcours navigateur. Le plan de publication exige dépôt, backend, frontend et E2E. L’approbation fonctionnelle reste réservée au responsable produit.

@@ -34,6 +34,7 @@ from identities.adapters.api.organization_views import (
 from identities.adapters.api.session_views import CurrentSessionView, LoginView, LogoutView
 from identities.adapters.api.views import UserCreateView
 from journals.adapters.api.views import ActivityJournalView, LogsView
+from teams.adapters.api.archive_list import TeamArchiveListView
 from teams.adapters.api.views import TeamDetailView, TeamListCreateView
 
 admin.site.login_form = LimitedAdminAuthenticationForm
@@ -151,6 +152,7 @@ urlpatterns = [
         TeamListCreateView.as_view(),
         name="team-list",
     ),
+    path("api/admin/teams/archived/", TeamArchiveListView.as_view(), name="team-archive-list"),
     path(
         "api/admin/teams/<int:team_id>/",
         TeamDetailView.as_view(),
