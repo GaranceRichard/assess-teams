@@ -34,10 +34,10 @@ Les Features larges de pilotage restent incomplètes.
 | EPIC-002 — Gestion des équipes | 4 | 7 | 6 | 86 % |
 | EPIC-002A — Accompagnement des équipes | 2 | 1 | 1 | 100 % |
 | EPIC-003 — Référentiel des modèles d’évaluation | 4 | 4 | 4 | 100 % |
-| EPIC-004 — Affectations et planification des évaluations | 5 | 1 | 1 | 100 % |
-| EPIC-005 — Passation et preuve d’évaluation | 4 | 1 | 1 | 100 % |
+| EPIC-004 — Affectations et planification des évaluations | 5 | 4 | 1 | 25 % |
+| EPIC-005 — Passation et preuve d’évaluation | 4 | 2 | 1 | 50 % |
 | EPIC-006 — Suivi longitudinal | 5 | 2 | 2 | 100 % |
-| EPIC-007 — Notifications du dispositif | 3 | 1 | 1 | 100 % |
+| EPIC-007 — Notifications du dispositif | 3 | 3 | 1 | 33 % |
 | EPIC-008 — Pilotage du dispositif | 5 | 1 | 1 | 100 % |
 | EPIC-009 — Gestion des organisations | 3 | 6 | 4 | 67 % |
 | EPIC-010 — Traçabilité opérationnelle | 2 | 2 | 2 | 100 % |
@@ -57,7 +57,7 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | EPIC-002 | `FEAT-005`, `FEAT-006`, `FEAT-007`, `FEAT-010` | aucune |
 | EPIC-002A | `FEAT-008` | `FEAT-009` |
 | EPIC-003 | `FEAT-011` à `FEAT-014` (partielles) | aucune |
-| EPIC-004 | `FEAT-017` | `FEAT-015`, `FEAT-016`, `FEAT-018`, `FEAT-019` |
+| EPIC-004 | `FEAT-017`, `FEAT-018` (partielle) | `FEAT-015`, `FEAT-016`, `FEAT-019` |
 | EPIC-005 | `FEAT-023` | `FEAT-020` à `FEAT-022` |
 | EPIC-006 | `FEAT-041`, `FEAT-025` (partielle) | `FEAT-024`, `FEAT-026`, `FEAT-027` |
 | EPIC-007 | `FEAT-030` | `FEAT-028`, `FEAT-029` |
@@ -93,18 +93,24 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | TEAM-004 — Modifier une équipe | Réalisé | 2026-09-27 | renommage cloisonné ; 2026-09-27 |
 | TEAM-005 — Archiver une équipe | Réalisé | 2026-11-13 | [Clôture approuvée](planning/qualification-team-005/cloture.md), critères/DoD et deux CI conformes ; 2026-11-13 |
 | TEAM-006 — Consulter les équipes archivées | Réalisé | 2026-11-30 | [Clôture approuvée](../architecture/teams-api.md#clôture-fonctionnelle-team-006), archives dédiées qualifiées selon C04 et filtre Logs conservé |
-| TEAM-007 — Réactiver une équipe | Ouvert | N/A | absent ; effets de reprise C05 à décider |
+| TEAM-007 — Réactiver une équipe | Ouvert | N/A | [C05 approuvé](source/00-arbitrage-c05-reactivation-equipes.md). Non prêt avant PLAN-002 et NOTIF-002. PLAN-003 requis à la mise à disposition |
 | COACH-001 — Affecter les Coachs courants d’une équipe | Réalisé | 2026-09-27 | affectation locale multi-Coachs ; 2026-09-27 |
 | EVAL-001 — Administrer un modèle local et ses questions ordonnées | Réalisé | 2026-09-28 | CRUD local sans publication/version ; 2026-09-28 |
 | PLAN-001 — Planifier un modèle local pour une équipe | Réalisé | 2026-09-29 | quatre modes, responsable et CRUD ; 2026-09-29 |
+| PLAN-002 — Protéger les échéances des équipes archivées | Ouvert | N/A | Prérequis PLAN-001 et TEAM-005 acquis |
+| PLAN-003 — Ouvrir un nouveau plan du même modèle | Ouvert | N/A | Non prêt avant TEAM-007. Requis à la mise à disposition de la capacité complète |
+| PLAN-004 — Reprendre une planification protégée | Ouvert | N/A | Non prêt avant TEAM-007. Modalités de reprise réservées |
 | EVAL-002 — Sécuriser le cycle de vie des modèles locaux | Réalisé | 2026-10-05 | validation/archivage audités, immutabilité et planification validée ; 2026-10-05 |
 | EVAL-003 — Versionner les modèles d’évaluation | Réalisé | 2026-10-05 | familles, versions immuables, historique conservé, concurrence et E2E ; 2026-10-05 |
 | EVAL-004 — Configurer les repères d’appréciation par question | Réalisé | 2026-10-08 | repères facultatifs 0–10, versions/snapshots, API/UI/mobile/démo ; 2026-10-08 |
 | PASS-001 — Passer et réviser les évaluations planifiées | Réalisé | 2026-10-05 | reprise, finalisation, provenance, révision Admin et tableau ; scope revérifié à la mutation, sauvegarde avant navigation ; 2026-10-05 |
+| PASS-002 — Autoriser une ancienne passation à démarrer | Ouvert | N/A | Non prêt avant TEAM-007. Modalités de reprise réservées |
 | RESULT-001 — Comparer les dernières passations des équipes sur un radar | Réalisé | 2026-10-05 | snapshots, récence métier, scope, sélection React et E2E ; 2026-10-05 |
 | RESULT-002 — Suivre les observations historiques d’un critère | Réalisé | 2026-10-06 | lignée explicite, migration conservatrice, observations snapshotées, API/UI/E2E ; 2026-10-06 |
 | STEER-001 — Piloter la couverture et les échéances des équipes actives | Réalisé | 2026-10-06 | API/UI cloisonnées, attentes en retard, snapshots, drill-down Results et E2E ; 2026-10-06 |
 | NOTIF-001 — Remettre les notifications de planification par courriel | Réalisé | 2026-09-28 | confirmation, échéance et récurrence ; 2026-09-28 |
+| NOTIF-002 — Protéger la remise liée aux équipes archivées | Ouvert | N/A | Prérequis NOTIF-001, MEP-004 et TEAM-005 acquis |
+| NOTIF-003 — Notifier une reprise explicitement confirmée | Ouvert | N/A | Non prêt avant NOTIF-002 et PLAN-004. Événement et destinataire à valider |
 | JOURNAL-001 — Consulter les activités métier réussies | Réalisé | 2026-09-28 | journal cloisonné et testé ; 2026-09-28 |
 | JOURNAL-002 — Consulter les logs applicatifs | Réalisé | 2026-09-29 | capture HTTP exhaustive, contexte sûr, dix filtres et cloisonnement ; extension 2026-10-05 |
 
@@ -155,21 +161,11 @@ MEP-012 — [clôture approuvée le 2026-11-30](../quality/mep-012/cloture.md) :
 - `ARB-ORG-006`, `ARB-ORG-007` et `ARB-ORG-013` restent ouverts pour historique des rattachements, transfert d’équipe et partage/agrégation.
 - partage, historique général, calculs d’évolution/tendance, alertes et pilotage élargi restent non réalisés.
 - les préférences de canal et les nouveaux types de notifications restent hors du périmètre livré.
-- [Consolidation : acquis, écarts et décisions attribuables](source/08-ecarts-et-qualifications.md) : C01/C02, C03/C05 et C21 restent ouverts ; C11 sépare mesures du projet et engagements éventuels du site réel, C12 reste facultatif ; C04 est décidé et TEAM-002/003 clôturés séparément ; correctif transitions publié `eede631`, acceptation visuelle utilisateur non acquise, sans nouveau PBI ni verdict esthétique déduit de CI.
+- [Consolidation : acquis, écarts et décisions attribuables](source/08-ecarts-et-qualifications.md) : C01/C02, C03 et C21 restent ouverts. C05 et ses six fiches sont approuvés. PLAN-003 figure sur le chemin critique. L’annulation automatique des intentions et les modalités de reprise restent réservées ; C11 sépare mesures du projet et engagements éventuels du site réel, C12 reste facultatif ; C04 est décidé et TEAM-002/003 clôturés séparément ; correctif transitions publié `eede631`, acceptation visuelle utilisateur non acquise, sans nouveau PBI ni verdict esthétique déduit de CI.
 
 ## Matrices CRUD réellement protégées par le backend
 
-| Objet | `Superadmin` | `Admin` | `Coach` | `Viewer` |
-| --- | --- | --- | --- | --- |
-| Organisation | CRUD global | lecture/mise à jour de son organisation | aucun endpoint Organisation | aucun endpoint Organisation |
-| Équipe | création/liste/mise à jour/archivage global | mêmes actions dans son organisation | liste active et détail actif/archivé affectés, organisation courante et compte actif (C04) | aucun endpoint Équipes ; contexte autorisé dans Results seulement |
-| Utilisateur | liste/édition/désactivation/réactivation hors soi-même | Coach/Viewer de son organisation | Viewers de son organisation, fonction inchangée | refus |
-| Modèle/planification | gestion globale | gestion dans son organisation | aucune gestion | aucune gestion |
-| Passation | accès global, complétion et révision | mêmes actions dans son organisation | ses assignations dans son organisation ; complétions read-only | refus |
-| Résultats | lecture globale | lecture organisationnelle | ses passations assignées | COMPLETED de son organisation, lecture seule |
-| Dashboard | profil personnel, activité globale contextualisée | profil, activité organisationnelle | profil, activité assignée | profil, activité COMPLETED organisationnelle sans auteurs ni administration |
-| Pilotage | lecture d’une organisation choisie | lecture de son organisation imposée | refus | refus |
-| Journaux | lecture globale | lecture de son organisation | refus | refus |
+Les rôles et périmètres du produit livré sont détaillés dans les [matrices CRUD](synthese-acces.md).
 
 [Rattrapage du 2026-11-09](planning/reconciliation-mep-20261109.md) : MEP-017 clôturé à la date de formalisation confirmée ; [MEP-018 clôturé ensuite avec dérogation D01](../quality/mep-018/cloture.md). [MEP-051 clôturé ensuite sans dérogation](../quality/mep-051/cloture.md) sur décision explicite du 2026-11-09 ; MEP-012 alors Bloqué (C06 résolu le 2026-11-30) ; MEP-055 requalifié Ouvert le 2026-11-14, sans clôture. FEAT-056 : 5/5 et EPIC-012 : 17/17 (100 % des PBI raffinés) ; aucun GO MESS déduit.
 
@@ -179,19 +175,19 @@ MEP-012 — [clôture approuvée le 2026-11-30](../quality/mep-012/cloture.md) :
 | --- | ---: |
 | Nombre d’Epics | 15 |
 | Nombre de Features | 61 |
-| Features raffinées | 42 |
-| Features non raffinées | 19 |
-| Nombre total de PBIs | 96 |
-| PBIs ouverts | 25 |
+| Features raffinées | 43 |
+| Features non raffinées | 18 |
+| Nombre total de PBIs | 102 |
+| PBIs ouverts | 31 |
 | PBIs en cours | 0 |
 | PBIs bloqués | 0 |
-| PBIs non réalisés | 25 |
+| PBIs non réalisés | 31 |
 | PBIs réalisés | 71 |
-| Avancement global | 74 % |
+| Avancement global | 70 % |
 
-Scoring recalculé depuis le registre : 34 PBI fonctionnels + 62 PBI MESS ; 71 réalisés (29 fonctionnels, dont [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 42 MESS, dont MEP-012, MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; ORG-004 reste Ouvert/N/A, décision ARB-ORG-005 acquise et clôture fonctionnelle distincte attendue. MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
+Scoring recalculé depuis le registre : 40 PBI fonctionnels + 62 PBI MESS ; 71 réalisés (29 fonctionnels, dont [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 42 MESS, dont MEP-012, MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; ORG-004 reste Ouvert/N/A, décision ARB-ORG-005 acquise et clôture fonctionnelle distincte attendue. MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
 FEAT-042 à FEAT-048 archivées et le jalon MEP-035 sont exclus des indicateurs actifs selon la gouvernance.
-Diagnostic historique du 2026-10-27, sans valeur de blocage actuel : **47 déjà couverts, 20 partiels, 22 non couverts, 2 insuffisamment définis, 5 bloqués** ; aucun doublon actif intégral démontré. Ces catégories datées ne remplacent pas les statuts ; les 19 Features sans PBI restent non raffinées.
+Diagnostic historique du 2026-10-27, sans valeur de blocage actuel : **47 déjà couverts, 20 partiels, 22 non couverts, 2 insuffisamment définis, 5 bloqués** ; aucun doublon actif intégral démontré. Ces catégories datées ne remplacent pas les statuts ; les 18 Features sans PBI restent non raffinées.
 
 [Plan et aptitudes courantes](planning/pre-mep.md) : ORG-004 est publié, avec décision fonctionnelle attendue. La [clôture MEP-064](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) porte FEAT-063 à 1/3. Les [clôtures approuvées de MEP-023 et MEP-056](planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) portent FEAT-059 à 4/4. Le package MEP-024 reste partiel avec I01. [Historique des 63 points](planning/mess-audit.md).
 

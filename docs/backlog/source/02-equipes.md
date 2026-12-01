@@ -1,6 +1,6 @@
 ﻿## EPIC-002 — Gestion des équipes
 
-Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organisation, selon les [concepts transverses](00-concepts-transverses.md). Le Superadmin est le superuser Django global. TEAM-001/004 et la liste Admin/Superadmin sont livrés ; le [GET minimal Admin/Superadmin](../planning/qualification-team-003/preuves.md) est publié. [C04 décidé le 2026-11-12](00-arbitrage-c04-equipes-coach.md) autorise les lectures Coach des seules équipes actuellement affectées dans son organisation, compte actif requis : TEAM-002 liste les actifs et TEAM-003 lit un détail actif ou archivé. Les clôtures distinctes [TEAM-002](../../quality/c04/cloture-team-002.md) et [TEAM-003](../../quality/c04/cloture-team-003.md) sont approuvées le 2026-11-13 ; le registre porte leur réalisation, sans la déduire de la seule décision C04. [TEAM-006 publie la consultation dédiée des archives](../../architecture/teams-api.md#liste-des-archives--team-006). La réactivation TEAM-007 dépend de C05 ; TEAM-005 ajoute le refus explicite 400 du second archivage selon le [contrat approuvé](../planning/qualification-team-005/rapport.md), sans changement de mutation dans C04 ; sa [clôture fonctionnelle est approuvée le 2026-11-13](../planning/qualification-team-005/cloture.md), selon le registre canonique. Le filtre Logs Admin inclut déjà les archives. Affectations courantes multiples et historique éventuel relèvent de l’Epic Accompagnement, sans historique daté déduit de l’état courant.
+Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organisation, selon les [concepts transverses](00-concepts-transverses.md). Le Superadmin est le superuser Django global. TEAM-001/004 et la liste Admin/Superadmin sont livrés ; le [GET minimal Admin/Superadmin](../planning/qualification-team-003/preuves.md) est publié. [C04 décidé le 2026-11-12](00-arbitrage-c04-equipes-coach.md) autorise les lectures Coach des seules équipes actuellement affectées dans son organisation, compte actif requis : TEAM-002 liste les actifs et TEAM-003 lit un détail actif ou archivé. Les clôtures distinctes [TEAM-002](../../quality/c04/cloture-team-002.md) et [TEAM-003](../../quality/c04/cloture-team-003.md) sont approuvées le 2026-11-13 ; le registre porte leur réalisation, sans la déduire de la seule décision C04. [TEAM-006 publie la consultation dédiée des archives](../../architecture/teams-api.md#liste-des-archives--team-006). La réactivation TEAM-007 est cadrée par [C05 approuvé le 2026-11-30](00-arbitrage-c05-reactivation-equipes.md) ; TEAM-005 ajoute le refus explicite 400 du second archivage selon le [contrat approuvé](../planning/qualification-team-005/rapport.md), sans changement de mutation dans C04 ; sa [clôture fonctionnelle est approuvée le 2026-11-13](../planning/qualification-team-005/cloture.md), selon le registre canonique. Le filtre Logs Admin inclut déjà les archives. Affectations courantes multiples et historique éventuel relèvent de l’Epic Accompagnement, sans historique daté déduit de l’état courant.
 
 ### FEAT-005 — Constituer une équipe
 
@@ -167,7 +167,7 @@ Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organis
 - **Titre :** Réactiver une équipe.
 - **User story :** en tant que `Superadmin` ou `Admin`, je veux réactiver une équipe archivée afin de reprendre son suivi sans créer une nouvelle identité.
 - **Intention métier :** reprendre l’activité d’un collectif en conservant la continuité de son dossier.
-- **Description :** faire passer une équipe de l’état `archivée` à l’état `active` sans recréation.
+- **Description :** faire passer la même équipe de l’état `archivée` à l’état `active` afin de permettre un nouveau suivi, avec maintien du blocage des anciens travaux concernés.
 - **Critères d’acceptation :**
   - un `Superadmin` peut réactiver une équipe de toute organisation ;
   - un `Admin` peut réactiver une équipe de son organisation uniquement ;
@@ -175,14 +175,15 @@ Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organis
   - une équipe archivée réactivée retrouve l’état `active` avec le même identifiant, le même nom et la même organisation ;
   - tous ses rattachements et éléments historiques restent associés à cette identité ;
   - après réactivation, l’équipe apparaît dans la liste active de `TEAM-002` et disparaît de la liste de `TEAM-006` ;
-  - si la réactivation est refusée, l’état et l’historique restent inchangés.
+  - l’interface présente les conséquences avant confirmation et restitue la fiche active. C04 s’applique à chaque contrôle, sans restauration d’anciens liens ou droits ;
+  - la transition et le maintien durable des protections sont cohérents sous concurrence. Une réactivation refusée laisse l’état, les protections et l’historique inchangés.
 - **Principaux cas de refus :** acteur non authentifié ; `Coach` ou `Viewer` ; équipe inexistante, déjà active ou hors du périmètre autorisé.
-- **Décision nécessaire :** C05 doit préciser maintien/reprise des affectations, échéances et passations en cours ; TEAM-005 est réalisé. Aucune relance automatique décidée ici.
-- **Dépendances :** `TEAM-005` ; `FEAT-004` pour l’autorisation.
-- **Priorité :** P1.
+- **Décision :** [C05 approuvé le 2026-11-30](00-arbitrage-c05-reactivation-equipes.md). Les anciens plans, échéances, passations `NOT_STARTED` et intentions concernés restent protégés sans relance, recalcul ni remise. Les gestes manuels déjà autorisés de PASS-001 demeurent disponibles.
+- **Dépendances :** `TEAM-005`, `FEAT-004`, `PLAN-002` et `NOTIF-002`.
+- **Priorité :** P1. **Taille approuvée :** M.
 - **Domaine métier cible :** Gestion des équipes.
 - **Valeur apportée :** évite les doublons d’identité et restaure le suivi avec tout son contexte historique.
-- **Preuves attendues :** transition explicite, même identité/historique, listes avant/après et refus sans effet ; scénarios C05 à finaliser après décision, sans restaurer implicitement de planification.
+- **Prérequis et preuves :** TEAM-007 reste Ouvert / N/A, non prêt avant I1. La mise à disposition complète requiert aussi PLAN-003, qui consomme le blocage durable de TEAM-007. [Gherkin, qualification et dépendances](../planning/arbitrage-c05/decoupage.md).
 
 ### Dépendances internes de l’Epic
 

@@ -144,7 +144,7 @@ Cet Epic dérive l’organisation de ses associations, cycles et échéances de 
 - **Priorité :** P1.
 - **Domaine métier cible :** Planification des évaluations.
 
-La passation et la preuve sont détaillées dans [EPIC-005](03a-passations.md).
+Les protections de l’archivage, le nouveau suivi et la reprise explicite relèvent de [PLAN-002, PLAN-003 et PLAN-004](03d-planification-c05.md). La passation et la preuve sont détaillées dans [EPIC-005](03a-passations.md).
 
 [EVAL-004 — Configurer les repères d’appréciation par question](03c-appreciation-markers.md)
 raffine `FEAT-012` : aide textuelle facultative par niveau, sans nouvelles règles de calcul.

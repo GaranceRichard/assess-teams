@@ -17,7 +17,7 @@ Les [indicateurs courants](../synthese.md) sont calculés depuis le registre.
 | TEAM-002/003 — Liste et détail | C04 décidé ; clôtures distinctes approuvées le 2026-11-13 | Aucun travail supplémentaire déduit de ce mandat |
 | TEAM-005 — Archivage | Clôture approuvée le 2026-11-13, refus du second archivage et historique prouvés | Aucun changement, acquis utilisable par TEAM-006 |
 | TEAM-006 — Archives | [Liste dédiée publiée et qualifiée](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) selon C04, avec vide, détail et vrais refus | Clôture approuvée le 2026-11-30, filtre Logs conservé |
-| TEAM-007 — Réactivation | Identité/historique et archivage acquis | C05 décide les effets sur affectations/plans/échéances ; aucune relance automatique implicite |
+| TEAM-007 — Réactivation | Identité/historique et archivage acquis | [C05 approuvé le 2026-11-30](00-arbitrage-c05-reactivation-equipes.md). PLAN-002 et NOTIF-002 requis. Blocage durable après activation et PLAN-003 avant mise à disposition complète |
 
 Les critères de delta USER-003 contradictoires avec FEAT-004 sont marqués **proposés, non approuvés**
 dans leur source. Les décisions préciseront champs/cibles/droits avant réalisation ; les capacités livrées
@@ -66,13 +66,14 @@ Versions exactes, ABI et droits sont figés par 057 ; protocole de mesure par 02
 | --- | --- |
 | ARB-ORG-005 — décidé | Responsable produit le 2026-11-14 : A/R01–R09 sous rétentions existantes, sans validation externe MESS ni repli D ; ORG-004 autorisé puis 033/034 et GO vérifient la politique effective sur candidat |
 | C01/C02 | Produit : collecte/reprise identité, lien mail/login, champs/cibles/droits ; USER-002/003 complets non prêts |
-| C03/C05 | Produit : projection Organisation Coach et effets de réactivation ; ORG-002 et TEAM-007 concernés ; C04 déjà décidé |
+| C03 | Produit : projection Organisation Coach pour ORG-002. C04 déjà décidé |
+| C05 — décidé | [Décision du 2026-11-30](00-arbitrage-c05-reactivation-equipes.md). Six fiches inscrites. TEAM-007 non prêt avant I1 et mise à disposition avec PLAN-003. Annulation des intentions et modalités de reprise explicite réservées |
 | C06 — décidé | Responsable produit le 2026-11-30 : [critères et clôture de MEP-012 approuvés](../../quality/mep-012/cloture.md) ; F04 reste requise au GO |
 | C11 | Le projet définit les opérations et mesures de référence ; seuls engagements éventuels et titulaires du site réel restent à décider avant promesse/exploitation réelle |
 | C12 | Absorption éventuelle de 056 non approuvée ; conserver le contrôle existant ne bloque aucun développement |
 | C21 | Produit/UX avec utilisateur : acceptation visuelle et inclusion du correctif déjà publié ; aucun rattachement PBI inventé |
 
-Les **19 Features sans PBI propre restent non raffinées**. Affectations courantes ≠ historiques datés ;
+Les **18 Features sans PBI propre restent non raffinées**. Affectations courantes ≠ historiques datés ;
 planning courant ≠ calendrier général ; snapshots/longitudinal par lignée ≠ tendance ou évolution calculée.
 Partage, agrégation et politiques de destruction ne sont pas décidés par le présent mandat.
 Aucune extension implicite de la première MEP ni suppression d’exigence de sécurité/intégrité/hors ligne.

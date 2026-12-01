@@ -114,6 +114,8 @@ Cet Epic rattache chaque intention et remise de notification à l’organisation
 - **Valeur apportée :** informe le responsable des échéances réellement planifiées sans supposer une passation livrée.
 - **Preuves :** service de notification, commande `send_due_evaluation_notifications` et tests de remise/récurrence.
 
+Les protections de remise et le traitement d’une éventuelle reprise explicite relèvent de [NOTIF-002 et NOTIF-003](04c-notifications-c05.md).
+
 ## EPIC-008 — Pilotage du dispositif
 
 [STEER-001 — Premier incrément P0](04b-steering.md) décline partiellement FEAT-035, sans clore les Features.

@@ -26,18 +26,24 @@ Les valeurs sont explicites : aucune ne doit être complétée depuis le code ou
 | TEAM-004 — Modifier une équipe | FEAT-006 — Faire évoluer les informations d’une équipe | M | Sol — puissance élevée | Réalisé | aucun | 2026-09-27 |
 | TEAM-005 — Archiver une équipe | FEAT-010 — Gérer la sortie et la reprise du suivi actif | M | Sol — puissance élevée | Réalisé | aucun | 2026-11-13 |
 | TEAM-006 — Consulter les équipes archivées | FEAT-010 — Gérer la sortie et la reprise du suivi actif | S | Sol — puissance moyenne | Réalisé | [Clôture approuvée et preuves](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) | 2026-11-30 |
-| TEAM-007 — Réactiver une équipe | FEAT-010 — Gérer la sortie et la reprise du suivi actif | M | Sol — puissance élevée | Ouvert | capacité absente ; effets affectations/planning C05 à décider | N/A |
+| TEAM-007 — Réactiver une équipe | FEAT-010 — Gérer la sortie et la reprise du suivi actif | M | Sol — puissance élevée | Ouvert | [C05 approuvé](../source/00-arbitrage-c05-reactivation-equipes.md). Non prêt avant PLAN-002 et NOTIF-002. PLAN-003 requis pour la mise à disposition complète | N/A |
 | COACH-001 — Affecter les Coachs courants d’une équipe | FEAT-008 — Affecter un coach à une équipe | M | Sol — puissance élevée | Réalisé | aucun dans le périmètre courant | 2026-09-27 |
 | EVAL-001 — Administrer un modèle local et ses questions ordonnées | FEAT-011 — Composer un modèle d’évaluation ordonné | M | Sol — puissance élevée | Réalisé | aucun dans le périmètre local | 2026-09-28 |
 | PLAN-001 — Planifier un modèle local pour une équipe | FEAT-017 — Configurer la fréquence et la première échéance | L | Sol — puissance élevée | Réalisé | aucun dans le périmètre courant | 2026-09-29 |
+| PLAN-002 — Protéger les échéances des équipes archivées | FEAT-018 — Calculer la prochaine échéance | S | À définir | Ouvert | Prérequis PLAN-001 et TEAM-005 acquis | N/A |
+| PLAN-003 — Ouvrir un nouveau plan du même modèle | FEAT-017 — Configurer la fréquence et la première échéance | S | À définir | Ouvert | Non prêt avant TEAM-007. Requis à la mise à disposition de la capacité complète | N/A |
+| PLAN-004 — Reprendre une planification protégée | FEAT-017 — Configurer la fréquence et la première échéance | M | À définir | Ouvert | Non prêt avant TEAM-007. Modalités de reprise réservées | N/A |
 | EVAL-002 — Sécuriser le cycle de vie des modèles locaux | FEAT-013 — Publier ou retirer un modèle | N/A | N/A | Réalisé | aucun dans le périmètre local demandé | 2026-10-05 |
 | EVAL-003 — Versionner les modèles d’évaluation | FEAT-014 — Versionner un modèle sans réécrire le passé | N/A | N/A | Réalisé | aucun dans le périmètre local demandé | 2026-10-05 |
 | EVAL-004 — Configurer les repères d’appréciation par question | FEAT-012 — Définir les modalités de notation | À définir | À définir | Réalisé | aucun dans le périmètre demandé | 2026-10-08 |
 | PASS-001 — Passer et réviser les évaluations planifiées | FEAT-023 — Finaliser et tracer une évaluation | À définir | À définir | Réalisé | aucun ; dépend de `EVAL-002` ; versionnement hors PBI | 2026-10-05 |
+| PASS-002 — Autoriser une ancienne passation à démarrer | FEAT-023 — Finaliser et tracer une évaluation | M | À définir | Ouvert | Non prêt avant TEAM-007. Modalités de reprise réservées | N/A |
 | RESULT-001 — Comparer les dernières passations des équipes sur un radar | FEAT-041 — Comparer les dernières passations de plusieurs équipes | À définir | À définir | Réalisé | aucun ; dépend de `EVAL-003` et `PASS-001` | 2026-10-05 |
 | RESULT-002 — Suivre les observations historiques d’un critère | FEAT-025 — Comparer des évaluations compatibles | À définir | À définir | Réalisé | aucun dans le périmètre demandé ; dépend de `RESULT-001`, `EVAL-003`, `PASS-001` | 2026-10-06 |
 | STEER-001 — Piloter la couverture et les échéances des équipes actives | FEAT-035 — Obtenir une vue globale du dispositif | À définir | À définir | Réalisé | aucun dans le périmètre P0 demandé | 2026-10-06 |
 | NOTIF-001 — Remettre les notifications de planification par courriel | FEAT-030 — Remettre une notification sans coupler le métier au canal | M | Sol — puissance élevée | Réalisé | aucun dans le périmètre courriel | 2026-09-28 |
+| NOTIF-002 — Protéger la remise liée aux équipes archivées | FEAT-030 — Remettre une notification sans coupler le métier au canal | M | À définir | Ouvert | Prérequis NOTIF-001, MEP-004 et TEAM-005 acquis | N/A |
+| NOTIF-003 — Notifier une reprise explicitement confirmée | FEAT-030 — Remettre une notification sans coupler le métier au canal | S | À définir | Ouvert | Non prêt avant NOTIF-002 et PLAN-004. Événement et destinataire à valider | N/A |
 | JOURNAL-001 — Consulter les activités métier réussies | FEAT-039 — Consulter le Journal d’activité | M | Sol — puissance moyenne | Réalisé | aucun | 2026-09-28 |
 | JOURNAL-002 — Consulter les logs applicatifs | FEAT-040 — Consulter les Logs | M | Sol — puissance élevée | Réalisé | aucun | 2026-09-29 |
 

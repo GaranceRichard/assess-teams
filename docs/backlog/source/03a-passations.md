@@ -66,3 +66,18 @@ Cet Epic dérive l’organisation de chaque passation et évaluation de l’équ
 - **Limites explicites :** les questions exactes sont figées sans introduire de versionnement (`FEAT-014` reste distincte). Aucun scoring, agrégation, export ou historique exhaustif de notes.
 - **Preuves :** contraintes et migrations de passations/réponses, OpenAPI, tests API/permissions/reprise/provenance, React et Playwright de passation → reprise → finalisation → révision/proxy Admin.
 - **Vérification de livraison :** intégration avec `EVAL-002`, validation complète du schéma et quality gate commun ; non-régressions du nettoyage cloisonné des fixtures, du scope revérifié sur la passation verrouillée et de la sauvegarde lors du passage à la question suivante.
+
+#### PASS-002 — Autoriser une ancienne passation à démarrer
+
+- **Identifiant :** `PASS-002`.
+- **Feature parente :** FEAT-023 — Finaliser et tracer une évaluation.
+- **User story :** En tant qu’Admin autorisé, je veux désigner une ancienne attente précise qui peut devenir démarrable, afin de préserver les autres passations et de contrôler la reprise.
+- **Priorité :** P1. **Taille approuvée :** M.
+- **Dépendances :** TEAM-007, PASS-001.
+- **Principaux cas de refus :** Passation déjà commencée ou complétée, cible étrangère, assigné ou modèle inéligible. Aucun contournement d’une réaffectation requise ni du périmètre PASS-001.
+- **Périmètre et qualification :** Incrément différable. La reprise de planification et les notifications relèvent de capacités distinctes. Toute règle imposant leur couplage requiert un arbitrage.
+
+| Given | When | Then |
+| --- | --- | --- |
+| Une ancienne `NOT_STARTED` protégée, un modèle local admissible, un assigné éligible et une équipe réactivée. | L’Admin autorise explicitement cette passation. | Seule l’attente visée devient démarrable dans le périmètre PASS-001. Les autres attentes et leurs états restent protégés. |
+| Une passation déjà commencée ou complétée, une cible étrangère, un modèle inadmissible ou un responsable devenu inéligible. | Une autorisation de reprise est demandée. | Refus sans remplacement de notes, snapshot, assigné historique ni réouverture d’une passation complétée. Les gestes PASS-001 déjà autorisés restent utilisables. |

@@ -70,13 +70,13 @@ recommandé ou la préparation d’un guide ne crée aucune attente supplémenta
 | ARB-ORG-005 / ORG-004 — décision rendue | Responsable produit le 2026-11-14 : A/R01–R09 approuvées, R03 sous rétentions existantes ; aucune validation externe MESS ni repli D | [Réalisation et preuves ORG-004](realisation-org-004/README.md), statut Ouvert/N/A jusqu’à approbation fonctionnelle ; 033/GO vérifient la protection du candidat |
 | C01/C02 | Collecte/reprise nom/prénom et lien mail/login ; conserver ou réviser explicitement champs mutables et droits actuels FEAT-004 | USER-002/003 complets non prêts ; USER-001 historique conservé |
 | C03 | Projection Coach minimale dédiée ou contexte existant seulement ; données et accès précis à choisir | ORG-002 complet non prêt ; Viewer conserve Results selon concepts |
-| C05 | Reprise automatique ou explicite des affectations/plans/échéances après réactivation, avec historique préservé | TEAM-007 non prêt ; TEAM-006 indépendant |
+| C05 — décidé | [Décision et fiches approuvées le 2026-11-30](../source/00-arbitrage-c05-reactivation-equipes.md). Annulation des intentions et modalités d’I3 réservées | PLAN-002 et NOTIF-002 avant TEAM-007, puis TEAM-007 et PLAN-003 qualifiés avant mise à disposition complète |
 | C21 | Acceptation visuelle et inclusion au candidat du correctif déjà publié `eede631` | Aucun nouveau PBI ou développement présumé ; CI ne décide pas l’esthétique |
 
 C11 : objectifs contractuels éventuels et titulaires du **site réel** à établir avant promesse de service
 ou exploitation de ce site ; protocoles techniques de référence et outils ne les attendent pas.
 C12 : absorption de MEP-056 demeure une option facultative ; conserver le contrôle existant ne demande
-aucune décision nouvelle. Les 19 Features sans PBI restent non raffinées ; aucun ajout au périmètre de MEP.
+aucune décision nouvelle. Les 18 Features sans PBI restent non raffinées ; aucun ajout au périmètre de MEP.
 
 ## Clôtures fonctionnelles approuvées le 2026-11-30
 

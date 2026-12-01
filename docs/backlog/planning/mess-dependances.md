@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
 État courant du 2026-11-30 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **25 PBI non réalisés** ; les 71 réalisés
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **31 PBI non réalisés** ; les 71 réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -26,7 +26,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude de chacun des 25 PBI non réalisés
+## Aptitude de chacun des 31 PBI non réalisés
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -38,7 +38,13 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [USER-003 — Modification](../source/01-identites.md) | Non prêt : C02 et delta USER-002 ; critères divergents explicitement proposés | Champs approuvés, atomiques, absence d’élévation et régression API/UI |
 | [ORG-002 — Consultation](../source/05-organisations.md) | Non prêt : projection Coach C03 ; Admin/Superadmin livrés | Projection décidée et refus, sans serializer administratif divulgué |
 | [ORG-004 — Suppression](../source/05-organisations.md) | A/R01–R09 décidées le 2026-11-14 par le responsable produit et implémentées | [S01–S11 et preuves](realisation-org-004/preuves.md), protection effective et clôture fonctionnelle explicite attendue ; aucun repli D |
-| [TEAM-007 — Réactivation](../source/02-equipes.md) | Non prêt : effets de reprise C05 ; TEAM-005 acquis | Même identité/historique, listes correctes et scénarios de reprise décidés |
+| [PLAN-002 — Échéances des archives](../source/03d-planification-c05.md) | PLAN-001 et TEAM-005 acquis. Engageable sur mandat distinct | Aucun effet sur les échéances archivées, preuve indépendante du reste d’I1 |
+| [NOTIF-002 — Remise liée aux archives](../source/04c-notifications-c05.md) | NOTIF-001, MEP-004 et TEAM-005 acquis. Engageable sur mandat distinct | Remise et rejeu protégés, sans annulation automatique. Qualification indépendante |
+| [TEAM-007 — Réactivation](../source/02-equipes.md) | Non prêt avant PLAN-002 et NOTIF-002. TEAM-005 acquis et [C05 approuvé](../source/00-arbitrage-c05-reactivation-equipes.md) | Même identité, listes et protections durables. PLAN-003 requis à la mise à disposition |
+| [PLAN-003 — Nouveau plan du même modèle](../source/03d-planification-c05.md) | Non prêt avant TEAM-007. PLAN-001 acquis | Nouveau plan dans la seule exception C05, sans ancienne passation en cours ni modification de l’historique |
+| [PLAN-004 — Reprise de planification](../source/03d-planification-c05.md) | Différable. TEAM-007 requis et modalités réservées | Confirmation ciblée, calendrier et responsable revérifiés, aucun rattrapage automatique |
+| [PASS-002 — Reprise de passation](../source/03a-passations.md) | Différable. TEAM-007 requis et modalités réservées | Une seule attente déverrouillée, périmètre et données conservés |
+| [NOTIF-003 — Notification de reprise](../source/04c-notifications-c05.md) | Différable. PLAN-004 et NOTIF-002 requis, événement et destinataire réservés | Intention neuve après confirmation, autres remises intactes |
 | [MEP-024 — Package](../source/mess/f12.md) | [Assemblage partiel publié](../../operations/autonomous-package/qualification.md). I01 empêche la remise installable, I03 reste à qualifier. | Qualifier le runtime puis réassembler et vérifier le package complet |
 | [MEP-060 — Préflight](../source/mess/f13.md) | Non prêt : 024 ; 021 réalisé | Profil/ACL/chemins/empreintes vérifiés et relance sans destruction |
 | [MEP-061 — Pose composants](../source/mess/f13.md) | Non prêt : 060 | Pose locale et relance, absence de faux succès/résolution réseau |
@@ -63,7 +69,7 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 ## Gouvernance et décisions réservées
 
 Les décisions produit précises et options restent dans le [plan](pre-mep.md#décisions-qui-restent-réellement-nécessaires).
-C01/C02/C03/C05 restent des décisions produit distinctes. ARB-ORG-005 a été décidé
+C01/C02/C03 restent des décisions produit distinctes. C05 et son découpage sont approuvés, avec PLAN-003 sur le chemin critique. L’annulation automatique des intentions et les modalités d’I3 restent réservées. ARB-ORG-005 a été décidé
 séparément par le responsable produit le 2026-11-14, sans validation externe MESS, sous rétentions existantes.
 La recette 033/034 et le GO vérifient la politique réellement protégée sur leur candidat ; aucune clôture implicite.
 C04 est décidé, TEAM-002/003/005 réalisés ; aucune qualification supplémentaire de ces PBI n’est relancée.
