@@ -5,27 +5,35 @@ from notifications.errors import delivery_error
 from notifications.models import DeliveryState
 
 
-def send_email(subject, body, recipient, message_id):
+def send_email(subject, body, recipient, message_id, *, before_submit=None):
     connection = None
-    submission_started = False
     try:
-        connection = get_connection()
-        connection.open()
-        submission_started = True
-        accepted = EmailMessage(
-            subject,
-            body,
-            settings.DEFAULT_FROM_EMAIL,
-            [recipient],
-            connection=connection,
-            headers={"Message-ID": f"<{message_id}@assess-teams.local>"},
-        ).send()
+        try:
+            connection = get_connection()
+            connection.open()
+            message = EmailMessage(
+                subject,
+                body,
+                settings.DEFAULT_FROM_EMAIL,
+                [recipient],
+                connection=connection,
+                headers={"Message-ID": f"<{message_id}@assess-teams.local>"},
+            )
+        except Exception as exc:
+            if before_submit and (refusal := before_submit()):
+                return refusal, ""
+            state, error = delivery_error(exc)
+            if state == DeliveryState.UNKNOWN:
+                return DeliveryState.RETRY, "connection_unavailable"
+            return state, error
+
+        if before_submit and (refusal := before_submit()):
+            return refusal, ""
+        try:
+            accepted = message.send()
+        except Exception as exc:
+            return delivery_error(exc)
         return (DeliveryState.SENT, "") if accepted == 1 else (DeliveryState.RETRY, "not_accepted")
-    except Exception as exc:
-        state, error = delivery_error(exc)
-        if state == DeliveryState.UNKNOWN and not submission_started:
-            return DeliveryState.RETRY, "connection_unavailable"
-        return state, error
     finally:
         if connection is not None:
             try:

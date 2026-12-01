@@ -18,6 +18,10 @@ adresse inchangée, rattachement et assignation courants ; une responsabilité s
 Les invitations devenues inutilisables sont annulées ; leur lien signé est généré seulement à la remise.
 Aucun token ni mot de passe n’est persisté dans la file.
 
+La protection C05 exclut de la remise et du rejeu les intentions de planning liées à une équipe archivée
+ou dont l’origine est ambiguë. Le contrat précise la provenance, les reprises et la dernière vérification avant SMTP.
+[Protection des intentions de planning](email-notifications-c05.md).
+
 ## États et reprises
 
 | État | Sens / action |
