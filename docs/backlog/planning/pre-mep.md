@@ -32,7 +32,7 @@ Un banc qualifié ne qualifie que ce banc ; l’accès au site réel reste néce
 ## Capacités publiées et entrées encore nécessaires
 
 Le [cahier technique MEP-031](../../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30) et le [profil MEP-055](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ont leurs décisions documentaires. Les PV cible et l’admission du package restent à établir.
-La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) est approuvée le 2026-11-30. La [suppression ORG-004](realisation-org-004/preuves.md) a ses preuves techniques et attend sa décision fonctionnelle.
+La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) est approuvée le 2026-11-30. La [clôture d’ORG-004](realisation-org-004/preuves.md#clôture-fonctionnelle-approuvée-le-2026-12-01) est approuvée le 2026-12-01.
 
 | PBI / capacité | Aptitude actuelle |
 | --- | --- |
@@ -45,18 +45,17 @@ La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle
 ## Chemin technique et travaux parallèles
 
 1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.
-2. **Décision fonctionnelle**. Examiner les preuves ORG-004 pour sa clôture.
-3. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
+2. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
    workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
-4. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent
+3. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent
    la capacité 063 et pourront avancer sur des clones distincts ; 026 + 027 → 065 (rollback). 028 suit les commandes d’installation livrées ; 066 suit
    les opérations réelles ; 029 complète le fork/package, sans migration d’hébergement imposée.
-5. **Candidat final** : réassembler 024 avec le build courant, services et outils de reprise désormais
+4. **Candidat final** : réassembler 024 avec le build courant, services et outils de reprise désormais
    livrés. Identifier SHA/version/manifeste/empreintes, profil mesuré et configuration expurgée. Aucun outil futur déclaré présent.
-6. **Recettes** : 025 + 028 + 031 → 032 (vierge), puis 032 + 063 + 030 → 068 (usage sans Internet).
+5. **Recettes** : 025 + 028 + 031 → 032 (vierge), puis 032 + 063 + 030 → 068 (usage sans Internet).
    033/069/070 et 034/071/072 peuvent ensuite avancer en parallèle sur clones identifiés du même candidat,
    chacun avec ses propres prérequis et vrais refus. C’est une qualification, pas du développement caché.
-7. **MEP-035** : PV du candidat et site réellement disponibles, guides, F01–F20, arbitrages applicables
+6. **MEP-035** : PV du candidat et site réellement disponibles, guides, F01–F20, arbitrages applicables
    et qualification exhaustive du SHA exact satisfaits ; décision GO/NO-GO attribuée et explicite.
 
 Le chemin 054→021 et 057→058/059 converge au package ; sa durée dépend des capacités disponibles,
@@ -67,7 +66,7 @@ recommandé ou la préparation d’un guide ne crée aucune attente supplémenta
 
 | Sujet | Point précis / options à approuver | Effet limité |
 | --- | --- | --- |
-| ARB-ORG-005 / ORG-004 — décision rendue | Responsable produit le 2026-11-14 : A/R01–R09 approuvées, R03 sous rétentions existantes ; aucune validation externe MESS ni repli D | [Réalisation et preuves ORG-004](realisation-org-004/README.md), statut Ouvert/N/A jusqu’à approbation fonctionnelle ; 033/GO vérifient la protection du candidat |
+| ARB-ORG-005 / ORG-004 — décision rendue | Responsable produit le 2026-11-14 : A/R01–R09 approuvées, R03 sous rétentions existantes ; aucune validation externe MESS ni repli D | [ORG-004 réalisé le 2026-12-01](realisation-org-004/preuves.md#clôture-fonctionnelle-approuvée-le-2026-12-01) ; 033/GO vérifient la protection du candidat |
 | C01/C02 | Collecte/reprise nom/prénom et lien mail/login ; conserver ou réviser explicitement champs mutables et droits actuels FEAT-004 | USER-002/003 complets non prêts ; USER-001 historique conservé |
 | C03 | Projection Coach minimale dédiée ou contexte existant seulement ; données et accès précis à choisir | ORG-002 complet non prêt ; Viewer conserve Results selon concepts |
 | C05 — décidé | [Décision et fiches approuvées le 2026-11-30](../source/00-arbitrage-c05-reactivation-equipes.md). Annulation des intentions et modalités d’I3 réservées | PLAN-002 et NOTIF-002 avant TEAM-007, puis TEAM-007 et PLAN-003 qualifiés avant mise à disposition complète |

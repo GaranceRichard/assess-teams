@@ -148,3 +148,22 @@ frontend, intégrations React et parcours navigateur, avec backend réel sur bas
 Proposition au responsable produit. Valider fonctionnellement l’information et le refus sur le
 candidat local. **ORG-004 demeure Ouvert / N/A.** La publication et la clôture attendent chacune
 une autorisation explicite. Les qualifications et décisions MESS suivent leur circuit propre.
+
+## Clôture fonctionnelle approuvée le 2026-12-01
+
+Le responsable produit approuve la clôture définitive d’ORG-004 au 2026-12-01 avec le verdict A.
+Le [registre canonique](../../tracking/pbis.md) porte le statut Réalisé à cette date. Les critères
+CA01–CA12 de la matrice ci-dessus sont satisfaits, avec R01–R09 et S01–S11 inchangés.
+
+- Réalisation initiale `757c1296510ab763e27b3cfce7d5e28bfc0d8db5` et correction/qualification
+  `9d8cc6f45a709422a2206fd5322ff320c9a8dbd3`. [CI exhaustive initiale 43759205689](https://github.com/GaranceRichard/assess-teams/actions/runs/43759205689).
+- L’audit initial a relevé l’absence d’annonce préalable du refus pour provenance non garantie.
+  Le correctif `3b9e1eee2e9d027d6211bc9e01c750cd9366749d` a été approuvé, publié et qualifié.
+  [CI 46540694840 du SHA publié](https://github.com/GaranceRichard/assess-teams/actions/runs/46540694840).
+
+Les traces anciennes déjà détachées gardent une origine inconnue. Sous contention prolongée,
+l’écriture du Log HTTP après transaction peut être empêchée par le verrou SQLite. Le diagnostic
+opérationnel reste corrélé et le refus technique ne produit aucune activité de succès.
+Tout futur modèle historique dépendant doit être protégé contre les cascades silencieuses.
+Les rétentions existantes et l’arbitrage ARB-ORG-005 restent en vigueur. La qualification MESS
+reste liée aux preuves du candidat de recette et à sa décision dédiée.

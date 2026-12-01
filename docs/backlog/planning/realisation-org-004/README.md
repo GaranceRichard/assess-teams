@@ -5,7 +5,7 @@ Décision du responsable produit le 2026-11-14 : ARB-ORG-005 option A, R01–R09
 [Registre canonique](../../source/00-arbitrages-organisations.md#arb-org-005--états-et-cycle-de-vie-dune-organisation).
 Aucune validation externe MESS requise pour cet arbitrage. D non retenu.
 R03 respecte les durées et mécanismes de rétention existants ; aucune conservation illimitée.
-ORG-004 est Ouvert / N/A ; la livraison technique ne vaut pas clôture fonctionnelle.
+ORG-004 est Réalisé depuis le 2026-12-01, après [approbation de la clôture fonctionnelle](preuves.md#clôture-fonctionnelle-approuvée-le-2026-12-01).
 
 ## Préparation du changement — politique et provenance
 
@@ -82,7 +82,7 @@ Les traces restent soumises aux purges existantes et aucune durée n’est modif
 
 La qualification prépare MEP-033/034 et le GO/NO-GO MEP-035 ; elle ne constitue pas un PV cible MESS.
 TEAM-002/003/005 et C04 restent clos ; transfert, archivage Organisation, rétention générale et D exclus.
-Les résultats et la proposition de clôture sont consignés dans les [preuves de validation](preuves.md), sans clôture automatique.
+Les [preuves de validation](preuves.md) conservent la proposition historique et la décision de clôture.
 
 
 ## Qualification et revue de contenu
