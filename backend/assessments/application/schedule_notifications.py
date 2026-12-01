@@ -7,7 +7,10 @@ from django.db.models import F
 from django.utils import timezone
 from django.utils.formats import date_format
 
-from assessments.application.expected_evaluations import ensure_expected_evaluation
+from assessments.application.expected_evaluations import (
+    ensure_expected_evaluation,
+    schedules_on_active_teams,
+)
 from assessments.models import EvaluationSchedule, ScheduleMode
 from config.sqlite_contention import retryable_sqlite_atomic
 from journals.models import LogLevel, LogSource
@@ -130,10 +133,14 @@ def following_due_date(
     return candidate
 
 
-@retryable_sqlite_atomic
-def deliver_due_schedule(schedule: EvaluationSchedule, reference_date: date) -> bool:
-    EvaluationSchedule.objects.filter(pk=schedule.pk).update(next_due_date=F("next_due_date"))
-    schedule.refresh_from_db()
+def _lock_active_schedule(schedule_id: int) -> bool:
+    # The first SQLite write checks the current team state and serializes with archiving.
+    return bool(
+        schedules_on_active_teams().filter(pk=schedule_id).update(next_due_date=F("next_due_date"))
+    )
+
+
+def _deliver_due_schedule(schedule: EvaluationSchedule, reference_date: date) -> bool:
     if not schedule.next_due_date or schedule.next_due_date > reference_date:
         return False
     if schedule.requires_reassignment:
@@ -151,7 +158,18 @@ def deliver_due_schedule(schedule: EvaluationSchedule, reference_date: date) -> 
     return True
 
 
+@retryable_sqlite_atomic
+def deliver_due_schedule(schedule: EvaluationSchedule, reference_date: date) -> bool:
+    if not _lock_active_schedule(schedule.pk):
+        return False
+    schedule.refresh_from_db()
+    return _deliver_due_schedule(schedule, reference_date)
+
+
+@retryable_sqlite_atomic
 def notify_schedule_created(schedule_id: int) -> None:
+    if not _lock_active_schedule(schedule_id):
+        return
     schedule = EvaluationSchedule.objects.select_related(
         "team__organization",
         "evaluation",
@@ -159,14 +177,18 @@ def notify_schedule_created(schedule_id: int) -> None:
     ).get(pk=schedule_id)
     today = timezone.localdate()
     if schedule.next_due_date and schedule.next_due_date <= today:
-        deliver_due_schedule(schedule, today)
+        _deliver_due_schedule(schedule, today)
     else:
         send_planning_confirmation(schedule)
 
 
 def deliver_due_schedules(reference_date: date | None = None) -> int:
     today = reference_date or timezone.localdate()
-    schedules = EvaluationSchedule.objects.filter(
-        next_due_date__lte=today,
-    ).select_related("team__organization", "evaluation", "assignee")
+    schedules = (
+        schedules_on_active_teams()
+        .filter(
+            next_due_date__lte=today,
+        )
+        .select_related("team__organization", "evaluation", "assignee")
+    )
     return sum(deliver_due_schedule(schedule, today) for schedule in schedules)

@@ -1,6 +1,11 @@
 from django.db import transaction
+from django.db.models import QuerySet
 
 from assessments.models import EvaluationRun, EvaluationRunState, EvaluationSchedule
+
+
+def schedules_on_active_teams() -> QuerySet[EvaluationSchedule]:
+    return EvaluationSchedule.objects.filter(team__is_active=True)
 
 
 @transaction.atomic
@@ -10,6 +15,8 @@ def ensure_expected_evaluation(schedule: EvaluationSchedule, due_date=None) -> E
         or schedule.requires_reassignment
         or not schedule.assignee.is_active
     ):
+        return None
+    if not schedules_on_active_teams().filter(pk=schedule.pk, team_id=schedule.team_id).exists():
         return None
     if (
         not schedule.assignee.is_superuser

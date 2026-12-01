@@ -79,6 +79,38 @@ Le planning expose `requires_reassignment` : les responsabilités suspendues exi
 avec un assigné actif avant reprise ; la réactivation seule ne reprend ni attentes ni notifications.
 Voir le [lifecycle User](user-lifecycle.md).
 
+## Préparation du changement — PLAN-002
+
+- Périmètre : le traitement périodique, la génération d’attentes et les notifications de planning après une écriture.
+- Objectif : appliquer l’état d’archivage courant dès la première écriture transactionnelle de l’échéance.
+- Effets attendus : préserver dates, cadences et occurrences des archives existantes et nouvelles. Conserver les effets d’une échéance déjà validée avant l’archivage.
+- Risques : un plan présélectionné peut devenir inéligible, et la confirmation future emprunte un chemin distinct. La règle doit préserver les calendriers actifs et les opérations manuelles de PASS-001.
+- Vérification : reproduire le défaut sur la base Git, contrôler les quatre cadences et les dates nulles, puis qualifier les deux ordres de commit et les rollbacks sur SQLite isolé sans SMTP réel.
+- Fichier : `backend/assessments/application/expected_evaluations.py`
+- Fichier : `backend/assessments/application/schedule_notifications.py`
+- Fichier : `backend/tests/test_archived_schedule_generation.py`
+- Fichier : `backend/tests/sqlite_contention_api.py`
+- Fichier : `backend/tests/sqlite_contention_process.py`
+- Fichier : `backend/tests/sqlite_contention_worker_cases.py`
+- Fichier : `backend/tests/test_sqlite_contention_operational.py`
+
+Le plan de validation couvre le service d’échéance, l’ORM SQLite, la commande périodique, la file durable,
+le Journal ainsi que le DELETE TEAM-005, la planification PLAN-001 et les passations PASS-001. Les cas
+ciblés précèdent le backend complet renforcé imposé par la [matrice transactionnelle](../quality/validation-costs.md).
+Les parcours navigateur et les tests frontend sont hors sélection locale puisque les contrats et les parcours
+UI restent identiques et que les effets changent dans une transaction backend.
+
+Pendant l’archivage, le traitement périodique et la génération liée à une écriture excluent les plans de
+l’équipe. La règle couvre les attentes, les confirmations et les notifications d’échéance. Les plans,
+leurs dates initiales, les prochaines dates nulles ou renseignées et leurs occurrences restent disponibles
+pour consultation selon les droits existants.
+
+La première écriture SQLite de l’échéance vérifie l’état courant de l’équipe, y compris après une reprise
+sur contention. Une échéance déjà validée conserve son attente, son intention et sa date résultante.
+La remise des intentions relève de NOTIF-002. TEAM-007 devra appliquer son blocage durable aux anciens
+plans dans la transaction de réactivation et le faire respecter par les mêmes chemins de génération.
+[Qualification et limites PLAN-002](../backlog/planning/arbitrage-c05/qualification-plan-002.md).
+
 ## Repères facultatifs des questions
 
 `appreciation_markers` expose une liste `{score, text}` : entiers uniques 0–10, texte non vide.

@@ -22,6 +22,8 @@ pytestmark = [pytest.mark.integration, pytest.mark.functional]
         "api_worker_upgrade",
         "workers_same_job",
         "due_workers",
+        "archive_before_due",
+        "due_before_archive",
         "retry_release",
         "retry_commit",
         "retry_exhausted",
@@ -49,9 +51,15 @@ def test_operational_contention(case, tmp_path, environment):
     )
     assert process.returncode == 0, process.stdout + process.stderr
     assert "qualified " + case in process.stdout
-    if case.startswith("retry_") or case == "workers_same_job":
+    if case.startswith("retry_") or case in {"workers_same_job", "archive_before_due"}:
         assert "outcome=retry_after_rollback" in process.stderr
-    if case in {"retry_release", "retry_commit", "retry_rechecks", "workers_same_job"}:
+    if case in {
+        "retry_release",
+        "retry_commit",
+        "retry_rechecks",
+        "workers_same_job",
+        "archive_before_due",
+    }:
         assert "outcome=resolved" in process.stderr
     if case == "retry_exhausted":
         assert "outcome=exhausted attempt=3" in process.stderr

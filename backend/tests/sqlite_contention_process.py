@@ -3,6 +3,7 @@
 import logging
 import time
 from contextlib import ExitStack
+from datetime import date
 from unittest.mock import patch
 
 
@@ -100,8 +101,15 @@ def child(pipe, path, kind, data):
                     stack.enter_context(patch.object(schedules, "send_due_notification", enqueue))
 
                 def invoke():
+                    schedule = EvaluationSchedule.objects.select_related("team").get(
+                        pk=data["schedule"]
+                    )
+                    if kind == "due_preselected":
+                        assert schedule.team.is_active and not connection.in_atomic_block
+                        pause(pipe, "selected")
+                    reference = date.fromisoformat(data["due"]) if "due" in data else None
                     return schedules.deliver_due_schedule(
-                        EvaluationSchedule.objects.get(pk=data["schedule"]), timezone.localdate()
+                        schedule, reference or timezone.localdate()
                     )
             elif kind == "email":
 

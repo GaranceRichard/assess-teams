@@ -52,6 +52,10 @@ sans transaction d’écriture ouverte. Une panne réseau conserve le succès m�
 une notification diagnostiquable, reprenable sans rejouer les écritures métier.
 
 Le traitement quotidien valide ensemble l’attente, la prochaine date et les intentions de remise.
+La première écriture de l’échéance sérialise le traitement avec le DELETE d’équipe et vérifie
+son état courant, après chaque rollback éventuel lié à la contention. Si l’archive est prioritaire,
+toute génération s’arrête avant la création d’une attente ou d’une intention. Les effets validés
+avant l’archivage sont conservés. [Contrat PLAN-002](evaluations-api.md#préparation-du-changement--plan-002).
 Sans destinataire, l’attente éligible est conservée, le warning est enregistré et la date n’avance pas.
 Une écriture refusée annule ces dépendances et ne soumet aucun courriel au relais.
 Les remises incertaines après interruption sont isolées pour vérification SMTP avant reprise ;

@@ -6,6 +6,7 @@ from tests.sqlite_contention_process import pause
 
 
 def api_operation(pipe, kind, data, stack):
+    from django.db import connection
     from django.urls import reverse
     from rest_framework.test import APIClient
 
@@ -33,9 +34,27 @@ def api_operation(pipe, kind, data, stack):
             return team
 
         stack.enter_context(patch.object(views, "manageable_team", read))
+    if kind == "api_archive_wait":
+        original = views.manageable_team
+
+        def wait_before_read(*args):
+            assert connection.in_atomic_block
+            pause(pipe, "archive_open")
+            return original(*args)
+
+        stack.enter_context(patch.object(views, "manageable_team", wait_before_read))
+    if kind == "api_archive_hold":
+        original = views.team_archived
+
+        def hold_archive(*args):
+            original(*args)
+            assert connection.in_atomic_block
+            pause(pipe, "written")
+
+        stack.enter_context(patch.object(views, "team_archived", hold_archive))
 
     def invoke():
-        if kind == "api_upgrade":
+        if kind in {"api_upgrade", "api_archive_wait", "api_archive_hold"}:
             response = client.delete(
                 reverse("team-detail", kwargs={"team_id": data["team"]}),
                 secure=True,

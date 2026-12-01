@@ -1,6 +1,8 @@
 """Real worker contention, including the boundary after irreversible SMTP."""
 
+import sqlite3
 from contextlib import closing
+from datetime import date, timedelta
 
 from tests.sqlite_contention_harness import Peers, result, verify
 from tests.sqlite_contention_process import receive
@@ -9,6 +11,8 @@ from tests.sqlite_contention_process import receive
 def workers(case, path, data):
     if case == "due_workers":
         due_workers(path, data)
+    elif case in {"archive_before_due", "due_before_archive"}:
+        archive_and_due(path, data, archive_first=case == "archive_before_due")
     elif case == "workers_same_job":
         same_job(path, data)
     elif case == "smtp_not_replayable":
@@ -84,8 +88,6 @@ def after_smtp(path, data):
 
 
 def due_workers(path, data):
-    import sqlite3
-
     with Peers(path) as peers:
         first = peers.start("due_hold", data)
         second = peers.start("due", data)
@@ -106,3 +108,57 @@ def due_workers(path, data):
             "SELECT next_due_date FROM assessments_evaluationschedule"
         ).fetchone() == (None,)
         assert db.execute("SELECT count(*) FROM notifications_emailnotification").fetchone() == (2,)
+
+
+def archive_and_due(path, data, *, archive_first):
+    with closing(sqlite3.connect(path)) as db, db:
+        initial_date = db.execute("SELECT due_date FROM assessments_evaluationrun").fetchone()[0]
+        due = (date.fromisoformat(initial_date) + timedelta(days=1)).isoformat()
+        db.execute("UPDATE assessments_evaluationschedule SET next_due_date = ?", (due,))
+    data = {**data, "due": due}
+
+    with Peers(path) as peers:
+        worker = peers.start("due_preselected" if archive_first else "due_hold", data)
+        archive = peers.start("api_archive_hold" if archive_first else "api_archive_wait", data)
+        worker.send("go")
+        if archive_first:
+            receive(worker, "selected")
+            archive.send("go")
+            receive(archive, "write_attempt")
+            receive(archive, "written")
+            worker.send("continue")
+            receive(worker, "write_attempt")
+            receive(worker, "retry")
+            archive.send("continue")
+            assert result(archive)[0] == 204
+            worker.send("continue")
+            assert result(worker) is False
+        else:
+            receive(worker, "write_attempt")
+            receive(worker, "written")
+            archive.send("go")
+            receive(archive, "archive_open")
+            worker.send("continue")
+            assert result(worker) is True
+            archive.send("continue")
+            receive(archive, "write_attempt")
+            assert result(archive)[0] == 204
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+        assert db.execute("SELECT is_active FROM teams_team").fetchone() == (0,)
+        assert db.execute(
+            "SELECT next_due_date FROM assessments_evaluationschedule"
+        ).fetchone() == (due if archive_first else None,)
+        dates = db.execute("SELECT due_date FROM assessments_evaluationrun ORDER BY due_date")
+        assert dates.fetchall() == (
+            [(initial_date,)] if archive_first else [(initial_date,), (due,)]
+        )
+        intents = db.execute(
+            "SELECT state, attempts FROM notifications_emailnotification WHERE schedule_id = ?",
+            (data["schedule"],),
+        )
+        assert intents.fetchall() == ([] if archive_first else [("pending", 0)])
+        assert db.execute("SELECT action, team_id FROM journals_activityentry").fetchall() == [
+            ("team_archived", data["team"]),
+        ]
