@@ -183,7 +183,7 @@ Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organis
 - **Priorité :** P1. **Taille approuvée :** M.
 - **Domaine métier cible :** Gestion des équipes.
 - **Valeur apportée :** évite les doublons d’identité et restaure le suivi avec tout son contexte historique.
-- **Prérequis et preuves :** TEAM-007 reste Ouvert / N/A, non prêt avant I1. La mise à disposition complète requiert aussi PLAN-003, qui consomme le blocage durable de TEAM-007. [Gherkin, qualification et dépendances](../planning/arbitrage-c05/decoupage.md).
+- **Prérequis et preuves :** TEAM-007 reste Ouvert / N/A. Son engagement attend la qualification conjointe de PLAN-002 et NOTIF-002. La mise à disposition complète requiert aussi PLAN-003, qui consomme le blocage durable de TEAM-007. [Gherkin, qualification et dépendances](../planning/arbitrage-c05/decoupage.md).
 
 ### Dépendances internes de l’Epic
 

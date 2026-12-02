@@ -1,6 +1,6 @@
 # Backlog opérationnel — chemin vers une version installable MESS
 
-Suivi actualisé le 2026-11-30 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
+Suivi actualisé le 2026-12-02 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
 Les huit PBI Job 1, MEP-041 archivé et le jalon MEP-035 restent hors du dénominateur actif.
 
 ## Préparation de la remise en cohérence — 2026-11-14
@@ -69,7 +69,7 @@ recommandé ou la préparation d’un guide ne crée aucune attente supplémenta
 | ARB-ORG-005 / ORG-004 — décision rendue | Responsable produit le 2026-11-14 : A/R01–R09 approuvées, R03 sous rétentions existantes ; aucune validation externe MESS ni repli D | [ORG-004 réalisé le 2026-12-01](realisation-org-004/preuves.md#clôture-fonctionnelle-approuvée-le-2026-12-01) ; 033/GO vérifient la protection du candidat |
 | C01/C02 | Collecte/reprise nom/prénom et lien mail/login ; conserver ou réviser explicitement champs mutables et droits actuels FEAT-004 | USER-002/003 complets non prêts ; USER-001 historique conservé |
 | C03 | Projection Coach minimale dédiée ou contexte existant seulement ; données et accès précis à choisir | ORG-002 complet non prêt ; Viewer conserve Results selon concepts |
-| C05 — décidé | [Décision et fiches approuvées le 2026-11-30](../source/00-arbitrage-c05-reactivation-equipes.md). Annulation des intentions et modalités d’I3 réservées | PLAN-002 et NOTIF-002 avant TEAM-007, puis TEAM-007 et PLAN-003 qualifiés avant mise à disposition complète |
+| C05 — décidé | [Décision et fiches approuvées le 2026-11-30](../source/00-arbitrage-c05-reactivation-equipes.md). [PLAN-002 clôturé le 2026-12-02](arbitrage-c05/qualification-plan-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02). Annulation des intentions et modalités d’I3 réservées | Qualification conjointe de PLAN-002 et NOTIF-002 avant l’engagement de TEAM-007, puis TEAM-007 et PLAN-003 qualifiés avant mise à disposition complète |
 | C21 | Acceptation visuelle et inclusion au candidat du correctif déjà publié `eede631` | Aucun nouveau PBI ou développement présumé ; CI ne décide pas l’esthétique |
 
 C11 : objectifs contractuels éventuels et titulaires du **site réel** à établir avant promesse de service

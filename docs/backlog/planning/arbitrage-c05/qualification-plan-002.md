@@ -1,7 +1,6 @@
-# PLAN-002 — Qualification du candidat local
+# PLAN-002 — Qualification et clôture
 
 Base `eaeb198ba966724d675f5d94bacda16c96332bb7`. Backlog approuvé `3d58a766ae4636be48aa3f5858d37de7307ee1f3`.
-Le candidat est soumis à validation fonctionnelle. PLAN-002 demeure **Ouvert / N/A**.
 [Critères canoniques](../../source/03d-planification-c05.md#plan-002--protéger-les-échéances-des-équipes-archivées) · [Préparation](../../../architecture/evaluations-api.md#préparation-du-changement--plan-002).
 
 ## Chemins de génération
@@ -36,13 +35,36 @@ fictives sur SQLite isolé, avec transport simulé et file contrôlée.
 ## Revue documentaire et limites
 
 La préparation dans le document propriétaire a précédé les modifications des tests et du service.
-Le README expose déjà les capacités produit concernées. Les contrats HTTP, OpenAPI, le modèle Django
-et le registre du backlog restent inchangés. La matrice locale sélectionne la documentation et le backend
-complet avec les essais multiprocessus. Les tests frontend et navigateur suivent leurs campagnes habituelles.
-Le pré-push, la CI du SHA effectivement publié et une éventuelle qualification MESS relèvent de leurs jalons.
+Le README expose déjà les capacités produit concernées. Le correctif préserve les contrats HTTP,
+OpenAPI et le modèle Django. Son plan d’impact sélectionne la documentation et le backend complet
+avec les essais multiprocessus. La qualification MESS relève de son propre jalon.
 
 La couverture de S05, S06 et S10 s’arrête au comportement pendant l’archive. TEAM-007 devra établir
 le blocage durable des plans préexistants dans la même transaction que la réactivation. Les mêmes
 chemins de génération devront alors intégrer ce blocage et maintenir les dates et les occurrences.
 Dans S13, la remise d’intentions déjà persistées appartient à NOTIF-002. En cas de contention prolongée,
 le traitement reprend selon la politique SQLite existante et signale l’échec si le budget est épuisé.
+
+## Clôture fonctionnelle approuvée le 2026-12-02
+
+Le responsable produit approuve définitivement PLAN-002 avec le verdict A. Le [registre canonique](../../tracking/pbis.md)
+porte le statut **Réalisé** au **2026-12-02**. L’audit indépendant confirme la conformité aux critères canoniques
+et les preuves de concurrence transactionnelle, de rollback et de non-régression. Cette clôture couvre le PBI
+de protection des archives. Le calcul piloté par finalisation de FEAT-018 reste hors de ce périmètre.
+
+| Contrôle du SHA `6b4bd3e11fdbedd9d120a082a7e8022ed3e2bd11` publié sur `main` | Résultat |
+| --- | --- |
+| Pré-push Windows | Documentation, Ruff, formatage et migrations conformes. 1 857 tests réussis, un cas POSIX ignoré sous Windows et 97,42 % de couverture. |
+| [CI indépendante 46891516872](https://github.com/GaranceRichard/assess-teams/actions/runs/46891516872) | Plan d’impact, dépôt, statiques, dix partitions et gate d’agrégation réussis. 1 858 tests backend et 97,39 % de couverture. Frontend et E2E hors sélection. |
+
+### Traçabilité de Retry-After
+
+Sous charge parallèle sur Windows, les quatre variantes `active`, `inactive`, `pending` et `absent`
+de `test_failures_do_not_reveal_account_existence` ont observé un en-tête `Retry-After` de 58 secondes,
+pour les valeurs attendues de 59 ou 60 secondes. Les quatre assertions ont réussi lors de la relance
+locale en série, du pré-push et de la CI distante, avec les mêmes seuils et assertions.
+[Test d’authentification](../../../../backend/tests/test_login_limits.py).
+
+La qualification conjointe de PLAN-002 et NOTIF-002 reste requise avant l’engagement de TEAM-007.
+PLAN-003 dépend du blocage durable de TEAM-007 et reste requis au jalon de mise à disposition.
+[Découpage C05](decoupage.md#dépendances-et-jalons).

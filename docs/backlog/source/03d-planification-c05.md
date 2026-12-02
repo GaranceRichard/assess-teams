@@ -11,6 +11,7 @@ Découpage approuvé le 2026-11-30. Les statuts et dates figurent au [registre c
 - **Dépendances :** PLAN-001, TEAM-005.
 - **Principaux cas de refus :** Plan d’équipe archivée, nouvelle ou existante, ou archivage devenu effectif avant l’écriture de l’échéance. Aucun effet partiel.
 - **Périmètre et qualification :** La qualification utilise des plans existants sans nécessité de réactivation ni de NOTIF-002. Elle porte sur la génération des échéances du planning courant et ne couvre pas le calcul piloté par finalisation.
+- **Réalisation :** [Clôture fonctionnelle approuvée le 2026-12-02](../planning/arbitrage-c05/qualification-plan-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02), verdict A.
 
 | Given | When | Then |
 | --- | --- | --- |
