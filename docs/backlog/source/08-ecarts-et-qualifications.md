@@ -17,7 +17,7 @@ Les [indicateurs courants](../synthese.md) sont calculés depuis le registre.
 | TEAM-002/003 — Liste et détail | C04 décidé ; clôtures distinctes approuvées le 2026-11-13 | Aucun travail supplémentaire déduit de ce mandat |
 | TEAM-005 — Archivage | Clôture approuvée le 2026-11-13, refus du second archivage et historique prouvés | Aucun changement, acquis utilisable par TEAM-006 |
 | TEAM-006 — Archives | [Liste dédiée publiée et qualifiée](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) selon C04, avec vide, détail et vrais refus | Clôture approuvée le 2026-11-30, filtre Logs conservé |
-| TEAM-007 — Réactivation | Identité, archivage et [protection des échéances PLAN-002](../planning/arbitrage-c05/qualification-plan-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) acquis | [C05 approuvé le 2026-11-30](00-arbitrage-c05-reactivation-equipes.md). Qualification conjointe de PLAN-002 et NOTIF-002 avant engagement. Blocage durable après activation et PLAN-003 avant mise à disposition complète |
+| TEAM-007 — Réactivation | Identité, archivage et [protections conjointes I1](../planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) acquis | [C05 approuvé le 2026-11-30](00-arbitrage-c05-reactivation-equipes.md). Mandat distinct pour TEAM-007. Blocage durable après activation et PLAN-003 avant mise à disposition complète |
 
 Les critères de delta USER-003 contradictoires avec FEAT-004 sont marqués **proposés, non approuvés**
 dans leur source. Les décisions préciseront champs/cibles/droits avant réalisation ; les capacités livrées

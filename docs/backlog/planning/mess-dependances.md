@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
 État courant du 2026-12-02 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **29 PBI non réalisés** ; les 73 réalisés
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **28 PBI non réalisés** ; les 74 réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -26,7 +26,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude de chacun des 29 PBI non réalisés
+## Aptitude de chacun des 28 PBI non réalisés
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -37,12 +37,11 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [USER-002 — Consultation](../source/01-identites.md) | Non prêt : C01/C02 sur identité et droits ; liste livrée conservée | Détail/champs et refus par rôle, API/UI/OpenAPI après décision |
 | [USER-003 — Modification](../source/01-identites.md) | Non prêt : C02 et delta USER-002 ; critères divergents explicitement proposés | Champs approuvés, atomiques, absence d’élévation et régression API/UI |
 | [ORG-002 — Consultation](../source/05-organisations.md) | Non prêt : projection Coach C03 ; Admin/Superadmin livrés | Projection décidée et refus, sans serializer administratif divulgué |
-| [NOTIF-002 — Remise liée aux archives](../source/04c-notifications-c05.md) | NOTIF-001, MEP-004 et TEAM-005 acquis. Engageable sur mandat distinct | Remise et rejeu protégés, sans annulation automatique. Qualification indépendante |
-| [TEAM-007 — Réactivation](../source/02-equipes.md) | [PLAN-002 réalisé](arbitrage-c05/qualification-plan-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02). Non prêt avant la qualification conjointe de PLAN-002 et NOTIF-002 | Même identité, listes et protections durables. PLAN-003 requis à la mise à disposition |
+| [TEAM-007 — Réactivation](../source/02-equipes.md) | [Prérequis I1 levé](arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02). Réalisation sur mandat distinct | Même identité, listes et protections durables. PLAN-003 requis à la mise à disposition |
 | [PLAN-003 — Nouveau plan du même modèle](../source/03d-planification-c05.md) | Non prêt avant TEAM-007. PLAN-001 acquis | Nouveau plan dans la seule exception C05, sans ancienne passation en cours ni modification de l’historique |
 | [PLAN-004 — Reprise de planification](../source/03d-planification-c05.md) | Différable. TEAM-007 requis et modalités réservées | Confirmation ciblée, calendrier et responsable revérifiés, aucun rattrapage automatique |
 | [PASS-002 — Reprise de passation](../source/03a-passations.md) | Différable. TEAM-007 requis et modalités réservées | Une seule attente déverrouillée, périmètre et données conservés |
-| [NOTIF-003 — Notification de reprise](../source/04c-notifications-c05.md) | Différable. PLAN-004 et NOTIF-002 requis, événement et destinataire réservés | Intention neuve après confirmation, autres remises intactes |
+| [NOTIF-003 — Notification de reprise](../source/04c-notifications-c05.md) | Différable. PLAN-004 requis, NOTIF-002 acquis. Événement et destinataire réservés | Intention neuve après confirmation, autres remises intactes |
 | [MEP-024 — Package](../source/mess/f12.md) | [Assemblage partiel publié](../../operations/autonomous-package/qualification.md). I01 empêche la remise installable, I03 reste à qualifier. | Qualifier le runtime puis réassembler et vérifier le package complet |
 | [MEP-060 — Préflight](../source/mess/f13.md) | Non prêt : 024 ; 021 réalisé | Profil/ACL/chemins/empreintes vérifiés et relance sans destruction |
 | [MEP-061 — Pose composants](../source/mess/f13.md) | Non prêt : 060 | Pose locale et relance, absence de faux succès/résolution réseau |

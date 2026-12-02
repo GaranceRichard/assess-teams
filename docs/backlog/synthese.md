@@ -37,7 +37,7 @@ Les Features larges de pilotage restent incomplètes.
 | EPIC-004 — Affectations et planification des évaluations | 5 | 4 | 2 | 50 % |
 | EPIC-005 — Passation et preuve d’évaluation | 4 | 2 | 1 | 50 % |
 | EPIC-006 — Suivi longitudinal | 5 | 2 | 2 | 100 % |
-| EPIC-007 — Notifications du dispositif | 3 | 3 | 1 | 33 % |
+| EPIC-007 — Notifications du dispositif | 3 | 3 | 2 | 67 % |
 | EPIC-008 — Pilotage du dispositif | 5 | 1 | 1 | 100 % |
 | EPIC-009 — Gestion des organisations | 3 | 6 | 5 | 83 % |
 | EPIC-010 — Traçabilité opérationnelle | 2 | 2 | 2 | 100 % |
@@ -93,7 +93,7 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | TEAM-004 — Modifier une équipe | Réalisé | 2026-09-27 | renommage cloisonné ; 2026-09-27 |
 | TEAM-005 — Archiver une équipe | Réalisé | 2026-11-13 | [Clôture approuvée](planning/qualification-team-005/cloture.md), critères/DoD et deux CI conformes ; 2026-11-13 |
 | TEAM-006 — Consulter les équipes archivées | Réalisé | 2026-11-30 | [Clôture approuvée](../architecture/teams-api.md#clôture-fonctionnelle-team-006), archives dédiées qualifiées selon C04 et filtre Logs conservé |
-| TEAM-007 — Réactiver une équipe | Ouvert | N/A | [C05 approuvé](source/00-arbitrage-c05-reactivation-equipes.md). Non prêt avant la qualification conjointe de PLAN-002 et NOTIF-002. PLAN-003 requis à la mise à disposition |
+| TEAM-007 — Réactiver une équipe | Ouvert | N/A | [C05 approuvé](source/00-arbitrage-c05-reactivation-equipes.md). [Prérequis I1 levé](planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02). Réalisation sur mandat distinct. PLAN-003 requis à la mise à disposition |
 | COACH-001 — Affecter les Coachs courants d’une équipe | Réalisé | 2026-09-27 | affectation locale multi-Coachs ; 2026-09-27 |
 | EVAL-001 — Administrer un modèle local et ses questions ordonnées | Réalisé | 2026-09-28 | CRUD local sans publication/version ; 2026-09-28 |
 | PLAN-001 — Planifier un modèle local pour une équipe | Réalisé | 2026-09-29 | quatre modes, responsable et CRUD ; 2026-09-29 |
@@ -109,8 +109,8 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | RESULT-002 — Suivre les observations historiques d’un critère | Réalisé | 2026-10-06 | lignée explicite, migration conservatrice, observations snapshotées, API/UI/E2E ; 2026-10-06 |
 | STEER-001 — Piloter la couverture et les échéances des équipes actives | Réalisé | 2026-10-06 | API/UI cloisonnées, attentes en retard, snapshots, drill-down Results et E2E ; 2026-10-06 |
 | NOTIF-001 — Remettre les notifications de planification par courriel | Réalisé | 2026-09-28 | confirmation, échéance et récurrence ; 2026-09-28 |
-| NOTIF-002 — Protéger la remise liée aux équipes archivées | Ouvert | N/A | Prérequis NOTIF-001, MEP-004 et TEAM-005 acquis |
-| NOTIF-003 — Notifier une reprise explicitement confirmée | Ouvert | N/A | Non prêt avant NOTIF-002 et PLAN-004. Événement et destinataire à valider |
+| NOTIF-002 — Protéger la remise liée aux équipes archivées | Réalisé | 2026-12-02 | [Clôture fonctionnelle approuvée](planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02), verdict A |
+| NOTIF-003 — Notifier une reprise explicitement confirmée | Ouvert | N/A | Non prêt avant PLAN-004. NOTIF-002 acquis. Événement et destinataire à valider |
 | JOURNAL-001 — Consulter les activités métier réussies | Réalisé | 2026-09-28 | journal cloisonné et testé ; 2026-09-28 |
 | JOURNAL-002 — Consulter les logs applicatifs | Réalisé | 2026-09-29 | capture HTTP exhaustive, contexte sûr, dix filtres et cloisonnement ; extension 2026-10-05 |
 
@@ -178,17 +178,17 @@ Les rôles et périmètres du produit livré sont détaillés dans les [matrices
 | Features raffinées | 43 |
 | Features non raffinées | 18 |
 | Nombre total de PBIs | 102 |
-| PBIs ouverts | 29 |
+| PBIs ouverts | 28 |
 | PBIs en cours | 0 |
 | PBIs bloqués | 0 |
-| PBIs non réalisés | 29 |
-| PBIs réalisés | 73 |
-| Avancement global | 72 % |
+| PBIs non réalisés | 28 |
+| PBIs réalisés | 74 |
+| Avancement global | 73 % |
 
-Scoring recalculé depuis le registre : 40 PBI fonctionnels + 62 PBI MESS ; 73 réalisés (31 fonctionnels, dont PLAN-002, ORG-004, [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 42 MESS, dont MEP-012, MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
+Scoring recalculé depuis le registre : 40 PBI fonctionnels + 62 PBI MESS ; 74 réalisés (32 fonctionnels, dont PLAN-002, NOTIF-002, ORG-004, [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 42 MESS, dont MEP-012, MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
 FEAT-042 à FEAT-048 archivées et le jalon MEP-035 sont exclus des indicateurs actifs selon la gouvernance.
 Diagnostic historique du 2026-10-27, sans valeur de blocage actuel : **47 déjà couverts, 20 partiels, 22 non couverts, 2 insuffisamment définis, 5 bloqués** ; aucun doublon actif intégral démontré. Ces catégories datées ne remplacent pas les statuts ; les 18 Features sans PBI restent non raffinées.
 
-[Plan et aptitudes courantes](planning/pre-mep.md) : La [clôture PLAN-002](planning/arbitrage-c05/qualification-plan-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) porte le périmètre fonctionnel à 31/40 (78 %). La [clôture MEP-064](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) porte FEAT-063 à 1/3. Les [clôtures approuvées de MEP-023 et MEP-056](planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) portent FEAT-059 à 4/4. Le package MEP-024 reste partiel avec I01. [Historique des 63 points](planning/mess-audit.md).
+[Plan et aptitudes courantes](planning/pre-mep.md) : La [clôture NOTIF-002 et la qualification conjointe I1](planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) portent le périmètre fonctionnel à 32/40 (80 %). La [clôture MEP-064](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) porte FEAT-063 à 1/3. Les [clôtures approuvées de MEP-023 et MEP-056](planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) portent FEAT-059 à 4/4. Le package MEP-024 reste partiel avec I01. [Historique des 63 points](planning/mess-audit.md).
 
 [Réconciliation globale : 96 PBI confrontés aux critères, code, tests et preuves](planning/reconciliation-20261119/README.md).

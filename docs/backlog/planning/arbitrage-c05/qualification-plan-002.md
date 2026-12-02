@@ -65,6 +65,6 @@ pour les valeurs attendues de 59 ou 60 secondes. Les quatre assertions ont réus
 locale en série, du pré-push et de la CI distante, avec les mêmes seuils et assertions.
 [Test d’authentification](../../../../backend/tests/test_login_limits.py).
 
-La qualification conjointe de PLAN-002 et NOTIF-002 reste requise avant l’engagement de TEAM-007.
+La [qualification conjointe I1 est acquise](qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02). TEAM-007 reste soumis à un mandat distinct.
 PLAN-003 dépend du blocage durable de TEAM-007 et reste requis au jalon de mise à disposition.
 [Découpage C05](decoupage.md#dépendances-et-jalons).

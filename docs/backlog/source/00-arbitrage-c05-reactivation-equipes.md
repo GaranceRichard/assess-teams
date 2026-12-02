@@ -2,7 +2,7 @@
 
 **Décision fonctionnelle approuvée par le responsable produit le 30 novembre 2026 (America/Toronto).**
 
-L’approbation couvre D1 à D9, les trois incréments et l’inscription de PLAN-002, NOTIF-002, PLAN-003, PLAN-004, PASS-002 et NOTIF-003. Le mandat autorise la formalisation, la qualification et la publication documentaires. La réalisation reste soumise à une autorisation distincte. TEAM-007 demeure Ouvert / N/A et non prêt avant I1. [Source TEAM-007](02-equipes.md#team-007--réactiver-une-équipe) · [Découpage approuvé](../planning/arbitrage-c05/decoupage.md).
+L’approbation couvre D1 à D9, les trois incréments et l’inscription de PLAN-002, NOTIF-002, PLAN-003, PLAN-004, PASS-002 et NOTIF-003. Le mandat autorise la formalisation, la qualification et la publication documentaires. La réalisation reste soumise à une autorisation distincte. TEAM-007 demeure Ouvert / N/A. La [qualification conjointe I1](../planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) lève son prérequis PLAN-002 et NOTIF-002. Sa réalisation relève d’un mandat distinct. [Source TEAM-007](02-equipes.md#team-007--réactiver-une-équipe) · [Découpage approuvé](../planning/arbitrage-c05/decoupage.md).
 
 ## Décisions et justifications
 

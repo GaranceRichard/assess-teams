@@ -19,6 +19,8 @@ Découpage approuvé le 2026-11-30. Les statuts et dates figurent au [registre c
 | Une intention sélectionnée ou réservée et un archivage concurrent. | Le traitement atteint le dernier contrôle avant remise. | L’archive déjà effective à ce contrôle interdit une nouvelle soumission. La remontée de l’issue d’une remise déjà engagée préserve la trace et l’incertitude éventuelle. Aucun rappel d’un message déjà soumis au transport externe n’est garanti. |
 | La provenance d’une intention de planning du périmètre est ambiguë après édition ou réaffectation. | Le système doit décider de sa remise. | Il n’autorise pas un envoi sur une provenance incertaine. L’intention reste examinable, sans altération automatique de la file ni blocage général des intentions admissibles établies. |
 
+[Clôture fonctionnelle approuvée le 2026-12-02, verdict A et qualification conjointe I1](../planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02).
+
 #### NOTIF-003 — Notifier une reprise explicitement confirmée
 
 - **Identifiant :** `NOTIF-003`.

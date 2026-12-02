@@ -1,4 +1,4 @@
-﻿## EPIC-002 — Gestion des équipes
+## EPIC-002 — Gestion des équipes
 
 Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organisation, selon les [concepts transverses](00-concepts-transverses.md). Le Superadmin est le superuser Django global. TEAM-001/004 et la liste Admin/Superadmin sont livrés ; le [GET minimal Admin/Superadmin](../planning/qualification-team-003/preuves.md) est publié. [C04 décidé le 2026-11-12](00-arbitrage-c04-equipes-coach.md) autorise les lectures Coach des seules équipes actuellement affectées dans son organisation, compte actif requis : TEAM-002 liste les actifs et TEAM-003 lit un détail actif ou archivé. Les clôtures distinctes [TEAM-002](../../quality/c04/cloture-team-002.md) et [TEAM-003](../../quality/c04/cloture-team-003.md) sont approuvées le 2026-11-13 ; le registre porte leur réalisation, sans la déduire de la seule décision C04. [TEAM-006 publie la consultation dédiée des archives](../../architecture/teams-api.md#liste-des-archives--team-006). La réactivation TEAM-007 est cadrée par [C05 approuvé le 2026-11-30](00-arbitrage-c05-reactivation-equipes.md) ; TEAM-005 ajoute le refus explicite 400 du second archivage selon le [contrat approuvé](../planning/qualification-team-005/rapport.md), sans changement de mutation dans C04 ; sa [clôture fonctionnelle est approuvée le 2026-11-13](../planning/qualification-team-005/cloture.md), selon le registre canonique. Le filtre Logs Admin inclut déjà les archives. Affectations courantes multiples et historique éventuel relèvent de l’Epic Accompagnement, sans historique daté déduit de l’état courant.
 
@@ -183,7 +183,7 @@ Cet Epic porte l’identité et le cycle de vie d’une équipe dans son organis
 - **Priorité :** P1. **Taille approuvée :** M.
 - **Domaine métier cible :** Gestion des équipes.
 - **Valeur apportée :** évite les doublons d’identité et restaure le suivi avec tout son contexte historique.
-- **Prérequis et preuves :** TEAM-007 reste Ouvert / N/A. Son engagement attend la qualification conjointe de PLAN-002 et NOTIF-002. La mise à disposition complète requiert aussi PLAN-003, qui consomme le blocage durable de TEAM-007. [Gherkin, qualification et dépendances](../planning/arbitrage-c05/decoupage.md).
+- **Prérequis et preuves :** TEAM-007 reste Ouvert / N/A. La [qualification conjointe I1](../planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) lève le prérequis PLAN-002 et NOTIF-002. Un mandat distinct est requis pour engager TEAM-007. La mise à disposition complète requiert aussi PLAN-003, qui consomme le blocage durable de TEAM-007. [Gherkin, qualification et dépendances](../planning/arbitrage-c05/decoupage.md).
 
 ### Dépendances internes de l’Epic
 

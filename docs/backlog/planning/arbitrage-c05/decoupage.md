@@ -75,17 +75,17 @@ Les scénarios d’origine restent disponibles dans leur intégralité. La matri
 ## Indicateurs canoniques
 
 L’inscription du 30 novembre a porté le backlog de 96 à 102 PBI, dont 71 réalisés (29 fonctionnels et 42 MESS).
-TEAM-007 était déjà compté. Les indicateurs ci-dessous intègrent la clôture de PLAN-002 au 2026-12-02.
+TEAM-007 était déjà compté. Les indicateurs ci-dessous intègrent les clôtures de PLAN-002 et NOTIF-002 au 2026-12-02.
 [Synthèse et dénominateurs](../../synthese.md).
 
 | Périmètre | Réalisés / actifs | Avancement |
 | --- | ---: | ---: |
-| Global | 73 / 102 | 72 % |
-| Fonctionnel | 31 / 40 | 78 % |
+| Global | 74 / 102 | 73 % |
+| Fonctionnel | 32 / 40 | 80 % |
 | MESS | 42 / 62 | 68 % |
 
 L’inscription de PLAN-002 a porté le nombre de Features raffinées à 43 sur 61. FEAT-018 reste partielle.
 
 ## PBI engageables et réserves
 
-[PLAN-002 est réalisé](qualification-plan-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02). L’engagement de TEAM-007 attend la qualification conjointe de PLAN-002 et NOTIF-002. PLAN-003 dépend du blocage durable de TEAM-007. PLAN-004, PASS-002 et NOTIF-003 sont différables. L’annulation automatique des intentions reste hors de C05. [Registre](../../tracking/pbis.md) · [Matrice de qualification documentaire](qualification-publication.md).
+[PLAN-002 et NOTIF-002 sont réalisés et I1 est qualifié](qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02). Le prérequis I1 de TEAM-007 est levé. Sa réalisation requiert un mandat distinct. PLAN-003 dépend du blocage durable de TEAM-007. PLAN-004, PASS-002 et NOTIF-003 sont différables. L’annulation automatique des intentions reste hors de C05. [Registre](../../tracking/pbis.md) · [Matrice de qualification documentaire](qualification-publication.md).

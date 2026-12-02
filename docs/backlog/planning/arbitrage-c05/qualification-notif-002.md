@@ -72,3 +72,19 @@ synchronisent trois connexions indépendantes et utilisent un relais de boucle l
 exerce les deux workers et les routes manuelles existantes. Chaque cas contrôle l’intégrité et les clés étrangères.
 La campagne ciblée de pérennisation a réussi **61 tests**, dont les six cas conjoints, avec Python 3.12 et Django 5.2.20.
 Les statiques backend et la cohérence des migrations ont aussi réussi. Les essais utilisent des données synthétiques.
+
+
+## Clôture fonctionnelle approuvée le 2026-12-02
+
+**Verdict A définitif.** Le responsable produit valide la clôture après audit indépendant de `ed41c4d3500abca4046f2acfc1b0498ebd731262`.
+Les six cas conjoints qualifiés sont versionnés à partir de `ff9b6761c34902e55f14659fe54c50e6e2785d31`,
+dont le parent est le SHA applicatif publié. Le registre porte **Réalisé** au **2026-12-02**.
+
+**L’incrément I1 de C05 est qualifié.** Le prérequis PLAN-002 et NOTIF-002 de TEAM-007 est levé.
+TEAM-007 reste Ouvert / N/A et requiert un mandat distinct. Le blocage durable après réactivation lui appartient.
+PLAN-003 reste requis au jalon de mise à disposition complète. [Registre](../../tracking/pbis.md) · [Découpage C05](decoupage.md).
+
+La revue documentaire confirme que cette pérennisation touche les scénarios backend et les vues de pilotage.
+Les contrats produit et OpenAPI ainsi que le contenu public du README gardent leur portée. La préparation a été
+inscrite avant la transposition des témoins. La charte, la DoD, la stratégie de tests et les règles de validation
+s’appliquent au diff réel du lot de clôture.

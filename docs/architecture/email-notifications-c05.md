@@ -118,5 +118,7 @@ l’éligibilité, ses consommateurs directs et les contre-épreuves. Les règle
 la DoD, la stratégie de tests, l’architecture et le contrat OpenAPI ont été revus. Le contrat de
 remise est explicitement relié à ce dossier. L’impact reste interne à la file, aux chemins SMTP
 et aux reprises existantes. Le README, les routes, les schémas et les statuts du backlog gardent
-leur portée actuelle. Le travail est présenté pour validation fonctionnelle explicite,
-avec NOTIF-002 **Ouvert / N/A**.
+leur portée actuelle. Avant validation fonctionnelle, le candidat avait été présenté avec
+NOTIF-002 encore **Ouvert / N/A**.
+
+[Clôture et qualification conjointe I1](../backlog/planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02).
