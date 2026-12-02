@@ -60,8 +60,7 @@ Les tests de livraison des PBI suivants devront contrôler leur propre candidat 
 - **I01 — Python corrigé :** le binaire officiel 3.13.17 est inventorié et testé pour son ABI, mais refusé pour une distribution corrigée.
   La version 3.13.18 corrige notamment CVE-2026-115557 (SSL), CVE-2026-77214/CVE-2026-102633 (Expat),
   CVE-2024-3220 (mimetypes Windows) et CVE-2026-114583 (tarfile). Sa source est hachée ; aucun binaire Windows officiel n’est publié.
-  Il faut une entrée runtime corrigée identifiée, ses sous-composants/empreintes et une vérification du nouveau candidat avant packaging ;
-  aucun changement de série Python, compilateur ou provenance n’est décidé dans ce PBI.
+  L’arbitrage du 2 décembre 2026 confie au MESS le provisionnement du runtime corrigé. Son identité, ses sous-composants et empreintes restent à vérifier avant installation. L’assemblage applicatif est indépendant de cette preuve.
 - **I02 — Swagger précompilé :** les trois composants non rapprochables sont précisément @braintree/sanitize-url, stampit et traverse.
   Le précompilé examiné ne satisfait pas la fermeture versionnée requise et est exclu ; les entrées source fermées sont disponibles.
   MEP-058 produira les assets retenus et leurs preuves ; aucune méthode de reconstruction n’est imposée ni capacité voisine déclarée livrée.
@@ -108,7 +107,7 @@ et DoD conformes sur les preuves existantes : nomenclature directe/transitive fe
 provenance/empreintes/licences, séparation build/cible, cinq vrais refus et incompatibilités signalées.
 Réalisation publiée : `6aec11f95ba0255f9bf8643ce63a7959ccfb2d8f` ;
 [CI indépendante réussie du SHA exact](https://github.com/GaranceRichard/assess-teams/actions/runs/43767626367).
-I01–I03 restent intégralement applicables : runtime corrigé à identifier/vérifier avant packaging (MEP-059/024),
+I01–I03 restent intégralement applicables : runtime corrigé à identifier et vérifier avant installation (MEP-059/024),
 précompilé Swagger refusé et assets à produire (MEP-058/024), hôte/intégration à vérifier lors de l'installation
 et des recettes (notamment MEP-025/032/068). Aucune incompatibilité déclarée résolue ni risque accepté.
 Ces limites ne bloquent pas la clôture de l'inventaire ; elles interdisent de déclarer son candidat distribuable.

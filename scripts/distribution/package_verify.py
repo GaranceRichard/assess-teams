@@ -1,6 +1,7 @@
-"""Verify a copied partial candidate; never authorize a runtime or installation."""
+"""Verify package provenance and invoke the target preflight when requested."""
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -9,7 +10,9 @@ from pathlib import Path
 from package_caddy import verify as verify_caddy
 from package_common import (
     BLOCKERS,
+    LEGACY_BLOCKERS,
     ROOT,
+    RUNTIME_REQUIREMENT,
     digest,
     inventory,
     read_json,
@@ -22,7 +25,16 @@ from package_inputs import frontend_contract, wheels_contract
 from package_sources import commands, git, source_records
 
 
-def verify(directory, expected_sha256, source_sha, integrity_only=False):
+def verify(
+    directory,
+    expected_sha256,
+    source_sha,
+    integrity_only=False,
+    *,
+    runtime=None,
+    runtime_admission=None,
+    runtime_admission_sha256=None,
+):
     directory = Path(directory).resolve()
     manifest_path = directory / "manifest.json"
     require(
@@ -31,7 +43,7 @@ def verify(directory, expected_sha256, source_sha, integrity_only=False):
     )
     manifest = read_json(manifest_path)
     require(
-        manifest["format"] == 1 and manifest["product"] == "assess-teams",
+        manifest["format"] in (1, 2) and manifest["product"] == "assess-teams",
         "Unknown package format",
     )
     require(
@@ -44,11 +56,17 @@ def verify(directory, expected_sha256, source_sha, integrity_only=False):
         manifest["version"] == read_json(ROOT / "package.json")["version"],
         "Application version mismatch",
     )
+    legacy = manifest["format"] == 1
     require(
-        manifest["runtime"] is None
+        manifest["runtime"] == (None if legacy else RUNTIME_REQUIREMENT)
         and manifest["installable"] is False
-        and manifest["blockers"] == BLOCKERS,
-        "Unqualified runtime refused (I01)",
+        and manifest["blockers"] == (LEGACY_BLOCKERS if legacy else BLOCKERS),
+        "Unqualified runtime or altered prerequisite refused (I01)",
+    )
+    require(
+        (directory / ("REFUSED.txt" if legacy else "PREREQUISITES.txt")).is_file()
+        and (directory / "verification/verify-package.ps1").is_file(),
+        "Required component missing",
     )
     require(manifest["targetRequires"] == [], "Network/Node/Docker requirement refused")
     require(
@@ -101,7 +119,6 @@ def verify(directory, expected_sha256, source_sha, integrity_only=False):
                 "Unregistered executable source",
             )
         scan(directory / entry["path"], entry["path"])
-    # This additionally rejects external executable HTML/CSS resources even if resealed.
     for path in (directory / "web").rglob("*"):
         if path.suffix in (".html", ".css"):
             text = path.read_text(encoding="utf-8")
@@ -114,7 +131,34 @@ def verify(directory, expected_sha256, source_sha, integrity_only=False):
                 "Required CDN resource refused",
             )
     if not integrity_only:
-        raise ValueError("REFUSED: " + BLOCKERS[0])
+        require(not legacy, "I01: legacy candidate refused for installation")
+        require(runtime, "I01: external runtime missing")
+        require(
+            runtime_admission and runtime_admission_sha256,
+            "I01: trusted runtime admission required",
+        )
+        require(os.name == "nt", "I01: runtime preflight requires Windows")
+        shell = Path(os.environ["SystemRoot"]) / (
+            "System32/WindowsPowerShell/v1.0/powershell.exe"
+        )
+        command = [
+            str(shell),
+            "-NoProfile",
+            "-NonInteractive",
+            "-File",
+            str(ROOT / "scripts/distribution/verify-package.ps1"),
+        ]
+        options = {
+            "Package": directory,
+            "ManifestSha256": expected_sha256,
+            "Source": source_sha,
+            "Runtime": runtime,
+            "RuntimeAdmission": runtime_admission,
+            "RuntimeAdmissionSha256": runtime_admission_sha256,
+        }
+        for name, value in options.items():
+            command.extend((f"-{name}", str(value)))
+        subprocess.run(command, check=True)
     return manifest
 
 
@@ -124,12 +168,22 @@ def main():
     parser.add_argument("--manifest-sha256", required=True)
     parser.add_argument("--source", required=True)
     parser.add_argument("--integrity-only", action="store_true")
+    parser.add_argument("--runtime", type=Path)
+    parser.add_argument("--runtime-admission", type=Path)
+    parser.add_argument("--runtime-admission-sha256")
     args = parser.parse_args()
     try:
         manifest = verify(
-            args.directory, args.manifest_sha256, args.source, args.integrity_only
+            args.directory,
+            args.manifest_sha256,
+            args.source,
+            args.integrity_only,
+            runtime=args.runtime,
+            runtime_admission=args.runtime_admission,
+            runtime_admission_sha256=args.runtime_admission_sha256,
         )
-        print(f"PASS partial integrity: {len(manifest['files'])} files; I01 OPEN")
+        if args.integrity_only:
+            print(f"PASS package integrity: {len(manifest['files'])} files")
     except (
         ValueError,
         OSError,

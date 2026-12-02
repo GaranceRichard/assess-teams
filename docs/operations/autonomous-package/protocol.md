@@ -1,8 +1,8 @@
 # Reconstruction et vérification MEP-024
 
 [Contrat et plan](README.md). Toutes les commandes partent du worktree propre du SHA complet
-retenu, sur le poste de préparation. Les sorties doivent être absentes. Python/pip, Node/npm,
-Git et les outils de qualification sont réservés à ce poste ; aucun n'est copié implicitement.
+retenu, sur le poste de préparation. Les sorties doivent être absentes. Python de
+préparation, pip, Node/npm et Git sont distincts du runtime d’exploitation.
 
 ## Entrées
 
@@ -10,14 +10,10 @@ Git et les outils de qualification sont réservés à ce poste ; aucun n'est cop
 - Sous-artefact MEP-058 qualifié : contrôler son SHA-256 externe puis `verify.mjs`.
 - Quinze wheels originaux MEP-059 : `python_wheelhouse.py verify`.
 - Caddy 2.11.9/Go 1.27.3 et notices MEP-057, préparés par la commande ci-dessous.
-- I01 reste ouverte : aucun paramètre runtime ou dérogation n'est accepté.
 
-La recherche runtime est reprise sur les pages officielles Windows/release 3.13.18,
-NuGet et les trois index Windows (chaîne `next` complète). Les captures du 19 novembre
-2026 retrouvent 3.13.17 au maximum dans les canaux binaires examinés ; aucune entrée
-corrigée qualifiable. Leur provenance, statut HTTP, UTC, taille et SHA-256 sont joints
-aux preuves hors Git. Le [protocole C3](../distribution-inventory/runtime-i01-protocol.md)
-reste obligatoire pour tout nouveau candidat, bibliothèques natives et droits compris.
+Le runtime est fourni séparément par le MESS. Son dossier d’admission est
+une entrée du précontrôle d’installation. L’assemblage applicatif n’en dépend
+pas. [Admission du runtime](../distribution-inventory/runtime-i01-protocol.md).
 
 ## Préparer Caddy
 
@@ -50,19 +46,19 @@ courant ; aucune recompilation Swagger n'est nécessaire aux entrées identiques
 Si une entrée Swagger, frontend ou configuration change, appliquer la requalification
 MEP-058 correspondante ; le présent assemblage n'accorde aucune nouvelle qualification.
 
-## Assembler le candidat incomplet
+## Assembler le package applicatif
 
 ```powershell
 $source = (git rev-parse HEAD).Trim()
 backend/.venv/Scripts/python.exe scripts/distribution/package_assemble.py `
   --source $source --frontend build/mep-024/frontend `
-  --caddy build/mep-024/caddy --output build/mep-024/assess-teams-REFUSED
+  --caddy build/mep-024/caddy --output build/mep-024/assess-teams-application
 ```
 
 Sorties : arbre, ZIP relu octet pour octet et reçu `.receipt.json` externe contenant
 SHA source, SHA-256 du manifeste, SHA-256 et taille ZIP. Le manifeste couvre chaque fichier,
 les sources Git, versions/provenances/destinations, notices, commandes réellement livrées,
-limitations et refus I01. Les statiques Django/admin/DRF restent dans les wheels originaux ;
+prérequis runtime et état des preuves I01/I03. Les statiques Django/admin/DRF restent dans les wheels originaux ;
 aucun collectstatic, création SQLite ou installation n'est réalisé.
 
 Les dates ZIP sont fixées au 1980-01-01. Les composants exécutables sont reproductibles
@@ -81,11 +77,28 @@ powershell -NoProfile -File scripts/distribution/verify-package.ps1 `
   -Package <arbre-copie> -ManifestSha256 <sha256-manifeste> -Source <sha-git> -IntegrityOnly
 ```
 
-Code 0 signifie exclusivement intégrité du candidat partiel. Sans `-IntegrityOnly`, le
-contrôle refuse toujours la remise installable avec I01. Pour la vérification sémantique
-complète sur le poste de préparation, utiliser `package_verify.py <arbre>` avec
-`--manifest-sha256`, `--source` et éventuellement `--integrity-only`. Ce contrôle réutilise
-les vérificateurs propriétaires et confronte les fichiers backend aux blobs Git.
+Avec `-IntegrityOnly`, le code 0 atteste l’intégrité du package. Les archives
+historiques au format 1 restent à ce niveau. Le package format 2 vérifié
+avant installation requiert `-Runtime` (répertoire local absolu),
+`-RuntimeAdmission` (JSON séparé) et `-RuntimeAdmissionSha256` (empreinte
+obtenue par un canal de confiance). L’autorité d’admission fournit le JSON
+au format 1, avec `profile` égal à `REF-WIN-01`, `decision` à `admitted`,
+`runtimeRoot` égal au chemin de déploiement privé, `version` exacte,
+`authority`, `reference` et `provenance`. La référence identifie la décision
+couvrant les correctifs, composants natifs et conditions d’usage. `files`
+inventorie le répertoire intégral par `path` relatif, `size` en octets et
+`sha256`. Le SHA indépendant lie la décision à ces fichiers. Les ACL du
+site protègent ce répertoire contre les écritures entre contrôle et pose.
+
+Le vérificateur refuse l’absence du runtime ou du dossier vérifiable,
+les fichiers inattendus ou altérés, une architecture différente et un
+interpréteur hors profil. Il lance le Python approuvé par chemin absolu
+et vérifie sa version, son ABI, son GIL et ses chemins d’import privés.
+Le succès permet de poursuivre la pose. La qualification cible reste distincte.
+
+Sur le poste de préparation, `package_verify.py` ajoute le contrôle des
+fichiers Git et des sous-artefacts. `--runtime`, `--runtime-admission` et
+`--runtime-admission-sha256` délèguent au même précontrôle PowerShell.
 
 ## Tests
 

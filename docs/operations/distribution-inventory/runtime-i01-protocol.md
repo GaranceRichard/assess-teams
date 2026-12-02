@@ -6,40 +6,32 @@ Ce protocole ne vaut pas acceptation ; chaque étape produit une preuve ou un re
 
 ## 1. Admission avant exécution
 
-1. Refaire la recherche officielle à la date réelle : dernière 3.13, release/changelog,
-   index Windows, NuGet et toute la chaîne `next` du gestionnaire. Archiver URL, UTC, statut,
-   taille et SHA-256 ; une erreur HTTP/TLS n’est jamais une preuve d’absence.
-2. Exiger CPython standard Windows x64, GIL normal, série 3.13/ABI cp313 ; pas de simple
-   archive source, cp313t, ARM64 ou interpréteur système découvert implicitement.
-3. Qualifier les correctifs Python **et** les composants réellement incorporés avec les avis actuels.
-   La seule comparaison `>=3.13.18` est insuffisante ; tout avis sans décision motivée bloque.
-4. Télécharger uniquement les pièces référencées par les provenances officielles vérifiées.
-   Comparer SHA-256 à la publication, vérifier Sigstore avec identité/issuer officiels et
-   Authenticode des PE disponibles ; consigner certificat, horodatage et statut de chaîne.
-   Signature absente/invalide ou pièce inattendue : arrêter, sans désactiver une protection.
-5. Rapprocher le SBOM de chaque fichier effectif, y compris DLL chargées dynamiquement,
-   stdlib, extensions et VC Runtime. Figer un manifeste chemin/taille/SHA-256 authentifié.
-   Aucun composant inexpliqué ; distinguer Windows/UCRT hôte, outil de préparation et cible.
-6. Conserver tous les textes originaux et obligations : PSF et licences historiques,
-   tiers et clause Microsoft. Identifier séparément CA de confiance locale et données tzdata.
-   Ne pas copier les droits du banc sur des octets nouveaux ; absence de notice = refus.
+1. Identifier le runtime corrigé fourni hors ligne par le MESS, privé à
+   Assess Teams. Conserver son origine, sa version, ses empreintes et ses
+   preuves d’authenticité applicables.
+2. Exiger CPython standard 3.13 Windows AMD64, GIL standard et ABI cp313.
+   Inventorier les composants présents et vérifier les correctifs applicables
+   aux binaires retenus, leur intégrité, leurs licences et conditions d’usage.
+3. L’autorité habilitée rattache son admission et l’inventaire haché au
+   chemin privé exact. Le [précontrôle MEP-024](../autonomous-package/protocol.md)
+   contrôle cette décision via un SHA-256 indépendant. Vérifier les signatures
+   de provenance disponibles ou requises par la cible.
 
-Une construction propre exige en plus sources/patchs/compilateur/SDK/outils de build exacts et hachés,
-provenance et droits de chaque entrée, recette automatisée, journal et comparaison de deux builds isolés.
-Inclure les téléchargements effectués par `get_externals.bat` et toute sortie précompilée.
-Publier les écarts de reproductibilité et l’identité du fabricant ; ce serait une construction projet,
-jamais un binaire officiel inchangé. Aucune telle chaîne n’est qualifiée par C3.
+L’assemblage MEP-024 est indépendant de cette admission. La reconstruction
+locale de CPython est arrêtée. Tcl/Tk, pip et ensurepip peuvent être omis
+lorsque les usages applicatifs et la pose des wheels restent compatibles.
+L’arbitrage n’impose aucun certificat de signature propre au projet.
 
 ## 2. Installation isolée et fermeture
 
-Utiliser une VM Windows jetable sans Python hérité, avec snapshot et répertoire privé neuf.
+Utiliser un environnement Windows Server conforme et isolé avec le runtime privé déclaré.
 Préparer l’intégralité des composants d’installation hors ligne avant de déconnecter la sortie Internet.
 Un MSI/EXE web bootstrap ou le Store ne prouve pas un installateur autonome ; relever les options
 et journaux. Ne pas modifier PATH, protections, certificats système ou runtime du poste de contribution.
 Exiger un compte d’exploitation non admin et un lancement par chemin explicite.
 
 Relever `sys.version`, `sys.executable`, machine AMD64, pointeurs 64 bits, `SOABI`,
-`Py_GIL_DISABLED`, préfixes et sys.path. Vérifier le mode standard et sa bibliothèque (`venv` compris),
+`Py_GIL_DISABLED`, préfixes et sys.path. Vérifier le mode standard et les modules consommés,
 les exécutables, `python313.dll`, natives SSL/SQLite/Expat, DLL VC et UCRT de l’hôte.
 Reprendre la lecture PE de [MEP-057](native-evidence.md) pour les **nouveaux octets** et observer les DLL
 réellement chargées. Tester le démarrage depuis un autre dossier et sans utilisateur interactif.
@@ -70,7 +62,6 @@ C’est un diagnostic fonctionnel ; sa sortie ne prononce aucune conformité de 
 
 ```python
 import importlib
-import importlib.util
 import json
 import pathlib
 import platform
@@ -119,7 +110,6 @@ print(json.dumps(dict(
     version=list(sys.version_info[:3]), machine=platform.machine(),
     bits=struct.calcsize("P") * 8, soabi=sysconfig.get_config_var("SOABI"),
     free_threaded=bool(sysconfig.get_config_var("Py_GIL_DISABLED")),
-    standard_venv_available=importlib.util.find_spec("venv") is not None,
     ssl=ssl.OPENSSL_VERSION, sqlite=sqlite3.sqlite_version,
     expat=pyexpat.EXPAT_VERSION, zlib=zlib.ZLIB_RUNTIME_VERSION,
     trusted_ca_count=len(context.get_ca_certs()), network_attempts=len(attempts),

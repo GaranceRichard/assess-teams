@@ -42,9 +42,9 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [PLAN-004 — Reprise de planification](../source/03d-planification-c05.md) | Différable. TEAM-007 requis et modalités réservées | Confirmation ciblée, calendrier et responsable revérifiés, aucun rattrapage automatique |
 | [PASS-002 — Reprise de passation](../source/03a-passations.md) | Différable. TEAM-007 requis et modalités réservées | Une seule attente déverrouillée, périmètre et données conservés |
 | [NOTIF-003 — Notification de reprise](../source/04c-notifications-c05.md) | Différable. PLAN-004 requis, NOTIF-002 acquis. Événement et destinataire réservés | Intention neuve après confirmation, autres remises intactes |
-| [MEP-024 — Package](../source/mess/f12.md) | [Assemblage partiel publié](../../operations/autonomous-package/qualification.md). I01 empêche la remise installable, I03 reste à qualifier. | Qualifier le runtime puis réassembler et vérifier le package complet |
-| [MEP-060 — Préflight](../source/mess/f13.md) | Non prêt : 024 ; 021 réalisé | Profil/ACL/chemins/empreintes vérifiés et relance sans destruction |
-| [MEP-061 — Pose composants](../source/mess/f13.md) | Non prêt : 060 | Pose locale et relance, absence de faux succès/résolution réseau |
+| [MEP-024 — Package](../source/mess/f12.md) | [Préparation indépendante](../../operations/autonomous-package/qualification.md). I01 et I03 bornent installation et qualification. | Assembler, puis contrôler le runtime externe admis avant installation |
+| [MEP-060 — Préflight](../source/mess/f13.md) | Préparer sur package MEP-024 vérifié et contrat MEP-021 | Qualification avec runtime admis, droits, chemins, empreintes et relance vérifiés |
+| [MEP-061 — Pose composants](../source/mess/f13.md) | Préparer sur contrat MEP-060 | Pose locale qualifiante avec runtime admis et relance sans réseau |
 | [MEP-062 — SQLite/bootstrap](../source/mess/f13.md) | Non prêt : 061 | Migrations/bootstrap explicites sans doublon ni perte, base persistante protégée |
 | [MEP-025 — Diagnostic installation](../source/mess/f13.md) | Non prêt : 062 | Health/API/assets/commandes workers, diagnostic expurgé et codes non nuls sur échec |
 | [MEP-063 — Services](../source/mess/f14.md) | Non prêt : 025 ; 004 acquis | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
@@ -81,7 +81,7 @@ approbation externe supplémentaire n’est créée. Le jalon MEP-035 reste Ouve
 
 Les clôtures approuvées du 2026-11-16 (054/057/022) et leurs preuves figurent au [registre E03](../tracking/mess-e03.md).
 MEP-059 est clôturé le 2026-11-17 sur les wheels qualifiées au banc, avec I01 et I03 conservées.
-I01 reste à traiter avant acceptation du runtime de distribution en 024, et I02 est traitée sur le sous-artefact qualifié 058, à préserver dans 024 ;
+I01 reste à traiter avant installation du package 024 avec le runtime externe, et I02 est traitée sur le sous-artefact qualifié 058 à préserver en 024 ;
 les vérifications d'hôte et d'intégration restent à l'installation et aux recettes, sans nouvel arc ajouté.
 
 MEP-021 est clôturé sur approbation le 2026-11-19 : [décision et preuves](../../operations/configuration/unique-closure.md).

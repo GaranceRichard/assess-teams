@@ -56,7 +56,7 @@ Ce garde de qualification contrôle ce processus Python ; il ne prétend pas iso
 Le processus d’import ajoute seulement l’installation neuve à son chemin isolé, vérifie la provenance locale
 des dix-sept modules, charge les deux extensions natives, exerce YAML/HashTrieMap/JSON Schema et lit Toronto via tzdata.
 Les quinze versions de METADATA installées doivent correspondre exactement au verrou.
-L’absence de pip dans le runtime de distribution reste une question d’assemblage MEP-024, non résolue ici.
+Le contrat MEP-024 permet un runtime d’exploitation dépourvu de pip lorsque la pose locale des wheels utilise un pip de préparation vérifié.
 
 ## Rejouer les refus
 

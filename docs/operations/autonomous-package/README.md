@@ -1,5 +1,22 @@
 # MEP-024 — Assemblage autonome REF-WIN-01
 
+## Préparation du changement — runtime fourni par le MESS
+
+- Périmètre : adapter le manifeste MEP-024 et les vérificateurs à un prérequis CPython privé provisionné hors de l’archive.
+- Objectif : assembler et vérifier les octets applicatifs indépendamment de la disponibilité du runtime MESS.
+- Effets attendus : vérifier avant installation le dossier d’admission authentifié, les fichiers exacts et les caractéristiques du runtime déclaré.
+- Risques : exécution d’un binaire avant vérification, substitution des DLL ou découverte d’un Python global, confusion entre préparation et qualification.
+- Vérification : exercer l’assemblage, l’intégrité des sous-artefacts existants et les refus runtime absent, incompatible, altéré ou sans admission.
+- Fichier : `scripts/distribution/package_common.py`
+- Fichier : `scripts/distribution/package_assemble.py`
+- Fichier : `scripts/distribution/package_verify.py`
+- Fichier : `scripts/distribution/verify-package.ps1`
+- Fichier : `scripts/distribution/test_package.py`
+- Fichier : `scripts/distribution/test_package_refusals.py`
+- Fichier : `scripts/distribution/test_package_runtime.py`
+- Fichier : `scripts/distribution/test_python_wheelhouse.py`
+
+
 ## Préparation du changement — 2026-11-19
 
 - Périmètre : prolonger les outils de distribution pour assembler le backend public, le frontend normal MEP-058, les quinze wheels MEP-059, Caddy et leurs notices depuis un SHA propre.
@@ -35,14 +52,18 @@ conservateur pour ces nouveaux scripts ; ses validations et la CI ne sont jamais
 
 ## Contrat de sécurité
 
-I01 reste un refus bloquant, suivant le rapport C3 et sa recherche actualisée.
-L'assemblage partiel n'inclut aucun Python 3.13.17, archive source présentée comme exécutable,
-pip de préparation ou interpréteur système. Il ne possède aucune option d'acceptation implicite.
-Les fichiers applicatifs proviennent des blobs Git du SHA déclaré ; les arbres frontend et
-wheelhouse sont vérifiés par les outils propriétaires avant inclusion et de nouveau après copie.
-Les chemins de sortie doivent être absents ; liens, secrets évidents, données et fichiers privés
-sont refusés. Un manifeste authentifié par son SHA-256 externe est nécessaire après transport :
-des hashes autoportés ne constituent pas une signature ou une preuve d'auteur.
+L’arbitrage du 2 décembre 2026 confie le runtime au MESS, dans un répertoire
+local privé à l’application. Le package format 2 déclare ce prérequis et
+peut être assemblé indépendamment de sa disponibilité. Le format 1
+historique reste vérifiable pour son intégrité. Le précontrôle vérifie le
+dossier d’admission authentifié séparément, les octets du runtime, son ABI
+et ses chemins privés avant l’installation. I01 et I03 restent ouvertes.
+
+Les fichiers applicatifs proviennent des blobs Git du SHA déclaré. Les
+arbres frontend et wheelhouse sont vérifiés avant inclusion et après copie.
+Les chemins de sortie doivent être absents. Liens, secrets évidents, données
+et fichiers privés sont refusés. Un SHA-256 externe transmis par un canal
+de confiance est requis pour le manifeste applicatif et le dossier runtime.
 
 Le frontend est reconstruit par `frontend-artifact.mjs` depuis le même SHA, en réutilisant les
 sorties Swagger qualifiées sans relancer leur compilation si leurs entrées sont identiques.
@@ -51,7 +72,7 @@ Caddy est conservé avec son SBOM, les 148 notices originales de modules et la l
 
 ## Limites
 
-L'archive REFUSED est un ensemble réutilisable pour préparation, jamais un package installable.
+L’archive applicative préparée ne prouve ni installation ni qualification de la cible.
 La qualification Windows Server/MESS (I03), les services, l'installation, SQLite initiale et la
 reprise restent aux PBI propriétaires. I02 est traitée exclusivement pour les octets Swagger
 reconstruits ; le précompilé historique reste refusé.

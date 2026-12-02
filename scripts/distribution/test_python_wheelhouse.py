@@ -141,6 +141,7 @@ class WheelhouseTests(unittest.TestCase):
 
 def load_tests(loader, tests, pattern):
     tests.addTests(loader.discover(str(SCRIPTS), pattern="test_package.py"))
+    tests.addTests(loader.discover(str(SCRIPTS), pattern="test_package_runtime.py"))
     return tests
 
 

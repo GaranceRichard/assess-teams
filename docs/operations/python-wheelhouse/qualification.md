@@ -72,7 +72,7 @@ Il complète les dix tests automatisés par un rejet effectif de la wheel native
 
 ## I01 — Runtime corrigé non encore disponible
 
-**I01 reste ouverte et bloquante pour un candidat de distribution accepté.**
+**I01 reste ouverte et bloque l’installation et l’acceptation finale. La préparation indépendante du package applicatif réutilise les wheels qualifiées selon l’arbitrage MEP-024.**
 Python 3.13.17 est utilisé uniquement pour qualifier ABI et wheels ; son refus de distribution acquis en MEP-057 demeure.
 Aucune acceptation de risque, qualification sécurité du runtime, livraison de cet interpréteur ou nouvelle provenance n’est décidée.
 Le runtime corrigé Windows identifié, ses empreintes, sous-composants, notices et ABI mesurée restent à obtenir.

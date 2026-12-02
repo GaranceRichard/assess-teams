@@ -2,7 +2,13 @@
 
 [Préparation réelle](README.md) · [Reconstruction et contrôle](protocol.md).
 
-## Résultat fonctionnel
+## Arbitrage du 2 décembre 2026
+
+Le format 2 distingue l’assemblage applicatif et le précontrôle d’installation.
+Le runtime est préprovisionné par le MESS. Les preuves du candidat REFUSED
+ci-dessous restent historiques. I01 et I03 demeurent ouvertes.
+
+## Résultat historique du format 1
 
 **MEP-024 non conforme / bloqué par I01 : aucun runtime standard Windows x64 cp313
 corrigé et qualifié n'est disponible parmi les entrées examinées.**

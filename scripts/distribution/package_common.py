@@ -7,7 +7,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILE = "REF-WIN-01"
-BLOCKERS = ["I01: corrected standard Windows x64 cp313 runtime not qualified"]
+LEGACY_BLOCKERS = ["I01: corrected standard Windows x64 cp313 runtime not qualified"]
+RUNTIME_REQUIREMENT = {
+    "provisioning": "customer",
+    "implementation": "CPython",
+    "platform": "win-amd64",
+    "abi": "cp313",
+    "gil": "standard",
+    "isolation": "application-private",
+}
+BLOCKERS = [
+    "I01: external runtime admission required",
+    "I03: Windows Server/MESS qualification pending",
+]
 
 
 def require(condition, message):

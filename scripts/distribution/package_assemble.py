@@ -1,4 +1,4 @@
-"""Assemble the reusable REFUSED MEP-024 candidate from qualified local inputs."""
+"""Assemble MEP-024 application files with an explicit external runtime prerequisite."""
 
 import argparse
 import shutil
@@ -10,6 +10,7 @@ from package_caddy import verify as verify_caddy
 from package_common import (
     BLOCKERS,
     ROOT,
+    RUNTIME_REQUIREMENT,
     digest,
     files,
     inventory,
@@ -31,7 +32,7 @@ DOCUMENTS = [
     "configuration/unique-loading.md",
     "frontend-distribution/README.md",
     "python-wheelhouse/protocol.md",
-    "distribution-inventory/runtime-i01-report.md",
+    "distribution-inventory/runtime-i01-protocol.md",
     "distribution-inventory/python.md",
     "distribution-inventory/python-notices.md",
     "autonomous-package/README.md",
@@ -72,21 +73,22 @@ def assemble(sha, frontend, caddy, output):
     verification.joinpath("verify-package.ps1").write_bytes(
         git("show", sha + ":scripts/distribution/verify-package.ps1", binary=True)
     )
-    output.joinpath("REFUSED.txt").write_text(
-        "INCOMPLETE - NOT INSTALLABLE\n" + BLOCKERS[0] + "\n"
-        "No runtime is included. No installation is authorized.\n"
-        "I02: qualified rebuilt Swagger only. I03: Windows Server/MESS unqualified.\n",
+    output.joinpath("PREREQUISITES.txt").write_text(
+        "APPLICATION PACKAGE PREPARED - QUALIFICATION PENDING\n"
+        "The customer provisions a private CPython runtime outside this package.\n"
+        + "\n".join(BLOCKERS)
+        + "\n",
         encoding="utf-8",
     )
     manifest = {
-        "format": 1,
+        "format": 2,
         "product": "assess-teams",
         "version": read_json(ROOT / "package.json")["version"],
         "profile": "REF-WIN-01",
         "sourceCommit": sha,
         "sourceTree": tree,
         "installable": False,
-        "runtime": None,
+        "runtime": RUNTIME_REQUIREMENT,
         "blockers": BLOCKERS,
         "targetRequires": [],
         "sourceFiles": records,
@@ -100,7 +102,6 @@ def assemble(sha, frontend, caddy, output):
         },
         "components": component_inventory(web_manifest, wheels, caddy_manifest),
         "limitations": [
-            "I01 runtime absent",
             "I03 no Server/MESS qualification",
             "Django/DRF statics retained in original wheels; installation not performed",
             "Future service/backup/recovery tools require reassembly after delivery",
@@ -135,7 +136,7 @@ def assemble(sha, frontend, caddy, output):
             )
     receipt = {
         "sourceCommit": sha,
-        "status": "REFUSED_I01",
+        "status": "APPLICATION_PACKAGE_PREPARED",
         "installable": False,
         "manifestSha256": manifest_sha,
         "fileCount": len(manifest["files"]),
@@ -156,7 +157,7 @@ if __name__ == "__main__":
     try:
         result = assemble(args.source, args.frontend, args.caddy, args.output.resolve())
         print(result)
-        print("ASSEMBLED PARTIAL ONLY; FINAL DISTRIBUTION REFUSED (I01)")
+        print("APPLICATION PACKAGE PREPARED; I01/I03 QUALIFICATION PENDING")
     except (ValueError, OSError, KeyError) as error:
         print("REFUS " + str(error), file=sys.stderr)
         sys.exit(1)

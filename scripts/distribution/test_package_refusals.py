@@ -35,8 +35,8 @@ class RealPackageRefusals(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return verify(self.root, self.seal(), self.sha, integrity)
 
-    def test_actual_partial_candidate_and_final_i01_refusal(self):
-        self.assertFalse(self.check()["installable"])
+    def test_package_preparation_and_preflight_without_runtime(self):
+        self.assertEqual(self.check()["runtime"]["provisioning"], "customer")
         with self.assertRaisesRegex(ValueError, "I01"):
             self.check(integrity=False)
 
