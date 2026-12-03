@@ -124,3 +124,42 @@ hors ligne MEP-059, avec les mêmes pins et empreintes. Les fichiers seront
 préparés dans un emplacement neuf avant activation. Une reprise vérifiera
 l’identité du lot et distinguera une pose terminée d’un échec partiel.
 MEP-062 conserve les migrations et le bootstrap de la base.
+
+### Finalisation indépendante de MEP-060
+
+- Périmètre : ajouter la préparation effective des destinations au plan en lecture seule de `46b076d`.
+- Objectif : valider le contrat complet MEP-021 et le package format 2 MEP-024 avant de créer les répertoires d'installation.
+- Effets attendus : vérifier les droits de l'identité qui lance la préparation, créer uniquement les répertoires absents et préserver les données et fichiers privés à chaque relance.
+- Risques : droits insuffisants, ancêtre occupé, écriture dans le package vérifié, exposition de configuration ou répertoires partiellement créés en cas d'interruption.
+- Vérification : tests du plan et de la préparation, test sur package format 2 authentique et refus d'intégrité, puis suites du chargeur MEP-021. Aucun parcours navigateur modifié. Le pré-push applique la matrice du dépôt, y compris les contrôles transverses imposés.
+- Fichier : `scripts/distribution/installation_plan.py`
+- Fichier : `scripts/distribution/test_installation_plan.py`
+
+Le banc jetable démontre les refus et la relance sous le compte de préparation.
+Les ACL des identités attribuées, leur héritage Windows Server et l'exécution sur
+le site restent à qualifier sous I03. Le runtime est préprovisionné et admis
+séparément avant la pose MEP-061.
+
+Depuis le checkout de préparation, lancer
+`python scripts/distribution/installation_plan.py <package> --source <sha> --manifest-sha256 <empreinte> --configuration <fichier-absolu>`.
+Ajouter `--prepare` pour appliquer la configuration complète et créer les
+destinations absentes. Les fichiers privés sont fournis séparément. Les
+sondes de droits écrivent uniquement des témoins temporaires, puis les
+retirent avant la préparation. Une interruption peut laisser des répertoires
+vides que la relance réutilise. Les répertoires de runtime et les fichiers
+SQLite ne sont pas créés par cette étape.
+
+Preuves du banc Windows : 31 tests de distribution et 150 tests ciblés du
+contrat, des chemins et des consommateurs MEP-021 réussis. Sur le package
+format 2 de `e24cf9d` (648 fichiers), le refus réel d'une ACL Windows et celui
+d'une empreinte externe falsifiée ont arrêté la préparation. Après retrait
+du refus ACL, deux préparations ont laissé la base témoin inchangée. Ce test
+a aussi révélé les tentatives répétées de création d'un répertoire temporaire
+sous ACL restrictive. Chaque sonde a maintenant un nom unique et une seule
+tentative de création.
+
+La préparation propriétaire a précédé les modifications. La revue du
+README, des règles agents, de la charte, de la DoD, de la stratégie de tests,
+des fondamentaux et d'OpenAPI confirme le périmètre exploitation. Aucun
+parcours public, modèle ou contrat HTTP n'est modifié. Les preuves
+historiques MEP-021/024/059 et les réserves I01/I03 restent applicables.

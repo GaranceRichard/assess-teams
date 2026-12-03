@@ -2,6 +2,7 @@
 
 import json
 import re
+import secrets
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,8 +32,16 @@ class InstallationPlanTests(unittest.TestCase):
     def save(self):
         self.config.write_text(json.dumps(self.document), encoding="utf-8")
 
-    def prepare(self):
-        return plan(self.root / "package", "a" * 64, "b" * 40, self.config)
+    def prepare(self, *, create=False):
+        return plan(
+            self.root / "package", "a" * 64, "b" * 40, self.config, prepare=create
+        )
+
+    def provision_secret(self):
+        secret_file = self.root / self.document["secrets"]["django_key_file"]
+        secret_file.parent.mkdir()
+        secret_file.write_text(secrets.token_urlsafe(48), encoding="utf-8")
+        return secret_file
 
     @patch("installation_plan.verify_package")
     def test_repeatable_plan_with_missing_runtime_and_secret_files(self, check):
@@ -67,3 +76,65 @@ class InstallationPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integrite"):
             self.prepare()
         check.assert_called_once_with(self.root / "package", "a" * 64, "b" * 40)
+
+    @patch("installation_plan.verify_package")
+    def test_preparation_is_idempotent_and_preserves_private_files(self, _):
+        secret = self.provision_secret()
+        self.document["sqlite"]["file"] = "data/local/assess.sqlite3"
+        self.save()
+        first = self.prepare(create=True)
+        database = self.root / self.document["sqlite"]["file"]
+        database.write_bytes(b"existing database fixture")
+        original = {file: file.read_bytes() for file in (self.config, secret, database)}
+        self.assertEqual(self.prepare(create=True), first)
+        self.assertTrue(
+            all(
+                entry["presentOnPreparationHost"]
+                for entry in first["directories"].values()
+            )
+        )
+        self.assertFalse((self.root / "runtime").exists())
+        self.assertNotIn(secret.read_text(), json.dumps(first))
+        self.assertEqual({file: file.read_bytes() for file in original}, original)
+
+    @patch("installation_plan.verify_package")
+    def test_effective_configuration_refused_before_any_preparation(self, _):
+        self.provision_secret()
+        self.document["http"]["origin"] = "http://assess-teams.test"
+        self.save()
+        before = sorted(self.root.rglob("*"))
+        with self.assertRaises(ImproperlyConfigured):
+            self.prepare(create=True)
+        self.assertEqual(sorted(self.root.rglob("*")), before)
+
+    @patch("installation_plan.verify_package")
+    def test_file_at_ancestor_refused_before_any_preparation(self, _):
+        self.provision_secret()
+        (self.root / "file").touch()
+        self.document["paths"]["logs"] = "file/nested/logs"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "ancetre"):
+            self.prepare(create=True)
+        self.assertFalse((self.root / "data").exists())
+
+    @patch("installation_plan.verify_package")
+    def test_package_destination_collision_refused(self, _):
+        self.provision_secret()
+        self.document["paths"]["logs"] = "package/logs"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "collision"):
+            self.prepare(create=True)
+        self.assertFalse((self.root / "data").exists())
+
+    @patch("installation_plan.verify_package")
+    def test_denied_write_precedes_creation_of_any_destination(self, _):
+        self.provision_secret()
+        with (
+            patch(
+                "installation_plan.Path.mkdir",
+                side_effect=PermissionError,
+            ),
+            self.assertRaisesRegex(ValueError, "droits"),
+        ):
+            self.prepare(create=True)
+        self.assertFalse((self.root / "data").exists())
