@@ -23,7 +23,7 @@ Les constantes B s'appliquent aux deux environnements sauf surcharge D/P.
 | `TEMPLATES.DIRS` / `APP_DIRS` | B | `[]` / `True` | P | Fixe |
 | `TEMPLATES.OPTIONS.context_processors` | B | request, auth, messages Django | P | Fixe |
 | `WSGI_APPLICATION` / `ASGI_APPLICATION` | B | `config.wsgi.application` / `config.asgi.application` | P | Fixe ; serveur à provisionner |
-| `DATABASES.default.ENGINE` | B | `django.db.backends.sqlite3` | P | Fixe, SQLite permanent |
+| `DATABASES.default.ENGINE` | B | `config.sqlite_backend` | P | Backend SQLite de Django avec [reprise à l'ouverture](../sqlite/README.md#préparation-du-changement--ouverture-sqlite-sous-contention) |
 | `DATABASES.default.NAME` | B / D | `BASE_DIR/db.sqlite3` ; D peut surcharger via ASSESS_E2E_DB | I | Exploitation : persistance/droits/backups ; R07 |
 | `ASSESS_E2E_DB` | D | absent : DB ordinaire ; chemin non vide : DB E2E | I | Interdit ; ignoré par P |
 | `DATABASES.default.OPTIONS` | B | timeout, transaction_mode et init_command explicites ; aucune variable SQLite lue | C | [Référence mesurée MEP-039](../sqlite/README.md) |

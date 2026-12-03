@@ -60,7 +60,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
+        "ENGINE": "config.sqlite_backend",
         "NAME": BASE_DIR / "db.sqlite3",
         "CONN_MAX_AGE": 0,
         "ATOMIC_REQUESTS": False,

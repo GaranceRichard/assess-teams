@@ -12,7 +12,7 @@ et production, sans variable nouvelle, dépendance supplémentaire, serveur ou a
 
 | Paramètre | Référence | Justification / limite |
 | --- | --- | --- |
-| Moteur / fichier | `django.db.backends.sqlite3`, `backend/db.sqlite3` | Fichier local partagé par API et workers sur une même machine |
+| Moteur / fichier | `config.sqlite_backend`, `backend/db.sqlite3` | Backend SQLite de Django avec reprise bornée à l'ouverture. Fichier local partagé par API et workers |
 | `OPTIONS.timeout` | 5 secondes | 100 ms refuse un verrou de 200 ms ; 1 s et 5 s attendent avec succès. Conserver 5 s laisse une marge aux rafales ; reprises bornées MEP-010 distinctes |
 | `OPTIONS.init_command` | `PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL;` | État explicite, journal rollback qualifié ; synchronisation durable conservée |
 | `OPTIONS.transaction_mode` | `DEFERRED` | Conserve les frontières MEP-003 et leurs savepoints ; une lecture préalable peut rendre l’attente de verrou inopérante |
@@ -118,3 +118,27 @@ Validation initiale du 2026-10-15, avant resynchronisation MEP-009 : 939 tests b
 (lignes 97,30 %, branches 94,78 %), 64 E2E applicatifs et 9 E2E démo réussis.
 Lint, formatage, limite de 200 lignes, migrations, contrats/OpenAPI, builds et contrôles de sécurité passent.
 La publication et la CI du commit sont vérifiables dans l’historique Git/GitHub Actions de cette livraison.
+
+## Préparation du changement — ouverture SQLite sous contention
+
+- Périmètre : l’ouverture d’une connexion SQLite par Django, partagée par les requêtes, les commandes de remise et les fixtures E2E.
+- Objectif : absorber un refus `SQLITE_BUSY` bref à l’ouverture sans abandonner la demande HTTP ou la passe du worker avant son premier accès aux données.
+- Effets attendus : établir une connexion conforme à DELETE/FULL après une courte contention, puis laisser le traitement appelant s’exécuter une seule fois.
+- Risques : un verrou durable doit continuer à remonter au traitement d’erreur existant ; le timeout SQLite, les paramètres de durabilité et les frontières HTTP, transactionnelles et SMTP doivent être préservés.
+- Vérification : reproduire le refus natif pendant l’initialisation sur un fichier SQLite verrouillé. Vérifier la création d’équipe authentifiée, la remise du courriel après HTTP 202 et le refus en cas de contention durable. Rejouer les deux specs Playwright avec services réels, puis les gates exigés pour la configuration partagée.
+- Fichier : `backend/config/settings_base.py`
+- Fichier : `backend/config/sqlite_backend/base.py`
+- Fichier : `backend/tests/test_sqlite_connection_open.py`
+- Fichier : `backend/tests/test_validation_database.py`
+
+Le [journal CI du shard 5](https://github.com/GaranceRichard/assess-teams/actions/runs/47073602137/job/144139095861) associe le refus HTTP de création d’équipe à `get_new_connection` et `init_command`. Les deux workers de remise s’étaient arrêtés auparavant sur `SQLITE_BUSY`. Le journal du worker ne fournit pas de pile d’appels pour localiser son refus. Les trois demandes de récupération suivantes ont obtenu la réponse générique 202 sans remise observée.
+
+### Revue et vérification
+
+La préparation a précédé l’ajout des tests et du correctif. Le backend SQLite de Django reste responsable des réglages de connexion. Un `SQLITE_BUSY` natif précoce à l’ouverture autorise deux reprises au maximum, après 50 puis 100 ms, si la pause tient dans la première seconde. Une ouverture qui a déjà consommé les cinq secondes d’attente SQLite échoue sans reprise. Le traitement applicatif commence après l’ouverture et conserve ses règles de refus et de remise.
+
+Sur Windows, un verrou exclusif sur un fichier SQLite reproduit le HTTP 500 avant l’authentification de la création d’équipe et le `CommandError` du worker après la mise en file. Le refus survient alors pendant une requête d’initialisation de Django qui précède les PRAGMA configurés. Cette reproduction montre qu’un BUSY d’ouverture peut causer les deux symptômes. Elle ne localise pas le BUSY historique du worker GitHub.
+
+La revue du README racine, des règles, de la charte, de la DoD, de la stratégie de tests, des fondamentaux et d’OpenAPI confirme que les contrats publics et le schéma de données sont préservés. Les parcours Playwright existants gardent leurs assertions sur le lien à usage unique et les dialogues, ainsi que leurs délais. Le changement de configuration partagé relève du plan exhaustif en livraison.
+
+Le feedback ciblé a validé 50 tests pytest (configuration, ouverture, récupération et contention multiprocessus) et six exécutions Playwright (trois cas rejoués deux fois, sans relance). La réinitialisation utilise le lien remis, permet la connexion avec le nouveau mot de passe et refuse la réutilisation du lien.

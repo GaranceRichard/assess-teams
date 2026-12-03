@@ -24,7 +24,7 @@ def test_e2e_database_override_is_inherited_by_development_settings(monkeypatch,
     monkeypatch.setenv("ASSESS_E2E_DB", database)
     settings = development_database()
     assert settings["NAME"] == database
-    assert settings["ENGINE"] == "django.db.backends.sqlite3"
+    assert settings["ENGINE"] == "config.sqlite_backend"
 
 
 def test_normal_development_database_is_preserved_without_e2e_override(monkeypatch):
