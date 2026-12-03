@@ -1,6 +1,7 @@
 """Installation preparation leaves the supplied paths and files untouched."""
 
 import json
+import os
 import re
 import secrets
 import tempfile
@@ -15,7 +16,14 @@ from package_common import ROOT
 
 class InstallationPlanTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
+        system_temp = (
+            Path(os.environ["LOCALAPPDATA"]) / "Temp"
+            if os.name == "nt"
+            else Path("/tmp")
+        )
+        temporary = tempfile.TemporaryDirectory(
+            prefix="assess-mep060-", dir=system_temp
+        )
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         text = (ROOT / "docs/operations/configuration/unique-examples.md").read_text(

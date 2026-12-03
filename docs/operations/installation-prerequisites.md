@@ -163,3 +163,8 @@ README, des règles agents, de la charte, de la DoD, de la stratégie de tests,
 des fondamentaux et d'OpenAPI confirme le périmètre exploitation. Aucun
 parcours public, modèle ou contrat HTTP n'est modifié. Les preuves
 historiques MEP-021/024/059 et les réserves I01/I03 restent applicables.
+
+Le pré-push place ses répertoires temporaires sous le worktree. Le refus de
+MEP-021 des références privées sous les sources doit rester effectif. Le
+harnais MEP-060 placera sa fixture dans le répertoire temporaire système,
+comme le harnais MEP-021, et sera rejoué sous l'environnement du pré-push.
