@@ -125,7 +125,7 @@ préparés dans un emplacement neuf avant activation. Une reprise vérifiera
 l’identité du lot et distinguera une pose terminée d’un échec partiel.
 MEP-062 conserve les migrations et le bootstrap de la base.
 
-### Finalisation indépendante de MEP-060
+## Préparation du changement — finalisation indépendante de MEP-060
 
 - Périmètre : ajouter la préparation effective des destinations au plan en lecture seule de `46b076d`.
 - Objectif : valider le contrat complet MEP-021 et le package format 2 MEP-024 avant de créer les répertoires d'installation.
