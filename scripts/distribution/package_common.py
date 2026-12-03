@@ -63,7 +63,7 @@ def files(directory):
     return result
 
 
-def inventory(directory):
+def inventory(directory, *, include_manifest=False):
     return [
         {
             "path": p.relative_to(directory).as_posix(),
@@ -71,7 +71,7 @@ def inventory(directory):
             "sha256": digest(p.read_bytes()),
         }
         for p in files(directory)
-        if p.relative_to(directory).as_posix() != "manifest.json"
+        if include_manifest or p.relative_to(directory).as_posix() != "manifest.json"
     ]
 
 

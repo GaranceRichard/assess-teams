@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -81,15 +82,18 @@ def runtime_profile(python):
     return profile
 
 
-def qualify(wheelhouse, python, destination):
+def install_verified_wheels(wheelhouse, python, destination, locked):
     import pip
+    from pip._vendor.packaging.utils import canonicalize_name
 
-    locked = verify(wheelhouse)
-    runtime_profile(python)
-    require(not destination.exists(), "Qualification requires a new empty destination")
+    require(not destination.exists(), "Offline install requires a new destination")
+    environment = dict(os.environ, PIP_CONFIG_FILE=os.devnull)
+    if os.name == "nt":
+        system = Path(os.environ["SystemRoot"]) / "System32"
+        environment["PATH"] = os.pathsep.join((str(python.parent), str(system)))
+    isolated_python = [str(python), "-I", "-S", "-B"]
     command = [
-        str(python),
-        "-I",
+        *isolated_python,
         str(SCRIPTS / "offline_pip.py"),
         str(Path(pip.__file__).parent.parent),
         "--isolated",
@@ -109,12 +113,13 @@ def qualify(wheelhouse, python, destination):
         str(wheelhouse / "requirements.txt"),
     ]
     print("COMMAND " + subprocess.list2cmdline(command), flush=True)
-    subprocess.run(command, check=True)
+    subprocess.run(command, check=True, cwd=python.parent, env=environment)
     output = subprocess.check_output(
-        [str(python), "-I", str(SCRIPTS / "probe_installed.py"), str(destination)],
+        [*isolated_python, str(SCRIPTS / "probe_installed.py"), str(destination)],
         text=True,
+        cwd=python.parent,
+        env=environment,
     )
-    from pip._vendor.packaging.utils import canonicalize_name
 
     installed = json.loads(output.splitlines()[0])
     require(
@@ -123,6 +128,12 @@ def qualify(wheelhouse, python, destination):
         "Installed versions differ from lock",
     )
     print(output, end="")
+
+
+def qualify(wheelhouse, python, destination):
+    locked = verify(wheelhouse)
+    runtime_profile(python)
+    install_verified_wheels(wheelhouse, python, destination, locked)
     print(
         "PASS offline wheel qualification; final corrected runtime still required (I01)"
     )

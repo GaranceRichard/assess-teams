@@ -16,33 +16,44 @@ from config.installation import load_installation, load_installation_document
 from config.installation_paths import overlaps
 
 
-def verify_package(package, manifest_sha256, source):
+def verify_package(package, manifest_sha256, source, *, runtime=None, admission=None):
     require(os.name == "nt", "MEP-060: poste de preparation Windows requis")
     shell = (
         Path(os.environ["SystemRoot"])
         / "System32/WindowsPowerShell/v1.0/powershell.exe"
     )
-    result = subprocess.run(
-        [
-            str(shell),
-            "-NoProfile",
-            "-NonInteractive",
-            "-ExecutionPolicy",
-            "Bypass",
-            "-File",
-            str(ROOT / "scripts/distribution/verify-package.ps1"),
-            "-Package",
-            str(package),
-            "-ManifestSha256",
-            manifest_sha256,
-            "-Source",
-            source,
-            "-IntegrityOnly",
-        ],
-        capture_output=True,
-        check=False,
-    )
-    require(result.returncode == 0, "MEP-060: integrite du package refusee")
+    command = [
+        str(shell),
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        str(ROOT / "scripts/distribution/verify-package.ps1"),
+        "-Package",
+        str(package),
+        "-ManifestSha256",
+        manifest_sha256,
+        "-Source",
+        source,
+    ]
+    if runtime is None:
+        command.append("-IntegrityOnly")
+        failure = "MEP-060: integrite du package refusee"
+    else:
+        command.extend(
+            (
+                "-Runtime",
+                str(runtime),
+                "-RuntimeAdmission",
+                str(admission[0]),
+                "-RuntimeAdmissionSha256",
+                admission[1],
+            )
+        )
+        failure = "I01: precontrole du runtime externe ou du package refuse"
+    result = subprocess.run(command, capture_output=True, check=False)
+    require(result.returncode == 0, failure)
     content = (package / "manifest.json").read_bytes()
     require(
         digest(content) == manifest_sha256, "MEP-060: empreinte du manifeste divergente"
@@ -92,14 +103,20 @@ def prepare_directories(package, directories):
         path.mkdir(parents=True, exist_ok=True)
 
 
+def effective_configuration(configuration):
+    environment = dict(os.environ, ASSESS_CONFIG_FILE=str(configuration))
+    return load_installation(environment)["INSTALLATION"]
+
+
 def plan(package, manifest_sha256, source, configuration, *, prepare=False):
     package = Path(package).absolute()
     verify_package(package, manifest_sha256, source)
-    environment = dict(os.environ, ASSESS_CONFIG_FILE=str(configuration))
     if prepare:
-        document = load_installation(environment)["INSTALLATION"]
+        document = effective_configuration(configuration)
     else:
-        _, document = load_installation_document(environment)
+        _, document = load_installation_document(
+            dict(os.environ, ASSESS_CONFIG_FILE=str(configuration))
+        )
     directories = installation_directories(document)
     if prepare:
         prepare_directories(package.resolve(), directories)

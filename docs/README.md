@@ -60,6 +60,7 @@ Ce dossier regroupe toute la documentation du dépôt par responsabilité. Le [R
 ## Préparation MESS
 
 - [MEP-055 — Prérequis du profil REF-WIN-01](operations/installation-prerequisites.md).
+- [MEP-061 — Pose locale du package et des wheels](operations/installation-components.md).
 - [MEP-021 — Chargement de la configuration de production](operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité).
 - [MEP-022 — Contrat d’exploitation et protocoles de charge et de reprise](operations/operations.md).
 
