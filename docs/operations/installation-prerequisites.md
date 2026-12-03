@@ -90,3 +90,37 @@ portent les PV du candidat sur l’environnement effectivement testé.
 Le GO MESS exige l’accès à l’environnement réel, les responsabilités d’exploitation et la comparaison
 profil/site : versions, ressources, réseau, certificats, SMTP, ACL, persistance et reprise.
 Toute différence non éprouvée reste non démontrée. Aucune approbation D01–D09 ni recette globale n’est inventée.
+
+## Préparation du changement — contrôles indépendants MEP-060
+
+- Périmètre : préparer les contrôles du package MEP-024, de la configuration MEP-021 et des répertoires attendus.
+- Objectif : identifier les entrées valides et les destinations manquantes avant de disposer du runtime client.
+- Effets attendus : produire sur le poste de préparation un plan en lecture seule lié au SHA et au manifeste du package.
+- Risques : exposer des secrets, accepter un format historique refusé ou confondre contrôle de préparation, ACL effectives et installation.
+- Vérification : réutiliser la preuve MEP-024 et les tests du chargeur MEP-021. Exercer un plan répété, une collision de chemin et un manifeste falsifié.
+- Fichier : `backend/config/installation.py`
+- Fichier : `scripts/distribution/installation_plan.py`
+- Fichier : `scripts/distribution/test_installation_plan.py`
+- Fichier : `scripts/distribution/test_python_wheelhouse.py`
+
+Le contrôle sur le poste de préparation utilise le vérificateur MEP-024 en
+lecture seule et le schéma, la lecture JSON et les règles de chemins MEP-021.
+Il indique les destinations existantes ou absentes sans lire le contenu des
+fichiers de secrets et sans créer de répertoire. La validation complète des
+réglages, les ACL effectives et la préparation sur cible restent à exercer.
+Le runtime demeure un prérequis fourni par le MESS.
+
+Les contrôles locaux passent sur le package MEP-024 du SHA e24cf9d et une
+configuration fictive. Deux plans identiques laissent une base témoin intacte.
+Le manifeste incorrect est refusé. Les 26 tests distribution et les 144 tests
+ciblés du chargeur et des chemins passent.
+
+### Suite MEP-061
+
+La pose consommera le package authentifié et les chemins préparés par MEP-060.
+Avant modification, elle devra contrôler le runtime externe admis et vérifier
+les droits effectifs. Elle réutilisera le wheelhouse et le mécanisme de pose
+hors ligne MEP-059, avec les mêmes pins et empreintes. Les fichiers seront
+préparés dans un emplacement neuf avant activation. Une reprise vérifiera
+l’identité du lot et distinguera une pose terminée d’un échec partiel.
+MEP-062 conserve les migrations et le bootstrap de la base.

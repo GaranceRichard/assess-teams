@@ -60,7 +60,7 @@ def read_document(path):
         ) from None
 
 
-def load_installation(environment=None):
+def load_installation_document(environment=None):
     environment = os.environ if environment is None else environment
     source = selected_file(environment.get("ASSESS_CONFIG_FILE"))
     for name in LEGACY_NAMES:
@@ -79,6 +79,11 @@ def load_installation(environment=None):
         raise ImproperlyConfigured("ASSESS_CONFIG_FILE: version entière v1 requise.")
     document["_source"] = source
     resolve_paths(document, source.parent)
+    return source, document
+
+
+def load_installation(environment=None):
+    source, document = load_installation_document(environment)
     settings = installation_settings(document)
     settings["INSTALLATION_CONFIG_FILE"] = source
     settings["INSTALLATION"] = document
