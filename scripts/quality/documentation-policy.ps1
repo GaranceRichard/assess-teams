@@ -19,8 +19,15 @@ function Get-AddedDocumentation {
     $tracked = @(& git -C $Root ls-files -- $Document)
     if ($LASTEXITCODE -ne 0) { throw 'Lecture Git des documents impossible.' }
     if (-not $tracked.Count) { return Get-Content -LiteralPath $path -Raw -Encoding utf8 }
-    $diff = @(& git -C $Root diff --no-ext-diff --no-textconv --unified=0 $Base -- $Document)
-    if ($LASTEXITCODE -ne 0) { throw 'Diff documentaire impossible.' }
+    # Git emits the UTF-8 document bytes even when the publisher has no Windows console.
+    $output = [IO.Path]::GetTempFileName()
+    try {
+        & git -C $Root diff --no-ext-diff --no-textconv --unified=0 "--output=$output" $Base -- $Document
+        if ($LASTEXITCODE -ne 0) { throw 'Diff documentaire impossible.' }
+        $diff = Get-Content -LiteralPath $output -Encoding utf8
+    } finally {
+        Remove-Item -LiteralPath $output
+    }
     return ($diff | Where-Object { $_ -match '^\+(?!\+\+)' } |
         ForEach-Object { $_.Substring(1) }) -join "`n"
 }

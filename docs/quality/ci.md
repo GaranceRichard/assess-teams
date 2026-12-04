@@ -27,6 +27,8 @@ les critères MEP-043 révisés le 2026-10-21. G05 reste une réserve documenté
 (inventaire non vérifié, 403), sans nouvel audit. [Clôture et traçabilité](mep-043/closure.md).
 MEP-043 ne bloque plus les autres publications ; aucune nouvelle architecture n’est introduite.
 
+Le [protocole de publication optimiste](publication.md) décrit le verrou, les mesures et la reprise.
+
 ## CI ordinaire
 
 Chaque push main utilise un groupe de concurrence propre au run ; un nouveau push ne peut ni

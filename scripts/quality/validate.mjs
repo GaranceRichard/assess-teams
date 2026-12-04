@@ -31,6 +31,7 @@ export function runValidation({
   now = Date.now,
   freshScopes = [],
   metadata = {},
+  finish = () => 0,
 }) {
   const directory = resolve(root, ".cache/quality");
   mkdirSync(directory, { recursive: true });
@@ -119,7 +120,7 @@ export function runValidation({
         return 1;
       }
     }
-    return 0;
+    return finish();
   } finally {
     closeSync(descriptor);
     unlinkSync(lock);

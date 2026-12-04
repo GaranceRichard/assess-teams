@@ -13,10 +13,25 @@ else
 fi
 
 updates=$(cat)
+publish_pipe=${ASSESS_PUBLISH_PIPE-}
+if [ -n "$publish_pipe" ]; then
+  # Admission protocol v1. Check the actual Git update before running the plan.
+  if [ "$1" != origin ] || [ "$2" != "$ASSESS_PUBLISH_URL" ] ||
+     [ "$updates" != "$ASSESS_PUBLISH_UPDATE" ]; then
+    echo "[FAIL] La mise a jour Git differe du candidat de publication." >&2
+    exit 1
+  fi
+  unset ASSESS_PUBLISH_PIPE ASSESS_PUBLISH_UPDATE ASSESS_PUBLISH_URL
+fi
 
 printf '%s\n' "$updates" | "$powershell_command" -NoProfile $execution_policy \
   -File "$repo_root/scripts/quality/check-contribution-workflow.ps1" \
   -Root "$repo_root" -RemoteName "$1"
 [ "$?" -eq 0 ] || exit 1
 
-printf '%s\n' "$updates" | node "$repo_root/scripts/quality/selective.mjs" --pre-push
+if [ -n "$publish_pipe" ]; then
+  set -- --publish-pipe "$publish_pipe"
+else
+  set --
+fi
+printf '%s\n' "$updates" | node "$repo_root/scripts/quality/selective.mjs" --pre-push "$@"

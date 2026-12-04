@@ -18,7 +18,9 @@ qualité, de tests, de documentation et de livraison restent obligatoires dans
 
 ## Intégration asynchrone
 
-- La publication utilise `npm run publish` : verrou local, resynchronisation, pre-push, push et fast-forward sûr.
+- La publication utilise `npm run publish`. La resynchronisation et le pré-push s'exécutent hors du verrou commun.
+- Le verrou commun couvre la vérification finale, le push fast-forward et le rattrapage sûr du principal.
+  Si `main` a bougé, libérer le verrou et reprendre la validation proportionnée sur la nouvelle base.
 - Le premier PBI prêt n'attend pas les autres. Il récupère le dernier `origin/main`, resynchronise sa branche,
   résout les conflits éventuels et valide exactement l'état destiné à `main`.
 - Il pousse immédiatement cet état sur `main`, sans publier sa branche de travail comme étape intermédiaire.

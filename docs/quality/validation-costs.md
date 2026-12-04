@@ -163,8 +163,10 @@ Les overrides `ASSESS_E2E_*` restent disponibles ; une base E2E explicitement ch
 Seule la base jetable canonique est réinitialisée. Deux gates simultanés dans le même worktree sont refusés.
 Après arrêt brutal, vérifier le PID de `.cache/quality/running.lock` avant de retirer uniquement ce verrou.
 
-`npm run publish` conserve verrou OS commun, fetch/rebase, garde de contribution, pré-push bloquant,
-push direct de la branche dédiée vers main et fast-forward sûr du checkout principal.
+`npm run publish` exécute le fetch/rebase, la garde et le plan du pré-push natif hors verrou OS commun.
+Le pré-push attend le feu vert d'intégration après son dernier contrôle des empreintes. La garde reste
+fraîche et le plan complet est recalculé si la base change. Le verrou commun couvre les derniers
+contrôles Git, le push direct vers main et le fast-forward sûr du checkout principal.
 Il attend ensuite la CI du SHA exact : échec, annulation, absence ou délai dépassé refusent le succès de livraison.
 Le push existe alors déjà ; aucune réécriture distante n'est tentée. Corriger par un nouveau chantier.
 Le suivi GitHub requiert `gh` authentifié sur le poste de contribution, sans dépendance d'exploitation MESS.

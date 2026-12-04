@@ -15,7 +15,7 @@ export async function waitForCI(
   sha,
   { query, pause = setTimeout, attempts = 240 } = {},
 ) {
-  const remote = git(root, "remote", "get-url", "origin").trim();
+  const remote = git(root, "remote", "get-url", "--push", "origin").trim();
   const match = remote.match(/github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/);
   if (!match) {
     if (/^(https?:|ssh:|git@)/.test(remote))

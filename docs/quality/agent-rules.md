@@ -169,7 +169,9 @@ Tout autre circuit nécessite un nouvel accord explicite.
 
 Les commandes canoniques et l'installation des hooks sont documentées dans la [validation selon l’impact](validation-costs.md). Le `pre-commit` exécute le gate rapide, informatif et non bloquant. Le `pre-push` refuse une publication qui ne provient pas d'une branche et d'un worktree dédiés, qui contient des changements non commités, qui ne cible pas `main` ou qui n'intègre pas le SHA distant annoncé par Git. Il exécute ensuite le plan d’impact bloquant ; la CI GitHub recalcule le même plan et exige le succès des contrôles requis. Contourner le hook local ne dispense jamais du contrôle distant.
 
-La publication utilise `npm run publish` pour sérialiser les intégrations locales sans attendre les autres PBI.
+Dans `npm run publish`, les worktrees valident en parallèle avec le pré-push natif. Le verrou commun
+sérialise la vérification d'admission, le push et le fast-forward sûr. Un changement de base impose
+une nouvelle tentative hors verrou avec un plan recalculé. [Protocole et reprise](publication.md).
 Pendant le développement, privilégier `quality:targeted` ; `quality:quick` reste statique et informatif.
 Les conditions de réutilisation des preuves et les métriques sont définies dans [validation proportionnée](validation-costs.md).
 
