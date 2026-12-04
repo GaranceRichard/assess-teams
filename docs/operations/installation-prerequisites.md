@@ -168,3 +168,21 @@ Le pré-push place ses répertoires temporaires sous le worktree. Le refus de
 MEP-021 des références privées sous les sources doit rester effectif. Le
 harnais MEP-060 placera sa fixture dans le répertoire temporaire système,
 comme le harnais MEP-021, et sera rejoué sous l'environnement du pré-push.
+
+## Préparation du changement — exécution CI des tests MEP-060
+
+- Périmètre : rattacher les tests de préparation qui chargent Django à la suite backend existante.
+- Objectif : corriger le refus CI du SHA ef28bb8 observé sur le job dépôt sans Django.
+- Effets attendus : le job dépôt conserve les tests portables MEP-024/059 et le job backend exécute les cas MEP-060 avec son runtime habituel.
+- Risques : perdre la découverte des tests en changeant leur point d'entrée ou créer un doublon de suite.
+- Vérification : lancer la suite distribution avec Python seul, le passage MEP-060 via pytest et le pré-push sur le candidat corrigé.
+- Fichier : `scripts/distribution/test_python_wheelhouse.py`
+- Fichier : `backend/tests/test_distribution_installation.py`
+
+Le scénario est exécuté dans un sous-processus avec le Python de pytest.
+Cette séparation conserve les imports et l'environnement de découverte
+des tests d'installation sur Windows et sur le runner Linux.
+
+Le contrôle dépôt passe avec Python sans Django (23 tests). Le test
+backend passe et exécute les huit scénarios MEP-060. Les deux entrées
+conservent les refus historiques et les preuves du banc Windows.
