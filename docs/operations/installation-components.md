@@ -103,3 +103,26 @@ ceux déterminés par la matrice du dépôt.
 Les 39 tests du composant distribution passent dans l'environnement
 temporaire du gate. Le scénario local de pose n'exerce aucun parcours
 navigateur. Les E2E relèvent du gate de publication transverse.
+
+## Préparation du changement — exécution CI des tests MEP-061
+
+- Périmètre : exécuter les tests de pose dans la suite backend aux côtés des tests MEP-060.
+- Objectif : utiliser Django depuis le runtime backend existant dans les tests qui importent la configuration.
+- Effets attendus : le gate backend découvre les deux modules de tests d'installation et le gate dépôt conserve ses tests portables.
+- Risques : perdre des cas au changement de lanceur ou faire dépendre le gate dépôt des bibliothèques backend.
+- Vérification : exécuter les seize scénarios d'installation via pytest et les 23 scénarios de distribution avec Python sans Django.
+- Fichier : `backend/tests/test_distribution_installation.py`
+- Fichier : `scripts/distribution/test_python_wheelhouse.py`
+
+Les deux tests pytest passent et exécutent les seize scénarios
+d'installation. Les 23 tests du contrôle dépôt passent avec le Python
+sans Django. Les commandes et critères de publication sont conservés.
+
+La CI MEP-060 sur bb864a7 a révélé que le sous-processus doit
+partir du répertoire backend pour conserver des chemins compatibles
+avec la fusion de couverture. Les deux modules seront rejoués depuis
+cette racine et leurs données de couverture seront inspectées.
+
+Les deux modules réussissent sous couverture avec le backend comme
+racine. Toutes les sources enregistrées se résolvent et le rapport
+XML est généré à partir de cette racine.

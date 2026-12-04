@@ -4,12 +4,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 BACKEND = Path(__file__).resolve().parents[1]
 DISTRIBUTION = BACKEND.parent / "scripts/distribution"
 
 
-def test_installation_plan():
-    suite = "test_installation_plan.py"
+@pytest.mark.parametrize("suite", ["test_installation_plan.py", "test_installation_components.py"])
+def test_installation_tools(suite):
     assert (DISTRIBUTION / suite).is_file()
     result = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", str(DISTRIBUTION), "-p", suite, "-v"],
