@@ -71,7 +71,7 @@ une nouvelle passation indépendante et un historique conservé ; les planificat
 La route `/evaluations` utilise le domaine `assessments` pour les passations planifiées : brouillon persistant,
 questions figées, finalisation et révision Admin avec provenance initiale conservée. Le [contrat de passation](evaluation-taking.md)
 décrit les données, contraintes et scopes. Le démarrage exige un modèle validé ; une passation déjà commencée
-reste reprenable après archivage du modèle. Le référentiel est versionné.
+reste consultable en lecture seule après archivage du modèle. Le référentiel est versionné.
 
 La route `/results` compare sur un radar les dernières passations complétées des équipes pour une
 version exacte sélectionnable par famille dans l’organisation, archives comprises (dernière avec résultats par défaut). Le [contrat Results](results-api.md)

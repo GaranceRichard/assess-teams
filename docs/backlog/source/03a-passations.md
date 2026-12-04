@@ -62,7 +62,7 @@ Cet Epic dérive l’organisation de chaque passation et évaluation de l’équ
 - **Autorisations / refus :** Coach seulement assigné et membre de l’organisation ; Admin seulement dans son organisation ; Superadmin global ; Viewer/anonyme refusés. Refuser les IDs étrangers, les payloads de contexte forgés, les valeurs invalides et la révision par un Coach.
 - **Journal d’activité :** complétion, complétion par Admin à la place de l’assigné, révision Admin ; aucune activité pour les lectures, sauvegardes de notes ou navigation.
 - **Dépendances / priorité :** `AUTH-001`, `EVAL-002`, `PLAN-001`, `JOURNAL-001` / P0.
-- **Cycle de vie :** le démarrage exige un modèle local `VALIDATED`, non vide et de la même organisation ; après archivage, une passation déjà commencée reste reprenable, consultable et révisable dans son périmètre.
+- **Cycle de vie :** le démarrage exige un modèle local `VALIDATED`, non vide et de la même organisation ; après archivage, une passation déjà commencée reste consultable en lecture seule dans son périmètre selon PASS-003.
 - **Limites explicites :** les questions exactes sont figées sans introduire de versionnement (`FEAT-014` reste distincte). Aucun scoring, agrégation, export ou historique exhaustif de notes.
 - **Preuves :** contraintes et migrations de passations/réponses, OpenAPI, tests API/permissions/reprise/provenance, React et Playwright de passation → reprise → finalisation → révision/proxy Admin.
 - **Vérification de livraison :** intégration avec `EVAL-002`, validation complète du schéma et quality gate commun ; non-régressions du nettoyage cloisonné des fixtures, du scope revérifié sur la passation verrouillée et de la sauvegarde lors du passage à la question suivante.
@@ -81,3 +81,21 @@ Cet Epic dérive l’organisation de chaque passation et évaluation de l’équ
 | --- | --- | --- |
 | Une ancienne `NOT_STARTED` protégée, un modèle local admissible, un assigné éligible et une équipe réactivée. | L’Admin autorise explicitement cette passation. | Seule l’attente visée devient démarrable dans le périmètre PASS-001. Les autres attentes et leurs états restent protégés. |
 | Une passation déjà commencée ou complétée, une cible étrangère, un modèle inadmissible ou un responsable devenu inéligible. | Une autorisation de reprise est demandée. | Refus sans remplacement de notes, snapshot, assigné historique ni réouverture d’une passation complétée. Les gestes PASS-001 déjà autorisés restent utilisables. |
+
+#### PASS-003 — Protéger les notes des évaluations archivées
+
+- **Identifiant :** `PASS-003`.
+- **Feature parente :** `FEAT-023`.
+- **User story :** en tant qu’Admin, je veux que les notes associées à une évaluation archivée ne puissent plus être modifiées, afin de garantir l’intégrité des résultats historiques et de préserver leur valeur dans le temps.
+- **Priorité :** P1.
+- **Dépendances :** `PASS-001`, `EVAL-002`.
+- **Règle :** l’archivage explicite ou automatique d’une version rend ses passations consultables en lecture seule, y compris pour Admin et Superadmin. Les réponses, résultats, provenance, historique et permissions de lecture sont conservés. Les autres versions admissibles suivent leurs règles habituelles.
+
+| Critère | Étant donné | Quand | Alors |
+| --- | --- | --- | --- |
+| CA01 | Des passations notées. | Leur modèle est archivé. | Toutes les notes existantes sont intégralement conservées. |
+| CA02 | Une passation associée à un modèle archivé. | Un utilisateur autorisé la consulte. | L’interface propose la consultation sans action de notation ou de révision, quel que soit le rôle. |
+| CA03 | Une passation associée à un modèle archivé. | Une modification ou une révision de notes est adressée directement à l’API. | L’API refuse et conserve les notes. |
+| CA04 | Une passation ouverte dans le navigateur. | Le modèle est archivé puis une note est envoyée. | Un message explicite annonce le refus et les notes enregistrées sont conservées. |
+| CA05 | Une évaluation archivée. | Un acteur autorisé consulte résultats, tableaux de bord ou comparaisons historiques. | Les notes existantes restent accessibles et exploitables. |
+| CA06 | Une version admissible, même dans une famille dotée d’archives. | Un acteur autorisé modifie ou révise les notes. | Les comportements et permissions habituels s’appliquent. |

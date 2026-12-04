@@ -10,6 +10,7 @@ import {
   listEvaluationRuns,
   startEvaluationRun,
 } from "./evaluationRuns";
+import { ArchivedEvaluationError } from "./evaluationRunErrors";
 import { EvaluationRunsTable } from "./EvaluationRunsTable";
 import { EvaluationTakingDialog } from "./EvaluationTakingDialog";
 import "./evaluations.css";
@@ -37,12 +38,17 @@ export function EvaluationTakingPage({ actor }: { actor: SessionUser }) {
     setError(null);
     try {
       const run =
-        row.state === "completed"
+        row.evaluation_archived || row.state === "completed"
           ? await getEvaluationRun(row.id)
           : await startEvaluationRun(row.id);
       updateRow(run);
-      setActive({ run, revision, returnFocus });
-    } catch {
+      setActive({ run, revision: revision && run.can_revise, returnFocus });
+    } catch (error) {
+      if (error instanceof ArchivedEvaluationError) {
+        setError(error.message);
+        collection.reload();
+        return;
+      }
       setError(
         "Impossible d’ouvrir cette évaluation. Vérifiez que le modèle est validé, contient des questions et que l’équipe est active.",
       );
@@ -51,7 +57,9 @@ export function EvaluationTakingPage({ actor }: { actor: SessionUser }) {
     }
   }
 
-  const pending = rows.filter((row) => row.state !== "completed");
+  const pending = rows.filter(
+    (row) => row.state !== "completed" && !row.evaluation_archived,
+  );
   return (
     <section className="taking-page product-page">
       <div className="page-titles">

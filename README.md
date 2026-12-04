@@ -34,7 +34,7 @@ La démo en représente une partie dans un scénario local décrit plus bas.
 
 | Usage | Capacités disponibles |
 | --- | --- |
-| **Évaluer** | Créer des modèles et leurs questions avec repères d’appréciation, valider et versionner les modèles, planifier une évaluation immédiate, ponctuelle ou récurrente. Répondre explicitement de 0 à 10, reprendre une passation sauvegardée et la finaliser. |
+| **Évaluer** | Créer des modèles et leurs questions avec repères d’appréciation, valider et versionner les modèles, planifier une évaluation immédiate, ponctuelle ou récurrente. Répondre explicitement de 0 à 10, reprendre une passation sauvegardée et la finaliser. Consulter les notes des versions archivées en lecture seule. |
 | **Comprendre** | Lire les résultats par version exacte, y compris archivée, sur un radar ou dans les données détaillées. Explorer les observations d’un critère dans le temps ; la continuité entre versions exige une lignée explicite. |
 | **Accompagner** | Donner aux Coachs des résultats contextualisés sur les passations auxquelles ils ont accès pour préparer la discussion et comprendre la progression collective. Aucun parcours dédié de plan d’accompagnement n’est livré. |
 | **Piloter** | Pour Admin et Superadmin, consulter les équipes actives, la couverture, les complétions et les retards, puis ouvrir les résultats accessibles. Aucun score global ni classement individuel. |

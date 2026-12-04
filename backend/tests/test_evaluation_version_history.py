@@ -3,7 +3,7 @@ from django.urls import reverse
 
 from assessments.models import Evaluation, EvaluationRun, EvaluationRunState
 from tests.managed_user_helpers import csrf_post, csrf_put
-from tests.taking_helpers import client_for, complete, route, taking_context
+from tests.taking_helpers import client_for, complete, route, save, start, taking_context
 from tests.test_evaluation_lifecycle import transition
 from tests.test_evaluation_versions import new_version
 
@@ -17,10 +17,14 @@ def test_new_validation_preserves_planning_run_and_question_snapshots(completed)
     coach.save(update_fields=["email"])
     client = client_for(admin)
     first = run.evaluation
+    coach_client = client_for(coach)
     if completed:
-        assert complete(client_for(coach), run).status_code == 200
+        assert complete(coach_client, run).status_code == 200
     else:
-        assert csrf_post(client_for(coach), route(run), {}).status_code == 200
+        started = start(coach_client, run)
+        assert started.status_code == 200
+        question_id = started.json()["questions"][0]["question_id"]
+        assert save(coach_client, run, question_id, 5).status_code == 204
     snapshots = list(
         run.questions.values_list("pk", "source_question_id", "index", "text", "score")
     )
@@ -43,6 +47,7 @@ def test_new_validation_preserves_planning_run_and_question_snapshots(completed)
         1,
         first.family_id,
     )
+    assert historic["evaluation_archived"] is True
     assert historic["questions"][0]["text"] == "Première question"
     listed = client.get(reverse("evaluation-schedule-list")).json()[0]
     assert (listed["evaluation_id"], listed["evaluation_version"]) == (first.pk, 1)
@@ -62,9 +67,11 @@ def test_new_validation_preserves_planning_run_and_question_snapshots(completed)
     assert response.json()["evaluation_version"] == 2
     assert EvaluationRun.objects.get(schedule_id=response.json()["id"]).evaluation_id == second.pk
     if not completed:
-        assert complete(client_for(coach), run).status_code == 200
-        run.refresh_from_db()
-        assert run.evaluation_id == first.pk
+        refused = csrf_post(coach_client, route(run, "finalize"), {})
+        assert refused.status_code == 400
+        assert refused.json()["code"] == "evaluation_archived"
+        assert historic["questions"][0]["score"] == 5
+        assert client.get(route(run)).json() == historic
 
 
 def test_planning_refuses_new_draft_and_forged_tenant_version():

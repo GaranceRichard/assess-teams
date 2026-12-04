@@ -34,6 +34,25 @@ def taking(case, path, data):
     )
 
 
+def archive_scores(case, path, data):
+    if case == "archive_score":
+        accepted, refused = paired(path, "archive", "score", data, refuses=True)
+        assert accepted[0] == 200 and refused[0] == 500
+        archived_by = data["actor"]
+    else:
+        saved, archived = paired(path, "score", "archive", data)
+        assert saved[0] == 204 and archived[0] == 200
+        archived_by = data["other_actor"]
+    late = single(path, "score", data)
+    assert late[0] == 400 and late[1]["code"] == "evaluation_archived", late
+
+    def check(db):
+        assert db.execute("SELECT status FROM assessments_evaluation").fetchone() == ("ARCHIVED",)
+        journal(db, data, [("evaluation_archived", archived_by, None)])
+
+    inspect(path, data, check, changed_score=case == "score_archive")
+
+
 def copies(case, path, data):
     kinds = {
         "double_copy": ("copy", "copy"),
@@ -142,6 +161,8 @@ def run(case, path):
     data = setup(path, case)
     if case in {"double_finalize", "finalize_score", "score_finalize", "stale_score"}:
         taking(case, path, data)
+    elif case in {"archive_score", "score_archive"}:
+        archive_scores(case, path, data)
     elif case == "stale_copy":
         stale_copy(path, data)
     elif case == "commit_rollback":

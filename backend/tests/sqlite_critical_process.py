@@ -96,6 +96,8 @@ def request(kind, data):
         return "put", run + f"responses/{data['question']}/", {"score": 9}
     if kind == "copy":
         return "post", evaluation + "versions/", {}
+    if kind == "archive":
+        return "post", evaluation + "archive/", {}
     if kind == "validate":
         return "post", evaluation + "validate/", {}
     if kind == "edit":

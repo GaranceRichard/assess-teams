@@ -17,8 +17,9 @@ La migration reprend les planifications existantes ayant un assigné, sans inven
 L’état vaut `not_started`, `in_progress` ou `completed`. Au démarrage, un modèle local non vide
 au statut `VALIDATED` est contrôlé et verrouillé, puis ses questions exactes, textes et index sont
 copiés dans `EvaluationRunQuestion`. Les modèles validés sont déjà immuables grâce à `EVAL-002`.
-L’archivage interdit un nouveau démarrage, mais ne bloque ni reprise, ni complétion, ni révision
-d’une passation commencée. Le snapshot garantit la provenance avec la FK de version exacte.
+L’archivage explicite ou automatique fige les notes et conserve les passations.
+Une passation liée à cette version exacte reste consultable selon les droits habituels.
+Les états, réponses, repères, résultats et provenances stockés sont conservés.
 Le [versionnement](evaluation-versioning.md) conserve les runs existants et ajoute en lecture
 `family_id`, `family_name`, `evaluation_version` ; le nom historique du run reste conservé.
 Une réponse appartient à une seule passation, référence la question source protégée et porte
@@ -65,7 +66,8 @@ seule cette description de passation et le README sont affectés. Aucun modèle 
 
 Liste et détail exposent modèle, organisation, équipe, assigné original, auteur réel de complétion,
 date initiale, état, date d’échéance et dernière révision. Les IDs de provenance sont également exposés.
-`is_assignee` et `can_revise` alimentent l’interface, sans remplacer la permission backend.
+`is_assignee`, `can_revise` et le booléen `evaluation_archived` alimentent l’interface. Ce dernier décrit
+la version exacte du run. `can_revise` vaut toujours `false` pour une version archivée.
 Avant démarrage, le détail contient une liste de questions vide ; `POST` fige ensuite les questions.
 La finalisation exige toutes les notes ; sa répétition ne change ni date/auteur ni Journal d’activité.
 La [qualification MEP-040](../operations/sqlite/critical-conflicts.md) vérifie ces invariants avec
@@ -83,7 +85,8 @@ Le schéma DRF/Spectacular est généré par `/api/schema/` et testé avec sa va
 
 Un Coach membre de l’organisation lit/remplit seulement ses assignations, puis les consulte après validation.
 Un Admin lit toutes les attentes et complétions de son organisation, peut répondre à la place de l’assigné
-et réviser les complétions. Le Superadmin conserve son périmètre global. Aucun droit Viewer n’est ajouté.
+et réviser les complétions des versions admissibles. Le Superadmin conserve son périmètre global.
+L’archive applique la lecture seule à tous les rôles, avec les mêmes droits de consultation.
 Les scopes se basent sur l’organisation historique de la passation, jamais sur un ID fourni dans le payload.
 Après changement de rattachement, la même session perd l’accès à l’ancien périmètre ; les noms
 snapshotés restent inchangés. `assignee_active` est null si l’assigné a quitté l’organisation,
@@ -113,7 +116,7 @@ sans indicateur d'attente, et leur opacité réduite signale leur indisponibilit
 `evaluation-disabled-cursor.spec.ts` vérifie le survol, les clics inertes, le parcours clavier sans réponse
 implicite et la réactivation après sélection explicite ; le test échoue sur `wait` avant correction.
 Ce garde d'interface ne modifie pas les validations métier ou API. La navigation et la fermeture
-attendent les sauvegardes explicites ; un refus conserve la saisie et exige une nouvelle sauvegarde.
+attendent les sauvegardes explicites ; un refus récupérable conserve la saisie et exige une nouvelle sauvegarde.
 Pendant `saving` ou `unsaved`, le dialogue empêche Échap dès `keydown` : un `cancel` natif répété peut ne plus être annulable.
 Après sauvegarde, `onCancel` conserve la fermeture React, sa transition et la restitution du focus.
 Les deux tests `evaluation-taking-escape.spec.ts` couvrent cinq appuis en attente/refus, puis réessai 204 et fermeture autorisée.
@@ -191,3 +194,5 @@ et les actions restent fixes. Les dialogues s’ouvrent en 240 ms et se ferment 
 avec fond progressif ; fermeture native, focus et protections sont conservés.
 Le nouveau contenu reste utilisable immédiatement. La préférence
 `prefers-reduced-motion: reduce` rend ces changements immédiats.
+
+[Préparation et qualification PASS-003](evaluation-taking-archive.md).

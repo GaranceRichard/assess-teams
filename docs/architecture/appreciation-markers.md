@@ -30,7 +30,7 @@ Les changements de repères utilisent l’activité `QUESTION_UPDATED` existante
 
 `EvaluationRunQuestion.appreciation_markers` conserve la copie au démarrage, avec texte,
 ordre et lignée. Les réponses GET/démarrage/finalisation/révision lisent uniquement ce snapshot,
-jamais la dernière version ni la question source. Reprise, archive et révision préservent
+jamais la dernière version ni la question source. Reprise, archivage et révision autorisée préservent
 les repères et la provenance de complétion. Une attente non démarrée ne possède pas encore de questions.
 
 La migration `0015` ajoute deux listes vides, sans reconstruire un passé inconnu.

@@ -3,7 +3,12 @@ from rest_framework import serializers
 from assessments.adapters.api.marker_serializers import AppreciationMarkerSerializer
 from assessments.adapters.api.score_fields import StrictScoreField
 from assessments.application.taking_scope import is_evaluation_admin
-from assessments.models import EvaluationRun, EvaluationRunQuestion, EvaluationRunState
+from assessments.models import (
+    EvaluationRun,
+    EvaluationRunQuestion,
+    EvaluationRunState,
+    EvaluationStatus,
+)
 from identities.adapters.api.organization_scope import has_current_organization_context
 
 
@@ -22,6 +27,7 @@ class EvaluationRunListSerializer(serializers.ModelSerializer):
     filled_by = serializers.CharField(source="completed_by_name", read_only=True)
     revised_by = serializers.CharField(source="revised_by_name", read_only=True)
     is_assignee = serializers.SerializerMethodField()
+    evaluation_archived = serializers.SerializerMethodField()
     can_revise = serializers.SerializerMethodField()
     requires_reassignment = serializers.BooleanField(
         source="schedule.requires_reassignment", read_only=True
@@ -36,9 +42,13 @@ class EvaluationRunListSerializer(serializers.ModelSerializer):
     def get_is_assignee(self, run: EvaluationRun) -> bool:
         return run.assignee_id == self.context["request"].user.pk
 
+    def get_evaluation_archived(self, run: EvaluationRun) -> bool:
+        return run.evaluation.status == EvaluationStatus.ARCHIVED
+
     def get_can_revise(self, run: EvaluationRun) -> bool:
         return bool(
             run.state == EvaluationRunState.COMPLETED
+            and not self.get_evaluation_archived(run)
             and is_evaluation_admin(self.context["request"].user)
         )
 
@@ -55,6 +65,7 @@ class EvaluationRunListSerializer(serializers.ModelSerializer):
             "family_id",
             "family_name",
             "evaluation_version",
+            "evaluation_archived",
             "evaluation_name",
             "assignee_id",
             "assigned_to",

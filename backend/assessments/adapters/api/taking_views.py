@@ -54,7 +54,8 @@ class EvaluationRunListView(APIView):
             "Avant pagination : not_started/in_progress par created_at ASC, puis completed "
             "par completed_at DESC ; dates absentes en fin de bloc, égalités par pk ASC. "
             "Les noms snapshotés restent historiques ; assignee_active est null "
-            "si l’assigné a quitté l’organisation (hors Superadmin global)."
+            "si l’assigné a quitté l’organisation (hors Superadmin global). "
+            "evaluation_archived signale une version en lecture seule."
         ),
         parameters=[PageQuerySerializer],
         responses={
@@ -80,7 +81,7 @@ class EvaluationRunView(APIView):
     @extend_schema(
         description="Récupère une passation ; les questions ordonnées sont figées au démarrage. "
         "Les noms restent snapshotés ; assignee_active est null hors rattachement courant "
-        "(hors Superadmin global).",
+        "(hors Superadmin global). evaluation_archived signale une version en lecture seule.",
         responses={200: EvaluationRunSerializer, 403: OpenApiResponse(), 404: OpenApiResponse()},
     )
     def get(self, request, run_id: int):
@@ -90,7 +91,7 @@ class EvaluationRunView(APIView):
     @extend_schema(
         description=(
             "Commence une passation sur un modèle validé ou reprend sans double création "
-            "celle liée à la planification accessible, même après archivage du modèle. "
+            "celle liée à la planification accessible, en lecture seule après archivage du modèle. "
             "Le périmètre est revérifié sur la passation verrouillée avant toute mutation."
         ),
         request=None,
@@ -116,7 +117,8 @@ class EvaluationScoreView(APIView):
 
     @extend_schema(
         description=(
-            "Enregistre une note de brouillon entière entre 0 et 10. "
+            "Enregistre une note de brouillon entière entre 0 et 10. Une version archivée "
+            "est refusée avec 400 (code evaluation_archived et détail lisible). "
             "Le périmètre est revérifié sur la passation verrouillée avant toute mutation."
         ),
         request=EvaluationScoreSerializer,
@@ -143,6 +145,7 @@ class EvaluationFinalizeView(APIView):
     @extend_schema(
         description=(
             "Finalise atomiquement une passation dont toutes les notes sont présentes. "
+            "L’archivage interdit la première finalisation (400, code evaluation_archived). "
             "Le périmètre est revérifié sur la passation verrouillée avant toute mutation."
         ),
         request=None,
@@ -169,7 +172,8 @@ class EvaluationRevisionView(APIView):
     @extend_schema(
         description=(
             "Révise atomiquement toutes les notes d’une évaluation complétée sans "
-            "modifier son auteur ni sa date de complétion initiaux. "
+            "modifier son auteur ni sa date de complétion initiaux. Une version archivée "
+            "est refusée avec 400 (code evaluation_archived et détail lisible). "
             "Le périmètre est revérifié sur la passation verrouillée avant toute mutation."
         ),
         request=EvaluationRevisionSerializer,

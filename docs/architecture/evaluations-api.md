@@ -19,7 +19,7 @@ d’un modèle validé ou archivé retourne `400`, y compris une tentative de ch
 `POST /api/admin/evaluations/{evaluation_id}/validate/` sans corps passe un brouillon à `VALIDATED`
 si son nom est non vide et s’il contient au moins une question au texte valide. La validation archive
 transactionnellement l’ancienne version active de sa famille. `POST .../archive/` sans corps passe
-uniquement `VALIDATED` à `ARCHIVED`, sans suppression. Ces actions retournent le modèle (`200`),
+uniquement `VALIDATED` à `ARCHIVED`, sans suppression. Les [notes des passations](evaluation-taking.md) de cette version passent en lecture seule. Ces actions retournent le modèle (`200`),
 journalisent le succès et refusent état/complétude invalides (`400`), fonction (`403`) ou périmètre (`404`).
 Aucune transition inverse n’existe. Les modèles archivés et leurs questions restent dans les lectures.
 La migration `0007` reprend comme validés les modèles déjà planifiés et laisse les autres en brouillon.

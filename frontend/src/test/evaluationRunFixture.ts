@@ -9,6 +9,7 @@ export const evaluationRunFixture: EvaluationRun = {
   family_id: 1,
   family_name: "Coopération",
   evaluation_version: 1,
+  evaluation_archived: false,
   evaluation_name: "Coopération",
   assigned_to: "coach",
   filled_by: "",

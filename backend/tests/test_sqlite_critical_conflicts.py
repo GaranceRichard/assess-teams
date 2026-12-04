@@ -15,6 +15,8 @@ CASES = (
     "finalize_score",
     "score_finalize",
     "stale_score",
+    "archive_score",
+    "score_archive",
     "double_copy",
     "copy_finalize",
     "copy_validate",
@@ -56,6 +58,7 @@ def test_critical_conflicts(case, environment, tmp_path):
         "double_finalize",
         "finalize_score",
         "score_finalize",
+        "archive_score",
         "writer_timeout",
         "commit_rollback",
     }:

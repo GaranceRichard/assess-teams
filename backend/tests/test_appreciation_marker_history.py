@@ -7,6 +7,7 @@ from tests.taking_helpers import (
     complete,
     revision_answers,
     route,
+    save,
     start,
     taking_context,
 )
@@ -18,7 +19,7 @@ pytestmark = [pytest.mark.django_db, pytest.mark.functional, pytest.mark.api]
 
 
 @pytest.mark.parametrize("completed", [False, True])
-def test_run_snapshot_retains_exact_markers_after_new_version_and_revision(completed):
+def test_run_snapshot_retains_exact_markers_through_revision_and_archival(completed):
     _, coach, admin, run = taking_context()
     source = run.evaluation
     source.status = EvaluationStatus.DRAFT
@@ -44,6 +45,9 @@ def test_run_snapshot_retains_exact_markers_after_new_version_and_revision(compl
     assert started.json()["questions"][1]["appreciation_markers"] == []
     if completed:
         assert complete(coach_client, run).status_code == 200
+    else:
+        question_id = started.json()["questions"][0]["question_id"]
+        assert save(coach_client, run, question_id, 3).status_code == 204
     copied = Evaluation.objects.get(pk=new_version(admin_client, source).json()["id"])
     assert (
         csrf_put(
@@ -56,23 +60,29 @@ def test_run_snapshot_retains_exact_markers_after_new_version_and_revision(compl
         ).status_code
         == 200
     )
-    assert transition(admin_client, copied, "validate").status_code == 200
-    # Even an out-of-band change must never feed reads/revisions of existing snapshots.
+    # A change to the source must not appear in the existing run snapshot.
     source.questions.filter(pk=question.pk).update(appreciation_markers=[])
-    response = coach_client.get(route(run))
-    assert response.json()["questions"][0]["appreciation_markers"] == MARKERS
-    if not completed:
-        assert complete(coach_client, run).status_code == 200
     before = coach_client.get(route(run)).json()
-    revision = csrf_put(admin_client, route(run, "revision"), revision_answers(run, 8))
-    assert revision.status_code == 200
-    assert revision.json()["questions"][0]["appreciation_markers"] == MARKERS
-    assert revision.json()["completed_at"] == before["completed_at"]
-    assert revision.json()["filled_by"] == before["filled_by"]
-    assert all(q["score"] == 8 for q in revision.json()["questions"])
-    assert (
-        csrf_post(coach_client, route(run, "finalize"), {}).json()["questions"][0][
-            "appreciation_markers"
-        ]
-        == MARKERS
-    )
+    assert before["questions"][0]["appreciation_markers"] == MARKERS
+    if completed:
+        revision = csrf_put(admin_client, route(run, "revision"), revision_answers(run, 8))
+        assert revision.status_code == 200
+        revised = revision.json()
+        assert revised["questions"][0]["appreciation_markers"] == MARKERS
+        assert revised["completed_at"] == before["completed_at"]
+        assert revised["filled_by"] == before["filled_by"]
+        assert all(q["score"] == 8 for q in revised["questions"])
+        before = coach_client.get(route(run)).json()
+
+    assert transition(admin_client, copied, "validate").status_code == 200
+    expected = {**before, "evaluation_archived": True}
+    if completed:
+        refused = csrf_put(admin_client, route(run, "revision"), revision_answers(run, 10))
+        replay = csrf_post(coach_client, route(run, "finalize"), {})
+        assert replay.status_code == 200
+        assert replay.json() == expected
+    else:
+        refused = save(coach_client, run, question_id, 10)
+    assert refused.status_code == 400
+    assert refused.json()["code"] == "evaluation_archived"
+    assert coach_client.get(route(run)).json() == expected

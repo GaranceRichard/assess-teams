@@ -24,6 +24,8 @@ def test_schema_documents_taking_endpoints_and_notes_contract():
     assert set(score["responses"]) == {"204", "400", "403", "404", "500"}
     for operation in [detail["post"], score, finalize, revision]:
         assert "périmètre est revérifié sur la passation verrouillée" in operation["description"]
+    for operation in (score, finalize, revision):
+        assert "evaluation_archived" in operation["description"]
     reference = score["requestBody"]["content"]["application/json"]["schema"]["$ref"]
     component = schema["components"]["schemas"][reference.split("/")[-1]]
     assert component["required"] == ["score"]
@@ -37,6 +39,7 @@ def test_schema_documents_taking_endpoints_and_notes_contract():
         0
     ]["items"]
     row = schema["components"]["schemas"][row_schema["$ref"].split("/")[-1]]
+    assert row["properties"]["evaluation_archived"]["type"] == "boolean"
     assert {"assigned_to", "filled_by", "completed_at", "revised_by", "revised_at"} <= set(
         row["properties"]
     )

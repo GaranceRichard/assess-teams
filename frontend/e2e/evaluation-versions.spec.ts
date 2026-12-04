@@ -126,7 +126,7 @@ test("v1 stays attached to a run after v2 validation and new planning uses v2", 
       .getByRole("option", { name: "Agile versions v1" }),
   ).toHaveCount(0);
   await page.getByRole("link", { name: "Évaluations", exact: true }).click();
-  await oldRun.getByRole("button", { name: "Reprendre l’évaluation" }).click();
+  await oldRun.getByRole("button", { name: "Consulter" }).click();
   await expect(page.getByRole("dialog")).toContainText("Agile versions v1");
   await expect(page.getByRole("dialog")).toContainText("Original criterion v1");
   await expect(page.getByRole("dialog")).not.toContainText(
@@ -135,8 +135,11 @@ test("v1 stays attached to a run after v2 validation and new planning uses v2", 
   await expect(page.locator(".selected-appreciation")).toContainText(
     "Original marker v1",
   );
-  await page.getByRole("button", { name: "Valider l’évaluation" }).click();
-  await expect(oldRun).toContainText("Complétée");
+  await expect(page.getByRole("slider")).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Valider l’évaluation" }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Fermer" }).click();
   const runs = await (await page.request.get("/api/evaluations/")).json();
   const historical = runs.find(
     (item: { evaluation_id: number }) => item.evaluation_id === v1.id,
@@ -145,7 +148,8 @@ test("v1 stays attached to a run after v2 validation and new planning uses v2", 
     (item: { evaluation_version: number }) => item.evaluation_version === 2,
   );
   expect(historical.evaluation_version).toBe(1);
-  expect(historical.state).toBe("completed");
+  expect(historical.state).toBe("in_progress");
+  expect(historical.evaluation_archived).toBe(true);
   expect(current.family_id).toBe(v1.family_id);
   expect(current.evaluation_id).not.toBe(v1.id);
   await page
@@ -160,4 +164,12 @@ test("v1 stays attached to a run after v2 validation and new planning uses v2", 
   await expect(page.locator(".selected-appreciation")).toContainText(
     "Changed marker v2",
   );
+  await page.getByRole("button", { name: "Valider l’évaluation" }).click();
+  const newRun = page.getByRole("row").filter({ hasText: "Agile versions v2" });
+  await newRun.getByRole("button", { name: "Réviser les notes" }).click();
+  await page.getByRole("slider").press("End");
+  await page.getByRole("button", { name: "Valider la révision" }).click();
+  await expect(newRun).toContainText("Révisé par versions-admin-e2e");
+  await oldRun.getByRole("button", { name: "Consulter" }).click();
+  await expect(page.getByRole("slider")).toHaveValue("5");
 });

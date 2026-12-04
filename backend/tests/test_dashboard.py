@@ -95,12 +95,15 @@ def test_counts_only_personal_realizable_persisted_assignments_without_mutating(
     other.save()
     assert dashboard_projection(coach)["pending_assignments"] == 2
     assert dashboard_projection(admin)["pending_assignments"] == 1
-    run.evaluation.status = EvaluationStatus.ARCHIVED
-    run.evaluation.save()
-    assert dashboard_projection(coach)["pending_assignments"] == 1
     progress.team.is_active = False
     progress.team.save()
     assert dashboard_projection(coach)["pending_assignments"] == 0
+    progress.team.is_active = True
+    progress.team.save()
+    run.evaluation.status = EvaluationStatus.ARCHIVED
+    run.evaluation.save()
+    assert dashboard_projection(coach)["pending_assignments"] == 0
+    assert dashboard_projection(admin)["pending_assignments"] == 0
     pending.refresh_from_db()
     assert pending.state == EvaluationRunState.NOT_STARTED
     assert not pending.questions.exists()

@@ -20,14 +20,14 @@ Les preuves UX se recueillent séparément selon MEP-067 ; aucun correctif UX ou
 
 ## FON-09 — Version suivante et conservation du passé
 
-- **PBI / préconditions :** EVAL-003/004, PASS-001 ; G2 v1 validée, G3 v1 déjà démarrée et notée 5 à Collaboration ; relevé snapshot v1.
+- **PBI / préconditions :** EVAL-003/004, PASS-001/003 ; G2 v1 validée, G3 v1 déjà démarrée et notée 5 à Collaboration ; relevé snapshot v1.
 - **Actions :** Admin copie v1 en v2 ; dans le brouillon v2 renomme Collaboration en Collaboration v2 et le repère 5 en `Partagé v2`.
-  Valide v2 ; ouvre la passation v1 et la reprend/finalise ; crée un nouveau planning sur v2 puis démarre sa passation.
+  Valide v2 ; consulte la passation v1 en lecture seule ; crée un nouveau planning sur v2 puis démarre sa passation.
 - **Attendu vérifiable :** même family_id, IDs de versions/questions distincts, lignée copiée conservée ; v2 DRAFT avant validation,
   v1 ARCHIVED à activation de v2, une seule VALIDATED. Ancienne passation = version v1/textes/repères/notes figés ;
   nouvelle = v2 et nouveaux textes. Ni planning, ni réponse, ni run ne sont copiés par la seule copie de version.
 - **Vrais refus :** nouvelle planification sur v1 archivée = 404 ; nouveau démarrage d'une attente v1 jamais commencée = 400 ;
-  une passation commencée v1 reste au contraire reprenable. PUT d'un texte v1 archivé = 400. Hors organisation = 404,
+  la consultation d’une passation commencée v1 reste accessible, avec refus HTTP 400 à la sauvegarde, à la première finalisation ou à la révision de notes archivées. PUT d'un texte v1 archivé = 400. Hors organisation = 404,
   Coach/Viewer créent une version = 403 ; compteurs/versions/questions et Journal inchangés après refus.
 - **Preuves :** captures états et anciens/nouveaux textes, family/version/run/lineage IDs et snapshots avant/après ;
   [evaluation-versions](../../frontend/e2e/evaluation-versions.spec.ts), backend `test_evaluation_version_history.py`,

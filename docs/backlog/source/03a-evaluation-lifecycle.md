@@ -23,3 +23,5 @@
 - **Hors périmètre :** partage, modalités, versionnement/duplication, passation, réponses, scoring, résultats,
   comparaison temporelle, réactivation/dévalidation et infrastructure nouvelle. `FEAT-013` reste partielle :
   retrait avec impact sur passations et échéances futures non implémenté. Notifications existantes inchangées.
+
+**Interaction avec [PASS-003](03a-passations.md#pass-003--protéger-les-notes-des-évaluations-archivées) :** l’archivage de la version conserve ses passations et fige leurs notes. La lecture reste soumise aux permissions existantes.

@@ -176,7 +176,7 @@ Le [contrat de versionnement](evaluation-versioning.md) précise familles, créa
 
 ## Passation des évaluations planifiées
 
-Le [contrat de passation](evaluation-taking.md) décrit `/api/evaluations/`, la reprise, les notes, la finalisation et la révision Admin, avec provenance durable et scopes backend.
+Le [contrat de passation](evaluation-taking.md) décrit `/api/evaluations/`, la reprise, les notes, la finalisation, la révision Admin et la mise en lecture seule à l’archivage, avec provenance durable et scopes backend.
 
 ## Dashboard personnel
 

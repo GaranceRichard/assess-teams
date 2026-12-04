@@ -1,6 +1,7 @@
 import { formatDateTime } from "./dateTime";
 import { pageQuery, type CollectionPage } from "./collectionPage";
 import { csrfToken } from "./auth";
+import { ArchivedEvaluationError } from "./evaluationRunErrors";
 import type { AppreciationMarker } from "./evaluations";
 
 export type RunState = "not_started" | "in_progress" | "completed";
@@ -14,6 +15,7 @@ export type EvaluationRunRow = {
   family_id: number;
   family_name: string;
   evaluation_version: number;
+  evaluation_archived: boolean;
   assigned_to: string;
   assignee_active?: boolean | null;
   requires_reassignment?: boolean;
@@ -49,6 +51,11 @@ async function request<T>(
     },
     body: input ? JSON.stringify(input) : undefined,
   });
+  if (response.status === 400) {
+    const error = await response.json().catch(() => null);
+    if (error?.code === "evaluation_archived")
+      throw new ArchivedEvaluationError();
+  }
   if (!response.ok) throw new Error("Evaluation run request failed");
   return (response.status === 204 ? undefined : await response.json()) as T;
 }

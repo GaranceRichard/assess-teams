@@ -99,6 +99,7 @@ export function initialRuns(): EvaluationRun[] {
     family_id: 1,
     family_name: model.name,
     evaluation_version: 1,
+    evaluation_archived: false,
     assigned_to: user.username,
     filled_by: "",
     completed_at: null,

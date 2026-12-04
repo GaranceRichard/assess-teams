@@ -65,7 +65,7 @@ export function EvaluationRunsTable({ rows, onOpen, busy }: Props) {
                     className="secondary"
                     onClick={() => onOpen(row)}
                   >
-                    {row.state === "completed"
+                    {row.evaluation_archived || row.state === "completed"
                       ? "Consulter"
                       : row.state === "in_progress"
                         ? "Reprendre l’évaluation"

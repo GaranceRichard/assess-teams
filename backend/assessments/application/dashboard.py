@@ -56,10 +56,8 @@ def pending_assignments(user):
         .filter(assignee=user, schedule__requires_reassignment=False)
         .exclude(state=EvaluationRunState.COMPLETED)
         .filter(team__is_active=True)
-        .exclude(
-            state=EvaluationRunState.NOT_STARTED,
-            evaluation__status__in=(EvaluationStatus.DRAFT, EvaluationStatus.ARCHIVED),
-        )
+        .exclude(evaluation__status=EvaluationStatus.ARCHIVED)
+        .exclude(state=EvaluationRunState.NOT_STARTED, evaluation__status=EvaluationStatus.DRAFT)
         .count()
     )
 

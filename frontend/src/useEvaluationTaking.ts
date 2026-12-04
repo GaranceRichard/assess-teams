@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
+import { ArchivedEvaluationError } from "./evaluationRunErrors";
 
 import {
   type EvaluationRun,
   finalizeEvaluationRun,
+  getEvaluationRun,
   reviseEvaluationRun,
   saveEvaluationScore,
 } from "./evaluationRuns";
@@ -26,8 +28,11 @@ export function useEvaluationTaking(
   const [error, setError] = useState<string | null>(null);
   const saves = useRef(Promise.resolve(true));
   const sequence = useRef(0);
+  const confirmed = useRef(run);
   const question = current.questions[position];
-  const readonly = current.state === "completed" && !revision;
+  const revising = revision && !current.evaluation_archived;
+  const readonly =
+    current.evaluation_archived || (current.state === "completed" && !revising);
   const complete =
     current.questions.length > 0 &&
     current.questions.every(
@@ -35,7 +40,22 @@ export function useEvaluationTaking(
         score !== null && Number.isInteger(score) && score >= 0 && score <= 10,
     );
 
+  async function showArchived(error: ArchivedEvaluationError) {
+    confirmed.current = {
+      ...confirmed.current,
+      evaluation_archived: true,
+      can_revise: false,
+    };
+    setCurrent(confirmed.current);
+    setUnsaved(false);
+    setError(error.message);
+    // Reload committed scores, including any marks entered in another tab.
+    const latest = await getEvaluationRun(run.id).catch(() => null);
+    if (latest) setCurrent(latest);
+  }
+
   async function selectScore(score: number): Promise<boolean> {
+    if (readonly || confirmed.current.evaluation_archived) return false;
     const updated = {
       ...current,
       questions: current.questions.map((item, index) =>
@@ -44,17 +64,28 @@ export function useEvaluationTaking(
     };
     setCurrent(updated);
     setError(null);
-    if (revision) return true;
+    if (revising) return true;
     const requestNumber = ++sequence.current;
     setSaving(true);
     setUnsaved(true);
     const pending = saves.current.then(async () => {
       try {
+        if (confirmed.current.evaluation_archived) return false;
         await saveEvaluationScore(current.id, question.question_id, score);
+        confirmed.current = {
+          ...confirmed.current,
+          questions: confirmed.current.questions.map((item) =>
+            item.question_id === question.question_id
+              ? { ...item, score }
+              : item,
+          ),
+        };
         if (requestNumber === sequence.current) setUnsaved(false);
         return true;
-      } catch {
-        if (requestNumber === sequence.current) {
+      } catch (error) {
+        if (error instanceof ArchivedEvaluationError) {
+          await showArchived(error);
+        } else if (requestNumber === sequence.current) {
           setError(
             "La note n’a pas été enregistrée. Réessayez avant de continuer.",
           );
@@ -87,14 +118,18 @@ export function useEvaluationTaking(
     setSaving(true);
     setError(null);
     try {
-      const saved = revision
+      const saved = revising
         ? await reviseEvaluationRun(current.id, current.questions)
         : await finalizeEvaluationRun(current.id);
       onClose(saved);
-    } catch {
-      setError(
-        "La validation a été refusée. Vos notes restent disponibles ; réessayez.",
-      );
+    } catch (error) {
+      if (error instanceof ArchivedEvaluationError) {
+        await showArchived(error);
+      } else {
+        setError(
+          "La validation a été refusée. Vos notes restent disponibles ; réessayez.",
+        );
+      }
     } finally {
       setSaving(false);
       setSubmitting(false);
@@ -112,6 +147,7 @@ export function useEvaluationTaking(
     error,
     question,
     readonly,
+    revising,
     complete,
     selectScore,
     next,

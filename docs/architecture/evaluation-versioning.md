@@ -69,7 +69,7 @@ Les lectures de planning/run ajoutent `family_id`, `family_name`, `evaluation_ve
 de cette FK historique. React montre aussi le nom historique du run s’il diffère du nom de famille.
 Le démarrage reste réservé à un modèle actuellement validé selon le lifecycle déjà livré ;
 une attente sur v1 ensuite archivée reste consultable mais ne peut plus être démarrée. Une passation
-commencée reste reprenable, finalisable et révisable sur v1, indépendamment de v2.
+commencée sur v1 reste consultable en lecture seule après archivage, indépendamment de v2.
 
 ## Migration et vérification
 
@@ -91,7 +91,7 @@ la source supprimée après lecture HTTP, les transitions concurrentes, les copi
 le rollback au commit de la copie, du compteur, des questions et du Journal.
 Vitest couvre affichage, actions, erreurs, requêtes CSRF et références historiques.
 Playwright couvre v1 validée et planifiée, passation commencée, v2 copiée et modifiée puis validée,
-archivage automatique de v1, complétion historique sur v1 et nouveau planning/passation sur v2.
+archivage automatique et lecture seule de v1, puis nouveau planning et passation modifiable sur v2.
 
 Le longitudinal Results est documenté séparément ; agrégation, comparaison globale ou statistique,
 import/export et publication externe restent hors périmètre du versionnement. La version constitue seulement l’ancre du référentiel historique.

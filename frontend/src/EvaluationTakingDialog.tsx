@@ -6,6 +6,7 @@ import { EvaluationScoreInput } from "./EvaluationScoreInput";
 import { referenceLabel } from "./evaluationVersionLabel";
 import { useModalFocus } from "./useModalFocus";
 
+import { archivedEvaluationMessage } from "./evaluationRunErrors";
 import type { EvaluationRun } from "./evaluationRuns";
 import { useEvaluationTaking } from "./useEvaluationTaking";
 
@@ -34,6 +35,7 @@ export function EvaluationTakingDialog({
     error,
     question,
     readonly,
+    revising,
     complete,
     selectScore,
     next,
@@ -59,7 +61,7 @@ export function EvaluationTakingDialog({
       }}
     >
       <h2 id="taking-title">
-        {revision ? "Réviser" : readonly ? "Consulter" : "Passer"} l’évaluation
+        {revising ? "Réviser" : readonly ? "Consulter" : "Passer"} l’évaluation
       </h2>
       <div className="taking-body">
         <TakingContentSizing
@@ -72,7 +74,10 @@ export function EvaluationTakingDialog({
             {referenceLabel(current)} · {current.team_name}
           </p>
           <p>Assigné à {current.assigned_to}</p>
-          {revision && <p>La révision sera enregistrée à sa validation.</p>}
+          {!question && current.evaluation_archived && (
+            <p>{archivedEvaluationMessage}</p>
+          )}
+          {revising && <p>La révision sera enregistrée à sa validation.</p>}
           {question && (
             <>
               <TransitionSurface
@@ -109,16 +114,18 @@ export function EvaluationTakingDialog({
                           ? "Enregistrement…"
                           : unsaved
                             ? "Note non sauvegardée"
-                            : question.score === null
-                              ? "Choisissez une note de 0 à 10."
-                              : revision
-                                ? "Note à valider"
-                                : "Note enregistrée")}
+                            : current.evaluation_archived
+                              ? archivedEvaluationMessage
+                              : question.score === null
+                                ? "Choisissez une note de 0 à 10."
+                                : revising
+                                  ? "Note à valider"
+                                  : "Note enregistrée")}
                     </span>
                   </p>
                 </div>
               </TransitionSurface>
-              {!readonly && !revision && (
+              {!readonly && !revising && (
                 <button
                   className="secondary taking-note-action"
                   disabled={saving || question.score === null}
@@ -141,7 +148,7 @@ export function EvaluationTakingDialog({
             data-size-label={
               readonly
                 ? "Suivant"
-                : revision
+                : revising
                   ? "Valider la révision"
                   : "Valider l’évaluation"
             }
@@ -167,7 +174,7 @@ export function EvaluationTakingDialog({
                   onClick={() => void submit()}
                 >
                   <span>
-                    {revision ? "Valider la révision" : "Valider l’évaluation"}
+                    {revising ? "Valider la révision" : "Valider l’évaluation"}
                   </span>
                 </button>
               )
@@ -179,7 +186,7 @@ export function EvaluationTakingDialog({
           disabled={saving || unsaved}
           onClick={() => onClose(current)}
         >
-          {revision ? "Annuler la révision" : "Fermer"}
+          {revising ? "Annuler la révision" : "Fermer"}
         </button>
       </footer>
     </dialog>

@@ -19,6 +19,19 @@ def _actor_name(actor: User) -> str:
     return actor.username
 
 
+def _lock_editable_model(run: EvaluationRun) -> Evaluation:
+    # Use the run's exact version and serialize with both archive transitions.
+    evaluation = Evaluation.objects.select_for_update().get(pk=run.evaluation_id)
+    if evaluation.status == EvaluationStatus.ARCHIVED:
+        raise ValidationError(
+            {
+                "code": "evaluation_archived",
+                "detail": "Ce modèle d’évaluation est archivé. Les notes sont en lecture seule.",
+            }
+        )
+    return evaluation
+
+
 @transaction.atomic
 def start_evaluation(run: EvaluationRun, actor: User) -> EvaluationRun:
     run = locked_evaluation_run(run, actor)
@@ -28,7 +41,7 @@ def start_evaluation(run: EvaluationRun, actor: User) -> EvaluationRun:
         raise ValidationError("Cette planification ne possède plus d’assigné.")
     if not run.team.is_active:
         raise ValidationError("Une équipe archivée ne peut pas démarrer une passation.")
-    evaluation = Evaluation.objects.select_for_update().get(pk=run.evaluation_id)
+    evaluation = _lock_editable_model(run)
     if (
         evaluation.organization_id != run.organization_id
         or run.team.organization_id != run.organization_id
@@ -63,6 +76,7 @@ def start_evaluation(run: EvaluationRun, actor: User) -> EvaluationRun:
 @transaction.atomic
 def save_evaluation_score(run: EvaluationRun, actor: User, question_id: int, score: int) -> None:
     run = locked_evaluation_run(run, actor)
+    _lock_editable_model(run)
     if run.state != EvaluationRunState.IN_PROGRESS:
         raise ValidationError("Seule une passation en cours peut être modifiée.")
     question = run.questions.filter(source_question_id=question_id).first()
@@ -77,6 +91,7 @@ def complete_evaluation(run: EvaluationRun, actor: User) -> EvaluationRun:
     run = locked_evaluation_run(run, actor)
     if run.state == EvaluationRunState.COMPLETED:
         return run
+    _lock_editable_model(run)
     if not run.questions.exists() or run.questions.filter(score__isnull=True).exists():
         raise ValidationError("Toutes les questions doivent avoir une note valide.")
     run.state = EvaluationRunState.COMPLETED
@@ -105,6 +120,7 @@ def complete_evaluation(run: EvaluationRun, actor: User) -> EvaluationRun:
 @transaction.atomic
 def revise_evaluation(run: EvaluationRun, actor: User, answers: list[dict]) -> EvaluationRun:
     run = locked_evaluation_run(run, actor)
+    _lock_editable_model(run)
     if run.state != EvaluationRunState.COMPLETED:
         raise ValidationError("Seule une évaluation complétée peut être révisée.")
     questions = list(run.questions.all())
