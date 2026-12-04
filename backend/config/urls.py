@@ -5,6 +5,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from assessments.adapters.api.dashboard_views import DashboardView
 from assessments.adapters.api.lifecycle_views import ArchiveEvaluationView, ValidateEvaluationView
 from assessments.adapters.api.question_views import QuestionDetailView, QuestionListCreateView
+from assessments.adapters.api.schedule_suggestions import ScheduleSuggestionsView
 from assessments.adapters.api.schedule_views import (
     EvaluationScheduleDetailView,
     EvaluationScheduleListCreateView,
@@ -41,6 +42,11 @@ admin.site.login_form = LimitedAdminAuthenticationForm
 
 urlpatterns = [
     path("api/dashboard/", DashboardView.as_view(), name="dashboard"),
+    path(
+        "api/admin/planning/suggestions/<int:organization_id>/",
+        ScheduleSuggestionsView.as_view(),
+        name="evaluation-schedule-suggestions",
+    ),
     path("api/steering/", SteeringView.as_view(), name="steering"),
     path(
         "api/steering/organizations/",

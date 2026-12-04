@@ -38,6 +38,7 @@ ACTIONS = [
     ("question-list", "get post", ADMINS),
     ("question-detail", "put delete", ADMINS),
     ("evaluation-schedule-list", "get post", ADMINS),
+    ("evaluation-schedule-suggestions", "get", ADMINS),
     ("evaluation-schedule-detail", "put delete", ADMINS),
     ("evaluation-run-list", "get", MANAGERS),
     ("evaluation-run-detail", "get post", MANAGERS),

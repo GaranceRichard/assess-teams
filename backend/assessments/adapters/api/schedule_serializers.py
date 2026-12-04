@@ -1,7 +1,9 @@
-from django.shortcuts import get_object_or_404
+from django.http import Http404
 from django.utils import timezone
 from rest_framework import serializers
+from rest_framework.exceptions import NotFound
 
+from assessments.adapters.api.schedule_assignees import schedule_assignee
 from assessments.adapters.api.scope import locked_evaluation
 from assessments.application.expected_evaluations import ensure_expected_evaluation
 from assessments.models import (
@@ -16,7 +18,6 @@ from identities.adapters.api.organization_scope import (
     manageable_organization,
 )
 from identities.domain.users import Role
-from identities.models import User
 from teams.models import Team
 
 
@@ -76,39 +77,32 @@ class EvaluationScheduleInputSerializer(serializers.Serializer):
     first_due_date = serializers.DateField(required=False, allow_null=True)
 
     def _resources(self, attrs: dict):
-        locked_evaluation(self.context["request"].user, attrs["evaluation_id"])
-        organization = manageable_organization(
-            self.context["request"].user,
-            attrs.pop("organization_id"),
-        )
-        team = get_object_or_404(
-            Team.objects.filter(organization=organization, is_active=True),
-            pk=attrs.pop("team_id"),
-        )
-        evaluation = get_object_or_404(
-            Evaluation.objects.select_for_update().filter(
-                organization=organization,
-                status=EvaluationStatus.VALIDATED,
-            ),
-            pk=attrs.pop("evaluation_id"),
-        )
-        assignee_id = attrs.pop("assignee_id")
         actor = self.context["request"].user
-        assignee = None
-        if actor.is_superuser and assignee_id == actor.pk:
-            assignee = User.objects.filter(
-                pk=assignee_id,
-                is_superuser=True,
-                is_active=True,
-            ).first()
-        if assignee is None:
-            assignee = get_object_or_404(
-                organization.users.filter(
-                    role__in=(Role.ADMIN.value, Role.COACH.value),
-                    is_active=True,
-                ),
-                pk=assignee_id,
-            )
+        evaluation_id = attrs.pop("evaluation_id")
+        try:
+            locked_evaluation(actor, evaluation_id)
+        except Http404 as error:
+            raise NotFound("Le modèle d’évaluation est indisponible.") from error
+
+        try:
+            organization = manageable_organization(actor, attrs.pop("organization_id"))
+        except Http404 as error:
+            raise NotFound("L’organisation est indisponible.") from error
+
+        team = Team.objects.filter(
+            organization=organization, is_active=True, pk=attrs.pop("team_id")
+        ).first()
+        if team is None:
+            raise NotFound("L’équipe est inactive ou indisponible dans cette organisation.")
+
+        evaluation = (
+            Evaluation.objects.select_for_update()
+            .filter(organization=organization, status=EvaluationStatus.VALIDATED, pk=evaluation_id)
+            .first()
+        )
+        if evaluation is None:
+            raise NotFound("Le modèle d’évaluation est indisponible ou n’est plus validé.")
+        assignee = schedule_assignee(organization, actor, attrs.pop("assignee_id"))
         if not assignee.email:
             raise serializers.ValidationError(
                 {"assignee_id": "Le responsable doit avoir une adresse e-mail."}

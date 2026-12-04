@@ -42,6 +42,11 @@ Les réponses planning ajoutent `family_id`, `family_name`, `evaluation_version`
 
 ## Planification des évaluations
 
+[PLAN-005](planning-multiple.md) ajoute `GET /api/admin/planning/suggestions/{organization_id}/`
+pour préparer les affectations dans une organisation administrable. La confirmation envoie un POST
+unitaire par équipe à `/api/admin/planning/`. Un refus 404 peut indiquer l’organisation, l’équipe,
+le modèle ou le responsable indisponible, en conservant les contrôles de périmètre existants.
+
 Les [protections MEP-011](organization-isolation.md) valident séparément chaque référence et limitent
 l’exception Superadmin à l’auto-affectation. Après départ du responsable, son ID reste historique,
 mais `assignee_identifier` et `assignee_role` sont null hors organisation (hors Superadmin global).

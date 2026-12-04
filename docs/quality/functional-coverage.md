@@ -48,6 +48,10 @@ La non-régression `test_evaluation_replanning*` couvre la replanification aprè
 l’historique intact, les refus encore actifs et la migration sans perte de données.
 `evaluation-replanning.spec.ts` complète puis replanifie le même modèle pour la même équipe, refuse
 un doublon en attente et consulte les anciennes notes après la nouvelle complétion.
+[PLAN-005](../architecture/planning-multiple.md) ajoute les propositions cloisonnées depuis le snapshot
+du responsable prévu, la saisie partagée, les affectations modifiables et le bilan avec reprise des refus.
+Playwright exerce une confirmation pour vingt équipes, les deux thèmes, cinq tailles et la reprise
+d’un doublon réel sans répéter les créations confirmées.
 
 Les journaux sont couverts séparément : création après succès, absence de succès après refus ou échec,
 snapshots historiques, tri, filtres, pagination et lecture seule. Les tests directs des endpoints prouvent les

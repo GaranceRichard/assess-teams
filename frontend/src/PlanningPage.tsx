@@ -126,6 +126,11 @@ export function PlanningPage({ actor }: Props) {
       ) : (
         <div className="planning-workspace page-content">
           <PlanningForm
+            key={organizationId}
+            onBatchSettled={() => {
+              collection.reload();
+              setError(null);
+            }}
             loading={context.loadingTeams}
             disabled={context.loadingTeams || Boolean(context.error)}
             onSavingChange={setSaving}

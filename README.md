@@ -84,8 +84,8 @@ Cette démo statique n’est pas une installation complète de production.
 
 ## État actuel du projet
 
-Le socle disponible couvre modèles versionnés, planification, passations persistantes, restitutions,
-pilotage initial et administration cloisonnée par organisation.
+Le socle disponible couvre modèles versionnés, planification d’évaluations pour une ou plusieurs équipes,
+passations persistantes, restitutions, pilotage initial et administration cloisonnée par organisation.
 
 Des limites demeurent : la révision Admin remplace les notes et conserve seulement le dernier réviseur,
 en plus de l’auteur et de la date initiaux ; l’historique complet des révisions et affectations n’est pas livré.

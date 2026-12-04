@@ -1,5 +1,20 @@
 import { pageQuery, type CollectionPage } from "./collectionPage";
 import { csrfToken } from "./auth";
+import type { OrganizationMember } from "./organizations";
+
+export class PlanningRequestError extends Error {
+  constructor(
+    public status: number,
+    public details: unknown,
+  ) {
+    super("Planning request failed");
+  }
+}
+
+export type PlanningSuggestions = {
+  assignees: OrganizationMember[];
+  suggestions: { team_id: number; assignee_id: number | null }[];
+};
 
 export type ScheduleMode = "immediate" | "fixed" | "monthly" | "quarterly";
 
@@ -46,7 +61,15 @@ async function request<T>(
     credentials: "same-origin",
     ...init,
   });
-  if (!response.ok) throw new Error("Planning request failed");
+  if (!response.ok) {
+    let details: unknown;
+    try {
+      details = await response.json();
+    } catch {
+      details = null;
+    }
+    throw new PlanningRequestError(response.status, details);
+  }
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
@@ -67,6 +90,15 @@ export function listSchedules(
     );
   }
   return request();
+}
+
+export function loadPlanningSuggestions(
+  organizationId: number,
+): Promise<PlanningSuggestions> {
+  return request(
+    undefined,
+    `/api/admin/planning/suggestions/${organizationId}/`,
+  );
 }
 
 export function createSchedule(

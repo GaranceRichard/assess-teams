@@ -118,6 +118,8 @@ Cet Epic dérive l’organisation de ses associations, cycles et échéances de 
 - **Valeur apportée :** rend l’engagement courant visible et attribuable avant la livraison des passations.
 - **Dépendances / priorité / preuves :** `TEAM-001`, `EVAL-001`, `FEAT-004` / P0 / migrations, OpenAPI, tests API, React et E2E.
 
+[PLAN-005 — Planifier simultanément les évaluations de plusieurs équipes](03e-planification-multiple.md) prolonge PLAN-001 sous FEAT-017.
+
 ### FEAT-018 — Calculer la prochaine échéance
 
 - **Intention métier :** rendre visible le prochain engagement d’évaluation sans dérive dans le temps.
