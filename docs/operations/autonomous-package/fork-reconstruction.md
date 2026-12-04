@@ -155,8 +155,15 @@ l’admission du runtime (I01) et la qualification cible (I03) restent suivis da
 | [DoD applicable](../../quality/definition-of-done.md) | Conforme. Revue de contenu, tests ciblés et intégration attestés ci-dessus. Le pré-push documentaire a contrôlé la longueur, les secrets et la cohérence du dépôt. Publication directe de `c27459f`, synchronisation locale et [CI verte du SHA exact](https://github.com/GaranceRichard/assess-teams/actions/runs/47253021453). |
 | Applicabilité des suites de la DoD | Les contrats API, migrations, parcours E2E et couvertures applicatives relèvent des changements d’application. Ce dossier documentaire s’appuie sur les preuves d’intégration du package et la CI documentaire. |
 
-La conformité est démontrée pour l’ensemble de F16 concernant MEP-029 et pour
-sa DoD applicable. **La clôture fonctionnelle est soumise à l’approbation du
-responsable produit, sans dérogation.** L’entrée MEP-029 du
-[registre E04](../../backlog/tracking/mess-e04.md) reste Ouvert, date N/A,
-dans l’attente de cette décision.
+La conformité des critères F16 de MEP-029 et de sa DoD applicable a motivé
+la soumission publiée dans `85ad609`. [CI du dossier de soumission](https://github.com/GaranceRichard/assess-teams/actions/runs/47333199308).
+
+## Clôture fonctionnelle approuvée le 2026-12-04
+
+Le responsable produit approuve explicitement la clôture fonctionnelle de
+MEP-029 le 2026-12-04, sans dérogation, sur les preuves ci-dessus.
+Le [registre E04](../../backlog/tracking/mess-e04.md) porte le statut **Réalisé**
+et la date **2026-12-04**. La décision couvre la reprise du fork et la
+reconstruction vérifiable du package applicatif. MEP-024 demeure Ouvert ;
+I01 et I03 restent ouvertes dans le périmètre d’installation.
+Aucune qualification acquise n’a été relancée.
