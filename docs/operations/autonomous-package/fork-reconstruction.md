@@ -130,7 +130,7 @@ Waitress, d’une notice Caddy et de `NOTICE`, ainsi que le refus d’un fichier
 ou d’un secret fictif. Les suites applicatives et navigateur n’ont pas été
 relancées pour ce lot documentaire.
 
-## Revue documentaire et écarts résiduels
+## Revue documentaire
 
 Les règles des agents, la charte, la DoD, la stratégie de tests, les fondamentaux,
 le contrat API et le README produit ont été examinés. Le guide relève de la reprise
@@ -138,9 +138,25 @@ et de la distribution. F16 donne accès à cette preuve sans changer ses critèr
 le registre. Le lot n’introduit aucune capacité publique, configuration ou API.
 La préparation du guide précède les validations et s’appuie sur les scripts existants.
 
-MEP-006 est acquis. MEP-024 reste ouvert dans le
-[registre canonique](../../backlog/tracking/mess-e03.md). L’admission du runtime
-externe (I01) et la qualification de l’environnement cible (I03) demeurent
-les écarts du package destiné à l’installation. MEP-029 reste ouvert dans
-[son registre](../../backlog/tracking/mess-e04.md) tant que sa dépendance MEP-024
-reste insatisfaite.
+## Soumission à clôture fonctionnelle
+
+La dépendance F16 consomme la capacité publiée de reconstruction applicative de
+MEP-024. Elle est satisfaite par le build et l’assemblage au SHA de référence.
+MEP-006 fournit la licence et les notices. Le statut de MEP-024 ainsi que
+l’admission du runtime (I01) et la qualification cible (I03) restent suivis dans
+[le périmètre d’installation](../../backlog/tracking/mess-e03.md).
+
+| Point de contrôle | Conclusion sur les preuves existantes |
+| --- | --- |
+| Sources, versions, build et exemple de fork | Conforme. Un clone neuf reprend le SHA `e24cf9d` et la version 0.0.0. Le build normal et l’assemblage reproduisent le manifeste, le reçu et le ZIP de référence. |
+| Extension et règles existantes | Conforme. Le guide indique comment attribuer et commiter les modifications, revoir les droits et notices, puis reconstruire et rattacher le résultat au SHA du fork. |
+| Licences, notices et secrets | Conforme. Apache 2.0, attributions et textes tiers contrôlés avec le contenu de l’archive. Les contrôles refusent les fichiers privés et les secrets fictifs. |
+| Vrais refus F16 | Conformes. Les tests de notices refusent une licence absente, inconnue ou non examinée. Les tests d’intégration refusent la suppression de notices dans des copies. Le premier build du clone, avant l’amorçage frontend, s’est arrêté sur l’absence de `tsc` avant l’assemblage. Le parcours documenté initialise le frontend puis arrête la reprise si le build échoue. |
+| [DoD applicable](../../quality/definition-of-done.md) | Conforme. Revue de contenu, tests ciblés et intégration attestés ci-dessus. Le pré-push documentaire a contrôlé la longueur, les secrets et la cohérence du dépôt. Publication directe de `c27459f`, synchronisation locale et [CI verte du SHA exact](https://github.com/GaranceRichard/assess-teams/actions/runs/47253021453). |
+| Applicabilité des suites de la DoD | Les contrats API, migrations, parcours E2E et couvertures applicatives relèvent des changements d’application. Ce dossier documentaire s’appuie sur les preuves d’intégration du package et la CI documentaire. |
+
+La conformité est démontrée pour l’ensemble de F16 concernant MEP-029 et pour
+sa DoD applicable. **La clôture fonctionnelle est soumise à l’approbation du
+responsable produit, sans dérogation.** L’entrée MEP-029 du
+[registre E04](../../backlog/tracking/mess-e04.md) reste Ouvert, date N/A,
+dans l’attente de cette décision.

@@ -16,6 +16,7 @@ s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitu
 | MEP-064 → MEP-025 | Attente d’installateur supprimée ; entrée remplacée par 021 | Sauvegarde sur vraie SQLite de référence après configuration 021 et opérations 022 ; PV cible en 072 |
 | MEP-028/066 → MEP-023 | Attente entre documents supprimée | Guides consomment les commandes livrées ; alignement README dans la DoD, pas un verrou technique |
 | MEP-024 → services futurs | Cycle logique évité dans les critères | Assemble les outils livrés au SHA ; réassemblage final avec 063/065, aucun outil absent présumé présent |
+| MEP-029 → MEP-024 | Dépendance bornée à la reconstruction du package applicatif | Capacité publiée et démontrée ; admission du runtime et qualification de l’installation traitées dans leurs propres critères |
 | MEP-031 → tous les outils futurs | Aucun arc ajouté | Cahier après 022/039 ; procédures exactes finalisées avant essai par leur consommateur |
 | MEP-034 → MEP-043 | Retrait antérieur conservé | Qualification applicative indépendante de la gouvernance Git ; F04 au GO selon décision acquise |
 | MEP-012 / C06 | [Décision du responsable produit le 2026-11-30](../../quality/mep-012/cloture.md) | MEP-012 réalisé selon les critères révisés, G05 non vérifié accepté ; F04 reste exigée au GO |
@@ -53,7 +54,7 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [MEP-065 — Rollback](../source/mess/f15.md) | Non prêt : 026/027 | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
 | [MEP-028 — Guide installation](../source/mess/f16.md) | Non prêt : 025 ; n’attend plus 023 | Commandes réellement rejouables et diagnostics, aucun téléchargement cible |
 | [MEP-066 — Guide exploitation](../source/mess/f16.md) | Non prêt : 026/065 ; 020 acquis ; n’attend plus 023 | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
-| [MEP-029 — Fork/transfert](../source/mess/f16.md) | Non prêt : 024 ; 006 acquis | Reconstruction du package et droits/notices, aucune migration d’hébergement imposée |
+| [MEP-029 — Fork/transfert](../source/mess/f16.md) | Entrées acquises : 006 et reconstruction applicative de 024 | [Guide et preuve de reconstruction publiés ; clôture soumise](../../operations/autonomous-package/fork-reconstruction.md#soumission-à-clôture-fonctionnelle) |
 | [MEP-032 — Installation vierge](../source/mess/f18.md) | Non prêt : 025/028 et environnement vierge ; 031 acquis | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
 | [MEP-068 — Usage hors Internet](../source/mess/f18.md) | Non prêt : 032/063 et environnement ; 030 acquis | Parcours/assets/commandes sans sortie Internet, SMTP interne distingué |
 | [MEP-033 — Recette administration](../source/mess/f19.md) | Non prêt : 068/environnement et politique destructive ARB-ORG-005 réellement appliquée | PV par rôle, intégrité et refus ; aucun contournement par masquage de scénario |

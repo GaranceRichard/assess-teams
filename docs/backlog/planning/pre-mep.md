@@ -39,6 +39,7 @@ La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle
 | [MEP-024 — Assemblage reproductible](../../operations/autonomous-package/qualification.md) | Assemblage partiel publié. I01 empêche la remise installable. I03 reste à qualifier. |
 | [MEP-060 — Préflight et chemins persistants](../source/mess/f13.md) | Attend le package 024 admis. Configuration 021 acquise. |
 | [MEP-061 — Pose locale des composants](../source/mess/f13.md) | Attend le préflight 060. |
+| [MEP-029 — Reprise et reconstruction applicative](../source/mess/f16.md#mep-029--documenter-le-transfert-le-fork-et-la-licence-apache-20) | Licence et notices MEP-006 et reconstruction du package MEP-024 acquises. [Soumission à clôture fonctionnelle](../../operations/autonomous-package/fork-reconstruction.md#soumission-à-clôture-fonctionnelle). |
 | [MEP-023 — Actualiser le README et l’architecture](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
 | [MEP-056 — Actualiser le backlog](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
 
@@ -49,7 +50,7 @@ La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle
    workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
 3. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent
    la capacité 063 et pourront avancer sur des clones distincts ; 026 + 027 → 065 (rollback). 028 suit les commandes d’installation livrées ; 066 suit
-   les opérations réelles ; 029 complète le fork/package, sans migration d’hébergement imposée.
+   les opérations réelles. La reprise du fork et la reconstruction du package applicatif de 029 sont démontrées.
 4. **Candidat final** : réassembler 024 avec le build courant, services et outils de reprise désormais
    livrés. Identifier SHA/version/manifeste/empreintes, profil mesuré et configuration expurgée. Aucun outil futur déclaré présent.
 5. **Recettes** : 025 + 028 + 031 → 032 (vierge), puis 032 + 063 + 030 → 068 (usage sans Internet).

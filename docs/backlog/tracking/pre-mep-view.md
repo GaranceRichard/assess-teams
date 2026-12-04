@@ -109,7 +109,7 @@ Livraison calculée : tous les PBI de la Feature Réalisés selon la gouvernance
 | --- | --- | --- | --- | --- |
 | 16.01 | [MEP-028 — Rédiger le guide d’installation](../source/mess/f16.md) | XS | Ouvert — N/A | MEP-025 |
 | 16.02 | [MEP-066 — Rédiger le guide d’exploitation](../source/mess/f16.md) | XS | Ouvert — N/A | MEP-020, MEP-026, MEP-065 |
-| 16.03 | [MEP-029 — Documenter le transfert, le fork et la licence Apache 2.0](../source/mess/f16.md) | XS | Ouvert — N/A | MEP-006, MEP-024 |
+| 16.03 | [MEP-029 — Documenter le transfert, le fork et la licence Apache 2.0](../source/mess/f16.md) | XS | Ouvert — N/A | MEP-006 (licence et notices), MEP-024 (reconstruction du package applicatif) |
 | 17.01 | [MEP-030 — Définir les scénarios de recette fonctionnelle](../source/mess/f17.md) | S | Réalisé — 2026-10-22 | PASS-001, EVAL-004, RESULT-001, STEER-001 |
 | 17.02 | [MEP-067 — Définir les scénarios de recette UX](../source/mess/f17.md) | XS | Réalisé — 2026-10-21 | MEP-005, MEP-007, DASH-001, RESULT-001 |
 | 17.03 | [MEP-031 — Définir les scénarios de recette technique](../source/mess/f17.md) | S | Réalisé — 2026-11-30 | MEP-022, MEP-039 |
