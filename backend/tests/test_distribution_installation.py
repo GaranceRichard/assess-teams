@@ -4,13 +4,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-DISTRIBUTION = Path(__file__).resolve().parents[2] / "scripts/distribution"
+BACKEND = Path(__file__).resolve().parents[1]
+DISTRIBUTION = BACKEND.parent / "scripts/distribution"
 
 
 def test_installation_plan():
+    suite = "test_installation_plan.py"
+    assert (DISTRIBUTION / suite).is_file()
     result = subprocess.run(
-        [sys.executable, "-m", "unittest", "-v", "test_installation_plan"],
-        cwd=DISTRIBUTION,
+        [sys.executable, "-m", "unittest", "discover", "-s", str(DISTRIBUTION), "-p", suite, "-v"],
+        cwd=BACKEND,
         capture_output=True,
         text=True,
         timeout=120,

@@ -186,3 +186,15 @@ des tests d'installation sur Windows et sur le runner Linux.
 Le contrôle dépôt passe avec Python sans Django (23 tests). Le test
 backend passe et exécute les huit scénarios MEP-060. Les deux entrées
 conservent les refus historiques et les preuves du banc Windows.
+
+## Préparation du changement — couverture fusionnée du préflight
+
+- Périmètre : aligner le répertoire de travail du sous-processus MEP-060 sur celui du backend.
+- Objectif : corriger la fusion CI de bb864a7 qui interprète des chemins relatifs du dossier distribution depuis backend.
+- Effets attendus : découvrir le même module depuis son chemin explicite et conserver la mesure backend.
+- Risques : manquer le module de préparation ou inclure des chemins sans source dans le résultat fusionné.
+- Vérification : exercer le défaut avant correction, puis inspecter et générer un rapport des données du sous-processus.
+- Fichier : `backend/tests/test_distribution_installation.py`
+
+Le défaut se reproduit avec deux chemins hors backend avant correction.
+Après correction, toutes les sources enregistrées se résolvent et le rapport XML est généré.
