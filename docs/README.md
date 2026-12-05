@@ -59,6 +59,7 @@ Ce dossier regroupe toute la documentation du dépôt par responsabilité. Le [R
 
 ## Préparation MESS
 
+- [MEP-028 — Guide d’installation hors ligne REF-WIN-01](operations/installation-guide.md).
 - [MEP-055 — Prérequis du profil REF-WIN-01](operations/installation-prerequisites.md).
 - [MEP-061 — Pose locale du package et des wheels](operations/installation-components.md).
 - [MEP-062 — Initialisation SQLite et bootstrap Superadmin](operations/installation-database.md).

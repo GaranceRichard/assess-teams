@@ -126,6 +126,7 @@ sans Internet, Docker, Node.js, npm ni serveur Vite. SQLite est la base permanen
 partagée par l’API et les workers de cet hôte. Les [limites SQLite mesurées](docs/operations/sqlite/README.md)
 décrivent le banc et les conditions d’exploitation.
 
+- [Guide d’installation hors ligne MEP-028](docs/operations/installation-guide.md), du préflight au diagnostic.
 - [Prérequis REF-WIN-01](docs/operations/installation-prerequisites.md) pour l’hôte, le réseau, TLS,
   les comptes, les chemins et les adaptations de site.
 - [Configuration de production MEP-021](docs/operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité)
