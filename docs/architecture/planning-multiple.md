@@ -102,6 +102,13 @@ Le verdict d’échec historique de `65f3725` reste attaché à son run.
 
 ## Soumission à clôture fonctionnelle
 
-PLAN-005 est soumis à la décision du responsable produit sur les critères CA01 à CA11.
-La qualification locale du parcours et la qualification exhaustive sur le SHA corrigé
-établissent le dossier de soumission. Le registre reste **En cours** jusqu’à une décision explicite.
+Le dossier sur les critères CA01 à CA11 a été soumis sur les preuves de qualification ci-dessus.
+[CI de la soumission documentaire](https://github.com/GaranceRichard/assess-teams/actions/runs/47460929026).
+
+## Clôture fonctionnelle approuvée le 2026-12-05
+
+Le responsable produit approuve la clôture fonctionnelle de PLAN-005 le 2026-12-05,
+**sans dérogation**, sur les preuves acquises pour les critères CA01 à CA11.
+La date de réalisation retenue est le **2026-12-04**. Le
+[registre canonique](../backlog/tracking/pbis.md) enregistre le statut **Réalisé**
+et la [synthèse](../backlog/synthese.md) répercute la décision.
