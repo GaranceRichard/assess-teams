@@ -130,6 +130,8 @@ décrivent le banc et les conditions d’exploitation.
   les comptes, les chemins et les adaptations de site.
 - [Configuration de production MEP-021](docs/operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité)
   pour le fichier JSON v1 désigné par `ASSESS_CONFIG_FILE`, utilisé par Django et ses commandes.
+- [Initialisation SQLite et bootstrap Superadmin MEP-062](docs/operations/installation-database.md)
+  pour la commande d’exploitation et sa qualification sur banc.
 - [Contrat d’exploitation MEP-022](docs/operations/operations.md) pour le démarrage, la surveillance,
   SMTP, la purge et les protocoles de charge et de reprise.
 - [Architecture et hébergement](docs/architecture/fundamentals.md#frontière-dhébergement-ref-win-01)

@@ -46,7 +46,7 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [MEP-024 — Package](../source/mess/f12.md) | [Préparation indépendante](../../operations/autonomous-package/qualification.md). I01 et I03 bornent installation et qualification. | Assembler, puis contrôler le runtime externe admis avant installation |
 | [MEP-060 — Préflight](../source/mess/f13.md) | Préparer sur package MEP-024 vérifié et contrat MEP-021 | Qualification avec runtime admis, droits, chemins, empreintes et relance vérifiés |
 | [MEP-061 — Pose composants](../source/mess/f13.md) | Préparer sur contrat MEP-060 | Pose locale qualifiante avec runtime admis et relance sans réseau |
-| [MEP-062 — SQLite/bootstrap](../source/mess/f13.md) | Non prêt : 061 | Migrations/bootstrap explicites sans doublon ni perte, base persistante protégée |
+| [MEP-062 — SQLite/bootstrap](../source/mess/f13.md) | [Initialisation et refus démontrés sur banc](../../operations/installation-database.md#preuves-sur-banc-et-qualification-cible) | Rejouer sur la cible avec le runtime admis et les droits MESS (I01/I03) |
 | [MEP-025 — Diagnostic installation](../source/mess/f13.md) | Non prêt : 062 | Health/API/assets/commandes workers, diagnostic expurgé et codes non nuls sur échec |
 | [MEP-063 — Services](../source/mess/f14.md) | Non prêt : 025 ; 004 acquis | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
 | [MEP-026 — Upgrade](../source/mess/f14.md) | Non prêt : MEP-063 ; MEP-064 acquis | Package/backup avant migration, persistance, arrêt sûr sur erreur |

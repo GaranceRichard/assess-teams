@@ -57,7 +57,8 @@ python manage.py purge_journals --settings=config.settings_production
 
 `python` désigne le chemin absolu approuvé D02/D07, pas un exécutable arbitraire du PATH.
 Les deux commandes de remise acceptent `--watch` ; l'échéance est une passe unique.
-`showmigrations` inspecte le schéma ; les migrations/bootstrap cible restent à orchestrer par MEP-062.
+`showmigrations` inspecte le schéma. La [commande MEP-062](../operations/installation-database.md)
+orchestre les migrations et le bootstrap. Sa qualification sur la cible reste liée à I01/I03.
 Le [contrat HTTP](../architecture/http-security.md) tolère uniquement `security.W005` et `security.W021`
 dans `check --deploy`. Un check valide ne prouve ni PKI, ni SMTP disponible, ni santé globale.
 La purge sans option simule seulement si une durée technique finie approuvée est injectée ; `keep` la refuse.

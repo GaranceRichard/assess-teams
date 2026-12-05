@@ -65,7 +65,7 @@ Le package intact et les dépendances sondées sont publiés dans
 et à l'empreinte d'admission. React et Swagger sont posés aux destinations
 déclarées. Les répertoires préparés et les données persistantes sont conservés.
 La collecte des autres statiques, les processus et l'initialisation des
-données relèvent de leurs étapes respectives.
+données relèvent de leurs étapes respectives. [Initialisation MEP-062](installation-database.md).
 
 Chaque tentative de pose produit un journal JSONL sous `paths.logs`.
 L'empreinte et la dernière étape distinguent un refus, une reprise et
