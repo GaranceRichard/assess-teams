@@ -91,5 +91,11 @@ des cinq partitions navigateur avec consolidation des parcours réels et de dém
 
 ## Proposition de clôture fonctionnelle
 
-Les six critères sont soumis au responsable produit sur la base du pré-push et de l’attestation
-exhaustive ci-dessus. Le registre conserve le statut En cours et la date de réalisation attend sa décision.
+Les six critères ont été soumis au responsable produit sur la base du pré-push et de l’attestation
+exhaustive ci-dessus.
+
+## Clôture fonctionnelle approuvée
+
+Le responsable produit a approuvé la clôture fonctionnelle de PASS-003 le 2026-12-05, sans dérogation,
+sur les preuves publiées. Le [registre canonique](../backlog/tracking/pbis.md) inscrit PASS-003
+au statut **Réalisé**, avec la date de réalisation du **2026-12-04**.

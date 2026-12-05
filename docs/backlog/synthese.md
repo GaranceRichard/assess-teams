@@ -35,7 +35,7 @@ Les Features larges de pilotage restent incomplètes.
 | EPIC-002A — Accompagnement des équipes | 2 | 1 | 1 | 100 % |
 | EPIC-003 — Référentiel des modèles d’évaluation | 4 | 4 | 4 | 100 % |
 | EPIC-004 — Affectations et planification des évaluations | 5 | 5 | 3 | 60 % |
-| EPIC-005 — Passation et preuve d’évaluation | 4 | 3 | 1 | 33 % |
+| EPIC-005 — Passation et preuve d’évaluation | 4 | 3 | 2 | 67 % |
 | EPIC-006 — Suivi longitudinal | 5 | 2 | 2 | 100 % |
 | EPIC-007 — Notifications du dispositif | 3 | 3 | 2 | 67 % |
 | EPIC-008 — Pilotage du dispositif | 5 | 1 | 1 | 100 % |
@@ -106,7 +106,7 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | EVAL-004 — Configurer les repères d’appréciation par question | Réalisé | 2026-10-08 | repères facultatifs 0–10, versions/snapshots, API/UI/mobile/démo ; 2026-10-08 |
 | PASS-001 — Passer et réviser les évaluations planifiées | Réalisé | 2026-10-05 | reprise, finalisation, provenance, révision Admin et tableau ; scope revérifié à la mutation, sauvegarde avant navigation ; 2026-10-05 |
 | PASS-002 — Autoriser une ancienne passation à démarrer | Ouvert | N/A | Non prêt avant TEAM-007. Modalités de reprise réservées |
-| PASS-003 — Protéger les notes des évaluations archivées | En cours | N/A | [PASS-003](source/03a-passations.md#pass-003--protéger-les-notes-des-évaluations-archivées) ; [clôture fonctionnelle soumise](../architecture/evaluation-taking-archive.md#proposition-de-clôture-fonctionnelle), décision produit attendue |
+| PASS-003 — Protéger les notes des évaluations archivées | Réalisé | 2026-12-04 | [Clôture fonctionnelle approuvée](../architecture/evaluation-taking-archive.md#clôture-fonctionnelle-approuvée) sans dérogation |
 | RESULT-001 — Comparer les dernières passations des équipes sur un radar | Réalisé | 2026-10-05 | snapshots, récence métier, scope, sélection React et E2E ; 2026-10-05 |
 | RESULT-002 — Suivre les observations historiques d’un critère | Réalisé | 2026-10-06 | lignée explicite, migration conservatrice, observations snapshotées, API/UI/E2E ; 2026-10-06 |
 | STEER-001 — Piloter la couverture et les échéances des équipes actives | Réalisé | 2026-10-06 | API/UI cloisonnées, attentes en retard, snapshots, drill-down Results et E2E ; 2026-10-06 |
@@ -181,16 +181,16 @@ Les rôles et périmètres du produit livré sont détaillés dans les [matrices
 | Features non raffinées | 18 |
 | Nombre total de PBIs | 104 |
 | PBIs ouverts | 27 |
-| PBIs en cours | 1 |
+| PBIs en cours | 0 |
 | PBIs bloqués | 0 |
-| PBIs non réalisés | 28 |
-| PBIs réalisés | 76 |
-| Avancement global | 73 % |
+| PBIs non réalisés | 27 |
+| PBIs réalisés | 77 |
+| Avancement global | 74 % |
 
-Scoring recalculé depuis le registre : 42 PBI fonctionnels + 62 PBI MESS ; 76 réalisés (33 fonctionnels, dont PLAN-002, PLAN-005, NOTIF-002, ORG-004, [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 43 MESS, dont [MEP-029 clôturé le 2026-12-04](../operations/autonomous-package/fork-reconstruction.md#clôture-fonctionnelle-approuvée-le-2026-12-04), MEP-012, MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
+Scoring recalculé depuis le registre : 42 PBI fonctionnels + 62 PBI MESS ; 77 réalisés (34 fonctionnels, dont PASS-003, PLAN-002, PLAN-005, NOTIF-002, ORG-004, [TEAM-006 clôturé le 2026-11-30](../architecture/teams-api.md#clôture-fonctionnelle-team-006), TEAM-002 et TEAM-003 clôturés séparément le 2026-11-13 et [TEAM-005 clôturé le 2026-11-13](planning/qualification-team-005/cloture.md), et 43 MESS, dont [MEP-029 clôturé le 2026-12-04](../operations/autonomous-package/fork-reconstruction.md#clôture-fonctionnelle-approuvée-le-2026-12-04), MEP-012, MEP-023, MEP-031, MEP-055, MEP-056 et MEP-064 clôturés le 2026-11-30, puis MEP-058 clôturé le 2026-11-19, puis MEP-021 clôturé le 2026-11-19 et MEP-059 clôturé le 2026-11-17, puis MEP-054, MEP-057 et MEP-022 clôturés le 2026-11-16, puis MEP-051, MEP-018, MEP-017, MEP-050, MEP-049, MEP-048, MEP-016, MEP-015, MEP-047, MEP-045, MEP-013, MEP-046, MEP-014, MEP-044, MEP-019, MEP-030, MEP-067, MEP-052 et MEP-053). Les anciens totaux globaux omettaient quatre réalisations fonctionnelles déjà canoniques ; MEP-043 est Réalisé selon les [critères explicitement révisés le 2026-10-21](../quality/mep-043/closure.md) : protections compatibles et push direct validés, limite CI après intégration acceptée, réserve G05 non vérifiée (403) non bloquante ; la publication du backlog est libérée. MEP-041 est un alias archivé non compté. Les huit PBI historiques du Job 1,
 FEAT-042 à FEAT-048 archivées et le jalon MEP-035 sont exclus des indicateurs actifs selon la gouvernance.
 Diagnostic historique du 2026-10-27, sans valeur de blocage actuel : **47 déjà couverts, 20 partiels, 22 non couverts, 2 insuffisamment définis, 5 bloqués** ; aucun doublon actif intégral démontré. Ces catégories datées ne remplacent pas les statuts ; les 18 Features sans PBI restent non raffinées.
 
-[Plan et aptitudes courantes](planning/pre-mep.md) : La [clôture NOTIF-002 et la qualification conjointe I1](planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) ont porté le périmètre fonctionnel à 32/40 (80 %) avant l’inscription de PLAN-005. Après la clôture de PLAN-005, le périmètre courant est à 33/42 (79 %). La [clôture MEP-064](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) porte FEAT-063 à 1/3. Les [clôtures approuvées de MEP-023 et MEP-056](planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) portent FEAT-059 à 4/4. Le package MEP-024 reste partiel avec I01. [Historique des 63 points](planning/mess-audit.md).
+[Plan et aptitudes courantes](planning/pre-mep.md) : La [clôture NOTIF-002 et la qualification conjointe I1](planning/arbitrage-c05/qualification-notif-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02) ont porté le périmètre fonctionnel à 32/40 (80 %) avant l’inscription de PLAN-005. Les clôtures de PLAN-005 et de PASS-003 portent le périmètre courant à 34/42 (81 %). La [clôture MEP-064](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) porte FEAT-063 à 1/3. Les [clôtures approuvées de MEP-023 et MEP-056](planning/pre-mep.md#clôtures-fonctionnelles-approuvées-le-2026-11-30) portent FEAT-059 à 4/4. Le package MEP-024 reste partiel avec I01. [Historique des 63 points](planning/mess-audit.md).
 
 [Réconciliation globale : 96 PBI confrontés aux critères, code, tests et preuves](planning/reconciliation-20261119/README.md).
