@@ -1,6 +1,6 @@
 # Backlog opérationnel — chemin vers une version installable MESS
 
-Suivi actualisé le 2026-12-04 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
+Suivi actualisé le 2026-12-05 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
 Les huit PBI Job 1, MEP-041 archivé et le jalon MEP-035 restent hors du dénominateur actif.
 
 ## Préparation de la remise en cohérence — 2026-11-14
@@ -31,23 +31,31 @@ Un banc qualifié ne qualifie que ce banc ; l’accès au site réel reste néce
 
 ## Capacités publiées et entrées encore nécessaires
 
-Le [cahier technique MEP-031](../../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30) et le [profil MEP-055](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ont leurs décisions documentaires. Les PV cible et l’admission du package restent à établir.
+Le [cahier technique MEP-031](../../quality/technical-acceptance.md#clôture-fonctionnelle-approuvée-le-2026-11-30) et le [profil MEP-055](../../operations/installation-prerequisites-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30) ont leurs décisions documentaires. L’admission I01 du runtime externe et les PV de qualification I03 restent à établir.
 La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle-team-006) est approuvée le 2026-11-30. La [clôture d’ORG-004](realisation-org-004/preuves.md#clôture-fonctionnelle-approuvée-le-2026-12-01) est approuvée le 2026-12-01.
 
 | PBI / capacité | Aptitude actuelle |
 | --- | --- |
 | [MEP-024 — Assemblage reproductible](../../operations/autonomous-package/qualification.md) | Assemblage partiel publié. I01 empêche la remise installable. I03 reste à qualifier. |
-| [MEP-060 — Préflight et chemins persistants](../source/mess/f13.md) | Attend le package 024 admis. Configuration 021 acquise. |
-| [MEP-061 — Pose locale des composants](../source/mess/f13.md) | Attend le préflight 060. |
+| [MEP-060 — Préflight et chemins persistants](../../operations/installation-prerequisites.md#préparation-du-changement--finalisation-indépendante-de-mep-060) | Contrôles, préparation et refus éprouvés sur banc avec le package 024 et la configuration 021. Droits et chemins à confirmer sur cible (I03). |
+| [MEP-061 — Pose locale des composants](../../operations/installation-components.md#preuves-et-qualification-restante) | Pose hors ligne et reprise éprouvées sur banc. Exécution qualifiante avec le runtime admis sur cible (I01/I03). |
+| [MEP-062 — SQLite et Superadmin](../../operations/installation-database.md#preuves-sur-banc-et-qualification-cible) | Migrations, bootstrap explicite, relance et refus éprouvés sur banc. Validation sous les identités et ACL cibles (I01/I03). |
+| [MEP-025 — Diagnostic d’installation](../../operations/installation-diagnostic.md#preuves-sur-banc-et-qualification-cible) | Sondes et refus F13 éprouvés sur banc. Succès de l’entrée publique à vérifier avec le runtime admis et les services réels (I01/I03). |
 | [MEP-029 — Reprise et reconstruction applicative](../source/mess/f16.md#mep-029--documenter-le-transfert-le-fork-et-la-licence-apache-20) | Licence et notices MEP-006 et reconstruction du package MEP-024 acquises. [Clôture approuvée le 2026-12-04](../../operations/autonomous-package/fork-reconstruction.md#clôture-fonctionnelle-approuvée-le-2026-12-04). |
 | [MEP-023 — Actualiser le README et l’architecture](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
 | [MEP-056 — Actualiser le backlog](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
 
+L’assemblage applicatif, le préflight, la pose, l’initialisation et le diagnostic sont publiés dans
+leur périmètre indépendant, tel qu’éprouvé sur banc. I01 porte l’admission du runtime externe.
+I03 porte la qualification du candidat avec ce runtime sur l’hôte MESS et sous ses conditions
+d’exploitation. La clôture fonctionnelle relève d’une décision distincte, consignée au registre.
+
 ## Chemin technique et travaux parallèles
 
 1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.
-2. **Installation** : 058 + 059 + 021 + 022 → 024 → 060 → 061 → 062 → 025. 025 vérifie les commandes
-   workers avant automatisation ; 063 supervise ensuite API/workers/tâches. Aucun cycle 024↔063.
+2. **Installation**. Les étapes publiées suivent 058 + 059 + 021 + 022 → 024, puis 060 (avec
+   021) → 061 → 062 → 025. Le diagnostic 025 fournit à 063 les vérifications des commandes workers.
+   L’automatisation et la supervision relèvent de 063. Le candidat final intégrera ces capacités à leur livraison.
 3. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent
    la capacité 063 et pourront avancer sur des clones distincts ; 026 + 027 → 065 (rollback). 028 suit les commandes d’installation livrées ; 066 suit
    les opérations réelles. La reprise du fork et la reconstruction du package applicatif de 029 sont démontrées.
@@ -139,7 +147,7 @@ La décision fonctionnelle valide les wheels et les refus sur `695f2be` et sa CI
 Le registre porte la date effective d’approbation du 2026-11-17. Les indicateurs courants atteignent
 62/96 réalisés, 34 non réalisés, MESS 34/62, E03 4/19 et F12 2/4.
 I01 et I03 sont intégralement conservées dans les [preuves de clôture](../../operations/python-wheelhouse/qualification.md#clôture-fonctionnelle-approuvée--2026-11-17).
-MEP-024 attend encore 058 et 021, avec les réserves du candidat de distribution à traiter.
+À la date de cette décision, MEP-024 attendait encore 058 et 021 et les réserves du candidat de distribution restaient à traiter. L’état courant figure dans le tableau des capacités publiées.
 
 ## Clôture MEP-021 approuvée — 2026-11-19
 

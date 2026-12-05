@@ -8,6 +8,13 @@ Le format 2 distingue l’assemblage applicatif et le précontrôle d’installa
 Le runtime est préprovisionné par le MESS. Les preuves du candidat REFUSED
 ci-dessous restent historiques. I01 et I03 demeurent ouvertes.
 
+## Capacités publiées et conditions restantes
+
+- **Réalisation technique indépendante.** Le package applicatif format 2 de `e24cf9d` est assemblé et vérifiable séparément. Sur ce package, les capacités publiées [MEP-060](../installation-prerequisites.md#préparation-du-changement--finalisation-indépendante-de-mep-060), [MEP-061](../installation-components.md#preuves-et-qualification-restante), [MEP-062](../installation-database.md#preuves-sur-banc-et-qualification-cible) et [MEP-025](../installation-diagnostic.md#preuves-sur-banc-et-qualification-cible) ont été éprouvées sur banc.
+- **Admission I01.** Le runtime privé externe doit être admis et passer le précontrôle. Le runtime MEP-059 utilisé pour les essais conserve son verdict de banc.
+- **Qualification I03.** Rejouer la pose, l’initialisation et le diagnostic sur le candidat exact, avec le runtime admis, le profil Windows Server/MESS, les identités, ACL, chemins, certificats et services réels. Les recettes cible conservent leurs exigences hors Internet.
+- **Clôture fonctionnelle.** Les preuves et verdicts ci-dessous restent attachés à leur format et à leur candidat. Les décisions et dates approuvées restent au [registre E03](../../backlog/tracking/mess-e03.md).
+
 ## Résultat historique du format 1
 
 **MEP-024 non conforme / bloqué par I01 : aucun runtime standard Windows x64 cp313
@@ -22,7 +29,7 @@ SHA-256 manifeste : `b262796e709b7a432e7b4117d5fc8f1a8e2bc703cbd5a85c0d564d1be6a
 Cette pièce intermédiaire reste distinguée du réassemblage final après resynchronisation.
 Le reçu et rapport externes de remise identifient exactement son SHA final, ZIP et manifeste.
 
-## Critères et composition
+## Critères et composition du format 1
 
 | Critère | Preuve et limite |
 | --- | --- |
@@ -52,7 +59,7 @@ rapprochés de leurs h1 et notices originales. Une seconde préparation sans col
 le cache complet produit tous les mêmes fichiers. Aucun compilateur Go n'est redistribué.
 SQLite viendra du runtime encore absent ; le Planificateur est fourni par l'hôte.
 
-## Refus et contrôles nouveaux
+## Refus et contrôles du format 1
 
 Vingt tests portables passent : dix tests wheels existants et dix tests du composant.
 Ils restent rattachés au contrôle repository existant, sans modification du moteur CI.
@@ -71,7 +78,7 @@ sans prétendre prouver l'absence universelle de secrets par recherche de motifs
 Il distingue les métadonnées de licence et libellés UI des affectations de credentials ;
 un unique message public de validation mot de passe est reconnu par sa valeur exacte.
 
-## Réserves et preuves réutilisées
+## Réserves et preuves réutilisées lors du format 1
 
 - I01 ouverte : captures officielles du 19 novembre, NuGet et chaîne complète Windows
   plafonnant à 3.13.17 ; release 3.13.18 source seulement. Aucun binaire ancien, source
@@ -87,7 +94,7 @@ sécurité/versions/empreintes/DLL/licences/compatibilité, sans compiler CPytho
 L'intégration d'un runtime effectivement admis et ses essais demeure le travail technique
 restant avant acceptation. Installation, initialisation, services et reprise gardent leurs PBI.
 
-## Revue documentaire et DoD
+## Revue documentaire et DoD du format 1
 
 La préparation propriétaire précède le code ; l'ajustement du scanner suit le premier
 refus réel et sa trace préalable. Les responsabilités sont exploitation/distribution,

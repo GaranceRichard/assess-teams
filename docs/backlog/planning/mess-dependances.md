@@ -31,7 +31,7 @@ Un site absent est un obstacle réel pour sa recette et son GO, pas pour dévelo
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
-Les dépendances réalisées restent dans la source ; la colonne suivante cite les entrées encore manquantes.
+Les dépendances canoniques restent dans les sources. La vue distingue les entrées techniques disponibles et les preuves encore attendues pour la qualification ou la clôture.
 
 | PBI / capacité | Aptitude actuelle / entrée manquante réelle | Preuve de sortie attendue |
 | --- | --- | --- |
@@ -43,18 +43,18 @@ Les dépendances réalisées restent dans la source ; la colonne suivante cite l
 | [PLAN-004 — Reprise de planification](../source/03d-planification-c05.md) | Différable. TEAM-007 requis et modalités réservées | Confirmation ciblée, calendrier et responsable revérifiés, aucun rattrapage automatique |
 | [PASS-002 — Reprise de passation](../source/03a-passations.md) | Différable. TEAM-007 requis et modalités réservées | Une seule attente déverrouillée, périmètre et données conservés |
 | [NOTIF-003 — Notification de reprise](../source/04c-notifications-c05.md) | Différable. PLAN-004 requis, NOTIF-002 acquis. Événement et destinataire réservés | Intention neuve après confirmation, autres remises intactes |
-| [MEP-024 — Package](../source/mess/f12.md) | [Préparation indépendante](../../operations/autonomous-package/qualification.md). I01 et I03 bornent installation et qualification. | Assembler, puis contrôler le runtime externe admis avant installation |
-| [MEP-060 — Préflight](../source/mess/f13.md) | Préparer sur package MEP-024 vérifié et contrat MEP-021 | Qualification avec runtime admis, droits, chemins, empreintes et relance vérifiés |
-| [MEP-061 — Pose composants](../source/mess/f13.md) | Préparer sur contrat MEP-060 | Pose locale qualifiante avec runtime admis et relance sans réseau |
+| [MEP-024 — Package](../source/mess/f12.md) | [Assemblage applicatif indépendant publié](../../operations/autonomous-package/qualification.md#capacités-publiées-et-conditions-restantes) | Admettre le runtime externe (I01), vérifier son intégration au candidat et qualifier la cible (I03) |
+| [MEP-060 — Préflight](../source/mess/f13.md) | [Préflight et chemins éprouvés sur banc](../../operations/installation-prerequisites.md#préparation-du-changement--finalisation-indépendante-de-mep-060) avec le package 024 et la configuration 021 | Qualification avec runtime admis, droits, chemins, empreintes et relance vérifiés |
+| [MEP-061 — Pose composants](../source/mess/f13.md) | [Pose hors ligne et reprise éprouvées sur banc](../../operations/installation-components.md#preuves-et-qualification-restante) en réutilisant MEP-060 | Pose locale qualifiante avec runtime admis et relance sans réseau |
 | [MEP-062 — SQLite/bootstrap](../source/mess/f13.md) | [Initialisation et refus démontrés sur banc](../../operations/installation-database.md#preuves-sur-banc-et-qualification-cible) | Rejouer sur la cible avec le runtime admis et les droits MESS (I01/I03) |
-| [MEP-025 — Diagnostic installation](../source/mess/f13.md) | Non prêt : 062 | Health/API/assets/commandes workers, diagnostic expurgé et codes non nuls sur échec |
-| [MEP-063 — Services](../source/mess/f14.md) | Non prêt : 025 ; 004 acquis | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
+| [MEP-025 — Diagnostic installation](../source/mess/f13.md) | [Diagnostic et refus F13 éprouvés sur banc](../../operations/installation-diagnostic.md#preuves-sur-banc-et-qualification-cible) après initialisation MEP-062 | Vérifier le diagnostic sur cible avec le runtime admis (I01/I03) |
+| [MEP-063 — Services](../source/mess/f14.md) | Diagnostic MEP-025 disponible sur banc et MEP-004 acquis. Dépendances canoniques conservées | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
 | [MEP-026 — Upgrade](../source/mess/f14.md) | Non prêt : MEP-063 ; MEP-064 acquis | Package/backup avant migration, persistance, arrêt sûr sur erreur |
 | [MEP-027 — Restauration](../source/mess/f15.md) | Non prêt : MEP-063 ; MEP-064 acquis | Clone restauré au point choisi, provenance, durée et refus sans écrasement |
 | [MEP-065 — Rollback](../source/mess/f15.md) | Non prêt : 026/027 | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
-| [MEP-028 — Guide installation](../source/mess/f16.md) | Non prêt : 025 ; n’attend plus 023 | Commandes réellement rejouables et diagnostics, aucun téléchargement cible |
+| [MEP-028 — Guide installation](../source/mess/f16.md) | Commandes d’installation et diagnostic MEP-025 disponibles pour la rédaction. Validation du guide sur le candidat à qualifier | Commandes réellement rejouables et diagnostics, aucun téléchargement cible |
 | [MEP-066 — Guide exploitation](../source/mess/f16.md) | Non prêt : 026/065 ; 020 acquis ; n’attend plus 023 | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
-| [MEP-032 — Installation vierge](../source/mess/f18.md) | Non prêt : 025/028 et environnement vierge ; 031 acquis | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
+| [MEP-032 — Installation vierge](../source/mess/f18.md) | Diagnostic 025 et cahier 031 disponibles. Recette en attente de 028, du runtime admis, du candidat exact et de la cible vierge | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
 | [MEP-068 — Usage hors Internet](../source/mess/f18.md) | Non prêt : 032/063 et environnement ; 030 acquis | Parcours/assets/commandes sans sortie Internet, SMTP interne distingué |
 | [MEP-033 — Recette administration](../source/mess/f19.md) | Non prêt : 068/environnement et politique destructive ARB-ORG-005 réellement appliquée | PV par rôle, intégrité et refus ; aucun contournement par masquage de scénario |
 | [MEP-069 — Recette notation](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | Planification→passation→révision, saisie, versions/provenance et UX sur candidat |

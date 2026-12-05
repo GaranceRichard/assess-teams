@@ -23,7 +23,12 @@ protection de la politique ARB-ORG-005, décidée par le responsable produit le
 2026-11-14 sans validation externe MESS. [ORG-004 : réalisation/preuves](../planning/realisation-org-004/README.md).
 La recette MEP-034 peut avancer sans MEP-043. F04 reste exigée au GO. Ses deux PBI sont réalisés depuis
 la [résolution de C06](../../quality/mep-012/cloture.md) le 2026-11-30. La réserve G05 reste acceptée.
-I01 et I03 restent ouvertes ; les preuves du candidat et du site restent requises.
+L’assemblage applicatif et les étapes de préflight, pose, initialisation et diagnostic ont des preuves
+de réalisation technique indépendante sur banc. [Capacités publiées et conditions restantes](../../operations/autonomous-package/qualification.md#capacités-publiées-et-conditions-restantes).
+
+I01 reste l’admission du runtime externe. I03 reste la qualification du candidat exact sur le site
+MESS, avec le runtime admis. Les PV du candidat et du site restent requis. Les clôtures fonctionnelles
+sont consignées sur décision distincte au [registre E03](mess-e03.md). Le jalon conserve son suivi canonique ci-dessus.
 Toute limitation de périmètre exige décision explicite et effet vérifiable ; aucun retrait n’est acté ici.
 
 ## Intention et critères
