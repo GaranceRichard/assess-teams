@@ -77,3 +77,31 @@ avait relevé une contention SQLite dans le shard Playwright 5/5 sur `e24cf9d`. 
 est intégré à `main`. Avant publication de PLAN-005, la [qualification exhaustive de la base resynchronisée](https://github.com/GaranceRichard/assess-teams/actions/runs/47372006041)
 était verte sur `47cdfcd`. La CI indépendante du SHA publié et l’approbation de la clôture fonctionnelle
 restent des décisions et preuves distinctes.
+
+## Publication et reprise de la qualification
+
+Le pré-push exhaustif de `65f3725` a passé les contrôles dépôt, backend, frontend et navigateur.
+Il a mesuré 97,32 % de couverture backend et exécuté 519 tests frontend, 159 E2E produit et 10 E2E démo.
+Le push a intégré la fonctionnalité et le backlog. La [CI du SHA publié](https://github.com/GaranceRichard/assess-teams/actions/runs/47420744876)
+a échoué dans le contrôle dépôt sur le test de préparation MEP-060 qui importait Django. Le
+[run du commit parent](https://github.com/GaranceRichard/assess-teams/actions/runs/47409389456)
+présentait le même échec. La qualification verte de `47cdfcd` était antérieure à cette dernière resynchronisation.
+
+Le premier correctif MEP-060 (`bb864a7`) a rétabli le contrôle dépôt. Son [run](https://github.com/GaranceRichard/assess-teams/actions/runs/47431895666)
+a échoué lors de la fusion de couverture backend sur le chemin relatif `installation_plan.py`.
+Le diagnostic reproduit localement ces chemins introuvables. Le lancement de la découverte des tests
+depuis `backend` a conservé les huit scénarios et la mesure des lignes de `config/installation.py`.
+Tous les chemins du rapport ciblé se résolvent après la correction.
+
+Le correctif est intégré dans `6b10399a0aaa86dfdd770dcbb2e2c5508d03547d`, descendant de `65f3725`.
+Sa [CI de publication](https://github.com/GaranceRichard/assess-teams/actions/runs/47452372959) est verte.
+La [qualification exhaustive du même SHA](https://github.com/GaranceRichard/assess-teams/actions/runs/47452964301)
+a également réussi le 2026-12-04, avec la fusion globale des dix partitions backend et les parcours navigateur.
+L’attestation GitHub Actions a été vérifiée pour le SHA exact, le run, la portée exhaustive et le succès.
+Le verdict d’échec historique de `65f3725` reste attaché à son run.
+
+## Soumission à clôture fonctionnelle
+
+PLAN-005 est soumis à la décision du responsable produit sur les critères CA01 à CA11.
+La qualification locale du parcours et la qualification exhaustive sur le SHA corrigé
+établissent le dossier de soumission. Le registre reste **En cours** jusqu’à une décision explicite.

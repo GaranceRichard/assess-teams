@@ -100,7 +100,7 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | PLAN-002 — Protéger les échéances des équipes archivées | Réalisé | 2026-12-02 | [Clôture fonctionnelle approuvée](planning/arbitrage-c05/qualification-plan-002.md#clôture-fonctionnelle-approuvée-le-2026-12-02), verdict A |
 | PLAN-003 — Ouvrir un nouveau plan du même modèle | Ouvert | N/A | Non prêt avant TEAM-007. Requis à la mise à disposition de la capacité complète |
 | PLAN-004 — Reprendre une planification protégée | Ouvert | N/A | Non prêt avant TEAM-007. Modalités de reprise réservées |
-| PLAN-005 — Planifier simultanément les évaluations de plusieurs équipes | En cours | N/A | [P1, PLAN-001 acquis](source/03e-planification-multiple.md) |
+| PLAN-005 — Planifier simultanément les évaluations de plusieurs équipes | En cours | N/A | [Soumis à clôture fonctionnelle](../architecture/planning-multiple.md#soumission-à-clôture-fonctionnelle) |
 | EVAL-002 — Sécuriser le cycle de vie des modèles locaux | Réalisé | 2026-10-05 | validation/archivage audités, immutabilité et planification validée ; 2026-10-05 |
 | EVAL-003 — Versionner les modèles d’évaluation | Réalisé | 2026-10-05 | familles, versions immuables, historique conservé, concurrence et E2E ; 2026-10-05 |
 | EVAL-004 — Configurer les repères d’appréciation par question | Réalisé | 2026-10-08 | repères facultatifs 0–10, versions/snapshots, API/UI/mobile/démo ; 2026-10-08 |
