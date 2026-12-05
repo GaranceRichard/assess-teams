@@ -75,7 +75,21 @@ passation, de cycle de vie, de versionnement et du Dashboard. Le README reflète
 des notes archivées. Les critères de versionnement de la recette reflètent le nouvel usage ; ses
 verdicts MESS historiques restent associés à leurs preuves d’origine.
 
+## Publication et qualification indépendante
+
+Le [commit de réalisation `748b31e`](https://github.com/GaranceRichard/assess-teams/commit/748b31e15e03a664f3a4e15233b3cbbc4c4ed440)
+a passé les quatre gates locaux du pré-push, avec 97 % de couverture backend, les seuils frontend
+et 161 scénarios Playwright applicatifs et 10 de démo. La [CI initiale](https://github.com/GaranceRichard/assess-teams/actions/runs/47452111775)
+a rencontré le défaut de chemins de MEP-060 à la fusion de la couverture. Le correctif
+[`6b10399`](https://github.com/GaranceRichard/assess-teams/commit/6b10399a0aaa86dfdd770dcbb2e2c5508d03547d)
+a été publié sur `main` au-dessus de PASS-003. Il adapte le test d’installation et sa documentation.
+
+La [qualification GitHub exhaustive](https://github.com/GaranceRichard/assess-teams/actions/runs/47453602219)
+a réussi sur le SHA exact `6b10399a0aaa86dfdd770dcbb2e2c5508d03547d`. Son attestation `qualification.json`
+confirme la réussite des dix partitions backend et de leur fusion avec le seuil global, du frontend et
+des cinq partitions navigateur avec consolidation des parcours réels et de démo.
+
 ## Proposition de clôture fonctionnelle
 
-Soumettre les six critères au responsable produit après confirmation du pré-push et de la CI
-indépendante du SHA publié. La clôture fonctionnelle et la date de réalisation attendent sa décision.
+Les six critères sont soumis au responsable produit sur la base du pré-push et de l’attestation
+exhaustive ci-dessus. Le registre conserve le statut En cours et la date de réalisation attend sa décision.
