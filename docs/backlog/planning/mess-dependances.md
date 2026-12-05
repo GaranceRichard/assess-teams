@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
 État courant du 2026-12-05 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **27 PBI non réalisés**. Les 77 PBI réalisés
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **26 PBI non réalisés**. Les 78 PBI réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -16,6 +16,7 @@ s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitu
 | MEP-064 → MEP-025 | Attente d’installateur supprimée ; entrée remplacée par 021 | Sauvegarde sur vraie SQLite de référence après configuration 021 et opérations 022 ; PV cible en 072 |
 | MEP-028/066 → MEP-023 | Attente entre documents supprimée | Guides consomment les commandes livrées ; alignement README dans la DoD, pas un verrou technique |
 | MEP-024 → services futurs | Cycle logique évité dans les critères | Assemble les outils livrés au SHA ; réassemblage final avec 063/065, aucun outil absent présumé présent |
+| MEP-028 → MEP-025 | Guide fondé sur les capacités publiées et les preuves de banc | [MEP-028 clôturé le 2026-12-05](../../operations/installation-guide-validation.md#clôture-fonctionnelle-approuvée-le-2026-12-05). I01 et I03 restent ouvertes. |
 | MEP-029 → MEP-024 | Dépendance bornée à la reconstruction du package applicatif | [MEP-029 clôturé le 2026-12-04](../../operations/autonomous-package/fork-reconstruction.md#clôture-fonctionnelle-approuvée-le-2026-12-04) ; admission du runtime et qualification de l’installation traitées dans leurs propres critères |
 | MEP-031 → tous les outils futurs | Aucun arc ajouté | Cahier après 022/039 ; procédures exactes finalisées avant essai par leur consommateur |
 | MEP-034 → MEP-043 | Retrait antérieur conservé | Qualification applicative indépendante de la gouvernance Git ; F04 au GO selon décision acquise |
@@ -27,7 +28,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude des 27 PBI ouverts
+## Aptitude des 26 PBI ouverts
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -52,9 +53,8 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-026 — Upgrade](../source/mess/f14.md) | Arrêt/reprise MEP-063 et sauvegarde MEP-064 utilisables pour les essais indépendants | Package/backup avant migration, persistance, arrêt sûr sur erreur |
 | [MEP-027 — Restauration](../source/mess/f15.md) | Arrêt/reprise MEP-063 et sauvegarde MEP-064 utilisables sur clone distinct | Clone restauré au point choisi, provenance, durée et refus sans écrasement |
 | [MEP-065 — Rollback](../source/mess/f15.md) | Non prêt : 026/027 | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
-| [MEP-028 — Guide installation](../source/mess/f16.md) | [Guide REF-WIN-01 et preuves](../../operations/installation-guide-validation.md) fondés sur les commandes publiées et les refus MEP-025. Clôture produit en attente | Commandes réellement rejouables et diagnostics, aucun téléchargement cible |
 | [MEP-066 — Guide exploitation](../source/mess/f16.md) | Non prêt : 026/065 ; 020 acquis ; n’attend plus 023 | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
-| [MEP-032 — Installation vierge](../source/mess/f18.md) | Diagnostic 025 et cahier 031 disponibles. Guide 028 disponible, clôture à décider. Recette en attente du runtime admis, du candidat exact et de la cible vierge | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
+| [MEP-032 — Installation vierge](../source/mess/f18.md) | Diagnostic 025 et cahier 031 disponibles. Guide 028 clôturé. Recette en attente du runtime admis, du candidat exact et de la cible vierge | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
 | [MEP-068 — Usage hors Internet](../source/mess/f18.md) | Cycle MEP-063 utilisable sur banc et 030 acquis. Recette hors Internet liée à 032, au candidat exact et à l’environnement | Parcours/assets/commandes sans sortie Internet, SMTP interne distingué |
 | [MEP-033 — Recette administration](../source/mess/f19.md) | Non prêt : 068/environnement et politique destructive ARB-ORG-005 réellement appliquée | PV par rôle, intégrité et refus ; aucun contournement par masquage de scénario |
 | [MEP-069 — Recette notation](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | Planification→passation→révision, saisie, versions/provenance et UX sur candidat |

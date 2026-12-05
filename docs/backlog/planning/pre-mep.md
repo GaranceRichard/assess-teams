@@ -41,6 +41,7 @@ La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle
 | [MEP-061 — Pose locale des composants](../../operations/installation-components.md#preuves-et-qualification-restante) | Pose hors ligne et reprise éprouvées sur banc. Exécution qualifiante avec le runtime admis sur cible (I01/I03). |
 | [MEP-062 — SQLite et Superadmin](../../operations/installation-database.md#preuves-sur-banc-et-qualification-cible) | Migrations, bootstrap explicite, relance et refus éprouvés sur banc. Validation sous les identités et ACL cibles (I01/I03). |
 | [MEP-025 — Diagnostic d’installation](../../operations/installation-diagnostic.md#preuves-sur-banc-et-qualification-cible) | Sondes et refus F13 éprouvés sur banc. Succès de l’entrée publique à vérifier avec le runtime admis et les services réels (I01/I03). |
+| [MEP-028 — Guide d’installation](../../operations/installation-guide.md) | [Clôture approuvée le 2026-12-05](../../operations/installation-guide-validation.md#clôture-fonctionnelle-approuvée-le-2026-12-05). Admission du runtime et qualification cible ouvertes. |
 | [MEP-029 — Reprise et reconstruction applicative](../source/mess/f16.md#mep-029--documenter-le-transfert-le-fork-et-la-licence-apache-20) | Licence et notices MEP-006 et reconstruction du package MEP-024 acquises. [Clôture approuvée le 2026-12-04](../../operations/autonomous-package/fork-reconstruction.md#clôture-fonctionnelle-approuvée-le-2026-12-04). |
 | [MEP-023 — Actualiser le README et l’architecture](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
 | [MEP-056 — Actualiser le backlog](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
@@ -57,7 +58,7 @@ d’exploitation. La clôture fonctionnelle relève d’une décision distincte,
    021) → 061 → 062 → 025. Le diagnostic 025 fournit à 063 les vérifications des commandes workers.
    L’automatisation et la supervision relèvent de 063. Le candidat final intégrera ces capacités à leur livraison.
 3. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent
-   la capacité 063 et pourront avancer sur des clones distincts ; 026 + 027 → 065 (rollback). 028 suit les commandes d’installation livrées ; 066 suit
+   la capacité 063 et pourront avancer sur des clones distincts ; 026 + 027 → 065 (rollback). 028 est réalisé sur les commandes d’installation publiées ; 066 suit
    les opérations réelles. La reprise du fork et la reconstruction du package applicatif de 029 sont démontrées.
 4. **Candidat final** : réassembler 024 avec le build courant, services et outils de reprise désormais
    livrés. Identifier SHA/version/manifeste/empreintes, profil mesuré et configuration expurgée. Aucun outil futur déclaré présent.

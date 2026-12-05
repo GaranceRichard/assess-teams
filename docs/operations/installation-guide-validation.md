@@ -24,13 +24,24 @@ de boucle locale et une résolution privée du nom de test. Aucun dossier d’ad
 produit sur le banc. La qualification cible I03 exige le runtime admis par le MESS (I01),
 le candidat exact et les identités, ACL, certificats, flux et chemins du site. [TEC-01](../quality/technical-acceptance-installation.md#tec-01).
 
-## Revue documentaire et décision
+## Revue documentaire
 
 Le plan a été rédigé avant le guide. La revue a couvert le README, l’index, les règles agents,
 la charte, la DoD, la stratégie de tests, les fondamentaux, le contrat API et le suivi MESS.
 L’impact est documentaire. Les suites backend, frontend et E2E sont hors périmètre du diff.
-La clôture fonctionnelle est soumise au responsable produit sur les critères F16 et les preuves
-ci-dessus. Le registre garde le statut Ouvert et la date N/A dans l’attente de sa décision.
+
+## Clôture fonctionnelle approuvée le 2026-12-05
+
+Le responsable produit approuve la clôture fonctionnelle de MEP-028 au titre des critères F16,
+sans dérogation, au 2026-12-05. Le registre E04 inscrit MEP-028 **Réalisé** à cette date.
+La décision s’appuie sur les preuves de banc ci-dessus et sur le guide publié dans
+`9d81b90a04c2640375e4d9c8c69c190257f3c7b9`. [CI du guide](https://github.com/GaranceRichard/assess-teams/actions/runs/47572424589).
+
+L’admission du runtime externe par le MESS (I01) et la qualification sur le site cible (I03)
+restent ouvertes avec l’intégralité de leurs exigences. La recette doit porter sur le candidat
+exact, avec le runtime admis et les identités, ACL, certificats, flux et chemins du site.
+[Protocole I01](distribution-inventory/runtime-i01-protocol.md) ·
+[Recette TEC-01](../quality/technical-acceptance-installation.md#tec-01).
 
 ## Préparation du chantier et plan de validation
 
