@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fixture, git, success } from "./publication-fixture.mjs";
 
@@ -18,6 +18,16 @@ test("npm entry point pushes the validated branch and fast-forwards the primary"
   assert.equal(git(f.primary, "rev-parse", "origin/main"), candidate);
   assert.equal(git(f.primary, "status", "--porcelain"), "");
   assert.equal(git(pbi, "branch", "--show-current"), "pbi");
+});
+
+test("the Unix publisher handles a long temporary directory", { skip: process.platform === "win32" }, async (t) => {
+  const f = fixture();
+  t.after(() => f.cleanup());
+  const pbi = f.branch("pbi");
+  const temporary = join(f.root, "t".repeat(110));
+  mkdirSync(temporary);
+  await success(f.start(pbi, { temporary }));
+  assert.equal(f.tip(), git(pbi, "rev-parse", "HEAD"));
 });
 
 test("dirty primary and divergent main block publication", async (t) => {

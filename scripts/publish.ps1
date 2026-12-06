@@ -115,8 +115,14 @@ function Publish-Candidate {
     & node (Join-Path $PSScriptRoot 'quality/main-protection.mjs') $Root | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'Protections main incompatibles.' }
     $name = 'assess-publish-' + [Guid]::NewGuid().ToString('N')
+    $options = [IO.Pipes.PipeOptions]::Asynchronous
+    if ($PSVersionTable.Platform -eq 'Unix') {
+        # An absolute socket path keeps the endpoint below the Unix path limit even with a long TMPDIR.
+        $name = "/tmp/$name"
+        $options = $options -bor [IO.Pipes.PipeOptions]::CurrentUserOnly
+    }
     $pipe = [IO.Pipes.NamedPipeServerStream]::new($name, [IO.Pipes.PipeDirection]::Out, 1,
-        [IO.Pipes.PipeTransmissionMode]::Byte, [IO.Pipes.PipeOptions]::Asynchronous)
+        [IO.Pipes.PipeTransmissionMode]::Byte, $options)
     $push = $null
     try {
         $ready = $pipe.BeginWaitForConnection($null, $null)

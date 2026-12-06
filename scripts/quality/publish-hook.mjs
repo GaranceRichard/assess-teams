@@ -1,12 +1,18 @@
 import { createConnection } from "node:net";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
+function pipeAddress(name) {
+  const windows = process.platform === "win32";
+  const expected = windows
+    ? /^assess-publish-[a-f0-9]{32}$/
+    : /^\/tmp\/assess-publish-[a-f0-9]{32}$/;
+  if (!expected.test(name)) throw new Error("Canal de publication invalide");
+  return windows ? "\\\\.\\pipe\\" + name : name;
+}
+
 export function waitForPublication(pipe, validationMs) {
-  if (!/^assess-publish-[a-f0-9]{32}$/.test(pipe))
-    throw new Error("Canal de publication invalide");
+  pipeAddress(pipe);
   console.log("[PUBLISH] validationMs=" + Math.round(validationMs));
   const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), pipe], {
     stdio: "inherit",
@@ -15,12 +21,7 @@ export function waitForPublication(pipe, validationMs) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const name = process.argv[2];
-  const address =
-    process.platform === "win32"
-      ? "\\\\.\\pipe\\" + name
-      : join(tmpdir(), "CoreFxPipe_" + name);
-  const socket = createConnection(address);
+  const socket = createConnection(pipeAddress(process.argv[2]));
   let message = "";
   process.exitCode = 1;
   socket.setEncoding("utf8");

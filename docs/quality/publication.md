@@ -84,3 +84,30 @@ Le court a terminé son premier appel en 3 939 ms, alors que la barrière du hoo
 fermée. L'ancien script refusait immédiatement cet appel et le court a dû retenter après
 la fin de la publication du long. La détention du verrou pour le chantier long a diminué
 d'environ 89 % dans ce scénario. Les durées sont des mesures du banc local synthétique.
+
+
+## Préparation du changement — longueur du canal Unix
+
+- Périmètre : construire un chemin de socket court pour le canal d'admission des publications sous Unix.
+- Objectif : corriger l'échec du gate Linux observé sur le SHA publié 8c5401b.
+- Effets attendus : le hook et l'éditeur communiquent quand le dossier temporaire a un chemin long.
+- Risques : divergence d'adresse entre PowerShell et Node, perte de l'isolation du canal entre utilisateurs.
+- Vérification : reproduire avec un TMPDIR long, rejouer les fixtures Git natives sur les plateformes disponibles et livrer avec le pré-push et la CI indépendants.
+- Plan de validation : couvrir la création et l'usage du canal, le push, la concurrence et la reprise dans les fixtures Git. Le gate du dépôt classe les scripts de validation en transverse. Aucun parcours produit supplémentaire ne relève du diagnostic ciblé.
+- Fichier : `scripts/publish.ps1`
+- Fichier : `scripts/quality/publish-hook.mjs`
+- Fichier : `scripts/quality/tests/publication-fixture.mjs`
+- Fichier : `scripts/quality/tests/validation-publish.test.mjs`
+
+## Vérification du canal Unix
+
+La CI Linux du premier push a reproduit une limite de longueur de socket lorsque le chemin du
+dossier temporaire du gate est long. L'éditeur Unix utilise une adresse absolue courte et réserve
+le canal à l'utilisateur courant. Le test de régression lance le vrai hook et vérifie le SHA du
+remote Git jetable avec un dossier temporaire de plus de 108 caractères.
+
+Le test a échoué avant correction dans un conteneur Linux hors réseau et a réussi après correction.
+La suite ciblée Linux a validé les onze scénarios applicables avec un dossier temporaire profond.
+La mesure du push initial vers GitHub a relevé 4 080,744 s de validation, 2 ms d'attente et 3 608 ms
+de détention du verrou, fast-forward local inclus. Son échec CI Linux reste visible dans
+[le premier run de publication](https://github.com/GaranceRichard/assess-teams/actions/runs/47579222701).

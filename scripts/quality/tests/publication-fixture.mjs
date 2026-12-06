@@ -93,14 +93,18 @@ export function fixture({ legacy } = {}) {
   };
   const children = new Set();
   const processes = [];
-  const start = (worktree, { npm = false, extra = [], script = "scripts/publish.ps1" } = {}) => {
+  const start = (worktree, { npm = false, extra = [], script = "scripts/publish.ps1", temporary } = {}) => {
     const powershell = process.platform === "win32" ? "powershell.exe" : "pwsh";
     const policy = process.platform === "win32" ? ["-ExecutionPolicy", "Bypass"] : [];
     const child = spawn(npm ? process.execPath : powershell, npm
       ? ["scripts/run-powershell.mjs", script, ...extra]
       : ["-NoProfile", ...policy, "-File", script, ...extra], {
       cwd: worktree,
-      env: { ...env, TEST_PUBLICATION_CONTROL: root },
+      env: {
+        ...env,
+        TEST_PUBLICATION_CONTROL: root,
+        ...(temporary && { TMPDIR: temporary }),
+      },
       stdio: ["ignore", "pipe", "pipe"],
     });
     children.add(child);
