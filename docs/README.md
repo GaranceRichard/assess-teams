@@ -64,6 +64,7 @@ Ce dossier regroupe toute la documentation du dépôt par responsabilité. Le [R
 - [MEP-061 — Pose locale du package et des wheels](operations/installation-components.md).
 - [MEP-062 — Initialisation SQLite et bootstrap Superadmin](operations/installation-database.md).
 - [MEP-025 — Diagnostic de l’installation](operations/installation-diagnostic.md).
+- [MEP-063 — Cycle d’exploitation REF-WIN-01](operations/installation-cycle.md).
 - [MEP-021 — Chargement de la configuration de production](operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité).
 - [MEP-022 — Contrat d’exploitation et protocoles de charge et de reprise](operations/operations.md).
 

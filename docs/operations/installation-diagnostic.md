@@ -77,8 +77,8 @@ Le code de sortie désigne le premier échec. Après Health, le rapport peut sig
 plusieurs échecs HTTP. Le diagnostic vérifie les migrations et le compte en lecture seule.
 Il charge les commandes `send_pending_notifications`, `send_password_reset_emails`,
 `send_due_evaluation_notifications` et `purge_journals` et vérifie que leur aide est générable.
-La remise, les échéances et la purge restent des invocations explicites de l’exploitant.
-MEP-063 porte leur automatisation et leur supervision.
+Le [cycle MEP-063](installation-cycle.md) supervise la remise et les échéances et réutilise
+ces sondes. La purge garde son autorisation et sa procédure dédiées.
 
 ## Preuves sur banc et qualification cible
 

@@ -1,8 +1,8 @@
 # MEP-022 — Cycle, surveillance et interventions
 
 [Contrat, rôles et trace commune](operations.md) ; [continuité](operations-continuity.md).
-Les séquences de service ci-dessous sont définies pour REF-WIN-01, leur automatisation reste MEP-063.
-Aucun nom de service Windows déjà installé n'est supposé.
+Les séquences de service ci-dessous sont définies pour REF-WIN-01, leur automatisation est décrite dans le [cycle MEP-063](installation-cycle.md).
+Les noms de tâches sont déterminés à la préparation de chaque instance.
 
 ## O01 — Démarrage
 

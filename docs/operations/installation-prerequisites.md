@@ -34,7 +34,7 @@ le profil. Les versions, binaires, empreintes et refus exacts sont dans l’[inv
 | D06 — identités | Compte de service non admin pour API/workers ; installation habilitée distincte ; frontal sans accès base/secrets applicatifs | ACL positives/négatives à vérifier ; secret injecté en privé, Superadmin Django initial créé explicitement par MEP-062 |
 | D07 — persistance | `C:\AssessTeams\releases` et `runtime` ; `C:\ProgramData\AssessTeams\config`, `data`, `logs`, `tmp`, `backups` | Racines paramétrables, SQLite dans data ; ACL répertoire et journal rollback ; backup protégé, séparé du remplacement du code |
 | D08 — courriel | Relais interne de recette avec TLS reconnu, expéditeur fictif autorisé et boîte de test ; hôte/credentials injectés | Aucun relais MESS présumé disponible ; panne persistée sans annuler le succès métier, remise incertaine jamais rejouée aveuglément |
-| D09 — exécution | Planificateur Windows : deux workers de remise chaque minute sans chevauchement et sans `--watch`, échéances quotidiennes à 02:00 America/Toronto | Cadences de référence MEP-022, paramètres adaptables, état/codes visibles et reprise bornée. Services/tâches relèvent de MEP-063. |
+| D09 — exécution | Planificateur Windows : deux workers de remise chaque minute sans chevauchement et sans `--watch`, échéances quotidiennes à 02:00 America/Toronto | Cadences de référence MEP-022, paramètres adaptables, état/codes visibles et reprise bornée. Services et tâches relèvent du [cycle MEP-063](installation-cycle.md). |
 
 [Waitress](https://docs.pylonsproject.org/projects/waitress/en/stable/) documente Windows et CPython 3.13.
 [Caddy](https://caddyserver.com/docs/caddyfile/directives/tls) permet les certificats fournis localement.

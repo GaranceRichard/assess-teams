@@ -28,7 +28,7 @@ Les répertoires backend et frontend sont identifiés par les arbres Git ci-dess
 - Ordonnanceur du profil : Planificateur de tâches Windows, composant de l’OS Server 2022 Standard 10.0.20348.5873 de référence, non redistribué. Versions et empreintes réelles de Schedule/schtasks/taskschd à relever avec le build de l’hôte au préflight.
 - Les fréquences du profil (remise chaque minute, échéances 02:00) ne créent ni Celery, Redis, APScheduler, cron, service wrapper ou module PowerShell externe.
 - Aucun serveur ASGI additionnel, Gunicorn, IIS, Docker, Node ou npm requis sur cible par cette nomenclature.
-- MEP-063 livrera services/tâches : aucune tâche n’est créée, aucun wrapper non livré n’est supposé. L’inventaire du candidat devra incorporer tout composant effectivement ajouté alors.
+- Le [cycle MEP-063](../installation-cycle.md) ajoute deux lanceurs Python applicatifs sous `scripts/operations`, incorporés par MEP-024 avec les sources. Caddy est exécuté directement par le Planificateur.
 
 SQLite, smtplib, ssl, zoneinfo et les outils OS proviennent des composants déjà nommés ; le relais SMTP, le DNS, le temps et les certificats locaux restent des services/entrées du profil.
 Leur compatibilité opérationnelle et les ACL se prouvent sur le banc réel ; aucune version de serveur SMTP ou de certificat privé n’est inventée.
