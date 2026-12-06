@@ -91,20 +91,21 @@ class ExternalRuntimeTests(unittest.TestCase):
             check=False,
         )
 
+    def assert_refused(self, result, reason):
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(reason, " ".join(result.stderr.split()))
+
     def test_package_integrity_succeeds_without_runtime_but_preflight_refuses(self):
         self.assertEqual(self.preflight("-IntegrityOnly").returncode, 0)
         result = self.preflight()
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("external runtime missing", result.stderr)
+        self.assert_refused(result, "external runtime missing")
 
     def test_runtime_requires_independent_admission_and_refuses_changes(self):
         self.runtime.mkdir()
         binary = self.runtime / "python.exe"
         shutil.copyfile(sys.executable, binary)
         args = ("-Runtime", str(self.runtime))
-        self.assertIn(
-            "trusted runtime admission required", self.preflight(*args).stderr
-        )
+        self.assert_refused(self.preflight(*args), "trusted runtime admission required")
         evidence = {
             "format": 1,
             "profile": "REF-WIN-01",
@@ -118,25 +119,22 @@ class ExternalRuntimeTests(unittest.TestCase):
         }
         write_json(self.admission, evidence)
         args += ("-RuntimeAdmission", str(self.admission), "-RuntimeAdmissionSha256")
-        self.assertIn(
-            "admission SHA-256 mismatch", self.preflight(*args, "0" * 64).stderr
+        self.assert_refused(
+            self.preflight(*args, "0" * 64), "admission SHA-256 mismatch"
         )
         result = self.preflight(*args, digest(self.admission.read_bytes()))
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("incompatible runtime version", result.stderr)
+        self.assert_refused(result, "incompatible runtime version")
         evidence["decision"] = "pending"
         evidence["version"] = "3.13.18"
         write_json(self.admission, evidence)
         result = self.preflight(*args, digest(self.admission.read_bytes()))
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("runtime not admitted", result.stderr)
+        self.assert_refused(result, "runtime not admitted")
         evidence["decision"] = "admitted"
         write_json(self.admission, evidence)
         with binary.open("ab") as stream:
             stream.write(b"altered")
         result = self.preflight(*args, digest(self.admission.read_bytes()))
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("altered I01: runtime file", result.stderr)
+        self.assert_refused(result, "altered I01: runtime file")
 
     def test_wrong_machine_refused_even_with_matching_hashes(self):
         self.runtime.mkdir()
@@ -167,5 +165,4 @@ class ExternalRuntimeTests(unittest.TestCase):
             "-RuntimeAdmissionSha256",
             digest(self.admission.read_bytes()),
         )
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("incompatible runtime machine", result.stderr)
+        self.assert_refused(result, "incompatible runtime machine")

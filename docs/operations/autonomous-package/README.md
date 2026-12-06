@@ -96,3 +96,19 @@ payload frontend, ainsi que des URLs Caddy avec les tables canoniques. package_v
 et package_caddy.py seront renforcés avant publication ; test_package_refusals.py exercera
 un reçu divergent et une origine Caddy inventée sur copies rescellées du candidat réel.
 Le SHA externe demeure l'ancre de confiance après transport, sans risque accepté.
+
+## Préparation du changement — assertions des refus Windows (MEP-063)
+
+- Périmètre : adapter les assertions de trois tests du précontrôle MEP-024 aux sorties Windows.
+- Objectif : vérifier le motif sémantique même lorsque PowerShell replie la ligne d’erreur à la largeur de sa console.
+- Effets attendus : chaque scénario conserve son motif exact et vérifie que le refus sort avec le code 1.
+- Risques : une assertion trop permissive pourrait passer sur un diagnostic ou un code de sortie erroné.
+- Vérification : reproduire les trois échecs dans le worktree dédié puis rejouer le fichier de tests et le gate bloquant sur le candidat.
+- Fichier : `scripts/distribution/test_package_runtime.py`
+
+Le pré-push initial a reproduit les trois échecs après un retour à la ligne
+entre les mots du motif. La correction se limite au test et normalise les
+espaces de stderr avant de comparer les mots. Le vérificateur et ses motifs
+de refus demeurent ceux du package publié.
+
+Les trois tests corrigés passent sous Windows dans le même worktree.
