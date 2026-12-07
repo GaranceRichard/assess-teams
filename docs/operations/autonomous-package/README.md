@@ -1,5 +1,69 @@
 # MEP-024 — Assemblage autonome REF-WIN-01
 
+## Arbitrages produit du 7 décembre 2026
+
+Le responsable produit accepte l’audit de périmètre. Il refuse la remise d’un checkout complet
+sur la cible MESS et approuve un lot minimal d’outillage, inventorié et lié au SHA du candidat.
+Le second environnement Python sur cible n’est pas approuvé en l’état. L’étude doit privilégier
+le CPython privé fourni et admis par le MESS et conserver les contrôles préalables à son admission.
+Si un second Python s’avère indispensable, présenter la nécessité démontrée et soumettre son
+usage à décision produit avant toute pérennisation.
+
+Caddy, Waitress, le Planificateur Windows et le drainage sont conservés. Docker peut servir
+ponctuellement à une qualification. L’installation et l’exploitation MESS demeurent indépendantes
+de Docker, Node/npm, Vite et d’Internet. La reconstruction locale de CPython reste abandonnée.
+
+## Plan minimal de consolidation MEP-024 — soumis à décision produit
+
+1. **Fermer l’inventaire de remise.** Lister les points d’entrée publiés et leurs dépendances
+   d’exécution exactes pour vérifier, préparer, poser, initialiser, diagnostiquer et piloter le cycle.
+   Partir des scripts distribution réellement appelés, du vérificateur PowerShell, des lanceurs
+   d’exploitation et des modules, schémas et métadonnées déjà livrés. Réutiliser les fichiers
+   du package quand ils suffisent. Rattacher les fichiers du lot, leurs tailles et leurs SHA-256
+   au SHA source et au manifeste reçu par un canal de confiance. Conserver le contrôle par une
+   copie fiable du vérificateur. Exclure les métadonnées Git, outils de fabrication et de test,
+   venv de développement, caches et fichiers privés.
+2. **Étudier la séquence avec un seul Python sur cible.** Avant toute exécution de CPython,
+   conserver le contrôle PowerShell de l’intégrité du package et du lot, puis les contrôles
+   statiques du dossier d’admission, du chemin privé, de l’inventaire exact, des empreintes
+   et de l’architecture PE. La sonde isolée existante reste la première exécution autorisée,
+   après ces contrôles statiques. Poursuivre avec les outils Python uniquement après succès
+   de la sonde ABI, GIL et chemins d’import. Le plan préparatoire indépendant reste possible
+   sur le poste de préparation. Vérifier les contrôles du préflight qui doivent aussi réussir
+   sur la cible avant l’admission et préserver leur ordre, leurs refus et l’absence d’écriture
+   destructive. Si nécessaire, étudier la couverture minimale en PowerShell pour ces seuls
+   contrôles, en évitant de dupliquer le contrat applicatif.
+3. **Lever la dépendance circulaire de démarrage.** Le préflight Python actuel importe Django
+   et le validateur JSON avant la pose. La vérification et la pose des wheels utilisent pip et
+   son module intégré de lecture des métadonnées. Étudier un amorçage depuis les seuls fichiers
+   authentifiés de la remise, exécuté sous le runtime admis et isolé du Python système.
+   Vérifier si un pip local et inventorié dans le lot peut conserver les pins, empreintes,
+   contrôles de compatibilité et refus réseau existants sans imposer pip ou ensurepip au runtime
+   fourni. Si le préflight ou l’amorçage empêche cette séquence, documenter le refus reproductible,
+   l’ordre nécessaire des contrôles et les options essayées. Soumettre alors les versions, la
+   provenance, la durée d’usage et les conditions de retrait du second environnement envisagé.
+4. **Consolider les interfaces de remise après accord.** Limiter le changement MEP-024 à
+   la sélection, au manifeste, à la vérification et à la manière d’invoquer les outils depuis
+   le lot. Décrire les prérequis par étape, notamment le rôle du runtime privé et de l’outillage.
+   Aligner les instructions concernées une fois la séquence retenue. Conserver les contrats
+   fonctionnels et les preuves existantes. Préserver les chantiers MEP-026 et MEP-027.
+   Le réassemblage du candidat final suivra les critères MEP-024 et consommera les outils
+   effectivement livrés au SHA.
+
+**Vérification proposée pour le changement futur.** Contrôler l’inventaire et l’intégrité
+sur une copie isolée sans checkout ni Python global. Exercer le refus d’un outil absent,
+altéré ou issu d’un autre SHA, le refus sans admission valide avant exécution du runtime,
+puis les points d’entrée réels avec les dépendances locales et le réseau Internet indisponible.
+Cibler les changements de chemin et d’amorçage, puis appliquer les gates du diff réel.
+Réutiliser les preuves acquises lorsque leurs entrées effectives restent identiques.
+I01, I03 et les PV du candidat exact restent attachés à leurs critères existants.
+
+**État de la décision.** Les arbitrages de périmètre ci-dessus sont acquis. Le plan de
+consolidation attend l’accord produit avant étude technique ou correction. Cette consignation
+est documentaire. Les clôtures fonctionnelles et les preuves publiées conservent leur portée.
+La revue documentaire situe le plan chez MEP-024 et laisse la vitrine produit inchangée
+tant que la procédure d’installation exposée reste celle publiée.
+
 ## Préparation du changement — runtime fourni par le MESS
 
 - Périmètre : adapter le manifeste MEP-024 et les vérificateurs à un prérequis CPython privé provisionné hors de l’archive.
