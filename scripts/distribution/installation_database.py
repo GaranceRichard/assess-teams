@@ -31,7 +31,9 @@ DIAGNOSTICS = {
 }
 
 
-def initialize_database(backend, dependencies, configuration, database, python, bootstrap=None):
+def initialize_database(
+    backend, dependencies, configuration, database, python, bootstrap=None, *, mode=""
+):
     """Run Django with the installed payload and dependencies, including on the bench."""
     environment = dict(
         os.environ,
@@ -54,6 +56,7 @@ def initialize_database(backend, dependencies, configuration, database, python, 
             str(Path(__file__).resolve().parent),
             str(database),
             str(bootstrap) if bootstrap is not None else "",
+            mode,
         ],
         cwd=python.parent,
         env=environment,

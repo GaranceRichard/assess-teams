@@ -81,7 +81,7 @@ def publish_assets(source, destination):
         )
 
 
-def publish_release(package, release, python, identity, event):
+def publish_release(package, release, python, identity, event, *, quiet=False):
     with tempfile.TemporaryDirectory(
         dir=release.parent, prefix=".assess-install-"
     ) as staging:
@@ -92,9 +92,10 @@ def publish_release(package, release, python, identity, event):
         event("package-copied")
         wheelhouse = payload / "python"
         dependencies = staged / "site-packages"
-        locked = verify_wheels(wheelhouse)
+        wheel_options = {"quiet": True} if quiet else {}
+        locked = verify_wheels(wheelhouse, **wheel_options)
         event("wheels-verified")
-        install_verified_wheels(wheelhouse, python, dependencies, locked)
+        install_verified_wheels(wheelhouse, python, dependencies, locked, **wheel_options)
         event("wheels-installed")
         write_json(
             staged / "installation.json",
@@ -104,6 +105,18 @@ def publish_release(package, release, python, identity, event):
             },
         )
         staged.rename(release)
+
+
+def ensure_release(package, release, python, identity, event, *, quiet=False):
+    reject_link(release)
+    if release.exists():
+        for name in ("package", "installation.json", "site-packages"):
+            reject_link(release / name)
+        check_release(release, identity)
+        event("release-reused")
+    else:
+        publish_release(package, release, python, identity, event, quiet=quiet)
+        event("release-published")
 
 
 def install_release(package, document, python, identity):
@@ -136,12 +149,7 @@ def install_release(package, document, python, identity):
 
         event("started")
         try:
-            if release.exists():
-                check_release(release, identity)
-                event("release-reused")
-            else:
-                publish_release(package, release, python, identity, event)
-                event("release-published")
+            ensure_release(package, release, python, identity, event)
             for name, destination in destinations.items():
                 publish_assets(release / "package/web" / name, destination)
                 event("assets-verified", component=name)

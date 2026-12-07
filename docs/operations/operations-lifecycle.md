@@ -119,8 +119,8 @@ Ne jamais programmer `--watch` chaque minute. Les limites, états et droits rest
   sauvegarde vérifiée, point de retour et contrôles de sortie identifiés. Pour un changement qui
   exige un retour, vérifier au préalable que la procédure de retour a été éprouvée pour ce couple.
 - **Geste :** consigner l'état initial, arrêter selon O02 si nécessaire, préserver configuration/données,
-  appliquer uniquement la procédure du changement, puis O01/O03. Pour un upgrade, suivre MEP-026
-  lorsqu'il sera livré ; aucune commande de downgrade ou de modification de schéma improvisée.
+  appliquer uniquement la procédure du changement, puis O01/O03. Pour un upgrade, suivre la
+  [procédure MEP-026](installation-upgrade.md), y compris le filtrage des accès jusqu’aux contrôles O03.
 - **Sortie observable :** version/configuration attendues, migrations compatibles, contrôles métier
   et intégrité satisfaits, pas de processus résiduel/double effet, durée d'interruption mesurée.
 - **Diagnostic et échec :** arrêter si incompatibilité, migration échouée, sauvegarde absente ou

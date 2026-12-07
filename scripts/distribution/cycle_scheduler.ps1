@@ -1,8 +1,9 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('register', 'snapshot', 'enable', 'disable', 'run', 'ports')][string]$Action,
+    [Parameter(Mandatory)][ValidateSet('register', 'snapshot', 'enable', 'disable', 'run', 'ports', 'rebind')][string]$Action,
     [Parameter(Mandatory)][string]$PlanFile,
-    [string]$Component
+    [string]$Component,
+    [string]$NextPlan
 )
 
 $ErrorActionPreference = 'Stop'
@@ -137,6 +138,12 @@ if ($Action -eq 'ports') {
 }
 if ($Action -eq 'register') {
     Register-Components
+    return
+}
+if ($Action -eq 'rebind') {
+    . (Join-Path $PSScriptRoot 'upgrade_scheduler.ps1')
+    try { Update-ComponentActions $NextPlan }
+    catch { throw 'Modification des actions refusee. Laisser les taches desactivees.' }
     return
 }
 if ($Action -eq 'snapshot') {

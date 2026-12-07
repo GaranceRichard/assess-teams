@@ -4,6 +4,7 @@
 O07 et O08 décrivent des essais sur banc isolé, avec un inventaire du package et de la configuration
 effectifs avant chaque campagne. L’outil [MEP-064](sqlite-backup.md) couvre la sauvegarde O07,
 dont la [qualification fonctionnelle est approuvée le 2026-11-30](sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30).
+La [mise à jour MEP-026](installation-upgrade.md) rattache le lot vérifié au couple de versions.
 La [procédure MEP-027](sqlite-restore.md) fournit la restauration O08 sur un clone neuf.
 Le rollback après mise à jour relève de MEP-065 et la recette MEP-072 doit établir
 l’aptitude de la chaîne. Pour une intervention réelle, appliquer uniquement une

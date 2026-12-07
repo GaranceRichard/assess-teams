@@ -75,8 +75,9 @@ Il produit le plan et la configuration du frontal. Le Planificateur conserve les
 identifiants des comptes saisis dans les invites natives. L’enregistrement crée les
 cinq tâches désactivées et refuse un nom déjà pris. Les noms dérivent du chemin
 SQLite pour que deux préparations de la même base entrent en conflit. Un changement
-de configuration ou de version exige un plan correspondant et une intervention
-d’installation sur les définitions enregistrées.
+de configuration exige une intervention d’installation. La [mise à jour MEP-026](installation-upgrade.md)
+fait évoluer les actions des tâches avec le plan et la version. Le marqueur de maintenance bloque
+`prepare`, `start` et `restart` en cas d’intervention inachevée.
 
 ## Exploiter l’instance
 

@@ -17,7 +17,7 @@ WHEELHOUSE = ROOT / "distribution/python/ref-win-01"
 SCRIPTS = Path(__file__).resolve().parent
 
 
-def verify(wheelhouse=WHEELHOUSE):
+def verify(wheelhouse=WHEELHOUSE, *, quiet=False):
     source = (INVENTORY / "python.md").read_text(encoding="utf-8")
     locked = pins(
         (wheelhouse / "requirements.txt").read_text(encoding="utf-8"), strict=True
@@ -51,7 +51,8 @@ def verify(wheelhouse=WHEELHOUSE):
         name, version = matches[0]
         items[name] = verify_metadata(path, name, version, notices)
     verify_closure(items)
-    print("PASS 15 exact wheels, hashes, tags, transitives and 26 original notices")
+    if not quiet:
+        print("PASS 15 exact wheels, hashes, tags, transitives and 26 original notices")
     return locked
 
 
@@ -82,7 +83,7 @@ def runtime_profile(python):
     return profile
 
 
-def install_verified_wheels(wheelhouse, python, destination, locked):
+def install_verified_wheels(wheelhouse, python, destination, locked, *, quiet=False):
     import pip
     from pip._vendor.packaging.utils import canonicalize_name
 
@@ -112,11 +113,13 @@ def install_verified_wheels(wheelhouse, python, destination, locked):
         "-r",
         str(wheelhouse / "requirements.txt"),
     ]
-    print("COMMAND " + subprocess.list2cmdline(command), flush=True)
-    subprocess.run(command, check=True, cwd=python.parent, env=environment)
+    if not quiet:
+        print("COMMAND " + subprocess.list2cmdline(command), flush=True)
+    subprocess.run(command, check=True, cwd=python.parent, env=environment, capture_output=quiet)
     output = subprocess.check_output(
         [*isolated_python, str(SCRIPTS / "probe_installed.py"), str(destination)],
         text=True,
+        stderr=subprocess.PIPE if quiet else None,
         cwd=python.parent,
         env=environment,
     )
@@ -127,7 +130,8 @@ def install_verified_wheels(wheelhouse, python, destination, locked):
         == {n: v for n, (v, _) in locked.items()},
         "Installed versions differ from lock",
     )
-    print(output, end="")
+    if not quiet:
+        print(output, end="")
 
 
 def qualify(wheelhouse, python, destination):

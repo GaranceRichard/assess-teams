@@ -134,6 +134,7 @@ décrivent le banc et les conditions d’exploitation.
 - [Initialisation SQLite et bootstrap Superadmin MEP-062](docs/operations/installation-database.md)
   pour la commande d’exploitation et sa qualification sur banc.
 - [Cycle d’exploitation MEP-063](docs/operations/installation-cycle.md) pour démarrer, observer et arrêter les services et les tâches.
+- [Mise à jour MEP-026](docs/operations/installation-upgrade.md) pour préparer la nouvelle version, sauvegarder la base et contrôler la reprise.
 - [Diagnostic d’installation MEP-025](docs/operations/installation-diagnostic.md)
 - [Contrat d’exploitation MEP-022](docs/operations/operations.md) pour le démarrage, la surveillance,
   SMTP, la purge et les protocoles de charge et de reprise.

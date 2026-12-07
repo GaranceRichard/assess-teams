@@ -17,6 +17,9 @@ from installation_diagnostic import DiagnosticParser, diagnose_prepared, new_rep
 from installation_release import reject_link
 
 
+MAINTENANCE_FILE = "upgrade.pending"
+
+
 @contextmanager
 def operation_lock(state):
     if os.name != "nt":
@@ -40,7 +43,8 @@ def operation_lock(state):
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def prepare(args):
@@ -85,6 +89,11 @@ def prepare(args):
 
 
 def operate(args, report):
+    if args.operation in {"prepare", "start", "restart"}:
+        maintenance = args.state / MAINTENANCE_FILE
+        reject_link(maintenance)
+        if maintenance.exists():
+            raise CycleError("upgrade-maintenance")
     if args.operation == "prepare":
         return prepare(args)
     plan = read_plan(args.state)

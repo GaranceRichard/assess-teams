@@ -28,6 +28,7 @@ DOCUMENTS = [
     "operations-lifecycle.md",
     "operations-continuity.md",
     "installation-prerequisites.md",
+    "installation-upgrade.md",
     "configuration/unique-contract.md",
     "configuration/unique-loading.md",
     "frontend-distribution/README.md",

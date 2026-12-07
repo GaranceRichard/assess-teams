@@ -17,11 +17,11 @@ class Scheduler:
             Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
         )
 
-    def call(self, action, component=None):
+    def call(self, action, component=None, *, next_plan=None):
         command = [
             str(self.shell),
             "-NoProfile",
-            "-NonInteractive",
+            *(["-NonInteractive"] if action != "rebind" else []),
             "-File",
             str(Path(__file__).with_name("cycle_scheduler.ps1")),
             "-Action",
@@ -32,6 +32,9 @@ class Scheduler:
         if component:
             command += ["-Component", component]
         try:
+            if action == "rebind":
+                subprocess.run([*command, "-NextPlan", str(next_plan)], check=True)
+                return None
             result = subprocess.run(command, capture_output=True, timeout=30, check=True)
             if action in {"snapshot", "ports"}:
                 return json.loads(result.stdout)

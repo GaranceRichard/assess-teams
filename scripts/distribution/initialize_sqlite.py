@@ -73,7 +73,32 @@ def migration_plan():
     return executor.migration_plan(loader.graph.leaf_nodes())
 
 
-def initialize(expected_database, bootstrap):
+def forward_plan():
+    plan = migration_plan()
+    if any(backwards or not migration.atomic for migration, backwards in plan):
+        raise ValueError("Non-forward or non-atomic migration")
+    return plan
+
+
+def check_upgrade(expected_database, snapshot):
+    try:
+        django.setup()
+        database = Path(connection.settings_dict["NAME"])
+        if database != Path(expected_database) or not Path(snapshot).is_file():
+            return Refusal.CONFIGURATION
+        connection.settings_dict["NAME"] = Path(snapshot).as_uri() + "?mode=ro"
+        with transaction.atomic():
+            forward_plan()
+    except (Exception, KeyboardInterrupt):
+        return Refusal.COMPATIBILITY
+    finally:
+        connection.close()
+    return 0
+
+
+def initialize(expected_database, bootstrap, mode=""):
+    if mode == "upgrade-plan":
+        return check_upgrade(expected_database, bootstrap)
     phase = Refusal.CONFIGURATION
     database_connection_ready = False
     try:
@@ -83,6 +108,10 @@ def initialize(expected_database, bootstrap):
         if database != Path(expected_database):
             return phase
         phase = Refusal.ACCESS
+        if mode == "upgrade":
+            if bootstrap or not database.is_file():
+                return phase
+            connection.settings_dict["NAME"] = database.as_uri() + "?mode=rw"
         try:
             check_write_access(database)
         except ValueError:
@@ -91,9 +120,7 @@ def initialize(expected_database, bootstrap):
         # the transaction. Explicit checks keep DDL and data rollback-safe.
         with connection.constraint_checks_disabled(), transaction.atomic():
             phase = Refusal.COMPATIBILITY
-            plan = migration_plan()
-            if any(backwards or not migration.atomic for migration, backwards in plan):
-                return phase
+            plan = forward_plan()
             phase = Refusal.MIGRATION
             call_command("migrate", interactive=False, verbosity=0)
             if plan and migration_plan():
