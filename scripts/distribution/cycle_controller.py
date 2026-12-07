@@ -42,12 +42,23 @@ class Controller:
         if self.scheduler.call("ports")["occupied"]:
             raise CycleError("port-open")
 
-    def status(self, report):
+    def status(self, report, *, services_only=False):
         tasks = self.snapshot()
         report["components"] = tasks
         if not any(task["active"] or task["enabled"] for task in tasks.values()):
             self.ensure_ports_closed()
             return "stopped"
+        if services_only:
+            if (
+                self.workers.exists()
+                or not all(
+                    tasks[name]["active"] == 1 and tasks[name]["enabled"] for name in SERVICES
+                )
+                or any(tasks[name]["active"] or tasks[name]["enabled"] for name in WORKERS)
+            ):
+                raise CycleError("workers-not-suspended-or-service-unavailable")
+            self.verify_health()
+            return "running-with-workers-suspended"
         if (
             not self.workers.exists()
             or not all(tasks[name]["active"] == 1 for name in SERVICES)
@@ -69,18 +80,22 @@ class Controller:
                 > 2 * interval
             ):
                 raise CycleError("missed-" + name)
+        self.verify_health()
+        return "running"
+
+    def verify_health(self):
         try:
             self.probe()
         except (OSError, ValueError, http.client.HTTPException):
             raise CycleError("health") from None
-        return "running"
 
-    def start(self, diagnose, report):
+    def start(self, diagnose, report, *, services_only=False):
         previous = self.snapshot()
         if any(task["enabled"] or task["active"] for task in previous.values()):
             raise CycleError("instance-not-stopped")
         self.ensure_ports_closed()
         self.api_stop.unlink(missing_ok=True)
+        self.workers.unlink(missing_ok=True)
         try:
             for name in SERVICES:
                 self.scheduler.call("enable", name)
@@ -105,6 +120,8 @@ class Controller:
             report["diagnostic"] = diagnose()
             if report["diagnostic"]["status"] != "passed":
                 raise CycleError("diagnostic")
+            if services_only:
+                return self.status(report, services_only=True)
             self.workers.touch(exist_ok=True)
             for name in WORKERS:
                 self.scheduler.call("enable", name)

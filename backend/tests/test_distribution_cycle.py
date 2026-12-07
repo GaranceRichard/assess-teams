@@ -132,3 +132,31 @@ def test_stop_reports_a_failed_pass_that_was_in_flight(cycle):
         control.stop(report)
     assert report["components"]["notifications"]["code"] == 1
     assert not any(task["active"] for task in report["components"].values())
+
+
+def test_recovery_restarts_and_diagnoses_with_all_workers_suspended(cycle):
+    control, scheduler, module = cycle
+    for _ in range(2):
+        report = {}
+        assert (
+            control.start(diagnostic_pass, report, services_only=True)
+            == "running-with-workers-suspended"
+        )
+        assert report["diagnostic"] == {"status": "passed"}
+        assert control.status({}, services_only=True) == "running-with-workers-suspended"
+        assert not control.workers.exists()
+        assert control.stop({}) == "stopped"
+    assert [(op, name) for op, name in scheduler.actions if op == "run"] == [
+        ("run", name) for name in (*module.SERVICES, *module.SERVICES)
+    ]
+
+
+def test_recovery_refuses_an_enabled_worker_or_failed_diagnostic(cycle):
+    control, scheduler, module = cycle
+    with pytest.raises(module.CycleError, match="diagnostic"):
+        control.start(lambda: {"status": "failed"}, {}, services_only=True)
+    assert control.status({}, services_only=True) == "stopped"
+    control.start(diagnostic_pass, {}, services_only=True)
+    scheduler.tasks["due"]["enabled"] = True
+    with pytest.raises(module.CycleError, match="workers-not-suspended"):
+        control.status({}, services_only=True)

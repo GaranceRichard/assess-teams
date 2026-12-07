@@ -61,9 +61,23 @@ def trusted_inputs():
 
 @cache
 def trusted_reference():
+    script = (
+        "import json, sys; sys.path[:0] = sys.argv[1:]; "
+        "from tools.sqlite_backup_schema import reference_from_local_migrations; "
+        "print(json.dumps(reference_from_local_migrations()))"
+    )
     try:
         result = subprocess.run(
-            [sys.executable, "-m", "tools.sqlite_backup_schema"],
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                "-B",
+                "-c",
+                script,
+                str(BACKEND),
+                str(Path(django.__file__).resolve().parents[1]),
+            ],
             cwd=BACKEND,
             capture_output=True,
             check=False,

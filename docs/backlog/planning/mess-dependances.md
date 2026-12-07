@@ -51,8 +51,8 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-025 — Diagnostic installation](../source/mess/f13.md) | [Diagnostic et refus F13 éprouvés sur banc](../../operations/installation-diagnostic.md#preuves-sur-banc-et-qualification-cible) après initialisation MEP-062 | Vérifier le diagnostic sur cible avec le runtime admis (I01/I03) |
 | [MEP-063 — Services](../source/mess/f14.md) | [Cycle REF-WIN-01](../../operations/installation-cycle.md) et contrôles sur banc disponibles. I01/I03 et décision produit ouvertes | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
 | [MEP-026 — Upgrade](../source/mess/f14.md) | Arrêt/reprise MEP-063 et sauvegarde MEP-064 utilisables pour les essais indépendants | Package/backup avant migration, persistance, arrêt sûr sur erreur |
-| [MEP-027 — Restauration](../source/mess/f15.md) | Arrêt/reprise MEP-063 et sauvegarde MEP-064 utilisables sur clone distinct | Clone restauré au point choisi, provenance, durée et refus sans écrasement |
-| [MEP-065 — Rollback](../source/mess/f15.md) | Non prêt : 026/027 | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
+| [MEP-027 — Restauration](../source/mess/f15.md) | [O08 disponible pour les essais indépendants](../../operations/sqlite-restore.md) sur clone distinct, avec lot MEP-064 et cycle MEP-063 | Qualification sur le candidat de MEP-072 et décision fonctionnelle |
+| [MEP-065 — Rollback](../source/mess/f15.md) | O08 utilisable pour préparer les essais. Le parcours dépend de MEP-026 et des qualifications 026/027 | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
 | [MEP-066 — Guide exploitation](../source/mess/f16.md) | Non prêt : 026/065 ; 020 acquis ; n’attend plus 023 | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
 | [MEP-032 — Installation vierge](../source/mess/f18.md) | Diagnostic 025 et cahier 031 disponibles. Guide 028 clôturé. Recette en attente du runtime admis, du candidat exact et de la cible vierge | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
 | [MEP-068 — Usage hors Internet](../source/mess/f18.md) | Cycle MEP-063 utilisable sur banc et 030 acquis. Recette hors Internet liée à 032, au candidat exact et à l’environnement | Parcours/assets/commandes sans sortie Internet, SMTP interne distingué |
@@ -61,7 +61,7 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-070 — Recette résultats](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | PV Results/Pilotage par rôle, compatible et contextualisé sans fuite |
 | [MEP-034 — Recette sécurité](../source/mess/f20.md) | Non prêt : 068 et environnement ; 031 et acquis sécurité conservés | TLS/CSRF/secrets/scopes/SMTP/purge et refus sans effet sur candidat |
 | [MEP-071 — Recette SQLite](../source/mess/f20.md) | Cycle 063 utilisable sur banc. Recette en attente de 068 et de l’environnement. 031/010/040 acquis | Protocole de référence, invariants sous charge et limites mesurées, aucune capacité MESS présumée |
-| [MEP-072 — Exercice reprise](../source/mess/f20.md) | Non prêt : 068/027/065 et clone isolé ; 031 et 064 acquis | Incident/upgrade/reprise exacts, intégrité/provenance et mesures ; aucun RPO/RTO réel accepté implicitement |
+| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031 et 064 acquis. O08 utilisable sur banc. Attente de 068, 065, du candidat et du clone de recette | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
 
 ## Gouvernance et décisions réservées
 

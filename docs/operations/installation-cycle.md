@@ -101,6 +101,11 @@ Les tâches de remise utilisent `IgnoreNew` et une seule passe par lancement.
 La purge reste une intervention [MEP-020](journal-purge.md) à coordonner
 avec l’arrêt selon O02. La remise SMTP conserve les états MEP-004.
 
+Sur le clone [MEP-027](sqlite-restore.md), ajouter `--services-only` à `start`, `restart`
+et `status`. Ce mode démarre et diagnostique Waitress et Caddy en gardant les trois
+tâches métier désactivées. Le statut `running-with-workers-suspended` confirme ces
+conditions et Health. Utiliser `stop` pour arrêter le clone selon O02.
+
 L’arrêt suspend les nouveaux départs, demande à Caddy d’achever ses requêtes et
 ferme ensuite l’API aux nouvelles requêtes. Waitress laisse terminer le code WSGI
 engagé. Le contrôleur attend la sortie des tâches en cours, vérifie leurs codes

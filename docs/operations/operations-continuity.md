@@ -4,8 +4,9 @@
 O07 et O08 décrivent des essais sur banc isolé, avec un inventaire du package et de la configuration
 effectifs avant chaque campagne. L’outil [MEP-064](sqlite-backup.md) couvre la sauvegarde O07,
 dont la [qualification fonctionnelle est approuvée le 2026-11-30](sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30).
-La restauration (MEP-027) et le rollback après mise à jour (MEP-065) restent à qualifier. La recette MEP-072 doit
-encore établir l’aptitude de la chaîne. Pour une intervention réelle, appliquer uniquement une
+La [procédure MEP-027](sqlite-restore.md) fournit la restauration O08 sur un clone neuf.
+Le rollback après mise à jour relève de MEP-065 et la recette MEP-072 doit établir
+l’aptitude de la chaîne. Pour une intervention réelle, appliquer uniquement une
 procédure déjà validée pour l’instance par l’autorité habilitée.
 [État de la sauvegarde et de la reprise](../architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).
 
@@ -63,7 +64,7 @@ les inventorier et figer leurs mutations ou mettre au repos leurs producteurs pe
   reprise des tâches uniquement après contrôles et traitement explicite des incertitudes SMTP.
 - **Diagnostic et échec :** backup altéré/incomplet, schéma incompatible, mauvais point, autorisation
   absente ou perte non explicitée → refus avant remplacement, destination témoin préservée et code
-  non nul de l'outil futur. Si échec après copie sur clone, le garder isolé, conserver les preuves
+  non nul de la [commande MEP-027](sqlite-restore.md#restaurer-la-base). Si échec après copie sur clone, le garder isolé, conserver les preuves
   et la source intacte ; aucun démarrage sur état partiel ni réparation de table improvisée.
 
 Le retour après upgrade restaure le **couple application/configuration/schéma/données** compatible.

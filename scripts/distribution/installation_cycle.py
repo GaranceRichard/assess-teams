@@ -90,7 +90,7 @@ def operate(args, report):
     plan = read_plan(args.state)
     control = Controller(args.state, plan, Scheduler(args.state), args.wait, args.ca_file)
     if args.operation == "status":
-        return control.status(report)
+        return control.status(report, services_only=args.services_only)
     if args.operation == "stop":
         return control.stop(report)
     configuration = Path(plan["configuration"])
@@ -113,7 +113,7 @@ def operate(args, report):
 
     if args.operation == "restart":
         control.stop(report)
-    return control.start(diagnose, report)
+    return control.start(diagnose, report, services_only=args.services_only)
 
 
 def main():
@@ -133,6 +133,8 @@ def main():
         cmd = commands.add_parser(name)
         cmd.add_argument("--wait", type=int, default=120)
         cmd.add_argument("--ca-file", type=Path)
+        if name != "stop":
+            cmd.add_argument("--services-only", action="store_true")
         if name in {"start", "restart"}:
             cmd.add_argument("--runtime-admission", type=Path, required=True)
     args = parser.parse_args()
