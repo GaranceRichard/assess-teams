@@ -122,3 +122,63 @@ Ces mesures décrivent les essais. Les objectifs RPO/RTO MESS relèvent de C11.
 Arrêter la destination avec MEP-063 après les contrôles. Avant toute reprise des
 tâches, rapprocher les acceptations du relais avec les intentions de remise récupérées
 et traiter les situations incertaines sous autorisation explicite.
+
+## Qualification indépendante sur banc Windows
+
+Le banc Windows AMD64 10.0.26300 du 7 décembre 2026 a utilisé le package MEP-024 construit depuis
+`ef0306142c8e64bd4add5c0d7b336b1217114a2a`, manifeste
+`199dfd89f0aaa8a0410703275e16a944543def28b9626a4868711841931f6d60`.
+La pose MEP-061 charge les quinze wheels en local avec `NETWORK_ATTEMPTS=0`.
+Le CPython technique 3.13.17, Django 5.2.19, Waitress 3.0.2 et Caddy 2.11.9
+servent les clones sur boucle locale avec certificats jetables vérifiés.
+Les tâches natives du banc utilisent le compte interactif et les contrôles MEP-025
+sur la pose vérifiée. L'entrée publique MEP-025 a refusé l'admission absente avec le
+code 11. Le banc laisse ouvertes l'admission I01 et la recette I03.
+
+Chaque essai crée une source et une destination distinctes avec des chemins et
+des ports dédiés. Le lot O07 est capturé pendant les écritures du jeu fictif.
+Les jalons associent une organisation, une activité et une intention SMTP atomiques.
+Le choix lie l'UUID à l'empreinte externe obtenue à la capture. Le premier clone
+enchaîne également un arrêt suivi d'un second démarrage diagnostiqué. L'origine
+est neuve et l'écoute locale protégée. La durée d'une interruption d'un service
+MESS en exploitation reste à mesurer dans la recette.
+
+Les timings proviennent de l'horloge monotone du banc, publiés à la milliseconde.
+L'écart temporel compare les UTC observées du dernier commit retrouvé et de
+l'incident. L'heure du snapshot reste bornée par la fenêtre de capture du manifeste.
+Les UUID et les empreintes du manifeste, de l'application, du schéma, des migrations
+et des octets récupérés figurent dans le rapport de chaque essai. Les contrôles comparent
+les trois écritures de chaque jalon, le contenu du fichier requis et les empreintes avant
+démarrage. Un second appel sur une destination existante est refusé et la base témoin
+garde son empreinte.
+
+| Clone | Dernier commit UTC | Incident UTC | Écart observé | Restauration | Préparation du cycle | Démarrage et sondes | Contrôle données | Reprise totale |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 17:16:04.177 | 17:16:07.678 | 3 501 ms | 5 172 ms | 2 797 ms | 43 187 ms | 31 ms | 51 187 ms |
+| 2 | 17:19:35.108 | 17:19:38.691 | 3 583 ms | 5 203 ms | 3 031 ms | 43 437 ms | 32 ms | 51 703 ms |
+| 3 | 17:22:33.908 | 17:22:37.325 | 3 417 ms | 5 156 ms | 2 735 ms | 42 969 ms | 15 ms | 50 875 ms |
+
+Les trois clones retrouvent A et C0–C5, avec leurs activités et intentions en attente.
+Chaque clone laisse B hors du point restauré, conformément à la décision simulée.
+La source conserve A, C0–C5 et B. Les neuf sondes réussissent sur chaque clone et
+les trois tâches métier restent désactivées, sans passe SMTP. La sélection intervient
+immédiatement après le déclenchement de l'essai, sous la précision publiée de 1 ms.
+Ces durées et ces écarts caractérisent le jeu du banc du 7 décembre.
+
+La recette MEP-072 conserve le jeu G-R complet, les charges et injections REP-REF-01,
+le rapprochement avec le véritable relais et la qualification sur le candidat MESS.
+
+## Revue documentaire et DoD
+
+La préparation a précédé le code. Lors du premier essai en CPython embarqué, O07 a
+validé un lot qui contenait une table indépendante. MEP-025 a refusé cette table
+au contrôle des migrations. Le test rejoue ce cas et exige un refus O08 avant installation
+de la base. Les 13 tests O08 passent. Les campagnes ciblées de sauvegarde, cycle et
+diagnostic comptent 83 réussites et un cas ignoré sous Windows.
+
+Revue des règles agents, de la charte, de la stratégie de tests, de la DoD, des
+fondamentaux et du contrat OpenAPI. La commande et le mode de démarrage sont accessibles
+depuis le README et reliés aux procédures O07/O08, au cahier TEC-15 et aux aptitudes des
+consommateurs. Les modèles, migrations et contrats HTTP existants sont conservés.
+La validation de développement a ciblé les outils SQLite, le cycle et le diagnostic.
+Le diff des scripts de distribution impose le plan complet au pré-push et à la CI.
