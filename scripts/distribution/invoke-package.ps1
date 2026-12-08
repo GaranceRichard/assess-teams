@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 $package = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).ProviderPath
 $trusted = (Resolve-Path -LiteralPath $Verifier).ProviderPath
 $shell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
-& $shell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $trusted `
+$null = & $shell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $trusted `
     -Package $package -Source $Source -ManifestSha256 $ManifestSha256 -Runtime $Runtime `
     -RuntimeAdmission $RuntimeAdmission -RuntimeAdmissionSha256 $RuntimeAdmissionSha256
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

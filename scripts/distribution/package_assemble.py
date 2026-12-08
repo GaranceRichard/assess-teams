@@ -38,6 +38,7 @@ DOCUMENTS = [
     "sqlite-restore.md",
     "sqlite-backup.md",
     "configuration/unique-contract.md",
+    "configuration/unique-examples.md",
     "configuration/unique-loading.md",
     "frontend-distribution/README.md",
     "python-wheelhouse/protocol.md",

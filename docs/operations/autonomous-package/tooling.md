@@ -60,12 +60,14 @@ de la version applicative.
 2. Reprendre le [bloc PowerShell du guide](../installation-guide.md). Chaque appel au lanceur
    authentifié revérifie le package et l’admission transmise séparément. Il réutilise le contrôle
    PowerShell des octets, du PE AMD64 et la sonde CPython isolée d’I01 sans modification.
+   La sortie normale du précontrôle reste hors du rapport produit par la commande.
 3. Après le verdict favorable du précontrôle, ce même CPython exécute pip depuis la roue locale
    vérifiée. Les wheels MEP-059 sont contrôlées et posées dans un espace temporaire privé pour
    charger Django et le validateur de configuration avant la pose persistante. Le code du
    validateur et la transaction d’installation restent ceux de MEP-060 et MEP-061.
    Un processus du même CPython exécute la commande. Il termine avant le retrait de l’espace
-   temporaire pour libérer les modules natifs Windows. Prévoir de la place pour cet amorçage.
+   temporaire pour libérer les modules natifs Windows. Prévoir de la place pour cet amorçage et
+   des racines locales courtes pour les versions et les statiques, dont les notices Swagger.
 4. Les étapes `plan`, `install`, `initialize`, `diagnose`, `cycle` et `upgrade` conservent
    les arguments de leurs commandes publiées. Passer des chemins absolus. Utiliser le même
    chemin de runtime que celui du JSON d’instance. Conserver le package, les ancres et la

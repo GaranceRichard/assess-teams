@@ -65,7 +65,7 @@ class PackageToolingTests(unittest.TestCase):
                 verified_pip(parent)
 
     @unittest.skipUnless(sys.platform == "win32", "Launcher requires Windows")
-    def test_tool_launcher_preserves_the_admission_gate(self):
+    def test_tool_launcher_preserves_the_admission_gate_and_tool_output(self):
         fixture = test_package_runtime.ExternalRuntimeTests()
         self.addCleanup(fixture.doCleanups)
         fixture.setUp()
@@ -73,36 +73,47 @@ class PackageToolingTests(unittest.TestCase):
         launcher.parent.mkdir(parents=True)
         shutil.copyfile(ROOT / "scripts/distribution/invoke-package.ps1", launcher)
         runner = launcher.with_name("package_tool.py")
-        runner.write_text("raise AssertionError('runner must not execute')\n", encoding="utf-8")
+        runner.write_text("print('tool report')\n", encoding="utf-8")
         manifest = read_json(fixture.manifest)
         manifest["files"] = inventory(fixture.package)
         write_json(fixture.manifest, manifest)
-        result = subprocess.run(
-            [
-                "powershell.exe",
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "RemoteSigned",
-                "-File",
-                str(launcher),
-                "-Verifier",
-                str(ROOT / "scripts/distribution/verify-package.ps1"),
-                "-Source",
-                fixture.source,
-                "-ManifestSha256",
-                digest(fixture.manifest.read_bytes()),
-                "-Runtime",
-                str(fixture.runtime),
-                "-RuntimeAdmission",
-                str(fixture.admission),
-                "-RuntimeAdmissionSha256",
-                "0" * 64,
-                "-Tool",
-                "plan",
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+
+        def invoke(verifier, runtime):
+            return subprocess.run(
+                [
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-ExecutionPolicy",
+                    "RemoteSigned",
+                    "-File",
+                    str(launcher),
+                    "-Verifier",
+                    str(verifier),
+                    "-Source",
+                    fixture.source,
+                    "-ManifestSha256",
+                    digest(fixture.manifest.read_bytes()),
+                    "-Runtime",
+                    str(runtime),
+                    "-RuntimeAdmission",
+                    str(fixture.admission),
+                    "-RuntimeAdmissionSha256",
+                    "0" * 64,
+                    "-Tool",
+                    "plan",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+        verifier = ROOT / "scripts/distribution/verify-package.ps1"
+        result = invoke(verifier, fixture.runtime)
         fixture.assert_refused(result, "external runtime missing")
-        self.assertNotIn("runner must not execute", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+        fake_verifier = fixture.parent / "test-verifier.ps1"
+        fake_verifier.write_text("Write-Host 'preflight fixture'\nexit 0\n", encoding="utf-8")
+        result = invoke(fake_verifier, Path(sys.executable).parent)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "tool report")

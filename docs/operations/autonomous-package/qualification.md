@@ -15,6 +15,28 @@ ci-dessous restent historiques. I01 et I03 demeurent ouvertes.
 - **Qualification I03.** Rejouer la pose, l’initialisation et le diagnostic sur le candidat exact, avec le runtime admis, le profil Windows Server/MESS, les identités, ACL, chemins, certificats et services réels. Les recettes cible conservent leurs exigences hors Internet.
 - **Clôture fonctionnelle.** Les preuves et verdicts ci-dessous restent attachés à leur format et à leur candidat. Les décisions et dates approuvées restent au [registre E03](../../backlog/tracking/mess-e03.md).
 
+## Consolidation à un seul Python
+
+Le banc Windows AMD64 a copié le package `8299bd5616fefca674c75d11d99d8047a9215192`
+dans un arbre sans checkout, sans venv et avec un seul CPython 3.13.17 réservé au banc.
+Le vérificateur indépendant a rapproché les 692 fichiers du manifeste
+`76cc000552c43d82c895051be1c65165c43695f286153a9e947b0e92e82399ab`.
+Il a refusé l’altération du lanceur Python et l’empreinte d’admission falsifiée avant
+la sonde. Avec le dossier d’essai, le lanceur a passé le préflight, posé les quinze wheels
+avec `NETWORK_ATTEMPTS=0`, initialisé SQLite et créé le Superadmin. Le diagnostic a ensuite
+refusé le service HTTPS arrêté avec le code 30, après vérification de l’installation et de
+SQLite. Les appels `--help` du cycle et de l’upgrade ont confirmé que leurs points d’entrée
+se chargent depuis le lot. Le premier essai de pose a rencontré la limite de chemin Windows lors de la copie des
+notices Swagger depuis une racine temporaire longue. La pose a réussi depuis une racine courte.
+
+Les 27 tests de distribution et les 65 tests backend ciblés ont réussi. La régression
+couvre l’intégrité de l’outillage, l’amorçage isolé, ainsi que l’initialisation, le diagnostic,
+le cycle, l’upgrade et la restauration dans leur périmètre existant. Aucun nouveau parcours
+utilisateur ni contrat HTTP n’est introduit. Le produit et le README racine gardent le même
+point d’entrée documentaire. Le banc précède la recette Windows Server réelle et n’accorde ni
+admission I01 ni qualification I03. La [composition et la procédure du lot](tooling.md)
+décrivent le changement.
+
 ## Résultat historique du format 1
 
 **MEP-024 non conforme / bloqué par I01 : aucun runtime standard Windows x64 cp313
