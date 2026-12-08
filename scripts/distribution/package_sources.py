@@ -4,13 +4,12 @@ import io
 import re
 import subprocess
 
-from package_common import ROOT, digest, require
+from package_common import ROOT, digest, require, safe_path
+from package_tooling import LAUNCHER, TOOL_SOURCES, tooling_contract
 
 
 def git(*arguments, binary=False):
-    return subprocess.check_output(
-        ["git", "-C", str(ROOT), *arguments], text=not binary
-    )
+    return subprocess.check_output(["git", "-C", str(ROOT), *arguments], text=not binary)
 
 
 def assert_source(sha):
@@ -28,9 +27,22 @@ def assert_source(sha):
 
 
 def source_paths(sha):
-    paths = git("ls-tree", "-r", "--name-only", sha, "backend", "scripts/operations")
+    paths = git(
+        "ls-tree",
+        "-r",
+        "--name-only",
+        sha,
+        "backend",
+        "scripts",
+        "distribution/tooling",
+    ).splitlines()
     selected = []
-    for name in paths.splitlines():
+    if LAUNCHER in paths:
+        require(TOOL_SOURCES <= set(paths), "Incomplete target tooling sources")
+        selected.extend(TOOL_SOURCES)
+    for name in paths:
+        if not name.startswith(("backend/", "scripts/operations/")):
+            continue
         if name.startswith("backend/"):
             if re.search(r"(^|/)(tests|development_data)(/|$)", name):
                 continue
@@ -85,10 +97,7 @@ def source_blobs(sha):
 
 
 def source_records(sha):
-    return [
-        {"path": path, "sha256": digest(data)}
-        for path, data in source_blobs(sha).items()
-    ]
+    return [{"path": path, "sha256": digest(data)} for path, data in source_blobs(sha).items()]
 
 
 def commands(paths):
@@ -97,3 +106,28 @@ def commands(paths):
         for path in paths
         if "/management/commands/" in path and not path.endswith("/__init__.py")
     )
+
+
+def verify_source_inventory(directory, manifest, source_sha):
+    expected_sources = source_records(source_sha)
+    require(manifest["sourceFiles"] == expected_sources, "Source inventory mismatch")
+    has_tooling = LAUNCHER in {entry["path"] for entry in expected_sources}
+    require(
+        manifest.get("tooling") == (tooling_contract(directory) if has_tooling else None),
+        "Target tooling provenance mismatch",
+    )
+    for entry in manifest["sourceFiles"]:
+        path = safe_path(entry["path"])
+        require(
+            digest((directory / path).read_bytes()) == entry["sha256"],
+            "Packaged source differs from Git SHA",
+        )
+    require(
+        manifest["sourceTree"] == git("rev-parse", source_sha + "^{tree}").strip(),
+        "Git source tree mismatch",
+    )
+    require(
+        manifest["entrypoints"] == commands(e["path"] for e in expected_sources),
+        "Production command missing",
+    )
+    return {entry["path"] for entry in expected_sources}

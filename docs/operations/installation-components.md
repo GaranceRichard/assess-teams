@@ -41,20 +41,15 @@ de la racine et la complétion d'un sous-ensemble déjà conforme.
 
 ## Utilisation
 
-Lancer depuis le checkout de préparation fiable, avec son Python et son
-pip acquis. Le contrôle et la pose s'exécutent sur l'hôte Windows qui
-accède aux chemins d'installation et au runtime externe privé.
+Sur l’hôte Windows, reprendre le lanceur et les variables du [guide de pose](installation-guide.md).
 
 ```powershell
-backend/.venv/Scripts/python.exe scripts/distribution/installation_components.py <package> `
-  --source <sha-git> --manifest-sha256 <empreinte-manifeste> `
-  --configuration <fichier-absolu> --runtime-admission <fichier-admission> `
-  --runtime-admission-sha256 <empreinte-admission>
+Invoke-AssessTool install (@($package) + $identity + $runtimeArgs)
 ```
 
 La commande vérifie le package et le runtime via MEP-024 puis réutilise
-la préparation de MEP-060 et la pose MEP-059. Le pip du poste de
-préparation est injecté uniquement pour la pose. Les wheels sont
+la préparation de MEP-060 et la pose MEP-059. Le pip vérifié du lot
+est chargé uniquement pour l’amorçage et la pose. Les wheels sont
 installées depuis le package vérifié avec contrôle des empreintes,
 configurations pip externes désactivées et garde réseau active.
 

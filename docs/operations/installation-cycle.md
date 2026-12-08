@@ -53,21 +53,17 @@ des marqueurs et des définitions à l’exploitant habilité. La commande d’a
 Caddy passe par le socket du répertoire protégé. Vérifier positivement et négativement
 ces ACL, y compris l’accès au socket depuis une identité sans droit, sur la cible.
 
-Depuis l’environnement de préparation MEP-025, reprendre la configuration,
-le SHA complet, le manifeste et la preuve admise correspondant à la pose.
-`$runtime` et `$release` désignent les chemins retournés par la préparation et la pose.
-Le bloc utilise le Python privé et les wheels déjà installées.
+Reprendre le lanceur authentifié et les variables du [guide de pose](installation-guide.md).
+Le SHA complet, le manifeste et la preuve d’admission identifient la version posée.
 
 ```powershell
-$tools = (Resolve-Path "scripts/distribution").Path
-$python = Join-Path $runtime "python.exe"
-$wheels = Join-Path $release "site-packages"
-$entry = "import runpy,sys; tools,wheels=sys.argv[1:3]; sys.path[:0]=[tools,wheels]; del sys.argv[1:3]; runpy.run_module('installation_cycle',run_name='__main__')"
-function Invoke-AssessCycle { & $python -I -S -B -c $entry $tools $wheels --state $control @args }
+function Invoke-AssessCycle { Invoke-AssessTool cycle (@('--state', $control) + $args) }
 Invoke-AssessCycle prepare --configuration $configuration `
   --source $source --manifest-sha256 $manifestSha256 --runtime-admission $admission `
   --runtime-admission-sha256 $admissionSha256 --frontend-account $frontendAccount
-& (Join-Path $tools "cycle_scheduler.ps1") -Action register -PlanFile (Join-Path $control "cycle.json")
+if ($LASTEXITCODE -ne 0) { throw 'Preparation du cycle refusee' }
+& (Join-Path $package 'scripts/distribution/cycle_scheduler.ps1') `
+  -Action register -PlanFile (Join-Path $control 'cycle.json')
 ```
 
 `prepare` vérifie l’admission, le reçu, les statiques posés, le schéma et le compte initial.
@@ -124,9 +120,9 @@ l’historique du Planificateur. Si `health` ou `diagnostic` échoue, reprendre
 les contrôles MEP-025. Si `port-open` ou un drainage échoue, appliquer O02 et
 identifier le propriétaire avant de sauvegarder à froid ou de redémarrer.
 
-Le cycle utilise les binaires, certificats, statiques et dépendances déjà
-posés. Aucun build, gestionnaire de paquets ni émission de certificat n’est
-lancé par les commandes d’exploitation. DNS et SMTP internes suivent REF-WIN-01.
+Les processus du cycle utilisent les binaires, certificats, statiques et dépendances déjà
+posés. Le lanceur de maintenance amorce ses dépendances depuis les roues vérifiées du lot.
+Le cycle ne compile ni le produit ni des certificats. DNS et SMTP internes suivent REF-WIN-01.
 
 ## Preuves et limites de qualification
 

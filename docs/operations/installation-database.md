@@ -26,14 +26,10 @@ les identités et ACL effectives, avec le fichier SQLite de l’installation de 
 
 ## Exécution
 
-Depuis un checkout de préparation fiable, avec son Python et la pose MEP-061 terminée,
-exécuter sur l’hôte qui accède au runtime externe et aux chemins MESS. Utiliser le SHA complet,
-l’empreinte du manifeste et la référence d’admission approuvés lors de la pose.
+Après la pose MEP-061, reprendre le lanceur et les variables du [guide](installation-guide.md).
 
 ```powershell
-& backend/.venv/Scripts/python.exe scripts/distribution/installation_database.py `
-  --configuration $configuration --source $source --manifest-sha256 $manifestSha256 `
-  --runtime-admission $admission --runtime-admission-sha256 $admissionSha256
+Invoke-AssessTool initialize ($identity + $runtimeArgs)
 ```
 
 Pour demander le premier Superadmin, ajouter `--bootstrap-superadmin-file $bootstrapFile`.

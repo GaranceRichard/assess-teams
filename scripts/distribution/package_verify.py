@@ -17,12 +17,11 @@ from package_common import (
     inventory,
     read_json,
     require,
-    safe_path,
     scan,
 )
 from package_components import component_inventory
 from package_inputs import frontend_contract, wheels_contract
-from package_sources import commands, git, source_records
+from package_sources import verify_source_inventory
 
 
 def verify(
@@ -47,8 +46,7 @@ def verify(
         "Unknown package format",
     )
     require(
-        manifest["sourceCommit"] == source_sha
-        and re.fullmatch(r"[a-f0-9]{40}", source_sha),
+        manifest["sourceCommit"] == source_sha and re.fullmatch(r"[a-f0-9]{40}", source_sha),
         "Source SHA mismatch",
     )
     require(manifest["profile"] == "REF-WIN-01", "Wrong target profile")
@@ -69,25 +67,8 @@ def verify(
         "Required component missing",
     )
     require(manifest["targetRequires"] == [], "Network/Node/Docker requirement refused")
-    require(
-        manifest["files"] == inventory(directory), "Missing or altered package file"
-    )
-    expected_sources = source_records(source_sha)
-    require(manifest["sourceFiles"] == expected_sources, "Source inventory mismatch")
-    for entry in manifest["sourceFiles"]:
-        path = safe_path(entry["path"])
-        require(
-            digest((directory / path).read_bytes()) == entry["sha256"],
-            "Packaged source differs from Git SHA",
-        )
-    require(
-        manifest["sourceTree"] == git("rev-parse", source_sha + "^{tree}").strip(),
-        "Git source tree mismatch",
-    )
-    require(
-        manifest["entrypoints"] == commands(e["path"] for e in expected_sources),
-        "Production command missing",
-    )
+    require(manifest["files"] == inventory(directory), "Missing or altered package file")
+    registered = verify_source_inventory(directory, manifest, source_sha)
     frontend = frontend_contract(directory / "web", source_sha)
     require(
         digest((directory / "web/manifest.json").read_bytes())
@@ -110,12 +91,10 @@ def verify(
         manifest["components"] == component_inventory(frontend, wheels, caddy),
         "Incomplete component provenance",
     )
-    registered = {e["path"] for e in expected_sources}
     for entry in manifest["files"]:
         if entry["path"].endswith((".py", ".ps1")):
             require(
-                entry["path"] in registered
-                or entry["path"] == "verification/verify-package.ps1",
+                entry["path"] in registered or entry["path"] == "verification/verify-package.ps1",
                 "Unregistered executable source",
             )
         scan(directory / entry["path"], entry["path"])
@@ -138,9 +117,7 @@ def verify(
             "I01: trusted runtime admission required",
         )
         require(os.name == "nt", "I01: runtime preflight requires Windows")
-        shell = Path(os.environ["SystemRoot"]) / (
-            "System32/WindowsPowerShell/v1.0/powershell.exe"
-        )
+        shell = Path(os.environ["SystemRoot"]) / ("System32/WindowsPowerShell/v1.0/powershell.exe")
         command = [
             str(shell),
             "-NoProfile",

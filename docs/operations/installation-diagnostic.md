@@ -38,13 +38,11 @@ et les assets React depuis `paths.frontend`. Le repli sur `index.html` est rése
 Configurer Waitress pour conserver `X-Forwarded-Proto` transmis par le pair frontal approuvé
 et laisser Django vérifier l’adresse de ce pair.
 
-Depuis un checkout de préparation fiable, sur l’hôte qui accède aux chemins posés et au
-runtime externe, reprendre le SHA Git complet et les deux empreintes approuvés pour la pose.
+Sur l’hôte qui accède aux chemins posés et au runtime privé, reprendre le lanceur et les
+variables du [guide de pose](installation-guide.md).
 
 ```powershell
-& backend/.venv/Scripts/python.exe scripts/distribution/installation_diagnostic.py `
-  --configuration $configuration --source $source --manifest-sha256 $manifestSha256 `
-  --runtime-admission $admission --runtime-admission-sha256 $admissionSha256
+Invoke-AssessTool diagnose ($identity + $runtimeArgs)
 ```
 
 Les requêtes HTTPS utilisent l’origine du fichier, vérifient le nom et la chaîne TLS,

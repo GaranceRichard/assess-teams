@@ -60,16 +60,15 @@ Les fichiers externes à conserver sont ajoutés par `--required-file` avec chem
 
 ## Exécuter la mise à jour
 
-Depuis une console d’exploitation sur l’hôte, reprendre le Python et les outils de
-préparation fiables de [MEP-061](installation-components.md). Cet environnement
-contient déjà pip pour la pose à partir des wheels du package. Le runtime d’exploitation
-reste celui déclaré dans l’instance et n’a besoin d’aucun gestionnaire de paquets.
+Depuis une console d’exploitation, reprendre le [lanceur du guide](installation-guide.md).
+Pointer `$package`, `$gate.Source` et `$gate.ManifestSha256` vers le candidat d’arrivée
+préalablement vérifié. Reprendre l’admission du runtime de la version en service.
 
 ```powershell
-& $toolPython scripts/distribution/installation_upgrade.py $package --state $control `
-  --from-manifest-sha256 $oldManifestSha256 --source $newSource `
-  --manifest-sha256 $newManifestSha256 --runtime-admission $admission `
-  --maintenance-confirmed --private-storage-confirmed --ca-file $ca
+Invoke-AssessTool upgrade @($package, '--state', $control,
+  '--from-manifest-sha256', $oldManifestSha256, '--source', $newSource,
+  '--manifest-sha256', $newManifestSha256, '--runtime-admission', $admission,
+  '--maintenance-confirmed', '--private-storage-confirmed', '--ca-file', $ca)
 ```
 
 L’admission et son empreinte restent celles de la release en service. L’intégrité, le format

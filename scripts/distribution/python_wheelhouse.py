@@ -12,7 +12,11 @@ from pathlib import Path
 from wheel_metadata import pins, require, rows, verify_closure, verify_metadata
 
 ROOT = Path(__file__).resolve().parents[2]
-INVENTORY = ROOT / "docs/operations/distribution-inventory"
+INVENTORY = ROOT / (
+    "documentation/distribution-inventory"
+    if (ROOT / "manifest.json").is_file()
+    else "docs/operations/distribution-inventory"
+)
 WHEELHOUSE = ROOT / "distribution/python/ref-win-01"
 SCRIPTS = Path(__file__).resolve().parent
 

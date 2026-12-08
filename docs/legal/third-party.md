@@ -62,6 +62,10 @@ CC0-1.0, BlueOak-1.0.0, MPL-2.0 et CC-BY-4.0. Aucune déclaration GPL/AGPL n’a
 repérée dans ces lockfiles ni les métadonnées Python examinées ; cela ne certifie pas
 une future distribution incluant d’autres composants.
 
+Le lot d’installation MEP-024 redistribue la roue originale pip 26.3 (MIT), séparée des roues
+applicatives. L’archive conserve les auteurs, la licence pip et les notices des composants
+embarqués. [Provenance et empreinte du lot](../operations/autonomous-package/tooling.md#composition-et-confiance).
+
 ## Obligations et restrictions particulières
 
 - MIT, ISC, BSD et BlueOak : conserver les mentions et conditions requises ; BSD-3-Clause

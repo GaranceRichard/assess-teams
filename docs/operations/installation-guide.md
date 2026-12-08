@@ -6,20 +6,14 @@
 ## 1. Préparer et transférer le candidat
 
 Sur le **poste de préparation Windows**, partir d’un [package MEP-024 vérifié](autonomous-package/protocol.md).
-Si le package doit être reconstruit, y préparer le frontend, les wheels et Caddy à partir des entrées
-qualifiées. Remettre l’arbre format 2 et une copie fiable du checkout contenant les outils de pose.
-Préparer son Python isolé `backend/.venv/Scripts/python.exe` avec Django et pip selon le
-[protocole de pose](installation-components.md#utilisation). Ce Python pilote les contrôles et
-fournit le pip de pose. Les processus applicatifs utilisent le Python privé admis par le MESS.
-
-Sur **l’hôte cible**, préprovisionner le checkout fiable et le Python d’outillage à leur emplacement
-final avant les contrôles. Un environnement virtuel Windows dépend du chemin de son Python de base.
-Aucun téléchargement, résolution réseau pip, build frontend, Node/npm, Docker ou Vite sur cible.
-Prévoir un disque local pour les données, les identités et ACL du [profil REF-WIN-01](installation-prerequisites.md),
-les flux internes autorisés, le DNS, l’heure et la PKI du site. Conserver séparément les fichiers
-privés. Transmettre par un canal de confiance le SHA Git complet du package et les SHA-256 du
-manifeste et de l’admission. Après copie, exécuter les commandes PowerShell depuis le checkout
-fiable. Continuer après un code de sortie 0 à chaque étape.
+Remettre l’arbre format 2 avec son [lot d’outillage inventorié](autonomous-package/tooling.md)
+et une copie indépendante et fiable du vérificateur PowerShell.
+Sur **l’hôte cible**, préparer le CPython privé fourni par le MESS, un disque local, les [identités
+et ACL REF-WIN-01](installation-prerequisites.md), les flux internes, le DNS, l’heure et la PKI.
+Conserver séparément les entrées privées. Transmettre par un canal de confiance le SHA Git complet,
+les SHA-256 du manifeste et de l’admission, ainsi que le vérificateur. La cible utilise le package
+sans checkout Git, second Python, téléchargement, Node/npm, Docker ou Vite.
+Continuer après un code de sortie 0 à chaque étape.
 
 ## 2. Configurer et exécuter le préflight
 
@@ -28,9 +22,8 @@ Reprendre l’[exemple JSON v1 fictif](configuration/unique-examples.md) et le
 le dossier du JSON. Utiliser une origine HTTPS exacte, l’API sur loopback, SQLite sur disque local
 et des racines React et statiques distinctes de la version posée. Retirer les variables concurrentes
 du [chargeur](configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité).
-Provisionner le secret Django et les références TLS/SMTP requises par la configuration hors checkout
-et hors package. Le compte API doit pouvoir écrire dans le dossier SQLite et lire sa configuration
-privée. Le frontal lit les assets, son certificat et sa clé, avec accès refusé à SQLite et au secret Django.
+Provisionner le secret Django et les références TLS/SMTP hors du package. Le compte API doit
+pouvoir écrire dans le dossier SQLite et lire sa configuration privée. Le frontal lit les assets, son certificat et sa clé, avec accès refusé à SQLite et au secret Django.
 
 Dans les commandes, les chemins sont fictifs. `$source`, `$manifestSha256` et `$admissionSha256`
 désignent les trois valeurs approuvées reçues séparément. Les conserver pour toute la séquence.
@@ -40,22 +33,28 @@ $package = 'C:\AssessTeams\staging\application'
 $configuration = 'C:\ProgramData\AssessTeams\config\instance.json'
 $runtime = 'C:\AssessTeams\runtime'
 $admission = 'C:\ProgramData\AssessTeams\config\runtime-admission.json'
-$toolPython = (Resolve-Path 'backend/.venv/Scripts/python.exe').Path
+$verifier = 'C:\AssessTeams\trusted\verify-package.ps1'
+& $verifier -Package $package -Source $source -ManifestSha256 $manifestSha256 -IntegrityOnly
+if ($LASTEXITCODE -ne 0) { throw 'Package refuse' }
 
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/distribution/verify-package.ps1 `
-  -Package $package -Source $source -ManifestSha256 $manifestSha256 -IntegrityOnly
-
+$gate = @{ Verifier = $verifier; Source = $source; ManifestSha256 = $manifestSha256
+           Runtime = $runtime; RuntimeAdmission = $admission
+           RuntimeAdmissionSha256 = $admissionSha256 }
 $identity = @('--configuration', $configuration, '--source', $source,
               '--manifest-sha256', $manifestSha256)
-& $toolPython scripts/distribution/installation_plan.py $package @identity
-& $toolPython scripts/distribution/installation_plan.py $package @identity --prepare
+function Invoke-AssessTool {
+    param([string]$Tool, [string[]]$Arguments)
+    & (Join-Path $package 'scripts/distribution/invoke-package.ps1') @gate `
+      -Tool $Tool -ToolArguments $Arguments
+}
 ```
 
-Le plan en lecture seule peut aussi être exécuté sur le poste de préparation. La présence des
-destinations y reflète cet hôte. `--prepare` valide la configuration complète, sonde l’écriture
-puis crée les destinations absentes sans créer SQLite ni le runtime. Corriger une empreinte,
-une collision ou des droits insuffisants avant de relancer avec les mêmes entrées approuvées.
-Vérifier aussi les ACL sous les identités effectives du site. [MEP-060](installation-prerequisites.md#préparation-du-changement--finalisation-indépendante-de-mep-060).
+Le plan MEP-060 en lecture seule reste exécutable sur le poste de préparation indépendamment
+d’I01. Sur cible, le contrôle PowerShell ci-dessus précède toute exécution de Python.
+Le lanceur authentifié vérifie ensuite l’admission et le runtime avant de lancer les outils.
+Le plan Python et sa validation complète par `--prepare` restent obligatoires avant la pose. La
+préparation sonde les droits d’écriture puis crée les destinations absentes. Vérifier aussi les ACL
+sous les identités effectives du site. [MEP-060](installation-prerequisites.md).
 
 ## 3. Admettre le runtime et poser localement
 
@@ -69,13 +68,13 @@ la pose et faire corriger le lot par l’autorité d’admission. [Précontrôle
 [Protocole I01](distribution-inventory/runtime-i01-protocol.md).
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/distribution/verify-package.ps1 `
-  -Package $package -Source $source -ManifestSha256 $manifestSha256 `
-  -Runtime $runtime -RuntimeAdmission $admission -RuntimeAdmissionSha256 $admissionSha256
-
 $runtimeArgs = @('--runtime-admission', $admission,
                  '--runtime-admission-sha256', $admissionSha256)
-& $toolPython scripts/distribution/installation_components.py $package @identity @runtimeArgs
+Invoke-AssessTool plan (@($package) + $identity)
+if ($LASTEXITCODE -ne 0) { throw 'Preflight refuse' }
+Invoke-AssessTool plan (@($package) + $identity + @('--prepare'))
+if ($LASTEXITCODE -ne 0) { throw 'Preparation refusee' }
+Invoke-AssessTool install (@($package) + $identity + $runtimeArgs)
 ```
 
 Attendre `status: installed` et l’événement `completed` du journal JSONL de la tentative.
@@ -93,8 +92,7 @@ d’initialisation. Sur une base vierge, demander explicitement le bootstrap.
 
 ```powershell
 $bootstrapFile = 'C:\ProgramData\AssessTeams\config\private\bootstrap.json'
-& $toolPython scripts/distribution/installation_database.py @identity @runtimeArgs `
-  --bootstrap-superadmin-file $bootstrapFile
+Invoke-AssessTool initialize ($identity + $runtimeArgs + @('--bootstrap-superadmin-file', $bootstrapFile))
 ```
 
 Attendre `status: initialized` et retirer le fichier privé après succès. Transmettre les accès par
@@ -174,7 +172,7 @@ Depuis la console de pose, exécuter le diagnostic. Si le Python de contrôle ne
 la confiance privée, ajouter `--ca-file` et le chemin du PEM de l’autorité approuvée.
 
 ```powershell
-& $toolPython scripts/distribution/installation_diagnostic.py @identity @runtimeArgs
+Invoke-AssessTool diagnose ($identity + $runtimeArgs)
 ```
 
 Le code 0 confirme les sondes Health, OpenAPI, React, Swagger, admin et statiques ainsi que l’état
@@ -186,5 +184,5 @@ ou les fichiers servis indiqués puis relancer le diagnostic en lecture seule.
 [Codes MEP-025](installation-diagnostic.md#exécution).
 
 Arrêter les deux processus de vérification au premier plan avec Ctrl+C lorsque les observations
-sont terminées. Le [banc et ses limites](installation-guide-validation.md) étayent la procédure.
+sont terminées. Le [banc historique](installation-guide-validation.md) conserve la preuve de la procédure précédente.
 I03 exige encore la recette du candidat exact sur le site MESS avec le runtime I01 admis.

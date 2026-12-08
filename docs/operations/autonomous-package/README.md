@@ -15,6 +15,8 @@ de Docker, Node/npm, Vite et d’Internet. La reconstruction locale de CPython r
 
 ## Plan minimal de consolidation MEP-024 — soumis à décision produit
 
+Plan approuvé. Le [dossier de réalisation](tooling.md) fixe le delta et les preuves de la consolidation.
+
 1. **Fermer l’inventaire de remise.** Lister les points d’entrée publiés et leurs dépendances
    d’exécution exactes pour vérifier, préparer, poser, initialiser, diagnostiquer et piloter le cycle.
    Partir des scripts distribution réellement appelés, du vérificateur PowerShell, des lanceurs
@@ -59,8 +61,8 @@ Réutiliser les preuves acquises lorsque leurs entrées effectives restent ident
 I01, I03 et les PV du candidat exact restent attachés à leurs critères existants.
 
 **État de la décision.** Les arbitrages de périmètre ci-dessus sont acquis. Le plan de
-consolidation attend l’accord produit avant étude technique ou correction. Cette consignation
-est documentaire. Les clôtures fonctionnelles et les preuves publiées conservent leur portée.
+consolidation a été approuvé après cette consignation. Sa mise en œuvre a démarré après
+les publications de MEP-026 et MEP-027. Les clôtures fonctionnelles et les preuves publiées conservent leur portée.
 La revue documentaire situe le plan chez MEP-024 et laisse la vitrine produit inchangée
 tant que la procédure d’installation exposée reste celle publiée.
 

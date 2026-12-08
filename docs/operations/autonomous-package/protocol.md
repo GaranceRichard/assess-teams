@@ -57,7 +57,7 @@ backend/.venv/Scripts/python.exe scripts/distribution/package_assemble.py `
 
 Sorties : arbre, ZIP relu octet pour octet et reçu `.receipt.json` externe contenant
 SHA source, SHA-256 du manifeste, SHA-256 et taille ZIP. Le manifeste couvre chaque fichier,
-les sources Git, versions/provenances/destinations, notices, commandes réellement livrées,
+les sources Git, versions/provenances/destinations, notices, [outils et pip du lot cible](tooling.md),
 prérequis runtime et état des preuves I01/I03. Les statiques Django/admin/DRF restent dans les wheels originaux ;
 aucun collectstatic, création SQLite ou installation n'est réalisé.
 
@@ -94,7 +94,8 @@ Le vérificateur refuse l’absence du runtime ou du dossier vérifiable,
 les fichiers inattendus ou altérés, une architecture différente et un
 interpréteur hors profil. Il lance le Python approuvé par chemin absolu
 et vérifie sa version, son ABI, son GIL et ses chemins d’import privés.
-Le succès permet de poursuivre la pose. La qualification cible reste distincte.
+Le [lanceur de la remise](tooling.md#utiliser-le-lot) applique ce contrôle avant d’utiliser le
+même runtime pour les commandes de pose et d’exploitation. La qualification cible reste distincte.
 
 Sur le poste de préparation, `package_verify.py` ajoute le contrôle des
 fichiers Git et des sous-artefacts. `--runtime`, `--runtime-admission` et

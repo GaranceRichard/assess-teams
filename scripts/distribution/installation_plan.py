@@ -22,6 +22,9 @@ def verify_package(package, manifest_sha256, source, *, runtime=None, admission=
         Path(os.environ["SystemRoot"])
         / "System32/WindowsPowerShell/v1.0/powershell.exe"
     )
+    verifier = ROOT / "verification/verify-package.ps1"
+    if not verifier.is_file():
+        verifier = ROOT / "scripts/distribution/verify-package.ps1"
     command = [
         str(shell),
         "-NoProfile",
@@ -29,7 +32,7 @@ def verify_package(package, manifest_sha256, source, *, runtime=None, admission=
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        str(ROOT / "scripts/distribution/verify-package.ps1"),
+        str(verifier),
         "-Package",
         str(package),
         "-ManifestSha256",

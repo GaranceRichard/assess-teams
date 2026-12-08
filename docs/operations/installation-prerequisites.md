@@ -140,10 +140,10 @@ Les ACL des identités attribuées, leur héritage Windows Server et l'exécutio
 le site restent à qualifier sous I03. Le runtime est préprovisionné et admis
 séparément avant la pose MEP-061.
 
-Depuis le checkout de préparation, lancer
+Sur le poste de préparation, lancer
 `python scripts/distribution/installation_plan.py <package> --source <sha> --manifest-sha256 <empreinte> --configuration <fichier-absolu>`.
-Ajouter `--prepare` pour appliquer la configuration complète et créer les
-destinations absentes. Les fichiers privés sont fournis séparément. Les
+Sur cible, utiliser le [lanceur vérifié du guide](installation-guide.md) après contrôle I01.
+Ajouter `--prepare` pour appliquer la configuration complète et créer les destinations absentes. Les fichiers privés sont fournis séparément. Les
 sondes de droits écrivent uniquement des témoins temporaires, puis les
 retirent avant la préparation. Une interruption peut laisser des répertoires
 vides que la relance réutilise. Les répertoires de runtime et les fichiers

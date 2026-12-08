@@ -21,6 +21,7 @@ from package_common import (
 from package_components import component_inventory
 from package_inputs import frontend_contract, wheels_contract
 from package_sources import assert_source, commands, git, source_blobs, source_records
+from package_tooling import tooling_contract
 from package_verify import verify
 
 DOCUMENTS = [
@@ -29,6 +30,13 @@ DOCUMENTS = [
     "operations-continuity.md",
     "installation-prerequisites.md",
     "installation-upgrade.md",
+    "installation-guide.md",
+    "installation-components.md",
+    "installation-cycle.md",
+    "installation-database.md",
+    "installation-diagnostic.md",
+    "sqlite-restore.md",
+    "sqlite-backup.md",
     "configuration/unique-contract.md",
     "configuration/unique-loading.md",
     "frontend-distribution/README.md",
@@ -38,6 +46,7 @@ DOCUMENTS = [
     "distribution-inventory/python-notices.md",
     "autonomous-package/README.md",
     "autonomous-package/protocol.md",
+    "autonomous-package/tooling.md",
 ]
 
 
@@ -92,6 +101,7 @@ def assemble(sha, frontend, caddy, output):
         "runtime": RUNTIME_REQUIREMENT,
         "blockers": BLOCKERS,
         "targetRequires": [],
+        "tooling": tooling_contract(output),
         "sourceFiles": records,
         "entrypoints": commands(e["path"] for e in records),
         "api": "backend/config/wsgi.py:application",
