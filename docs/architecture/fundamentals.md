@@ -166,7 +166,7 @@ engagements MESS de disponibilité, de capacité, de RPO et de RTO restent à é
 | Présence technique | L’outil SQLite de création et de vérification d’un lot est présent dans `origin/main` depuis `8b82208`. [Preuves publiées](../operations/sqlite-backup-validation.md). |
 | Qualification de la sauvegarde (MEP-064) | [Clôture approuvée le 2026-11-30](../operations/sqlite-backup-validation.md#clôture-fonctionnelle-approuvée-le-2026-11-30). La cohérence et l’intégrité du lot sont qualifiées sur banc de référence. |
 | Restauration (MEP-027) | [Commande O08](../operations/sqlite-restore.md) sur une base neuve, avec contrôle de l’intégrité, de la provenance et du couple version/schéma. MEP-022 fixe les mesures après démarrage et diagnostic. |
-| Qualification du rollback (MEP-065) | À réaliser après mise à jour, par démonstration du retour au couple compatible application, configuration, schéma et données. |
+| Rollback après mise à jour (MEP-065) | [Procédure et preuves](../operations/installation-rollback.md) du retour au couple compatible application, configuration, schéma et données, avec reprise des services sur clone. |
 
 L’aptitude à exploiter la chaîne complète reste à démontrer par la recette MEP-072.
 Les [protocoles O07 et O08](../operations/operations-continuity.md) décrivent des essais de référence.

@@ -12,7 +12,7 @@ from zipfile import ZipFile
 import test_package_runtime
 from package_common import ROOT, digest, inventory, read_json, write_json
 from package_sources import source_paths
-from package_tooling import LAUNCHER, PIP_WHEEL, TOOL_SOURCES, verified_pip
+from package_tooling import PIP_WHEEL, ROLLBACK_SOURCES, TOOL_SOURCES, verified_pip
 
 
 class PackageToolingTests(unittest.TestCase):
@@ -21,16 +21,25 @@ class PackageToolingTests(unittest.TestCase):
         excluded = "scripts/distribution/package_assemble.py"
         with patch(
             "package_sources.git",
-            return_value="\n".join(core | TOOL_SOURCES | {excluded}),
+            side_effect=["\n".join(core | TOOL_SOURCES | {excluded}), "'rollback'"],
         ):
             selected = set(source_paths("a" * 40))
         self.assertTrue(TOOL_SOURCES <= selected)
         self.assertNotIn(excluded, selected)
         with (
-            patch("package_sources.git", return_value="\n".join(core | {LAUNCHER})),
+            patch(
+                "package_sources.git",
+                side_effect=["\n".join(core | (TOOL_SOURCES - ROLLBACK_SOURCES)), "'rollback'"],
+            ),
             self.assertRaisesRegex(ValueError, "Incomplete target tooling"),
         ):
             source_paths("a" * 40)
+
+    def test_keeps_historical_consolidated_packages_verifiable(self):
+        core = {"backend/config/wsgi.py", "backend/config/installation.schema.json"}
+        legacy = TOOL_SOURCES - ROLLBACK_SOURCES
+        with patch("package_sources.git", side_effect=["\n".join(core | legacy), "'upgrade'"]):
+            self.assertTrue(legacy <= set(source_paths("a" * 40)))
 
     def test_pip_runs_from_the_exact_wheel_without_site_packages(self):
         wheel = verified_pip(ROOT)
@@ -100,7 +109,7 @@ class PackageToolingTests(unittest.TestCase):
                     "-RuntimeAdmissionSha256",
                     "0" * 64,
                     "-Tool",
-                    "plan",
+                    "rollback",
                 ],
                 capture_output=True,
                 text=True,

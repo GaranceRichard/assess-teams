@@ -36,14 +36,20 @@ def check_application(application, paths, records):
     require(observed == expected, "APPLICATION_VERSION_MISMATCH")
 
 
-def protect_source(bundle, private, records, destinations):
+def protect_source(bundle, private, records, destinations, shared_runtime):
     captured = next(record for record in records if record["kind"] == "configuration")
     original = read_document(bundle / captured["path"])
     normalize = legacy_normalizer(captured["source"])
     original_paths = [private["source"], *(r["source"] for r in records)]
     original_paths.extend(original["paths"].values())
     protected = [Path(normalize(raw)) for raw in original_paths]
+    original_runtime = Path(normalize(original["paths"]["runtime"]))
     for destination in destinations:
+        # Rollback may use the very same admitted read-only runtime. All
+        # destinations that can receive writes still receive the O08 check.
+        if destination == shared_runtime == original_runtime:
+            require(not overlaps(destination, bundle.parent), "DESTINATION_NOT_ISOLATED")
+            continue
         require(
             not overlaps(destination, bundle.parent)
             and not any(path.is_absolute() and overlaps(destination, path) for path in protected),
@@ -69,7 +75,17 @@ def require_empty(database):
         require(not os.path.lexists(candidate), "DESTINATION_EXISTS")
 
 
-def verify_destination(bundle, private, configuration, application, required_files, confirmed):
+def verify_destination(
+    bundle,
+    private,
+    configuration,
+    application,
+    required_files,
+    confirmed,
+    *,
+    required_records=None,
+    shared_runtime=None,
+):
     require(
         all(path.is_absolute() for path in (configuration, application, *required_files)),
         "ABSOLUTE_PATHS_REQUIRED",
@@ -83,6 +99,10 @@ def verify_destination(bundle, private, configuration, application, required_fil
     settings = load_installation({"ASSESS_CONFIG_FILE": str(configuration)})
     document = settings["INSTALLATION"]
     paths = document["paths"]
+    if shared_runtime is not None:
+        require(shared_runtime == paths["runtime"], "DESTINATION_NOT_ISOLATED")
+        # Only the runtime directory itself may take the read-only exception.
+        require(shared_runtime not in required_files, "REQUIRED_FILES_MISMATCH")
     database = document["sqlite"]["file"]
     require(paths["releases"] in application.parents, "APPLICATION_OUTSIDE_RELEASES")
     # The installation loader resolves paths. Also check the declared data path before
@@ -105,14 +125,18 @@ def verify_destination(bundle, private, configuration, application, required_fil
     )
     for path in private_files:
         regular(path)
+    # The release root below already protects every installed file beneath it.
+    # Each required file still receives its own type and digest check.
+    external = [path for path in required_files if not path.is_relative_to(paths["releases"])]
     protect_source(
         bundle,
         private,
         records,
-        [configuration, database, application, *paths.values(), *private_files, *required_files],
+        [configuration, database, application, *paths.values(), *private_files, *external],
+        shared_runtime,
     )
     require(all(not overlaps(database, path) for path in required_files), "UNSAFE_PATH")
-    check_required(required_files, records)
+    check_required(required_files, records if required_records is None else required_records)
     check_application(application, paths, records)
     require(digest(configuration) == configuration_sha, "CONFIGURATION_CHANGED")
     return database, configuration_sha

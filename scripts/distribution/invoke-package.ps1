@@ -6,7 +6,7 @@ param(
     [Parameter(Mandatory)][string]$RuntimeAdmission,
     [Parameter(Mandatory)][string]$RuntimeAdmissionSha256,
     [Parameter(Mandatory)]
-    [ValidateSet('plan', 'install', 'initialize', 'diagnose', 'cycle', 'upgrade')]
+    [ValidateSet('plan', 'install', 'initialize', 'diagnose', 'cycle', 'upgrade', 'rollback')]
     [string]$Tool,
     [string[]]$ToolArguments = @()
 )

@@ -12,8 +12,19 @@ COMMANDS = {
     "diagnose": "installation_diagnostic",
     "cycle": "installation_cycle",
     "upgrade": "installation_upgrade",
+    "rollback": "installation_rollback",
+}
+ROLLBACK_SOURCES = {
+    f"scripts/distribution/{module}.py"
+    for module in (
+        "installation_rollback",
+        "rollback_history",
+        "rollback_operation",
+        "rollback_snapshot",
+    )
 }
 TOOL_SOURCES = {
+    *ROLLBACK_SOURCES,
     LAUNCHER,
     PIP_WHEEL,
     *(

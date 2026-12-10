@@ -68,7 +68,7 @@ les inventorier et figer leurs mutations ou mettre au repos leurs producteurs pe
   non nul de la [commande MEP-027](sqlite-restore.md#restaurer-la-base). Si échec après copie sur clone, le garder isolé, conserver les preuves
   et la source intacte ; aucun démarrage sur état partiel ni réparation de table improvisée.
 
-Le retour après upgrade restaure le **couple application/configuration/schéma/données** compatible.
+Le [retour après upgrade MEP-065](installation-rollback.md) restaure le **couple application/configuration/schéma/données** compatible.
 L'ancien code sur un nouveau schéma n'est pas un retour démontré. Ne pas réintroduire un secret révoqué :
 rétablir une configuration compatible avec des secrets actuellement valides et consigner cette adaptation.
 Une bascule sur instance réelle exige une procédure validée pour cette instance et une décision

@@ -51,16 +51,16 @@ def is_schema_input(restore_path):
 
 
 @cache
-def trusted_inputs():
+def trusted_inputs(backend=BACKEND):
     paths = {
-        f"application/{path.relative_to(BACKEND).as_posix()}": path
-        for path in application_files(BACKEND)
+        f"application/{path.relative_to(backend).as_posix()}": path
+        for path in application_files(backend)
     }
     return {name: digest(path) for name, path in paths.items() if is_schema_input(name)}
 
 
 @cache
-def trusted_reference():
+def trusted_reference(backend=BACKEND):
     script = (
         "import json, sys; sys.path[:0] = sys.argv[1:]; "
         "from tools.sqlite_backup_schema import reference_from_local_migrations; "
@@ -75,10 +75,10 @@ def trusted_reference():
                 "-B",
                 "-c",
                 script,
-                str(BACKEND),
+                str(backend),
                 str(Path(django.__file__).resolve().parents[1]),
             ],
-            cwd=BACKEND,
+            cwd=backend,
             capture_output=True,
             check=False,
             timeout=60,
@@ -126,7 +126,7 @@ def object_definition(row):
     return kind, name, table, sql
 
 
-def verify_schema(observed, records, runtime):
+def verify_schema(observed, records, runtime, *, reference_backend=None):
     inputs = {
         record["restore_path"]: record["sha256"]
         for record in records
@@ -135,10 +135,12 @@ def verify_schema(observed, records, runtime):
     require(
         isinstance(runtime, dict)
         and runtime.get("django") == django.get_version()
-        and inputs == trusted_inputs(),
+        and inputs == trusted_inputs(reference_backend or BACKEND),
         "SCHEMA_VERSION_UNSUPPORTED",
     )
-    reference = trusted_reference()
+    reference = (
+        trusted_reference() if reference_backend is None else trusted_reference(reference_backend)
+    )
     require(
         [list(row) for row in observed["migrations"]] == reference["migrations"],
         "MIGRATIONS_MISMATCH",

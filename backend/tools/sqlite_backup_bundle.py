@@ -30,7 +30,7 @@ from tools.sqlite_backup_provenance import capture_references
 from tools.sqlite_backup_schema import verify_schema
 
 
-def verify_bundle(root, expected_manifest, *, confirmed=False):
+def verify_bundle(root, expected_manifest, *, confirmed=False, reference_backend=None):
     root = Path(root).absolute()
     private_root(root, confirmed)
     private_root(root.parent, confirmed)
@@ -51,7 +51,7 @@ def verify_bundle(root, expected_manifest, *, confirmed=False):
     verify_migrations(schema, records)
     for key in ("schema_sha256", "migrations_sha256"):
         require(schema[key] == public[key], "SCHEMA_MISMATCH")
-    verify_schema(schema, records, private["runtime"])
+    verify_schema(schema, records, private["runtime"], reference_backend=reference_backend)
     return public
 
 

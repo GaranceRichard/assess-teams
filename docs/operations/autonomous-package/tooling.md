@@ -74,3 +74,4 @@ de la version applicative.
    preuve d’admission sous ACL pour les interventions de cycle. Pour l’upgrade, vérifier
    d’abord le package d’arrivée et reprendre l’admission associée au runtime en service.
    La [restauration](../sqlite-restore.md) utilise les outils du backend et les wheels posées.
+   La commande `rollback` orchestre le [retour après mise à jour](../installation-rollback.md).

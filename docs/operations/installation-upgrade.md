@@ -98,6 +98,9 @@ Le démarrage attend MEP-025 puis une passe réussie de chaque worker de remise.
 | Arrêt, lot ou plan de migration refusé | Garder l’instance en maintenance. Contrôler les processus résiduels, les rapports et le lot privé. Aucune migration de la base active ne démarre. |
 | Migration, assets, Planificateur ou démarrage en échec | Garder l’accès filtré et conserver le marqueur, la trace et le lot. Vérifier l’état réel des tâches. Suivre O02/O06 et l’intervention autorisée pour le couple constaté. |
 
+Pour un retour après mise à jour achevée, conserver aussi l'empreinte de la trace finale
+et suivre le [parcours MEP-065](installation-rollback.md).
+
 Le marqueur bloque un démarrage ordinaire et une nouvelle mise à jour. Un échec de diagnostic après
 démarrage déclenche le drainage MEP-063. En cas d’interruption brutale ou de drainage incomplet,
 contrôler l’état effectif et terminer l’arrêt selon O02. Si la trace s’arrête avant l’étape

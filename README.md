@@ -148,8 +148,8 @@ et la qualification du site I03 restent ouvertes. L’installation et les servic
 La [sauvegarde cohérente SQLite (MEP-064)](docs/operations/sqlite-backup.md) est qualifiée sur banc de
 référence depuis le 30 novembre 2026. La [restauration isolée MEP-027](docs/operations/sqlite-restore.md)
 restitue une base neuve au point choisi et permet de diagnostiquer le service en gardant les tâches
-suspendues. Le retour à la version précédente (MEP-065) et la recette de reprise (MEP-072)
-conservent leurs qualifications propres.
+suspendues. Le [retour à la version précédente MEP-065](docs/operations/installation-rollback.md)
+réutilise ce parcours après une mise à jour tracée. La recette de reprise MEP-072 conserve sa qualification propre.
 [État de la sauvegarde et de la reprise](docs/architecture/fundamentals.md#état-de-la-sauvegarde-et-de-la-reprise).
 
 Le GO MESS et les éventuels engagements de disponibilité et de reprise relèvent du site réel.

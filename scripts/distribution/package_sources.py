@@ -5,7 +5,7 @@ import re
 import subprocess
 
 from package_common import ROOT, digest, require, safe_path
-from package_tooling import LAUNCHER, TOOL_SOURCES, tooling_contract
+from package_tooling import LAUNCHER, ROLLBACK_SOURCES, TOOL_SOURCES, tooling_contract
 
 
 def git(*arguments, binary=False):
@@ -38,8 +38,11 @@ def source_paths(sha):
     ).splitlines()
     selected = []
     if LAUNCHER in paths:
-        require(TOOL_SOURCES <= set(paths), "Incomplete target tooling sources")
-        selected.extend(TOOL_SOURCES)
+        # Historical consolidated packages predate the rollback entry point.
+        launcher = git("show", sha + ":" + LAUNCHER)
+        tools = TOOL_SOURCES if "'rollback'" in launcher else TOOL_SOURCES - ROLLBACK_SOURCES
+        require(tools <= set(paths), "Incomplete target tooling sources")
+        selected.extend(tools)
     for name in paths:
         if not name.startswith(("backend/", "scripts/operations/")):
             continue

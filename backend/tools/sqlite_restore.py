@@ -23,10 +23,13 @@ from tools.sqlite_backup_schema import trusted_reference
 from tools.sqlite_restore_destination import require_empty, verify_destination
 
 
-def check_release_schema(objects):
+def check_release_schema(objects, reference_backend=None):
     # MEP-064 permits independent tables. The MEP-025 migration check for the
     # installed application requires the exact application tables and no triggers.
-    expected = {name for kind, name, *_ in trusted_reference()["schema"] if kind == "table"}
+    reference = (
+        trusted_reference() if reference_backend is None else trusted_reference(reference_backend)
+    )
+    expected = {name for kind, name, *_ in reference["schema"] if kind == "table"}
     actual = {name for kind, name, *_ in objects if kind in {"table", "view"}}
     require(
         {name for name in actual if not name.startswith("sqlite_")}
@@ -36,7 +39,18 @@ def check_release_schema(objects):
     )
 
 
-def restore(bundle, point, manifest_sha, configuration, application, required_files, confirmed):
+def restore(
+    bundle,
+    point,
+    manifest_sha,
+    configuration,
+    application,
+    required_files,
+    confirmed,
+    *,
+    reference_backend=None,
+    destination_check=verify_destination,
+):
     started = time.monotonic()
     started_utc = datetime.now(UTC).isoformat()
     require(confirmed, "ISOLATED_PRIVATE_DESTINATION_REQUIRED")
@@ -46,7 +60,9 @@ def restore(bundle, point, manifest_sha, configuration, application, required_fi
     regular(manifest)
     manifest_bytes = manifest.read_bytes()
     require(hashlib.sha256(manifest_bytes).hexdigest() == manifest_sha, "MANIFEST_ALTERED")
-    public = verify_bundle(bundle, manifest_sha, confirmed=confirmed)
+    public = verify_bundle(
+        bundle, manifest_sha, confirmed=confirmed, reference_backend=reference_backend
+    )
     require(public == json.loads(manifest_bytes.decode("utf-8")), "MANIFEST_ALTERED")
     require(public["backup_id"] == point, "RESTORE_POINT_MISMATCH")
     inventory = bundle / "private-inventory.json"
@@ -68,7 +84,7 @@ def restore(bundle, point, manifest_sha, configuration, application, required_fi
         "RUNTIME_VERSION_MISMATCH",
     )
     verified = time.monotonic()
-    database, configuration_sha = verify_destination(
+    database, configuration_sha = destination_check(
         bundle, private, configuration, application, required_files, confirmed
     )
     prepared = time.monotonic()
@@ -86,7 +102,7 @@ def restore(bundle, point, manifest_sha, configuration, application, required_fi
         observed = inspect_database(staged, database.parent)
         for key in ("schema_sha256", "migrations_sha256"):
             require(observed[key] == public[key], "SCHEMA_MISMATCH")
-        check_release_schema(observed["objects"])
+        check_release_schema(observed["objects"], reference_backend)
         require(digest(configuration) == configuration_sha, "CONFIGURATION_CHANGED")
         require_empty(database)
         # On NTFS and supported local test filesystems, linking is atomic and

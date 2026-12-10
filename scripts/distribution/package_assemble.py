@@ -30,6 +30,7 @@ DOCUMENTS = [
     "operations-continuity.md",
     "installation-prerequisites.md",
     "installation-upgrade.md",
+    "installation-rollback.md",
     "installation-guide.md",
     "installation-components.md",
     "installation-cycle.md",

@@ -21,7 +21,7 @@ class Scheduler:
         command = [
             str(self.shell),
             "-NoProfile",
-            *(["-NonInteractive"] if action != "rebind" else []),
+            *(["-NonInteractive"] if action not in {"rebind", "register"} else []),
             "-File",
             str(Path(__file__).with_name("cycle_scheduler.ps1")),
             "-Action",
@@ -34,6 +34,9 @@ class Scheduler:
         try:
             if action == "rebind":
                 subprocess.run([*command, "-NextPlan", str(next_plan)], check=True)
+                return None
+            if action == "register":
+                subprocess.run(command, check=True)
                 return None
             result = subprocess.run(command, capture_output=True, timeout=30, check=True)
             if action in {"snapshot", "ports"}:

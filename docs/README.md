@@ -66,6 +66,7 @@ Ce dossier regroupe toute la documentation du dépôt par responsabilité. Le [R
 - [MEP-025 — Diagnostic de l’installation](operations/installation-diagnostic.md).
 - [MEP-063 — Cycle d’exploitation REF-WIN-01](operations/installation-cycle.md).
 - [MEP-026 — Mise à jour et sauvegarde préalable](operations/installation-upgrade.md).
+- [MEP-065 — Retour au couple précédent après mise à jour](operations/installation-rollback.md).
 - [MEP-021 — Chargement de la configuration de production](operations/configuration/unique-loading.md#utilisation-et-frontière-de-responsabilité).
 - [MEP-022 — Contrat d’exploitation et protocoles de charge et de reprise](operations/operations.md).
 
