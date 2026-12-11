@@ -185,4 +185,14 @@ dans les fichiers et risques préparés. Le README, l'index, les fondamentaux, O
 O08 et le contrat de remise signalent le nouveau parcours. Les règles agents, la
 charte, la DoD, la stratégie de tests et le contrat HTTP/OpenAPI ont été vérifiés.
 Le diff touche l’outillage distribué et impose le plan exhaustif du pré-push et de
-la CI. La décision fonctionnelle MEP-065 reste à rendre.
+la CI.
+
+## Clôture fonctionnelle approuvée le 2026-12-11
+
+Le responsable produit approuve sans dérogation la clôture de MEP-065 le 11 décembre 2026.
+Le [registre E03](../backlog/tracking/mess-e03.md) consigne la réalisation au 10 décembre 2026.
+La décision s’appuie sur les essais ci-dessus et la
+[CI indépendante du SHA `1cd9e46763bef70448e03968fe3c1600b889f846`](https://github.com/GaranceRichard/assess-teams/actions/runs/48594883949).
+I01 (admission du runtime), I03 (qualification sur cible) et la recette MEP-072 restent ouvertes.
+Les mesures décrivent les observations du banc. Les engagements de service MESS, dont RPO et RTO,
+relèvent d’une décision distincte selon MEP-022 et C11.

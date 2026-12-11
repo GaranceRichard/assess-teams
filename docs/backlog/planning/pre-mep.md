@@ -1,6 +1,6 @@
 # Backlog opérationnel — chemin vers une version installable MESS
 
-Suivi actualisé le 2026-12-05 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
+Suivi actualisé le 2026-12-11 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
 Les huit PBI Job 1, MEP-041 archivé et le jalon MEP-035 restent hors du dénominateur actif.
 
 ## Préparation de la remise en cohérence — 2026-11-14
@@ -42,6 +42,7 @@ La [clôture de TEAM-006](../../architecture/teams-api.md#clôture-fonctionnelle
 | [MEP-062 — SQLite et Superadmin](../../operations/installation-database.md#preuves-sur-banc-et-qualification-cible) | Migrations, bootstrap explicite, relance et refus éprouvés sur banc. Validation sous les identités et ACL cibles (I01/I03). |
 | [MEP-025 — Diagnostic d’installation](../../operations/installation-diagnostic.md#preuves-sur-banc-et-qualification-cible) | Sondes et refus F13 éprouvés sur banc. Succès de l’entrée publique à vérifier avec le runtime admis et les services réels (I01/I03). |
 | [MEP-028 — Guide d’installation](../../operations/installation-guide.md) | [Clôture approuvée le 2026-12-05](../../operations/installation-guide-validation.md#clôture-fonctionnelle-approuvée-le-2026-12-05). Admission du runtime et qualification cible ouvertes. |
+| [MEP-065 — Retour de version](../../operations/installation-rollback.md#clôture-fonctionnelle-approuvée-le-2026-12-11) | Clôture approuvée sans dérogation. Réalisation le 2026-12-10. I01, I03 et MEP-072 ouvertes. |
 | [MEP-029 — Reprise et reconstruction applicative](../source/mess/f16.md#mep-029--documenter-le-transfert-le-fork-et-la-licence-apache-20) | Licence et notices MEP-006 et reconstruction du package MEP-024 acquises. [Clôture approuvée le 2026-12-04](../../operations/autonomous-package/fork-reconstruction.md#clôture-fonctionnelle-approuvée-le-2026-12-04). |
 | [MEP-023 — Actualiser le README et l’architecture](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
 | [MEP-056 — Actualiser le backlog](../source/mess/f11.md) | [Clôture approuvée le 2026-11-30](#clôtures-fonctionnelles-approuvées-le-2026-11-30). |
@@ -57,9 +58,9 @@ d’exploitation. La clôture fonctionnelle relève d’une décision distincte,
 2. **Installation**. Les étapes publiées suivent 058 + 059 + 021 + 022 → 024, puis 060 (avec
    021) → 061 → 062 → 025. Le diagnostic 025 fournit à 063 les vérifications des commandes workers.
    L’automatisation et la supervision relèvent de 063. Le candidat final intégrera ces capacités à leur livraison.
-3. **Exploitation** : la sauvegarde 064 est acquise. L’upgrade 026 et la restauration 027 attendent
-   la capacité 063 et pourront avancer sur des clones distincts ; 026 + 027 → 065 (rollback). 028 est réalisé sur les commandes d’installation publiées ; 066 suit
-   les opérations réelles. La reprise du fork et la reconstruction du package applicatif de 029 sont démontrées.
+3. **Exploitation**. La sauvegarde 064 et le retour de version 065 sont acquis. Les preuves sur banc
+   de 063, 026 et 027 sont disponibles. Le guide 066 suit les opérations réelles et la recette 072
+   reste ouverte. Les clôtures de 028 et 029 couvrent le guide d’installation et la reconstruction.
 4. **Candidat final** : réassembler 024 avec le build courant, services et outils de reprise désormais
    livrés. Identifier SHA/version/manifeste/empreintes, profil mesuré et configuration expurgée. Aucun outil futur déclaré présent.
 5. **Recettes** : 025 + 028 + 031 → 032 (vierge), puis 032 + 063 + 030 → 068 (usage sans Internet).

@@ -1,7 +1,7 @@
 # Dépendances et disponibilité du backlog
 
-État courant du 2026-12-05 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
-et [registre canonique](../tracking/pbis.md). Cette vue couvre les **26 PBI non réalisés**. Les 78 PBI réalisés
+État courant du 2026-12-11 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
+et [registre canonique](../tracking/pbis.md). Cette vue couvre les **25 PBI non réalisés**. Les 79 PBI réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
 
@@ -28,7 +28,7 @@ Les sources F10–F17 et les vues dérivées portent les mêmes prérequis. Les 
 la sécurité, la distribution hors Internet, les commandes réellement livrées et les PV restent obligatoires.
 Un site absent est un obstacle réel pour sa recette et son GO, pas pour développer le profil de référence.
 
-## Aptitude des 26 PBI ouverts
+## Aptitude des 25 PBI ouverts
 
 Chaque lien renvoie à la fiche qui porte résultat observable, périmètre, critères et vrais refus. La preuve
 attendue permet une **proposition** de clôture ; aucun document seul ni code présent ne vaut acceptation.
@@ -52,8 +52,7 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-063 — Services](../source/mess/f14.md) | [Cycle REF-WIN-01](../../operations/installation-cycle.md) et contrôles sur banc disponibles. I01/I03 et décision produit ouvertes | Start/stop/restart surveillés, absence de worker doublé et transaction abandonnée |
 | [MEP-026 — Upgrade](../source/mess/f14.md) | [Commande et preuves indépendantes](../../operations/installation-upgrade.md) | Recette du couple exact sur cible avec I01/I03 |
 | [MEP-027 — Restauration](../source/mess/f15.md) | [O08 disponible pour les essais indépendants](../../operations/sqlite-restore.md) sur clone distinct, avec lot MEP-064 et cycle MEP-063 | Qualification sur le candidat de MEP-072 et décision fonctionnelle |
-| [MEP-065 — Rollback](../source/mess/f15.md) | MEP-026 fournit la trace du couple et l’ancre du lot. O08 est utilisable pour préparer les essais sur clone. Les qualifications 026/027 restent requises. | Couple code/configuration/schéma/données rétabli, pertes du clone mesurées et incompatibilité refusée |
-| [MEP-066 — Guide exploitation](../source/mess/f16.md) | Procédures MEP-020 et MEP-026 disponibles. Guide complet tributaire de MEP-065 | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
+| [MEP-066 — Guide exploitation](../source/mess/f16.md) | Procédures MEP-020 et MEP-026 disponibles. Retour de version MEP-065 acquis | Gestes/commandes réels, contrôles et reprise exercés, rôles explicités |
 | [MEP-032 — Installation vierge](../source/mess/f18.md) | Diagnostic 025 et cahier 031 disponibles. Guide 028 clôturé. Recette en attente du runtime admis, du candidat exact et de la cible vierge | PV du package exact sur profil/hôte identifiés, pas d’adaptation improvisée |
 | [MEP-068 — Usage hors Internet](../source/mess/f18.md) | Cycle MEP-063 utilisable sur banc et 030 acquis. Recette hors Internet liée à 032, au candidat exact et à l’environnement | Parcours/assets/commandes sans sortie Internet, SMTP interne distingué |
 | [MEP-033 — Recette administration](../source/mess/f19.md) | Non prêt : 068/environnement et politique destructive ARB-ORG-005 réellement appliquée | PV par rôle, intégrité et refus ; aucun contournement par masquage de scénario |
@@ -61,7 +60,7 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-070 — Recette résultats](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | PV Results/Pilotage par rôle, compatible et contextualisé sans fuite |
 | [MEP-034 — Recette sécurité](../source/mess/f20.md) | Non prêt : 068 et environnement ; 031 et acquis sécurité conservés | TLS/CSRF/secrets/scopes/SMTP/purge et refus sans effet sur candidat |
 | [MEP-071 — Recette SQLite](../source/mess/f20.md) | Cycle 063 utilisable sur banc. Recette en attente de 068 et de l’environnement. 031/010/040 acquis | Protocole de référence, invariants sous charge et limites mesurées, aucune capacité MESS présumée |
-| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031 et 064 acquis. O08 utilisable sur banc. Attente de 068, 065, du candidat et du clone de recette | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
+| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031, 064 et 065 acquis. O08 utilisable sur banc. Attente de 068, de la clôture 027, du candidat et du clone de recette. I01 et I03 ouvertes | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
 
 ## Gouvernance et décisions réservées
 
