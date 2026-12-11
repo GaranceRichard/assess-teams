@@ -150,3 +150,15 @@ durée écoulée et écart de données. [Rôles et trace MEP-022](operations.md#
   de capacité, d’alerte, de conservation, de fréquence de sauvegarde, de perte admissible (RPO),
   de durée de reprise (RTO) et les responsabilités nominatives. I01/I03 et les recettes finales
   gardent leurs preuves propres. [Objectifs C11](installation-prerequisites.md#objectifs-dexploitation--c11).
+
+## Clôture fonctionnelle approuvée le 2026-12-11
+
+Clôture de MEP-066 approuvée sans dérogation au titre de F16. Le
+[registre canonique E04](../backlog/tracking/mess-e04.md) consigne la réalisation au 2026-12-11.
+La décision porte sur le guide publié au SHA `00894a62928b031b70b20c44aae4b5c1f324918a`,
+avec les preuves opérationnelles référencées ci-dessus et le
+[Quality gate réussi pour ce SHA](https://github.com/GaranceRichard/assess-teams/actions/runs/48780401645).
+
+L’admission du runtime (I01), la qualification sur cible (I03), les
+[recettes finales F18 à F20](../backlog/source/mess/e04-recette.md) et les
+[décisions contractuelles C11](installation-prerequisites.md#objectifs-dexploitation--c11) restent ouvertes.

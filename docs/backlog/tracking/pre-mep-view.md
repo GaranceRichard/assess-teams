@@ -3,7 +3,7 @@
 Détail de la [synthèse principale](../synthese.md), sans autorité concurrente.
 Statuts/dates et tailles issus des [sections du registre canonique](pbis.md) ; périmètre/dépendances dans les
 [sources MESS](../source/07-pre-mep.md). Quatre Epics, vingt Features raffinées et 62 PBI actifs, selon l’audit du 2026-10-14.
-Au 2026-12-11 : 17 Ouverts, 45 Réalisés, 0 En cours, 0 Bloqué ; avancement actif 73 %. Les acquis restent séparés.
+Au 2026-12-11 : 16 Ouverts, 46 Réalisés, 0 En cours, 0 Bloqué ; avancement actif 74 %. Les acquis restent séparés.
 Les huit réalisations historiques du Job 1 et le jalon sont séparés du dénominateur opérationnel.
 
 **MEP-047 réalisé le 2026-11-01 : [qualification et clôture approuvée](../../quality/mep-047/README.md).** MEP-015 réalisé le 2026-11-02 : [qualification radar](../../quality/mep-015/README.md) ; [MEP-016 réalisé le 2026-11-02](../../quality/mep-016/README.md), clôture lexicale approuvée sans développement ; [MEP-048 réalisé le 2026-11-03](../planning/qualification-mep-048/cloture.md), qualification et correction `79efb0d` acceptées.
@@ -34,7 +34,7 @@ Livraison calculée : tous les PBI de la Feature Réalisés selon la gouvernance
 | EPIC-013 — Installation et exploitation MESS | [F13 — FEAT-061 — Installation automatisée](../source/mess/f13.md) | 0 / 4 | 0 % |
 | EPIC-013 — Installation et exploitation MESS | [F14 — FEAT-062 — Cycle d’exploitation](../source/mess/f14.md) | 0 / 2 | 0 % |
 | EPIC-013 — Installation et exploitation MESS | [F15 — FEAT-063 — Sauvegarde et réversibilité](../source/mess/f15.md) | 2 / 3 | 67 % |
-| EPIC-014 — Documentation, transfert et recette | [F16 — FEAT-064 — Documentation et transfert](../source/mess/f16.md) | 2 / 3 | 67 % |
+| EPIC-014 — Documentation, transfert et recette | [F16 — FEAT-064 — Documentation et transfert](../source/mess/f16.md) | 3 / 3 | 100 % |
 | EPIC-014 — Documentation, transfert et recette | [F17 — FEAT-065 — Préparation des recettes](../source/mess/f17.md) | 3 / 3 | 100 % |
 | EPIC-014 — Documentation, transfert et recette | [F18 — FEAT-066 — Recette d’installation hors ligne](../source/mess/f18.md) | 0 / 2 | 0 % |
 | EPIC-014 — Documentation, transfert et recette | [F19 — FEAT-067 — Recette fonctionnelle et UX](../source/mess/f19.md) | 0 / 3 | 0 % |
@@ -108,7 +108,7 @@ Livraison calculée : tous les PBI de la Feature Réalisés selon la gouvernance
 | Repère | PBI et source | Taille | Statut / date | Prérequis PBI |
 | --- | --- | --- | --- | --- |
 | 16.01 | [MEP-028 — Rédiger le guide d’installation](../source/mess/f16.md) | XS | Réalisé — 2026-12-05 | MEP-025 |
-| 16.02 | [MEP-066 — Rédiger le guide d’exploitation](../source/mess/f16.md) | XS | Ouvert — N/A | MEP-020, MEP-026, MEP-065 |
+| 16.02 | [MEP-066 — Rédiger le guide d’exploitation](../source/mess/f16.md) | XS | Réalisé — 2026-12-11 | MEP-020, MEP-026, MEP-065 |
 | 16.03 | [MEP-029 — Documenter le transfert, le fork et la licence Apache 2.0](../source/mess/f16.md) | XS | Réalisé — 2026-12-04 | MEP-006 (licence et notices), MEP-024 (reconstruction du package applicatif) |
 | 17.01 | [MEP-030 — Définir les scénarios de recette fonctionnelle](../source/mess/f17.md) | S | Réalisé — 2026-10-22 | PASS-001, EVAL-004, RESULT-001, STEER-001 |
 | 17.02 | [MEP-067 — Définir les scénarios de recette UX](../source/mess/f17.md) | XS | Réalisé — 2026-10-21 | MEP-005, MEP-007, DASH-001, RESULT-001 |
