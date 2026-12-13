@@ -1,6 +1,6 @@
 # Lot 2 — Faisabilité de la reprise avec un seul Python privé
 
-Rapport soumis à décision produit le 13 décembre 2026. Le [mandat](plan-realisation.md#lot-2--faisabilité-de-la-reprise-avec-python-unique-et-écart-de-schéma-réel)
+Rapport approuvé par le produit le 13 décembre 2026. Le [mandat](plan-realisation.md#lot-2--faisabilité-de-la-reprise-avec-python-unique-et-écart-de-schéma-réel)
 est celui de `b37b5b316d58e37453edabaf9c9f2a58579b7074`, base vérifiée sur `origin/main`.
 L’étude couvre 032, les clones O08 et TEC-14 à 16. L’ordre des commits C-n relève du lot 1.
 
@@ -168,17 +168,23 @@ Lot O07 fermé, parent privé séparé, UUID + SHA de manifeste capturés à par
 [Matrice des témoins 072](../mep-072/matrice.md#montage-minimal-de-contre-épreuve-avant-remise) ·
 [Sonde en lecture seule](../../../scripts/distribution/diagnostic_runtime.py).
 
-Les estimations sont en jours-personne (j-p), hors disponibilité de l’autorité I01/I03,
-du banc, et hors exécution des fenêtres de recette. Le produit peut statuer séparément sur trois axes.
+## Décision produit du 13 décembre 2026
 
-| Décision | Option minimale et coût résiduel |
+Le produit approuve les conclusions et autorise la publication documentaire pour clore le Lot 2.
+La préparation suivante est inscrite au [Lot 3](plan-realisation.md#suites-conditionnelles-par-capacité-commune),
+dont le lancement conserve sa décision propre.
+
+| Scénario | Arbitrage et coût résiduel |
 | --- | --- |
-| Préparer le nominal TEC-16 | Autoriser ultérieurement la constitution d’une paire à graphe identique, avec authentification et preuves de pose/reprise. Environ **2–4 j-p** Distribution/Exploitation, plus les trois chaînes de validation, les contrôles Windows effectifs et le dossier TEC-17/068. L’admission unique est le préalable. |
-| Traiter le blocage O08 | Autoriser l’étude documentaire d’un transfert séquentiel de **l’unique** runtime sur clone de banc sacrifiable, source arrêtée et indisponible pendant le transfert, octets identiques, admission authentifiée au nouveau chemin et retour maîtrisé. La garde compare les chemins capturés et l’admission est liée à la racine. Le déplacement et le maintien des garanties restent à valider et à faire accepter par Exploitation. **1–2 j-p** de cadrage et **1–2 j-p** de validation ultérieure. Si la source doit rester immédiatement relançable, demander un mandat distinct pour examiner une exception O08 limitée au runtime exact admis et en lecture seule, avec preuves ACL et refus de tout autre partage. **3–5 j-p** indicatifs avec intégration, rapport et qualification du lot modifié. D’ici là, garder O08 autonome bloqué dans cette topologie. |
-| Obtenir le delta F3 | Recherche historique bornée chez Distribution, **0,5–1 j-p** pour retrouver un éventuel lot d’origine antérieur à 0011 et son outillage exact. Faible perspective vu l’ordre Git de livraison. À défaut, attendre une vraie évolution de schéma compatible O06, échéance inconnue, puis **2–4 j-p** de préparation/authentification et preuve ciblée sur les deux bases après résolution O08. Garder F3 bloqué jusque-là. |
+| Nominal TEC-16 | Retenir une paire authentifiée à graphe de migrations identique. Préparer ses pièces et ses preuves d’admissibilité au Lot 3, sans désignation du candidat final ni campagne de qualification. Estimation de préparation de l’étude, **2–4 j-p** hors campagnes et disponibilité I01/I03. |
+| O08 autonome | Étudier d’abord le réemploi du partage sécurisé en lecture seule de MEP-065, en le comparant au transfert séquentiel de l’unique runtime avec nouvelle admission et indisponibilité temporaire de la source. Comparer réalisation, qualification, exploitation et maintenance. Les estimations initiales étaient **3–5 j-p** avec intégration et qualification pour le partage, et **1–2 j-p** de cadrage plus **1–2 j-p** de validation pour le transfert. La comparaison devra rendre les coûts comparables sur les quatre postes. |
+| TEC-16 F3 | Borner la recherche historique du Lot 3 à **1 j-p maximum**. En l’absence de paire authentifiable, compatible et à écart réel de schéma, maintenir F3 bloqué. Attendre une évolution réelle si la recherche échoue. Estimation après disponibilité d’un delta, **2–4 j-p** pour la préparation et la preuve ciblée, sous réserve de résolution O08. |
 
-Aucun candidat retenu. Le visa produit sur ces arbitrages précède la publication de ce rapport.
-I01, I03, C11 et les statuts canoniques relèvent de leurs décisions existantes.
+Un seul runtime Python privé admis est exigé dans les deux montages. Les protections des chemins
+modifiables, des données, des secrets et des lots de sauvegarde s’appliquent intégralement.
+La décision porte sur l’étude comparative. Elle n’autorise aucune modification de contrôle,
+aucun développement, aucun prototype, aucune migration artificielle et aucun nouveau PBI.
+Les huit recettes restent **Ouvertes, date N/A**. I01, I03 et C11 restent ouverts.
 
 ## Revue et validation
 
@@ -188,4 +194,4 @@ Aucun effet sur les entrées publiques, le code, les modèles et les contrats HT
 sur les preuves, la cohérence des verdicts, les liens, la limite de lignes, les secrets et le diff.
 Tests backend, frontend, intégration, E2E, couverture, build, recette et qualification nouvelle
 hors périmètre en l’absence de changement applicatif. Les preuves de banc ont été consultées sans
-rejouer les opérations. Pré-push et CI du diff documentaire attendent la décision de publication.
+rejouer les opérations. La publication applique le pré-push documentaire et la CI indépendante au SHA exact.

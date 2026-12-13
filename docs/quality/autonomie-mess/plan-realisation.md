@@ -105,13 +105,24 @@ incluent la preuve et la notice de chaque moyen. Les tailles des études ne couv
 
 | Lot, responsable et nature | Entrées | Périmètre et livrable de sortie | Contrôle et effort |
 | --- | --- | --- | --- |
-| 3 · Distribution, configuration et procédures | Conclusions 2, matériel de banc autorisé | P1–2/P5–6, I1–3, N1–2, R1 et sélection R8/R10. Nomenclature, chemins, compatibilité, capacité disque, règles réseau et variantes de refus. | Documentation et banc de pose, cycle et transfert · L |
+| 3 · Distribution, configuration et procédures | [Conclusions et arbitrages du Lot 2](lot-2-faisabilite.md#décision-produit-du-13-décembre-2026), matériel de banc autorisé | P1–2/P5–6, I1–3, N1–2, R1 et sélection R8/R10. Nomenclature, chemins, compatibilité, capacité disque, règles réseau et variantes de refus. | Documentation et banc de pose, cycle et transfert · L |
 | 4 · Données, préparation technique et fiches | 3 pour les octets et le schéma | J1–4, E1–3. États initiaux, copies et témoins négatifs, dictionnaire des ID, relevés avant/après et restaurations vérifiées. | Données, intégration O07/O08 et droits · L |
 | 5 · Recette, instrumentation de concurrence | Décision après 1, moyens 3 et premiers jeux 4 | C1–4 et R3 selon faisabilité, seuls points manquants, preuve des ordres et contre-exemple. | Instrument et banc multiprocessus · XL |
 | 6 · Recette et Sécurité, procédures et simulation | 4, profils réseau et client | F1–18, U1, H1–2, T1–6. Cartes de rôle, oracles, mesures UX, refus HTTP, simulation isolée et retrait. F6 consomme le résultat de 1. | Client, transport et banc fonctionnel · L |
 | 7 · Exploitation projet, incidents et rétention | 4, barrières de 5, relais et visas | M1–3, L1–3. Cartes par file, profils de panne, historique G-J, reçu suspendu, copies négatives et reprise. | Instrument, SMTP, purge et intégrité · L |
 | 8 · Exploitation projet et Distribution, reprise et charge | 3–5, témoins M1/M3/L1 de 7 | C5–8, R2–10. Supervision, deux chaînes G-R, lots de schéma, arrêts par phase, rapprochement et décisions de reprise. | Banc Windows, charge et continuité · XL |
 | 9 · Recette, consolidation documentaire | 3–8 | P3/P4, index local et bordereau scellé, PV vierges, exemples, décisions, incidents, renvois et essai par un opérateur tiers. | Documentation puis répétition selon les critères de sortie · M |
+
+### Travaux à intégrer au Lot 3 après décision de lancement
+
+- **TEC-16 nominal.** Préparer une paire authentifiée à graphe de migrations identique.
+  Réserver la désignation du candidat final à la remise. Aucune campagne de qualification engagée.
+- **O08 autonome.** Avec un seul Python privé admis, comparer le réemploi du partage sécurisé
+  en lecture seule de MEP-065 au transfert séquentiel avec nouvelle admission et indisponibilité
+  temporaire de la source. Chiffrer réalisation, qualification, exploitation et maintenance.
+  Préserver toutes les protections des chemins modifiables, données, secrets et lots de sauvegarde.
+- **TEC-16 F3.** Limiter la recherche historique à un jour-personne. Garder F3 bloqué faute de
+  paire authentifiable, compatible et à écart réel de schéma. Aucune migration artificielle.
 
 ### Ordre et capacité
 
