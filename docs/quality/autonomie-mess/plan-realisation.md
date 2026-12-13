@@ -22,6 +22,8 @@ migration, changement de paramétrage ou campagne de recette dans ces deux péri
 
 ### Lot 1 — Faisabilité de la preuve de concurrence et des commits C-n
 
+[Rapport de faisabilité du lot 1 soumis à décision produit](lot-1.md)
+
 **Pilote** — Recette avec expertise SQLite. **Effort d’étude** — L. **Consommateurs** — 071 TEC-08/09/10
 et 072 TEC-14/15, avec vérification de la limite de réemploi pour 033 S10. Besoins C1–5, R2–3 et F6.
 
