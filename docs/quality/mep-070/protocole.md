@@ -59,6 +59,15 @@ La revue est documentaire. Les parcours nominaux sont décrits avec des moyens l
 - **FON-17.** MEP-033 porte le verdict FON-17 conformément à MEP-030. MEP-070 tient son propre verdict et trace les critères Pilotage → Results qu’il couvre. Il peut reprendre les pièces FON-17 du même SHA si installation ou clone équivalent, rôles, jeux, états et date D applicable concordent. Vérifier cette concordance et référencer le PV source, les variantes et chaque preuve. Aucun rejeu destiné à dupliquer une preuve identique. Si une pièce manque ou diverge, traiter uniquement l’écart affectant le critère MEP-070. La matrice conserve FON-17 complet comme référence de couverture. [Cahier MEP-030](../functional-acceptance-results.md#fon-17--couverture-échéances-et-drill-down-pilotage)
 - **FON-15.** Tester séparément la bascule via Analyse, qui conserve la restitution sélectionnée (Graphique ou Données détaillées), et l’ouverture directe depuis le radar, sa clé ou le tableau, qui force Dans le temps / Graphique. Les filtres et les équipes restent préservés conformément au contrat. Le critère reste mémorisé lors de l’aller-retour via Analyse. Un changement volontaire d’organisation, de famille ou de version réinitialise équipes, critère et vues. [Contrat Results](../../architecture/results-api.md#react-et-graphiques)
 
+### Arbitrage produit de consolidation MESS — FON-15c
+
+[PASS-003](../../architecture/evaluation-taking-archive.md) prévaut. Sur un clone G4 multiversion, relever
+l’état avant et après révision de A3 sur v2 admissible, de 6 à 5 pour Collaboration v2. Contrôler A=2→0→5,
+B=8→7, les mêmes cinq observations et la stabilité des identités, rangs et provenances de complétion.
+Sur un second clone initial, exercer le refus sur A2 de v1 archivée par `PUT /api/evaluations/{run}/revision/`
+avec les trois réponses valides de cette passation, en proposant [5, 10, 7]. Appliquer la
+[matrice](matrice.md) et renseigner deux verdicts distincts dans le [PV](pv.md).
+
 Tout autre écart doit identifier l’occurrence, les sources en conflit, le scénario affecté, l’impact et la décision attendue. Une contradiction non résolue qui empêche de déterminer l’attendu bloque le verdict du scénario.
 
 ## Revue documentaire locale

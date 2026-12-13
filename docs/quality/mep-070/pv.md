@@ -24,9 +24,11 @@ Dupliquer une ligne de résultat pour chaque variante, rôle et condition requis
 | Cas | Acteur, jeu/état, heure UTC | Attendu (matrice) | Observé base / API / UI ou refus | Pièces et anomalie/retest | Verdict actuel |
 | --- | --- | --- | --- | --- | --- |
 | 14a–b | — | Radar courant, comparaison exacte et refus hors périmètre | — | — | Non exécuté |
-| 15a, 15c–d | — | Archives, lignée, révision, zéro/absence et refus incompatibles | — | — | Non exécuté |
+| 15a, 15d | — | Archives, lignée, zéro/absence et refus incompatibles | — | — | Non exécuté |
 | 15b1 | — | Analyse conserve Graphique ou Données détaillées et retrouve le critère | — | — | Non exécuté |
 | 15b2 | — | Ouverture directe depuis radar, clé ou tableau en Dans le temps / Graphique | — | — | Non exécuté |
+| 15c nominal | — | A3/v2 admissible, 6 → 5, A=2→0→5, B=8→7. Mêmes cinq observations, ID, rang, auteur et date de complétion stables. Réviseur, date et activité distincts | — | — | Non exécuté |
+| 15c refus | — | A2/v1 archivée, 400 `evaluation_archived`, notes et provenance intactes, A=2→0→6, aucune activité de révision ajoutée | — | — | Non exécuté |
 | 16a–c | — | Consultation par rôle, Dashboard, refus et immuabilité | — | — | Non exécuté |
 | 17a–c | — | Critères Pilotage dont contextualisation vers Results, avec référence au verdict source MEP-033 | — | — | Non exécuté |
 | 18a–b | — | Retrait d’accès, vide, chargement, incident simulé, réessai | — | — | Non exécuté |

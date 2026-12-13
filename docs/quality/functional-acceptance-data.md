@@ -44,7 +44,10 @@ puis crée un brouillon v3 sans résultat. Les dates ci-dessous sont UTC ; l'aff
 | B / v2 | 2026-10-06 12:00 UTC | [7, 4, 6] |
 
 FON-14 sur variante false : radar v1 A=[0,10,7], B=[8,3,5], jamais A=[2,2,2].
-FON-15 sur variante true : radar v2 ; Collaboration A=2→0→6, B=8→7, textes historiques v1/v2 conservés.
+FON-15 sur variante true commence avec le radar v2 et Collaboration A=2→0→6, B=8→7.
+Pour [15c](mep-070/matrice.md) uniquement, réviser A3 sur v2 admissible de [6, 9, 8] à [5, 9, 8].
+Attendre A=2→0→5 et B=8→7, mêmes observations et provenance initiale. Sur une copie indépendante
+du jeu initial, vérifier le refus de révision de A2 sur v1 archivée et la stabilité de A=2→0→6.
 Chaque colonne temporelle suit sa propre chronologie ; aucune ligne commune par date ni zéro ajouté à B.
 Pour G4 manuel, remplacer seulement dates/IDs et noms par le relevé signé ; notes/ordre/continuité restent vérifiables.
 Pour FON-16, rattacher explicitement un Viewer et des Coachs distincts à l'organisation du jeu choisi ;

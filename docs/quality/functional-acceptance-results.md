@@ -25,11 +25,19 @@ Les améliorations MEP-014/046/015/047/016/048 restent distinctes de ces acquis 
 - **PBI / préconditions :** RESULT-002, EVAL-003, PASS-001 ; G4 variante true, mêmes deux équipes sélectionnées.
 - **Actions :** vérifier radar v2 malgré brouillon v3 ; passer Analyse=Dans le temps sans choisir de critère,
   choisir Collaboration v2 puis alterner Graphique/Données détaillées ; revenir au Radar et au temporel.
-  Refaire après révision Admin d'un run v1 sur clone, en relevant sa date de complétion initiale.
+  Sur un clone G4 multiversion dédié à [15c](mep-070/matrice.md), vérifier que v2 est VALIDATED.
+  L’Admin révise A3, COMPLETED sur v2, en soumettant les réponses complètes [5, 9, 8] au lieu de [6, 9, 8].
+  Relire le radar v2 et l’historique de Collaboration v2, en graphique et en données détaillées.
 - **Attendu vérifiable :** pas de requête d'historique avant choix de critère ; A=2→0→6, B=8→7, provenance v1/v2 et textes exacts.
   Dates triées par équipe, cellules restantes de B vides ; 0 mesuré affiché 0/10, absence jamais convertie en zéro.
   Les quatre combinaisons affichent une seule restitution ; équipes/famille/critère et restitution conservés aux transitions.
-  Révision change le score de l'observation sans changer sa position/date initiale ni créer un nouveau point.
+  Après révision, A=2→0→5 et B=8→7. Même run, même équipe, version, lignée, texte, auteur et date de
+  complétion initiale, même rang et toujours trois observations A et deux B. Relever séparément le réviseur,
+  la date de révision et l’activité correspondante.
+- **Refus sur archive, distinct de 15c nominal.** Sur un clone séparé, l’Admin tente par API une révision
+  valide de A2 sur v1 archivée. Attendre HTTP 400, `evaluation_archived` et `detail` selon
+  [PASS-003](../architecture/evaluation-taking-archive.md). Relire les notes [0, 10, 7], les métadonnées
+  et l’historique inchangés. Aucune activité de révision supplémentaire.
 - **Vrais refus :** ajouter un `team_ids=<équipe-Beta>` à la liste de l'historique autorisé = 404 pour toute la requête, aucune série partielle.
   Un `team_ids=invalid` = 400. Critère avec lignée étrangère = 404. Aucun alignement par texte seul ne doit fusionner des critères distincts.
 - **Preuves :** tableau de toutes les observations score/date/version/lignée, captures quatre vues et codes de refus ;
