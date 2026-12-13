@@ -83,7 +83,23 @@ Les 28 tests ciblés de l’instrumentation ont passé. Après l’ajout de la
 fermeture immédiate des pairs encore actifs à la borne, les neuf tests de
 drainage ont de nouveau passé, avec contrôle du seul client expiré.
 
-## Limites et validation produit
+## Autorisation et remise v1.0.1
+
+Le 13 décembre 2026, le responsable produit a approuvé le correctif et
+les preuves associées, puis autorisé la publication. L’essai de la remise
+candidate issue de `211343c9df0de19d898fee5b4b28e8a63894f6db` a vérifié
+la reproduction octet pour octet, les réglages Django, la conservation des
+deux issues BUSY/succès et la lecture de la copie O07 hors checkout avec
+Python 3.12.10 et SQLite 3.49.1. Le SHA final est celui du push contrôlé.
+
+Pour clôturer la préparation, associer le run CI réussi au SHA exact,
+reconstruire deux fois depuis ce SHA et vérifier les empreintes et le manifeste
+après extraction. Conserver le ZIP définitif, son inventaire, les empreintes,
+les résultats hors checkout et le [guide opératoire](guide-remise.md) hors
+du worktree. L’[inventaire MESS](interfaces-mess.md#réemploi-par-dossier-et-besoins-à-consolider)
+porte les besoins résiduels.
+
+## Limites de preuve
 
 Les témoins du banc exercent les capacités indiquées dans le tableau.
 La [revue de complétude de la v1.0.0](revue-v1.0.0.md#exigences-instruments-et-preuves)

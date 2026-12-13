@@ -2,9 +2,9 @@
 
 Préparation locale amorcée le 11 décembre 2026 depuis `d1b64d2fc6e05459f44ae04bba52c091710c9f1c`.
 Branche resynchronisée le 12 décembre sur `a18a011ea5e3a68544e2f950ec882d57c1e337e8`.
-Ces SHA retracent la préparation et ses sources. **Publication documentaire approuvée.
-Réalisation instrumentale autorisée. Préparation incomplète et recette non ouverte.** MEP-071 reste **Ouvert**, date **N/A**.
-I01 et I03 restent ouvertes.
+Ces SHA retracent la préparation et ses sources. **Le lot v1.0.1 est approuvé
+pour publication. La recette MESS reste à ouvrir.** MEP-071 reste **Ouvert**,
+date **N/A**. I01, I03 et les décisions contractuelles C11 restent ouvertes.
 
 [F20](../../backlog/source/mess/f20.md#mep-071--vérifier-la-concurrence-et-la-stabilité-sqlite) ·
 [Contrat commun MESS](../../backlog/source/07-pre-mep.md#contrat-commun-des-pbi) ·
@@ -84,10 +84,11 @@ Inclure l’effet SQLite des Logs HTTP, des files et des échéances.
 
 Le 12 décembre 2026, le responsable produit a autorisé la publication des cinq
 livrables et la réalisation du [lot minimal](instruments.md#décision-produit-du-12-décembre-2026).
-Le lot utilisable et ses preuves de banc seront soumis à décision produit avant la
-publication du code et la clôture de la préparation. Le PV de recette et la clôture de
-MEP-071 restent conditionnés à l’exécution sur le candidat, à la résolution des écarts
-et aux preuves de la DoD.
+Le 13 décembre 2026, le responsable produit a approuvé la v1.0.1 et autorisé
+la publication. La préparation se clôt après CI du SHA publié et vérification
+de la remise reconstruite à partir de ce SHA. Le PV de recette et la clôture
+de MEP-071 restent conditionnés à l’exécution sur le candidat, à la résolution
+des écarts et aux preuves de la DoD. [Banc et autorisation](validation-banc.md#autorisation-et-remise-v101).
 
 ## Plan et revue du préparatoire
 

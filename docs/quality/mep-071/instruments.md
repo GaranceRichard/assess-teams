@@ -54,15 +54,15 @@ après resynchronisation et contrôle documentaire. La décision exige un inspec
 lecture seule commun à MEP-033 et MEP-069 et la coordination des interfaces avec MEP-072
 pour la sauvegarde sous charge et l’intégrité. Les injecteurs sont réservés aux clones
 fictifs isolés autorisés. Aucun point d’injection permanent ni route de test. La remise,
-ses commandes et ses preuves de banc restent soumises à validation produit avant
-publication du code et clôture de la préparation.
+ses commandes et ses preuves de banc ont été soumises à validation produit
+avant publication du code et clôture de la préparation.
 
 ## Remise hors ligne à produire
 
 La [revue de la v1.0.0](revue-v1.0.0.md) rapproche la remise locale de ces
 exigences. Les [interfaces communes](interfaces-mess.md) précisent les usages
-et le report des besoins résiduels. La [correction v1.0.1](validation-banc.md#correctif-v101-soumis-à-validation-produit)
-est soumise à validation produit avant publication.
+et le report des besoins résiduels. Le responsable produit a approuvé la
+v1.0.1 pour publication. [Conditions de clôture de la préparation](validation-banc.md#autorisation-et-remise-v101).
 
 - Livrer une archive dédiée avec version, SHA source complet, compatibilité
   avec le manifeste du candidat et le runtime admis, provenance/licences,

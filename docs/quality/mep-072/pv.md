@@ -54,8 +54,10 @@ Une capacité indispensable absente maintient la variante concernée à l’éta
 La [revue MEP-071 v1.0.0](../mep-071/interfaces-mess.md#réemploi-par-dossier-et-besoins-à-consolider)
 précise les commandes communes. Le [correctif v1.0.1](../mep-071/validation-banc.md#correctif-v101-soumis-à-validation-produit)
 ajoute le registre des appels et le rapprochement des notes durables et des
-logs persistés autour de la copie O07. Le rapprochement ne fixe pas la position
-exacte des commits C-n. Conserver les incertitudes au PV.
+logs persistés autour de la copie O07. Le lot v1.0.1 est approuvé pour
+publication. La recette conserve les besoins résiduels du tableau ci-dessus,
+l’ordre exact des commits C-n et les effets indécidables à documenter.
+[Inventaire partagé des besoins](../mep-071/interfaces-mess.md#réemploi-par-dossier-et-besoins-à-consolider).
 
 ## Dossier d’ouverture
 

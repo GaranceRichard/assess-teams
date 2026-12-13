@@ -1,7 +1,7 @@
 # MEP-071 — Préparation technique de la remise de recette
 
-Décision produit du 12 décembre 2026. Le lot local est soumis à revue produit
-avant publication du code et clôture de la préparation. [Mandat approuvé](instruments.md#décision-produit-du-12-décembre-2026)
+Décision produit du 12 décembre 2026. La revue du lot précède la publication
+du code et la clôture de la préparation. [Mandat approuvé](instruments.md#décision-produit-du-12-décembre-2026)
 · [Protocole](protocole.md) · [Scénarios](matrice.md).
 
 ## Préparation du changement — instrumentation hors ligne MEP-071
