@@ -78,3 +78,42 @@ avant publication du code et clôture de la préparation. [Mandat approuvé](ins
 
 Le [PV](pv.md) reste vierge de résultats cible. Les résultats du banc, la
 version et les limitations réelles seront consignés dans la remise et son dossier.
+
+## Préparation du changement — drainage et rapprochement O07
+
+Décision produit sur l’[écart de la v1.0.0](revue-v1.0.0.md#écart-soumis-à-décision-produit).
+La révision instrumentale est identifiée par la version 1.0.1.
+
+- Périmètre : corriger la clôture des appels de charge et rapprocher les observations SQLite autour de la capture O07 existante.
+- Objectif : conserver chaque réponse disponible et attribuer une issue unique à chaque départ, y compris après un arrêt sur BUSY.
+- Effets attendus : couper les nouvelles admissions, drainer dans la borne CHG-REF-01 et relier chaque écriture à ses traces et aux états durables disponibles.
+- Risques : perdre une réponse déjà en file, masquer une expiration, relancer une mutation, confondre un log HTTP avec le commit métier ou assumer un point de capture exact.
+- Vérification : reproduire le BUSY avec succès simultané, couvrir retards, expirations et absence de rejeu, puis rapprocher une vraie capture O07 sur banc et vérifier la remise extraite.
+- Fichier : `scripts/recette_mep071/campaign.py`
+- Fichier : `scripts/recette_mep071/drain.py`
+- Fichier : `scripts/recette_mep071/workload.py`
+- Fichier : `scripts/recette_mep071/metrics.py`
+- Fichier : `scripts/recette_mep071/backup_handoff.py`
+- Fichier : `scripts/recette_mep071/reconcile_o07.py`
+- Fichier : `scripts/recette_mep071/bundle.py`
+- Fichier : `scripts/recette_mep071/test_drain.py`
+- Fichier : `scripts/recette_mep071/test_reconcile_o07.py`
+- Fichier : `scripts/recette_mep071/test_campaign.py`
+- Fichier : `scripts/recette_mep071/test_bank_extras.py`
+
+Le signal partagé ferme les admissions des pairs HTTP. Une admission acquise
+avant le signal reste à rapprocher. Le débit et les latences d’une campagne
+interrompue restent des mesures partielles. La borne de drainage court à
+compter de l’arrêt anticipé ou de la fin de la fenêtre. L’O07 existant
+continue d’utiliser ses propres contrôles et sauvegarde SQLite. Les seuls
+marqueurs supplémentaires entourent la copie dans son processus dédié.
+Les preuves rapprochent les réponses, les logs corrélés qui ont persisté
+et l’état durable des notes du lot authentifié. Elles laissent explicites
+les attributions et positions de commit qui restent indécidables.
+
+Contrôles locaux prévus sur les composants modifiés, l’intégration HTTP/SQLite
+de charge et l’intégration O07. Vérifier le catalogue canonique MEP-040 et les
+témoins existants. Les suites applicatives complètes sont réservées aux gates
+de publication après validation produit. Aucun changement des réglages SQLite,
+des services ou contrats métier. Le premier palier demeure interrompu et
+non concluant.

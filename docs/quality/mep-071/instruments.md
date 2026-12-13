@@ -61,8 +61,8 @@ publication du code et clôture de la préparation.
 
 La [revue de la v1.0.0](revue-v1.0.0.md) rapproche la remise locale de ces
 exigences. Les [interfaces communes](interfaces-mess.md) précisent les usages
-et le report des besoins résiduels. La publication attend la résolution
-de l’écart concernant la disposition des mutations en vol.
+et le report des besoins résiduels. La [correction v1.0.1](validation-banc.md#correctif-v101-soumis-à-validation-produit)
+est soumise à validation produit avant publication.
 
 - Livrer une archive dédiée avec version, SHA source complet, compatibilité
   avec le manifeste du candidat et le runtime admis, provenance/licences,

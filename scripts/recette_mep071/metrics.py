@@ -54,7 +54,8 @@ def summary(calls, seconds, measured_end):
         phase_counts[row["phase"]] += 1
         if row["phase"] == "measure":
             measured.append(row)
-            grouped[row["kind"], row["outcome"]].append(row["elapsed_ms"])
+            if row["elapsed_ms"] is not None:
+                grouped[row["kind"], row["outcome"]].append(row["elapsed_ms"])
     success = [row for row in measured if row["outcome"] == "success"]
     mutations = [row for row in success if row["kind"] == "score"]
     counts = defaultdict(int)

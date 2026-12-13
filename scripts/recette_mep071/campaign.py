@@ -1,16 +1,18 @@
 """CHG-REF-01 campaign orchestration and optional REP-REF-01 O07 handoff."""
 
+import signal
 import time
 from multiprocessing.connection import wait
 
-from backup_handoff import finish_backup, start_backup
+from backup_handoff import finish_backup, read_capture, start_backup
 from contention import until
-from http_client import CALL_TIMEOUT, utc
+from drain import Drain
 from inputs import Refusal, digest, require, require_clone, under
 from inspect_db import report
 from metrics import common, summary
 from observe import observer
-from peers import Peers
+from peers import Peers, receive
+from reconcile_o07 import reconcile_capture, reconcile_scores
 from workload import lanes_from, verify_initial, worker
 
 WARMUP = 60
@@ -19,91 +21,62 @@ DRAIN = 60
 BACKUP_AT = 60
 
 
-def collect(
-    args, permit, evidence, pool, clients, monitor, windows, calls, backup, drain
-):
-    _, measured, end = windows
+def observe_event(monitor, tracker, evidence):
+    try:
+        event = receive(monitor.channel, 0)
+    except Refusal as error:
+        tracker.stop(str(error))
+        return None
+    evidence.event(event)
+    if event["event"] == "failed":
+        tracker.stop(event["code"])
+        return None
+    if event["event"] == "observation_gap":
+        tracker.stop("OBSERVATION_GAP")
+    elif event["event"] == "observation" and not event["health"]:
+        tracker.stop("HEALTH_FAILURE")
+    return monitor
+
+
+def collect(args, permit, evidence, clients, monitor, measured, backup, tracker):
     active = {client.channel: client for client in clients}
-    pending = {}
-    earliest_error = None
-    while active:
-        now = time.monotonic()
-        if args.rep_ref and backup[0] is None and now >= measured + BACKUP_AT:
-            backup[0] = start_backup(args, permit, evidence, measured)
-        if (permit.root / "STOP-MEP071").exists():
-            raise Refusal("OPERATOR_STOP")
-        permit.check_space()
-        deadlines = [end + drain, now + 0.2]
-        deadlines.extend(row["monotonic"] + CALL_TIMEOUT for row in pending.values())
-        ready = wait([*active, monitor.channel], timeout=max(0, min(deadlines) - now))
-        for channel in ready:
-            peer = active.get(channel, monitor)
-            event = pool.event(peer, 0, record=False)
-            if event["event"] == "call" and event["elapsed_ms"] > CALL_TIMEOUT * 1000:
-                event.update(outcome="timeout", effect="undetermined")
-            evidence.event(dict(event, peer=peer.name))
-            name = event["event"]
-            if name == "start":
-                pending[channel] = event
-            elif name == "call":
-                pending.pop(channel)
-                calls.append(event)
-                if event["outcome"] != "success":
-                    earliest_error = event["outcome"]
-                    break
-            elif name == "done":
-                active.pop(channel)
-            elif name == "observation":
-                require(event["health"], "HEALTH_FAILURE")
-            elif name == "observation_gap":
-                require(False, "OBSERVATION_GAP")
-        if earliest_error:
-            raise Refusal("NOMINAL_" + earliest_error.upper())
-        now = time.monotonic()
-        for event in pending.values():
-            if now >= event["monotonic"] + CALL_TIMEOUT:
-                timeout = dict(
-                    event,
-                    event="call",
-                    outcome="timeout",
-                    finished=now,
-                    finished_utc=utc(),
-                    elapsed_ms=CALL_TIMEOUT * 1000,
-                    correlation=None,
-                    effect="undetermined",
-                )
-                evidence.event(timeout)
-                calls.append(timeout)
-                raise Refusal("CALL_TIMEOUT_EFFECT_UNDETERMINED")
-        require(now < end + drain, "DRAIN_EXCEEDED")
-
-
-def reconcile(before, after, lanes, calls):
-    require(after["ok"], "SQLITE_INTEGRITY")
-    old = before["state"]
-    new = after["state"]
-    require(
-        old["versions"] == new["versions"] and old["families"] == new["families"],
-        "VERSION_PROVENANCE_CHANGED",
-    )
-    current = {row["id"]: row for row in new["runs"]}
-    prior = {row["id"]: row for row in old["runs"]}
-    notes = {row["id"]: row for row in new["notes"]}
-    lane_by_run = {lane["run"]: lane for lane in lanes}
-    latest = {
-        row["client"]: row["score"]
-        for row in calls
-        if row["kind"] == "score" and row["outcome"] == "success"
-    }
-    for run_id, state in prior.items():
-        require(current.get(run_id) == state, "RUN_PROVENANCE_CHANGED")
-    for row in old["notes"]:
-        expected = dict(row)
-        lane = lane_by_run.get(row["run_id"])
-        if lane and row["source_question_id"] == lane["question"]:
-            expected["score"] = latest.get(lane["alias"], row["score"])
-        require(notes.get(row["id"]) == expected, "DURABLE_NOTE_MISMATCH")
-    return latest
+    interrupted = []
+    previous = signal.signal(signal.SIGINT, lambda *_: interrupted.append(True))
+    try:
+        while active:
+            now = time.monotonic()
+            if interrupted or evidence.stop.exists():
+                tracker.stop("OPERATOR_STOP")
+            tracker.check_time(now)
+            if tracker.stopped_at is None:
+                try:
+                    permit.check_space()
+                    if (
+                        args.rep_ref
+                        and backup[0] is None
+                        and now >= measured + BACKUP_AT
+                        and not tracker.gate.is_set()
+                    ):
+                        backup[0] = start_backup(args, permit, evidence, measured)
+                except (Refusal, OSError) as error:
+                    tracker.stop(
+                        str(error) if isinstance(error, Refusal) else "CAMPAIGN_IO"
+                    )
+            channels = list(active)
+            if monitor is not None:
+                channels.append(monitor.channel)
+            ready = wait(channels, timeout=tracker.wait_time(time.monotonic()))
+            if not ready and time.monotonic() >= tracker.deadline:
+                break
+            for channel in ready:
+                if channel in active:
+                    if not tracker.consume(active[channel]):
+                        del active[channel]
+                else:
+                    monitor = observe_event(monitor, tracker, evidence)
+    finally:
+        signal.signal(signal.SIGINT, previous)
+    tracker.finish(active.values())
 
 
 def execute(
@@ -123,14 +96,15 @@ def execute(
     require(before["ok"], "SQLITE_INTEGRITY")
     verify_initial(lanes, before["state"])
     evidence.save("before", before)
-    calls, backup = [], [None]
+    backup, tracker = [None], None
     start = measured = end = time.monotonic()
     failure = None
     try:
         with Peers(evidence) as pool:
+            gate = pool.context.Event()
             clients = []
             for lane in lanes:
-                peer = pool.start(lane["alias"], worker, permit, ca_file, lane)
+                peer = pool.start(lane["alias"], worker, permit, ca_file, lane, gate)
                 pool.event(peer, 95, "ready")
                 clients.append(peer)
             monitor = pool.start("o03", observer, permit, ca_file, pids, tasks)
@@ -152,41 +126,68 @@ def execute(
                     plan_sha256=digest(args.plan),
                 ),
             )
+            tracker = Drain(gate, evidence, end, durations[2])
             for client in clients:
                 client.channel.send(windows)
-            collect(
-                args,
-                permit,
-                evidence,
-                pool,
-                clients,
-                monitor,
-                windows,
-                calls,
-                backup,
-                durations[2],
-            )
+            collect(args, permit, evidence, clients, monitor, measured, backup, tracker)
+            require(tracker.failure is None, tracker.failure)
             monitor.channel.send("final")
             final_sample = until(pool, monitor, "end_observation", timeout=45)
             require(final_sample["health"], "FINAL_HEALTH_FAILURE")
-            if args.rep_ref:
-                require(backup[0] is not None, "O07_NOT_TRIGGERED")
     except Refusal as error:
         failure = str(error)
+    except KeyboardInterrupt:
+        failure = "OPERATOR_STOP"
     finally:
-        try:
-            finish_backup(backup[0], evidence, deadline=end + durations[2])
-        except Refusal as error:
-            failure = failure or str(error)
+        calls = tracker.calls if tracker is not None else []
+        evidence.save("calls", calls)
+        capture, capture_error = None, None
+        if args.rep_ref:
+            try:
+                require(backup[0] is not None, "O07_NOT_TRIGGERED")
+                finish_backup(backup[0], evidence, deadline=tracker.deadline)
+                capture = read_capture(permit, evidence, args.backend, calls)
+            except Exception as error:  # noqa: BLE001 - keep the ledger if inspection fails
+                capture_error = (
+                    str(error) if isinstance(error, Refusal) else "O07_EVIDENCE"
+                )
+                failure = failure or capture_error
         ids = [
             row["correlation"].replace("-", "")
             for row in calls
             if row.get("correlation")
         ]
-        after = report(permit, args.backend, ids=ids)
-        evidence.save("after", after)
-        disposition = dict(summary(calls, durations[1], end), failure=failure)
+        after = None
+        try:
+            after = report(permit, args.backend, ids=ids)
+            evidence.save("after", after)
+            require(after["ok"], "SQLITE_INTEGRITY")
+        except Exception as error:  # noqa: BLE001 - keep the ledger if inspection fails
+            failure = failure or (
+                str(error) if isinstance(error, Refusal) else "AFTER_EVIDENCE"
+            )
+        if args.rep_ref:
+            evidence.save(
+                "o07-reconciliation",
+                reconcile_capture(
+                    before, after, capture, lanes, calls, missing_reason=capture_error
+                ),
+            )
+        if not failure:
+            try:
+                require(
+                    any(row["phase"] == "measure" for row in calls), "NO_MEASURED_CALLS"
+                )
+                evidence.save("scores", reconcile_scores(before, after, lanes, calls))
+            except Refusal as error:
+                failure = str(error)
+        disposition = summary(calls, durations[1], end)
+        if failure:
+            disposition.update(calls_per_second=None, mutations_per_second=None)
+        disposition.update(
+            failure=failure,
+            calls_started=len(tracker.started) if tracker else 0,
+            calls_disposed=len(calls),
+        )
         evidence.save("summary", disposition)
     require(failure is None, failure)
-    require(any(row["phase"] == "measure" for row in calls), "NO_MEASURED_CALLS")
-    evidence.save("scores", reconcile(before, after, lanes, calls))

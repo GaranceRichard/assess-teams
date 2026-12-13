@@ -120,10 +120,23 @@ Invoke-Recette071 load @permitArgs @runtimeArgs --plan charge.json --series 1 --
 
 La seconde ligne est l’exercice distinct REP-REF-01 de MEP-072. Elle déclenche
 O07 sur la configuration approuvée du clone, à +60 s. Les visas inventaire/
-stockage privé requis par O07 doivent être consignés avant lancement. Utiliser
+stockage privé requis par O07 doivent être consignés avant lancement et le plan
+REP-REF-01 doit contenir `"o07_confirmed": true`. Utiliser
 la sortie O07 et son lot avec les commandes officielles de vérification et de
 restauration. La sauvegarde en cours en fin de mesure est signalée dans les preuves.
-Consulter `window.json`, `events.jsonl`, `summary.json` et les comparaisons d’état.
+Consulter `window.json`, `events.jsonl`, `calls.json` et `summary.json`.
+Le registre `calls.json` contient une issue par départ. À l’arrêt, le signal
+partagé coupe les admissions et la collecte continue jusqu’aux réponses ou à
+l’expiration des 60 s. Une réponse tardive collectée garde son résultat et son
+écart au délai de 30 s. En l’absence de réponse fiable, l’issue est
+`undetermined`. Aucun appel n’est rejoué. Une campagne interrompue ne publie
+pas de débit exploitable.
+
+Pour REP-REF-01, `o07-copy.jsonl` borne la copie. `o07-reconciliation.json`
+rapproche les écritures, les logs HTTP corrélés persistés et les notes lues
+avant, dans le lot authentifié et après. Le statut HTTP et la valeur d’une
+note réécrite ne datent pas un commit. Reporter les cas `undetermined`
+dans le PV, avec la référence au manifeste du lot fermé.
 
 ## Variantes de concurrence et arrêt
 

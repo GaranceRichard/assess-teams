@@ -52,9 +52,10 @@ Le MESS renseigne les valeurs propres au site dans les fiches et applique les s�
 Une capacité indispensable absente maintient la variante concernée à l’état Bloqué.
 
 La [revue MEP-071 v1.0.0](../mep-071/interfaces-mess.md#réemploi-par-dossier-et-besoins-à-consolider)
-précise les commandes communes et reporte le besoin de disposition des
-mutations en vol et de rapprochement des commits C-n au point de capture.
-La preuve concurrente REP-REF-01 dépend de la résolution de cet écart.
+précise les commandes communes. Le [correctif v1.0.1](../mep-071/validation-banc.md#correctif-v101-soumis-à-validation-produit)
+ajoute le registre des appels et le rapprochement des notes durables et des
+logs persistés autour de la copie O07. Le rapprochement ne fixe pas la position
+exacte des commits C-n. Conserver les incertitudes au PV.
 
 ## Dossier d’ouverture
 

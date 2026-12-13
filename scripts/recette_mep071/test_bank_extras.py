@@ -5,14 +5,12 @@ import os
 import subprocess
 import sys
 import threading
-import time
 from pathlib import Path
 from socketserver import StreamRequestHandler, TCPServer
 from types import SimpleNamespace
 
 import pytest
-from backup_handoff import finish_backup, start_backup
-from inputs import digest, read_json
+from inputs import read_json
 from metrics import Evidence
 from observe import windows_status
 from scenarios import execute
@@ -127,36 +125,6 @@ def test_actual_smtp_acceptance_and_recovery(bank, case):  # noqa: F811
         assert result["busy"]
     else:
         assert result["value"] == "sent" and "retry_after_rollback" in events
-
-
-def test_rep_ref_handoff_reuses_o07_closed_files(bank):  # noqa: F811
-    document = read_json(bank.configuration)
-    for value in document["paths"].values():
-        Path(value).mkdir(parents=True, exist_ok=True)
-    for key in ("frontend", "static", "runtime"):
-        (Path(document["paths"][key]) / "index.html").write_text(
-            "Bank asset", encoding="utf-8"
-        )
-    for key in ("certificate_file", "private_key_file"):
-        path = bank.root / f"bank-{key}.txt"
-        path.write_text("Fictitious bench input", encoding="utf-8")
-        document["http"][key] = str(path)
-    dump(bank.configuration, document)
-    args = SimpleNamespace(backend=BACKEND, dependencies=DEPENDENCIES)
-    with Evidence(bank, "o07") as evidence:
-        process = start_backup(args, bank, evidence, time.monotonic() - 60)
-        try:
-            assert process.wait(timeout=120) == 0, (
-                evidence.path / "o07.stderr"
-            ).read_bytes()
-        finally:
-            finish_backup(process, evidence)
-    assert (evidence.path / "o07.txt").read_text().startswith("VERIFIED ")
-    backups = list(Path(document["paths"]["backups"]).glob("*/manifest.json"))
-    assert (
-        len(backups) == 1
-        and digest(backups[0]) in (evidence.path / "o07.txt").read_text()
-    )
 
 
 @pytest.mark.parametrize("case", ["double_copy", "double_finalize"])

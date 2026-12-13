@@ -18,12 +18,14 @@ MODULES = (
     "cases.py",
     "checks.py",
     "contention.py",
+    "drain.py",
     "http_client.py",
     "inputs.py",
     "inspect_db.py",
     "metrics.py",
     "observe.py",
     "peers.py",
+    "reconcile_o07.py",
     "run.py",
     "scenarios.py",
     "snapshot.py",
@@ -31,6 +33,8 @@ MODULES = (
 )
 DOCUMENTS = (
     "guide-remise.md",
+    "interfaces-mess.md",
+    "revue-v1.0.0.md",
     "validation-banc.md",
     "instruments.md",
     "matrice.md",
@@ -39,8 +43,8 @@ DOCUMENTS = (
     "pv.md",
 )
 LEGAL = ("LICENSE", "NOTICE")
-VERSION = "1.0.0"
-DATE = (2026, 12, 12, 0, 0, 0)
+VERSION = "1.0.1"
+DATE = (2026, 12, 13, 0, 0, 0)
 
 
 def inventory(source_sha, files):

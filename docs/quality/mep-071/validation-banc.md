@@ -60,11 +60,34 @@ clients vérifie que le générateur refuse cette issue quand elle survient.
 Le premier palier reste interrompu et non concluant. La [revue de la v1.0.0](revue-v1.0.0.md#busy-observé-et-limites-dattribution)
 précise le diagnostic applicatif et l’incertitude sur le détenteur du verrou.
 
+## Correctif v1.0.1 soumis à validation produit
+
+Le banc de contribution du 13 décembre 2026 reprend le montage Windows
+local et SQLite jetable. Les composants et paramètres Django/SQLite, les
+bornes de CHG-REF-01 et les 21 cas du catalogue MEP-040 restent identiques.
+Trois cas MEP-040 sont exercés par les tests du lot. Les autres restent
+instrumentés et à exécuter dans leur recette.
+
+| Témoin | Preuve vérifiée |
+| --- | --- |
+| Régression BUSY/succès simultanés | Le premier client déclenche l’arrêt. Le succès du second, déjà en file, est conservé. Deux départs, deux issues uniques. |
+| Réponse tardive et limite de drainage | Une réponse reçue après 30 s et dans les 60 s de drainage reste observée avec son écart instrumental. Passé la borne, l’effet non établi est conservé comme indécidable, sans latence inventée. |
+| Arrêt et absence de rejeu | Le signal ferme l’admission suivante. Les témoins HTTPS rapprochent chaque événement de départ et son unique issue dans `calls.json` et `summary.json`. |
+| Rapprochement O07 | Réelle commande O07 sur un fichier jetable. La note de banc est observée à 5 avant, 9 dans la copie fermée, 0 sur la source après. Les bornes et empreintes authentifient la copie. Une altération du fichier est refusée. |
+| Incertitude de commit | Une réponse HTTP seule, les scores réécrits, les issues inconnues et l’absence de capture ne permettent aucune attribution individuelle. Une note durable et un log corrélé persisté apportent un rapprochement, avec position exacte indécidable. |
+
+Les fenêtres raccourcies du banc démontrent l’instrumentation. Le premier
+palier interrompu conserve son constat et son caractère non concluant.
+
+Les 28 tests ciblés de l’instrumentation ont passé. Après l’ajout de la
+fermeture immédiate des pairs encore actifs à la borne, les neuf tests de
+drainage ont de nouveau passé, avec contrôle du seul client expiré.
+
 ## Limites et validation produit
 
 Les témoins du banc exercent les capacités indiquées dans le tableau.
-La [revue de complétude](revue-v1.0.0.md#exigences-instruments-et-preuves) établit
-un défaut de disposition des mutations concurrentes après arrêt.
+La [revue de complétude de la v1.0.0](revue-v1.0.0.md#exigences-instruments-et-preuves)
+établit le défaut traité par le correctif v1.0.1.
 Les neuf répétitions de référence sur le candidat, la disponibilité et les
 objectifs contractuels MESS exigent leurs propres PV. Pour TEC-12, le lot
 fournit les sondes et les arrêts des pairs instrumentés. Les arrêts et

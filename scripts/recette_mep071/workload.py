@@ -1,5 +1,6 @@
 """The five canonical sequential calls, one cycle per second per Coach."""
 
+import signal
 import time
 
 from http_client import Session, action, start_event, utc
@@ -78,14 +79,8 @@ def wait_until(channel, deadline):
     return not channel.poll(max(0, deadline - time.monotonic()))
 
 
-def worker(channel, permit, ca_file, lane):
-    session = Session(permit, ca_file)
-    credentials = read_json(under(permit.root, lane["credentials"]))
-    require(set(credentials) == {"username", "password"}, "CREDENTIAL_FORMAT")
-    session.authenticate(credentials, lane["actor"])
-    del credentials
-    emit(channel, "ready", client=lane["alias"])
-    start, measured, end = receive(channel, 180)
+def run_cycles(channel, session, lane, gate, windows):
+    start, measured, end = windows
     if not wait_until(channel, start):
         return
     cycle = 0
@@ -93,17 +88,21 @@ def worker(channel, permit, ca_file, lane):
         cycle_started = time.monotonic()
         score = SCORES[cycle % len(SCORES)]
         for kind, method, path, expected, payload in requests(lane, score):
-            now = time.monotonic()
-            if now >= end or channel.poll(0):
-                emit(channel, "done", client=lane["alias"])
-                return
-            phase = "warmup" if now < measured else "measure"
             event = start_event(
-                kind, lane["alias"], cycle, phase, score if payload else None
+                kind, lane["alias"], cycle, "measure", score if payload else None
             )
+            if event["monotonic"] >= end or channel.poll(0) or gate.is_set():
+                return
+            if event["monotonic"] < measured:
+                event["phase"] = "warmup"
             channel.send(event)
-            result = action(session, method, path, expected, payload)
+            if gate.is_set():
+                result = {"outcome": "stopped_before_transport"}
+            else:
+                result = action(session, method, path, expected, payload)
             finish = time.monotonic()
+            if result["outcome"] != "success":
+                gate.set()
             channel.send(
                 dict(
                     event,
@@ -119,4 +118,15 @@ def worker(channel, permit, ca_file, lane):
         cycle += 1
         if not wait_until(channel, min(cycle_started + 1, end)):
             return
+
+
+def worker(channel, permit, ca_file, lane, gate):
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    session = Session(permit, ca_file)
+    credentials = read_json(under(permit.root, lane["credentials"]))
+    require(set(credentials) == {"username", "password"}, "CREDENTIAL_FORMAT")
+    session.authenticate(credentials, lane["actor"])
+    del credentials
+    emit(channel, "ready", client=lane["alias"])
+    run_cycles(channel, session, lane, gate, receive(channel, 180))
     emit(channel, "done", client=lane["alias"])

@@ -1,5 +1,6 @@
 """Authenticated HTTPS instrument bank using the candidate's real WSGI application."""
 
+import json
 import os
 import ssl
 import subprocess
@@ -13,6 +14,7 @@ from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 
 import campaign
 import pytest
+from drain import call_key
 from http_client import Session
 from inputs import Refusal, digest, load_permit, read_json
 from metrics import Evidence
@@ -129,8 +131,20 @@ def test_https_sessions_metrics_and_final_scores(bank, monkeypatch, level):  # n
                     assert set(read_json(evidence.path / "scores.json")) == {
                         f"c{index}" for index in range(1, level + 1)
                     }
-            assert "password" not in (evidence.path / "events.jsonl").read_text(
-                encoding="utf-8"
+            raw = (evidence.path / "events.jsonl").read_text(encoding="utf-8")
+            assert "password" not in raw
+            started = [
+                call_key(row)
+                for row in map(json.loads, raw.splitlines())
+                if row["event"] == "start"
+            ]
+            calls = read_json(evidence.path / "calls.json")
+            assert sorted(started) == sorted(map(call_key, calls))
+            assert (
+                len(set(started))
+                == len(calls)
+                == stats["calls_started"]
+                == stats["calls_disposed"]
             )
             assert read_json(evidence.path / "after.json")["ok"]
         finally:
