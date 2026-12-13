@@ -34,7 +34,8 @@ sérialisation sur fichier, du refus attendu et de la relecture étaye le résul
 Les tests ne donnent ni instant de validation ni reçu de rollback par transaction. Un refus technique
 ne tient jamais lieu de refus métier. Un Log tardif conservé n’est pas une dépendance orpheline.
 
-**Décision F6 proposée.** Annexer cette correspondance au [PV 033](../mep-033/pv.md) lors de la remise,
+**Décision produit F6.** Réemployer les 22 cas multiprocessus S10 dans leur portée démontrée.
+Lors de la remise, annexer cette correspondance au [PV 033](../mep-033/pv.md),
 avec références exactes du candidat, protection CA09 et migration `journals.0011` vérifiées.
 Joindre les [contrôles 034](../mep-034/journaux.md) sur l’origine détachée des deux journaux et leurs
 droits, puis [071](../mep-071/matrice.md) pour contention, arrêt et relecture. Le catalogue 071 ne
@@ -66,13 +67,18 @@ La pause du [pilote](../../../scripts/recette_mep071/contention.py) sur `retry_a
 aussi ce budget. Elle ne mesure pas le sommeil seul. Le marqueur de première écriture ne se réarme
 pas par tentative. Vérifier indépendamment annulation, nombre, pauses, sortie et absence de réseau indu.
 
-**Écart déduit par lecture, sans exécution.** Les deux `password_*_recheck` désactivent l’utilisateur
+### Anomalie d’instrumentation TEC-08
+
+**Écart potentiel `skipped`/`discarded` à confirmer et à traiter dans un mandat ciblé.**
+Le constat repose sur la lecture du code, sans exécution. Les deux `password_*_recheck` désactivent l’utilisateur
 puis attendent `skipped`. Pour une demande encore due, admissible et fraîche du compte ainsi désactivé,
 [`claim_password_email`](../../../backend/identities/application/password_delivery.py) supprime la demande
 et renvoie `discarded`. Le [témoin 010](../../../backend/tests/sqlite_contention_process.py) rend la demande
 elle-même `failed`, ce qui explique `skipped` dans [ce cas](../../../backend/tests/sqlite_contention_worker_cases.py).
 Exiger la bonne précondition, la disposition exacte et zéro remise de récupération. Distinguer l’intention
-propre à la désactivation. Soumettre l’alignement de l’attendu du kit, sans changer le métier.
+propre à la désactivation. Si l’écart est confirmé, traiter l’attendu du kit dans ce mandat, sans changer le métier.
+
+### Preuve de la commande due
 
 Pour l’[échéance](../../../backend/assessments/application/schedule_notifications.py), contrôler équipe,
 date, destinataires, passage unique à la prochaine échéance, run et intentions. En cas de refus,

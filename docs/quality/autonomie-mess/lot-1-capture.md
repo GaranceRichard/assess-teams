@@ -89,7 +89,7 @@ Le test refuse ensuite la copie altérée. Aucun de ces exemples ne démontre un
   n’autorise aucun départ après timeout dans le nominal. Même sans perte, la rotation 0/5/10
   peut ramener la même valeur à plusieurs rangs si la fenêtre recouvre plusieurs cycles.
 
-## Condition de faisabilité pour une observation temporaire future
+## Faisabilité théorique de l’option C, non autorisée à ce stade
 
 Sur un même fichier, exploiter l’[écrivain SQLite unique](../../operations/sqlite/critical-conflicts.md).
 Une observation locale **pendant** la détention, après succès d’écriture dans la transaction externe,

@@ -22,7 +22,9 @@ migration, changement de paramétrage ou campagne de recette dans ces deux péri
 
 ### Lot 1 — Faisabilité de la preuve de concurrence et des commits C-n
 
-[Rapport de faisabilité du lot 1 soumis à décision produit](lot-1.md)
+[Conclusions approuvées et arbitrages du lot 1](lot-1.md). Publication documentaire autorisée.
+R3 demeure bloqué. Aucun travail technique engagé. Attendre les conclusions du lot 2 avant de
+soumettre le prochain plan de lancement.
 
 **Pilote** — Recette avec expertise SQLite. **Effort d’étude** — L. **Consommateurs** — 071 TEC-08/09/10
 et 072 TEC-14/15, avec vérification de la limite de réemploi pour 033 S10. Besoins C1–5, R2–3 et F6.
@@ -86,8 +88,9 @@ et des droits, conclusion distincte pour O08, O06/065 et TEC-16 F3, options et c
 
 ## Décisions à reprendre après les études
 
-- F6 et C2, joindre les preuves multiprocessus S10 et les gardes 08-H. Faire statuer sur les seules observations
-  supplémentaires nécessaires. Le lot 071 ne prétend pas exécuter S10.
+- F6, réemployer les 22 cas multiprocessus S10 dans leur portée démontrée. Le kit 071 ne les exécute pas.
+- C2, examiner les gardes 08-H disponibles. L’[anomalie potentielle de TEC-08](lot-1-reemploi.md#anomalie-dinstrumentation-tec-08)
+  reste à confirmer et à traiter sous mandat ciblé.
 - H2/T2/M3/L3, soumettre les moyens éphémères manquants avec leur preuve de phase et leur retrait.
   Affecter le 500 Results à 18b et les refus Viewer/Coach à 16b selon le cahier et la matrice 070.
 - R2, fixer l’inventaire réel des externes. Bloquer toute capture incomplète et tout inventaire vide de convenance.

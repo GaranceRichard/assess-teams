@@ -4,6 +4,8 @@
 [Conflits métier](../../operations/sqlite/critical-conflicts-matrix.md) · [PV](../mep-071/pv.md)
 
 **Trois témoins partiels, dix-huit autres ordres sans démonstration du kit.** Aucun PV cible.
+Le produit arbitrera l’option B ordre par ordre selon les preuves historiques disponibles et les
+obligations de qualification sur cible. Les observations décrites ci-dessous restent des pistes.
 La [qualification historique](../../operations/sqlite/critical-conflicts-validation.md) atteste 21 × 2
 cas de développement et production à son SHA. Le [test actuel](../../../backend/tests/test_sqlite_critical_conflicts.py)
 en énumère 23 par environnement avec `archive_score` et `score_archive`, hors des 21 demandés.
