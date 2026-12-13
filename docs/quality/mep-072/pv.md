@@ -51,6 +51,11 @@ La fiche de remise liste les variantes prêtes et bloquées, les causes et leurs
 Le MESS renseigne les valeurs propres au site dans les fiches et applique les séquences remises.
 Une capacité indispensable absente maintient la variante concernée à l’état Bloqué.
 
+La [revue MEP-071 v1.0.0](../mep-071/interfaces-mess.md#réemploi-par-dossier-et-besoins-à-consolider)
+précise les commandes communes et reporte le besoin de disposition des
+mutations en vol et de rapprochement des commits C-n au point de capture.
+La preuve concurrente REP-REF-01 dépend de la résolution de cet écart.
+
 ## Dossier d’ouverture
 
 Dupliquer cette fiche par variante/répétition et renseigner dans un relevé ACL privé.

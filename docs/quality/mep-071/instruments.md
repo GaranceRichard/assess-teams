@@ -5,7 +5,7 @@
 La présence d’un fichier dans le dépôt ne démontre ni sa livraison dans le candidat,
 ni son aptitude à l’exécuter sur la cible.
 
-## Capacités existantes et écarts
+## Inventaire de départ et écarts initiaux
 
 | Besoin | Capacités et provenance | Écart bloquant à la remise |
 | --- | --- | --- |
@@ -58,6 +58,11 @@ ses commandes et ses preuves de banc restent soumises à validation produit avan
 publication du code et clôture de la préparation.
 
 ## Remise hors ligne à produire
+
+La [revue de la v1.0.0](revue-v1.0.0.md) rapproche la remise locale de ces
+exigences. Les [interfaces communes](interfaces-mess.md) précisent les usages
+et le report des besoins résiduels. La publication attend la résolution
+de l’écart concernant la disposition des mutations en vol.
 
 - Livrer une archive dédiée avec version, SHA source complet, compatibilité
   avec le manifeste du candidat et le runtime admis, provenance/licences,

@@ -57,11 +57,14 @@ d’une tentative SQLite de promotion lecture-écriture. Le générateur a
 arrêté le nominal et gardé le diagnostic et la relecture après fermeture.
 Aucun paramètre SQLite ni mécanisme de rejeu n’a été changé. Le témoin à deux
 clients vérifie que le générateur refuse cette issue quand elle survient.
-Cette observation est limitée à ce banc et à son montage.
+Le premier palier reste interrompu et non concluant. La [revue de la v1.0.0](revue-v1.0.0.md#busy-observé-et-limites-dattribution)
+précise le diagnostic applicatif et l’incertitude sur le détenteur du verrou.
 
 ## Limites et validation produit
 
-Les gardes et interfaces de la remise sont vérifiées par les témoins du banc.
+Les témoins du banc exercent les capacités indiquées dans le tableau.
+La [revue de complétude](revue-v1.0.0.md#exigences-instruments-et-preuves) établit
+un défaut de disposition des mutations concurrentes après arrêt.
 Les neuf répétitions de référence sur le candidat, la disponibilité et les
 objectifs contractuels MESS exigent leurs propres PV. Pour TEC-12, le lot
 fournit les sondes et les arrêts des pairs instrumentés. Les arrêts et
