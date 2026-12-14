@@ -2,7 +2,7 @@
 
 [Entrée du dossier](README.md) · [Preuve de transfert](banc.md) · [F3 et historique](f3.md)
 
-## Identité des deux remises de préparation
+## Identité des deux remises approuvées pour le banc
 
 Les révisions sont publiées sur `main`. `1cd9e46` est ancêtre de `a18a011`. Le comparatif Git
 entre les deux ne présente que des fichiers Markdown. Les deux archives ont été fabriquées
@@ -47,7 +47,7 @@ conserve les JSON et métadonnées de run, et ne déclenche ni promotion ni nouv
 | --- | --- | --- |
 | ZIP MEP-024 format 1 historiques | Trois pièces recensées au Lot 2, état `REFUSED`. | Historique d’intégrité uniquement. Mécanisme format 2 et I01 requis pour la pose. |
 | `e24cf9d`, `8299bd5`, `bd24277`, deux lots 027 | Même graphe post-0011. Les vérifications et pièces exactes sont au Lot 2. O07 dans les cinq, O08 dans les quatre remises après `e24cf9d` du tableau du Lot 2. 8299bd5 et bd24277 contiennent le lanceur local, O06 et le cycle. | Réemploi des preuves dans leur portée. MEP-065 absent de ces cinq archives. Le couple de banc 065 comportait une arrivée et un lot d’outillage séparé. |
-| `1cd9e46 → a18a011` | Sources et arbres liés aux manifestes. Identité des 43 fichiers de migration, des 15 wheels, du verrou, de Caddy, du pip, des 31 fichiers d’outillage distribution et des 15 outils backend concernés. Payload web commun `a27c507ecdc0a61f41ad81cb3bf5a52405c867f24865b5073df55ea4f368680f`. | Paire authentifiable de référence pour préparer le nominal à graphe identique. SHA et manifestes changent. Pas d’écart de migrations pour F3. Les mêmes octets d’outillage permettent de préparer la séquence O06/O07/065. |
+| `1cd9e46 → a18a011` | Sources et arbres liés aux manifestes. Identité des 43 fichiers de migration, des 15 wheels, du verrou, de Caddy, du pip, des 31 fichiers d’outillage distribution et des 15 outils backend concernés. Payload web commun `a27c507ecdc0a61f41ad81cb3bf5a52405c867f24865b5073df55ea4f368680f`. | Paire authentifiable de référence approuvée pour le banc nominal à graphe identique. SHA et manifestes changent. Pas d’écart de migrations pour F3. Les mêmes octets d’outillage permettent de préparer la séquence O06/O07/065. |
 | O06 + O07 + 065 dans cette paire | O06, cycle Windows, O07/O08 et `rollback` avec historique, snapshot et opérations présents dans les deux arbres. `verify-package.ps1`, lanceur, pip local et outils authentifiés après copie. | O06 demande autorisation et filiation, versions/manifeste de pose et conservation du plan. MEP-065 dépend ensuite de la trace achevée et du point pré-upgrade exact. |
 | Runtime et dépendances | Identité des archives wheels, pins et tags. Compatibilité de banc documentée sous CPython 3.13.17 AMD64 cp313/GIL, Django 5.2.19 et SQLite 3.50.4. | I01 doit établir l’identité, l’ABI, les imports, SQLite/TLS et les correctifs du runtime de site. Les octets historiques du banc sont refusés pour la distribution et ne constituent pas une seconde option d’exploitation. |
 | MEP-071 v1.0.1 | Remise d’instrument distincte. Les contrôles `verify` et `cases` de banc sont référencés dans [banc.md](banc.md). | Tester les permis et frontières par clone, et l’intégration des fonctions Django avec le candidat et ses wheels posées avant remise de recette. |

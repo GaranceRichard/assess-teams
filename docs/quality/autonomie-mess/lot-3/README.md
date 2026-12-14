@@ -18,11 +18,10 @@ O07/O08, le lot 071, la promotion TEC-17 et les décisions des Lots 1 et 2.
 Les changements d’application ou d’outillage, la qualification MESS et les campagnes TEC-16
 sont hors mandat. La soumission à validation produit précède la publication.
 
-## Résultat soumis à validation produit
+## Résultats approuvés
 
 La paire `1cd9e46 → a18a011` à graphe identique est authentifiable sur banc, avec les
-outils O06/O07/065 dans les deux remises et des attestations exactes préexistantes. Elle
-sert de référence de préparation. La désignation du candidat et la qualification cible
+outils O06/O07/065 dans les deux remises et des attestations exactes préexistantes. Le produit l’approuve comme référence pour le banc. La désignation du candidat et la qualification cible
 restent des décisions ultérieures.
 
 | Pièce | Objet |
@@ -32,16 +31,31 @@ restent des décisions ultérieures.
 | [Procédures et preuves antérieures](procedures.md) | Transfert, pose, état partiel, cycle, sauvegarde et reprise |
 | [Contrôles du Lot 3](banc.md) | Résultats après transfert, précontrôles et limites de banc |
 | [Paire TEC-16](tec-16.md) | Filiation, manifestes et archives ancrés, compatibilité et pièces TEC-17 |
-| [Comparatif O08](o08.md) | Partage du runtime recommandé sous conditions, transfert séquentiel en variante |
+| [Comparatif O08](o08.md) | Partage du runtime en lecture seule retenu, avec chiffrage des deux options |
 | [Recherche historique F3](f3.md) | Absence de paire admissible à vrai delta dans le budget autorisé |
 | [Entrée du Lot 4](lot-4.md) | Socle des jeux fictifs, séquences et réserves des restaurations |
 | [Matrice consolidée](../matrice.md) | Écarts résiduels du projet et dépendances MESS |
 
-Le produit peut valider le dossier de préparation et la publication documentaire, décider
-séparément du lancement du Lot 4 et arbitrer une éventuelle réalisation de l’option A pour
-O08. Le partage actuel reste limité au chemin interne MEP-065. F3 reste bloqué. Les options
-A+B du Lot 1 restent non engagées, son option C non autorisée et R3 bloqué. Les huit recettes
-restent **Ouvertes, date N/A**. I01, I03 et C11 restent ouverts.
+## Décision produit du 14 décembre 2026
+
+**Dossier approuvé et publication documentaire autorisée.** La clôture du Lot 3 intervient
+après publication, CI réussie sur le SHA exact et resynchronisation sûre de `main`.
+
+- **TEC-16 nominal.** Paire de référence approuvée pour le banc. Le candidat final et
+  l’admission sur site relèvent des décisions de remise.
+- **O08 autonome.** Partage sécurisé de l’unique runtime en lecture seule retenu,
+  avec réemploi des protections MEP-065 et un budget estimatif de **3–5 j-p**.
+  Le partage livré reste limité au chemin interne MEP-065 jusqu’à la correction
+  et à sa validation. [Mandat de correction soumis](../mandat-o08.md)
+- **TEC-16 F3.** Recherche terminée. La variante reste bloquée jusqu’à disponibilité
+  d’une évolution réelle et exploitable du schéma.
+- **Lot 4.** Principe de démarrage autorisé sur poses neuves, O07 et copies fermées.
+  Les variantes dépendantes d’O08 restent suspendues. [Mandat du Lot 4 soumis](../mandat-lot-4.md)
+
+Les deux mandats demandent chacun un feu vert de lancement. Le plafond reste de deux
+chantiers actifs. Les options A+B du Lot 1 restent non engagées et son option C non
+autorisée. R3 reste ouvert et bloqué. I01, I03 et C11 restent ouverts. Les huit recettes
+restent **Ouvertes, date N/A**.
 
 [Mandat](../plan-realisation.md#travaux-à-intégrer-au-lot-3-après-décision-de-lancement) ·
 [Sortie](../criteres-sortie.md) · [Lot 1](../lot-1.md) · [Lot 2](../lot-2-faisabilite.md)

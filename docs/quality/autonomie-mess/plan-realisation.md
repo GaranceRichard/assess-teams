@@ -100,7 +100,7 @@ et des droits, conclusion distincte pour O08, O06/065 et TEC-16 F3, options et c
 
 ## Suites conditionnelles par capacité commune
 
-Les lots 3 à 9 requièrent une décision de lancement distincte. Les estimations de la [matrice](matrice.md)
+Les suites de réalisation requièrent chacune une décision de lancement distincte. Les estimations de la [matrice](matrice.md)
 incluent la preuve et la notice de chaque moyen. Les tailles des études ne couvrent aucun développement.
 
 | Lot, responsable et nature | Entrées | Périmètre et livrable de sortie | Contrôle et effort |
@@ -113,7 +113,7 @@ incluent la preuve et la notice de chaque moyen. Les tailles des études ne couv
 | 8 · Exploitation projet et Distribution, reprise et charge | 3–5, témoins M1/M3/L1 de 7 | C5–8, R2–10. Supervision, deux chaînes G-R, lots de schéma, arrêts par phase, rapprochement et décisions de reprise. | Banc Windows, charge et continuité · XL |
 | 9 · Recette, consolidation documentaire | 3–8 | P3/P4, index local et bordereau scellé, PV vierges, exemples, décisions, incidents, renvois et essai par un opérateur tiers. | Documentation puis répétition selon les critères de sortie · M |
 
-[Dossier du Lot 3 soumis à validation produit](lot-3/README.md) · [Préconditions du Lot 4](lot-3/lot-4.md)
+[Décision du Lot 3 et mandats soumis pour O08 et le Lot 4](lot-3/README.md#décision-produit-du-14-décembre-2026)
 
 ### Travaux à intégrer au Lot 3 après décision de lancement
 

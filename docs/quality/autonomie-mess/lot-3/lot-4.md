@@ -5,9 +5,10 @@
 
 ## Démarrage sur banc
 
-Le produit peut mandater séparément le Lot 4 pour J1–J4 et E1–E3 dès qu’il existe une
-remise de travail authentifiée, à schéma stable, et un banc isolé autorisé avec un runtime
-privé compatible, chemins attribués et stockage mesuré. Utiliser une référence du
+Le produit approuve le principe du démarrage du Lot 4 sur poses neuves, O07 et copies fermées.
+Le [mandat soumis](../mandat-lot-4.md) requiert un feu vert distinct, une remise de travail
+authentifiée à schéma stable et un banc isolé autorisé. Réserver le runtime privé compatible,
+les chemins et le stockage mesuré. Utiliser une référence du
 [couple TEC-16 préparé](tec-16.md) comme base de travail pour le graphe post-0011 et relever
 le SHA complet et l’ancre de la version effectivement posée. Les versions 0.0.0 ne suffisent
 pas à identifier le schéma. Les deux remises ont les mêmes 43 fichiers Python de migration,
@@ -36,7 +37,7 @@ ou la restauration vérifiée prévue par sa fiche.
 ## Lots et visas indépendants
 
 - En banc projet, pose neuve, fiches de constitution reproductibles, contrôle de schéma, capture
-  O07 et relecture de copies fermées peuvent commencer après feu vert du produit et autorisation
+  O07 et relecture de copies fermées peuvent commencer après feu vert de lancement et autorisation
   du banc. Le nominal TEC-16, F3, R3 et C11 ne conditionnent pas ces gestes. Leur résultat
   reste une préparation de jeux fictifs.
 - Les preuves J2/J3 qui exigent O08 direct et les deux restaurations sur le montage à runtime
