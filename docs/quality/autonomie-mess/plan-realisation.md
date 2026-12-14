@@ -113,6 +113,8 @@ incluent la preuve et la notice de chaque moyen. Les tailles des études ne couv
 | 8 · Exploitation projet et Distribution, reprise et charge | 3–5, témoins M1/M3/L1 de 7 | C5–8, R2–10. Supervision, deux chaînes G-R, lots de schéma, arrêts par phase, rapprochement et décisions de reprise. | Banc Windows, charge et continuité · XL |
 | 9 · Recette, consolidation documentaire | 3–8 | P3/P4, index local et bordereau scellé, PV vierges, exemples, décisions, incidents, renvois et essai par un opérateur tiers. | Documentation puis répétition selon les critères de sortie · M |
 
+[Dossier du Lot 3 soumis à validation produit](lot-3/README.md) · [Préconditions du Lot 4](lot-3/lot-4.md)
+
 ### Travaux à intégrer au Lot 3 après décision de lancement
 
 - **TEC-16 nominal.** Préparer une paire authentifiée à graphe de migrations identique.
