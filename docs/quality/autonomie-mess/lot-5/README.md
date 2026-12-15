@@ -1,6 +1,6 @@
 # Lot 5 — Réemploi des preuves de concurrence
 
-**Option A soumise au visa produit avant publication. R3 reste bloqué.**
+**Option A approuvée pour publication documentaire. R3 reste bloqué.**
 
 [Plan canonique](../plan-realisation.md) · [Arbitrages du Lot 1](../lot-1.md) ·
 [Les 21 ordres et leurs arbitrages](ordres.md) · [TEC-08 et les 22 cas S10](tec-08-s10.md)
@@ -31,25 +31,20 @@ applicatives, dont les vues de passation, le Journal et les notifications, ont �
 selon la [politique de réemploi](../../validation-costs.md). Les campagnes historiques attestent leurs
 propres SHA. Le bilan ne valide aucune cellule du [PV cible 071](../../mep-071/pv.md).
 
-## Décisions à rendre
+## Décision produit du 14 décembre 2026
 
-1. Viser ce dossier documentaire et autoriser sa publication par le circuit du dépôt.
-2. Pour chaque ligne TEC-09, accepter la correspondance historique dans sa portée, puis décider si
-   le fait résiduel est obligatoire sur cible. Trois lignes ont un chemin documenté avec l’existant.
-   Pour les 18 autres, accepter, différer ou refuser individuellement la proposition B chiffrée.
-   Un fait requis sans preuve maintient la ligne bloquée. Le total conditionnel des 18 compléments est
-   de **49 à 77 h (7 à 11 j-p)** avec la préparation commune, avant les arbitrages TEC-08.
-3. Arbitrer distinctement les compléments TEC-08, dont la correction du kit pour
-   `password_reader_recheck` et `password_writer_recheck`. Le désaccord d’attendu est confirmé sur
-   le chemin du code, pour une demande admissible qui subsiste après désactivation du compte.
-4. Viser le bordereau de réemploi S10 et ses conditions de rapprochement sur le candidat. Toute
-   nouvelle course cible exige une obligation nommée et un mandat individuel.
+Le produit approuve l’option A et autorise la publication de ce dossier documentaire.
+Le réemploi des preuves historiques garde la portée et les conditions de rapprochement
+documentées. Le [tableau des 21 ordres](ordres.md) conserve les estimations individuelles des
+18 compléments pour arbitrage ultérieur, **49 à 77 h (7 à 11 j-p)** avec la préparation commune.
+Chaque décision devra identifier l’ordre, le fait requis, les preuves acceptées et le coût.
 
-Chaque décision B devra identifier l’ordre, le fait requis, les preuves déjà acceptées, le coût
-retenu et l’autorisation sur clone. Les propositions sont en attente. Les options B et C sont hors
-mandat et aucun développement d’instrumentation n’a été réalisé. Les marqueurs entre deux pairs,
-les états fermés du Lot 4 et le témoin G-R ne permettent pas de classer les commits pendant O07.
-Le [constat du Lot 1](../lot-1-capture.md) et le blocage R3 s’appliquent.
+Le [mandat ciblé TEC-08](mandat-tec-08.md) est soumis pour confirmation expérimentale puis,
+si elle conclut, correction de l’anomalie `skipped`/`discarded` sur les deux variantes de
+récupération. Son lancement requiert un visa distinct. Les options B et C restent non
+autorisées et **R3 demeure bloqué**. Les marqueurs entre deux pairs, les états fermés du Lot 4
+et le témoin G-R ne permettent pas de classer les commits pendant O07. Le
+[constat du Lot 1](../lot-1-capture.md) s’applique. Aucun statut canonique ne change.
 
 ## Revue documentaire
 
@@ -61,5 +56,5 @@ Le diff ne touche aucun exécutable, contrat, schéma, droit ou parcours. Les d�
 ce dossier sont ses sources documentaires et le catalogue des scénarios.
 Le [plan documentaire](../../validation-costs.md) contrôle ces liens, la cohérence des références,
 la limite des lignes, les conflits et les secrets. Les suites backend, frontend, E2E, leurs
-couvertures et une campagne de banc sont hors plan. Le pré-push et la CI du SHA exact sont dus
-après visa et publication.
+couvertures et une campagne de banc sont hors plan. La clôture suit le pré-push, la réussite
+de la CI du SHA publié et la synchronisation sûre de main.
