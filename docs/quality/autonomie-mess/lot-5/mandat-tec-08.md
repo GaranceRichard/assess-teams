@@ -1,6 +1,7 @@
 # Mandat — Confirmer et corriger l’anomalie TEC-08
 
-**Lancement autorisé le 15 décembre 2026.** Les résultats sont soumis à validation produit avant publication. [Dossier de preuve](preuve-tec-08.md)
+**Le produit a approuvé le correctif et la version 1.0.2 le 15 décembre 2026.** La publication
+est autorisée sous réserve des contrôles complets. [Dossier de preuve](preuve-tec-08.md)
 La présente proposition concerne uniquement `password_writer_recheck` et `password_reader_recheck`
 du kit MEP-071. Les [arbitrages TEC-09](ordres.md), les options B et C et la levée de R3 restent
 hors périmètre. [Constat sur pièces](tec-08-s10.md#anomalie-tec-08-confirmée-sur-pièces)

@@ -65,8 +65,9 @@ les 27 fichiers Python de l’instrumentation.
 
 Deux assemblages indépendants depuis `8d6ea7cb97c914d2af9802b0c6b71fe6ef2cb42f`
 ont produit le même ZIP. Le manifeste extrait et les 31 fichiers ont passé `verify`.
-Le ZIP, son empreinte et le reçu de banc restent dans le répertoire protégé
-`.cache/tec08-banc` du chantier. Le ZIP est une candidate pour validation produit.
+Le ZIP et ses empreintes identifient la candidate soumise au visa produit. Les preuves
+expurgées de cette comparaison sont à conserver avec la [remise v1.0.2](../../mep-071/validation-banc.md#autorisation-et-remise-v102),
+à côté du bordereau du SHA publié.
 
 | Pièce de la candidate 1.0.2 | SHA-256 |
 | --- | --- |
@@ -102,7 +103,7 @@ leur portée. Le plan Git classe les scripts de validation en exhaustif, avec le
 gates dépôt, backend, frontend et E2E avant publication. Les options B et C restent
 hors mandat et R3 demeure bloqué.
 
-Le visa demandé porte sur le correctif et les preuves de banc. Après visa, la
-publication suit le pré-push et la CI du SHA exact. Pour une remise v1.0.2, reconstruire
-depuis le SHA publié et vérifier à nouveau les empreintes, le manifeste et les reçus selon
-le [circuit MEP-071](../../mep-071/validation-banc.md#exécution-reproductible).
+Le 15 décembre 2026, le produit a approuvé le correctif et le passage du kit en v1.0.2.
+La [remise v1.0.2](../../mep-071/validation-banc.md#autorisation-et-remise-v102) rattache
+le ZIP final et ses vérifications au SHA exact validé en CI. Les empreintes ci-dessus
+restent celles de la candidate et de ses essais.

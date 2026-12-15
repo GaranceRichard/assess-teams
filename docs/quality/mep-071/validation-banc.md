@@ -99,6 +99,23 @@ les résultats hors checkout et le [guide opératoire](guide-remise.md) hors
 du worktree. L’[inventaire MESS](interfaces-mess.md#réemploi-par-dossier-et-besoins-à-consolider)
 porte les besoins résiduels.
 
+## Autorisation et remise v1.0.2
+
+Le 15 décembre 2026, le produit a autorisé la publication du correctif TEC-08 et le passage
+du kit en v1.0.2. Les deux variantes de relecture après désactivation exigent `discarded`.
+Le dossier conserve les résultats avant et après correction, dont le refus de `skipped` lorsque
+la demande est admissible. [Preuves de banc et visa produit](../autonomie-mess/lot-5/preuve-tec-08.md)
+
+Le bordereau externe est rangé dans `MEP-071/v1.0.2/<SHA publié>` sous le répertoire de
+livraison des instruments. `publication.json` identifie le SHA source et la CI indépendante
+du push. `empreintes.json` ancre le ZIP et son manifeste. `preuve-remise.json` rapproche le
+double assemblage, la vérification hors checkout et les trois témoins TEC-08 sur poses fictives.
+La remise historique v1.0.1 et les traces initiales restent des pièces de comparaison.
+
+Le correctif garde le contrat applicatif et les protections SQLite. Les options B et C
+restent hors mandat et R3 demeure bloqué. L'admission de site et la qualification MESS
+relèvent du candidat exact.
+
 ## Limites de preuve
 
 Les témoins du banc exercent les capacités indiquées dans le tableau.

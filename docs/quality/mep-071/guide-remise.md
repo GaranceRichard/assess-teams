@@ -9,7 +9,8 @@ besoin du droit de lecture du fichier et d’écriture dans le répertoire de pr
 
 ## Vérifier et ouvrir
 
-Renseigner les variables avec les entrées de la remise approuvée. Le SHA-256
+Pour TEC-08, utiliser la [remise v1.0.2 approuvée](validation-banc.md#autorisation-et-remise-v102).
+Renseigner les variables avec les entrées du bordereau lié au SHA de cette remise. Le SHA-256
 externe de l’archive, du manifeste et de chaque autorisation est transmis par
 un canal de confiance distinct. Les chemins vers le Python privé, le backend
 du candidat et les wheels posés sont ceux de l’installation vérifiée MEP-025.
