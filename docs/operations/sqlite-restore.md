@@ -58,6 +58,10 @@ comme des données.
 
 ## Restaurer la base
 
+Pour partager l'unique CPython admis sur le même hôte, suivre la
+[procédure O08 avec runtime privé partagé](sqlite-restore-shared-runtime.md).
+
+
 Lancer le Python privé avec les wheels posées. `$toolsBackend` désigne la racine backend
 du code de confiance fournissant MEP-027 et les entrées de schéma compatibles avec le lot.
 `$installedBackend` désigne le backend de la version posée sur le clone. Ils peuvent

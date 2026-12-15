@@ -51,6 +51,11 @@ TOOL_SOURCES = {
             "wheel_metadata",
         )
     ),
+    "scripts/distribution/installation_restore.py",
+    "scripts/distribution/restore_selection.py",
+    "scripts/distribution/restore-shared-runtime.ps1",
+    "scripts/distribution/restore_runtime_guard.ps1",
+    "scripts/distribution/restore_runtime_handles.ps1",
     "scripts/distribution/cycle_scheduler.ps1",
     "scripts/distribution/upgrade_scheduler.ps1",
 }

@@ -50,6 +50,7 @@ def restore(
     *,
     reference_backend=None,
     destination_check=verify_destination,
+    before_install=None,
 ):
     started = time.monotonic()
     started_utc = datetime.now(UTC).isoformat()
@@ -104,6 +105,8 @@ def restore(
             require(observed[key] == public[key], "SCHEMA_MISMATCH")
         check_release_schema(observed["objects"], reference_backend)
         require(digest(configuration) == configuration_sha, "CONFIGURATION_CHANGED")
+        if before_install is not None:
+            before_install()
         require_empty(database)
         # On NTFS and supported local test filesystems, linking is atomic and
         # fails if another process created the destination after our last check.

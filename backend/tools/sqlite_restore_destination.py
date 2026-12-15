@@ -40,16 +40,22 @@ def protect_source(bundle, private, records, destinations, shared_runtime):
     captured = next(record for record in records if record["kind"] == "configuration")
     original = read_document(bundle / captured["path"])
     normalize = legacy_normalizer(captured["source"])
+    original_runtime = Path(normalize(original["paths"]["runtime"]))
     original_paths = [private["source"], *(r["source"] for r in records)]
     original_paths.extend(original["paths"].values())
     protected = [Path(normalize(raw)) for raw in original_paths]
-    original_runtime = Path(normalize(original["paths"]["runtime"]))
+    if shared_runtime is not None:
+        other_source = [private["source"]]
+        other_source.extend(r["source"] for r in records if r["kind"] != "runtime")
+        other_source.extend(value for key, value in original["paths"].items() if key != "runtime")
+        require(
+            shared_runtime == original_runtime
+            and not overlaps(shared_runtime, bundle.parent)
+            and not any(overlaps(shared_runtime, p) for p in destinations)
+            and not any(overlaps(shared_runtime, Path(normalize(p))) for p in other_source),
+            "DESTINATION_NOT_ISOLATED",
+        )
     for destination in destinations:
-        # Rollback may use the very same admitted read-only runtime. All
-        # destinations that can receive writes still receive the O08 check.
-        if destination == shared_runtime == original_runtime:
-            require(not overlaps(destination, bundle.parent), "DESTINATION_NOT_ISOLATED")
-            continue
         require(
             not overlaps(destination, bundle.parent)
             and not any(path.is_absolute() and overlaps(destination, path) for path in protected),
@@ -128,11 +134,14 @@ def verify_destination(
     # The release root below already protects every installed file beneath it.
     # Each required file still receives its own type and digest check.
     external = [path for path in required_files if not path.is_relative_to(paths["releases"])]
+    directories = [
+        value for key, value in paths.items() if key != "runtime" or shared_runtime is None
+    ]
     protect_source(
         bundle,
         private,
         records,
-        [configuration, database, application, *paths.values(), *private_files, *external],
+        [configuration, database, application, *directories, *private_files, *external],
         shared_runtime,
     )
     require(all(not overlaps(database, path) for path in required_files), "UNSAFE_PATH")
