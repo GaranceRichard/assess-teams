@@ -43,8 +43,8 @@ DOCUMENTS = (
     "pv.md",
 )
 LEGAL = ("LICENSE", "NOTICE")
-VERSION = "1.0.1"
-DATE = (2026, 12, 13, 0, 0, 0)
+VERSION = "1.0.2"
+DATE = (2026, 12, 15, 0, 0, 0)
 
 
 def inventory(source_sha, files):

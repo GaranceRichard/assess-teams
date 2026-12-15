@@ -151,7 +151,7 @@ def retries(pool, args, permit, plan, worker, mode, disposition):
     if modifier:
         modifier.channel.send("go")
         outcome(pool, modifier, 200 if worker == "password" else 204)
-        expected = "skipped" if worker == "password" else False
+        expected = "discarded" if worker == "password" else False
     operation_peer.channel.send("continue")
     return outcome(pool, operation_peer, 0, value=expected)
 

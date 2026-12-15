@@ -1,6 +1,6 @@
-# Mandat proposé — Confirmer et corriger l’anomalie TEC-08
+# Mandat — Confirmer et corriger l’anomalie TEC-08
 
-**Lancement soumis à un visa distinct.** Le produit a approuvé le dossier documentaire du Lot 5.
+**Lancement autorisé le 15 décembre 2026.** Les résultats sont soumis à validation produit avant publication. [Dossier de preuve](preuve-tec-08.md)
 La présente proposition concerne uniquement `password_writer_recheck` et `password_reader_recheck`
 du kit MEP-071. Les [arbitrages TEC-09](ordres.md), les options B et C et la levée de R3 restent
 hors périmètre. [Constat sur pièces](tec-08-s10.md#anomalie-tec-08-confirmée-sur-pièces)
@@ -80,3 +80,32 @@ Les fourchettes reprennent [l’arbitrage TEC-08 du Lot 5](tec-08-s10.md#arbitra
 Elles supposent le banc admis et les jeux disponibles, hors qualification MESS. Le périmètre
 soumis comprend la confirmation expérimentale en premier, puis la correction seulement si la
 preuve est concluante. Le visa documentaire du Lot 5 ne lance pas ce mandat.
+
+## Préparation du changement — TEC-08, 15 décembre 2026
+
+Le produit a autorisé les deux variantes de relecture, avec un visa séparé pour toute publication.
+Les essais réutilisent le Python privé, la remise applicative approuvée et le montage G-N du Lot 4
+sur des poses fictives neuves au banc. Le mandat s’exécute sans restauration O08.
+
+- Périmètre : confirmer le refus du kit v1.0.1 sous écrivain puis sous lecteur. Après confirmation,
+  modifier exclusivement l’attendu de la relecture après désactivation dans le pilote.
+- Objectif : reconnaître la suppression du job de récupération au retour `discarded` lorsque le
+  compte associé devient inactif après rollback.
+- Effets attendus : les deux variantes acceptent `discarded`, refusent `skipped` dans ce scénario
+  et conservent le résultat `sent` pour une récupération encore admissible.
+- Risques : confondre contention à l’écriture et au commit, expiration et compte désactivé,
+  ou remise de récupération et notification de désactivation. Conserver les gardes du permis,
+  les paramètres SQLite, les tentatives et le contrat applicatif.
+- Vérification : authentifier le kit original et rapprocher les traces sur deux fichiers SQLite
+  isolés, le résultat du pair, le job et le relais. Puis tester le pilote, les intégrations du
+  worker et l’oracle historique MEP-010. Comparer les effets durables avant et après correction.
+- Fichier : `scripts/recette_mep071/contention.py`
+- Fichier : `scripts/recette_mep071/test_password_recheck.py`
+- Fichier : `scripts/recette_mep071/bundle.py`
+
+Le diff concerne le pilote de banc, son consommateur `inject`, les tests et l’identité de
+l’archive candidate. Les dépendances directement exercées sont le worker de récupération,
+l’API de désactivation, Django, SQLite sur fichier et le relais fictif. Vérifier d’abord
+l’oracle isolé, puis ces intégrations et l’entrée normale de l’archive candidate. Le code
+applicatif, les contrats, les migrations et les parcours frontend/E2E restent hors du
+feedback ciblé. Les gates du diff réel s’appliqueront avant toute publication.
