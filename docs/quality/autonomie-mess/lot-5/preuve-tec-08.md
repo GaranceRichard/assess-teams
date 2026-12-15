@@ -54,3 +54,55 @@ Huit tests ciblés passent, dont les deux intégrations sous lecteur/écrivain, 
 avec refus d’altération ou de fichier intrus. Le test historique MEP-010 en configuration
 production passe sur un fichier séparé. Il constate `skipped` lorsque le **job** est passé
 à `failed`. Ruff, le contrôle de formatage ciblé et la préparation propriétaire passent.
+
+
+La suite Python MEP-071 passe avec **34 tests** sur une racine temporaire dédiée hors des
+sources. Le premier lancement sous le worktree a déclenché la garde de pose des fichiers
+privés. La relance conserve cette garde. Ruff et le contrôle de formatage passent pour
+les 27 fichiers Python de l’instrumentation.
+
+## Archive candidate et essais hors checkout
+
+Deux assemblages indépendants depuis `8d6ea7cb97c914d2af9802b0c6b71fe6ef2cb42f`
+ont produit le même ZIP. Le manifeste extrait et les 31 fichiers ont passé `verify`.
+Le ZIP, son empreinte et le reçu de banc restent dans le répertoire protégé
+`.cache/tec08-banc` du chantier. Le ZIP est une candidate pour validation produit.
+
+| Pièce de la candidate 1.0.2 | SHA-256 |
+| --- | --- |
+| ZIP, 80 403 octets | `42a90242a58e711652c08b037002d285371c9d7f0f43ebaa251cf08f3363d316` |
+| Manifeste | `628de5ebf412c0a676a72e3d79659542282868e8e5a84f876271056208b078d4` |
+
+L’entrée de l’archive extraite `run.py inject` a été utilisée hors checkout, avec la même
+remise applicative et des poses neuves équivalentes. Chaque première tentative s’est
+annulée avec BUSY natif 5. La seconde a abouti dans la fenêtre de 6 s.
+
+| Variante | Diagnostic/reprise (ms) | Résultat du pair et du kit | Acceptations SMTP | SHA-256 de la trace |
+| --- | --- | --- | ---: | --- |
+| `password_writer_recheck` | 5 663 / 5 802 | `discarded`, exit 0 | 0 | `0afd983cc49e6fa18858dbec7cf38fc546611ccd83056290573829cb8918c1ea` |
+| `password_reader_recheck` | 5 662 / 5 752 | `discarded`, exit 0 | 0 | `5fb3a25185f837adb1a06e22a4b512d33b32a01bb118d7b15ab52ddcfdd2cdac` |
+| `password_writer_release` | 5 666 / 5 733 | `sent`, exit 0 | 1 | `0d3df67c7c1b311d40e7f7e3e2d02a55ec17e11591a8fb108527b8d0ebcddadd` |
+
+Les deux relectures corrigées reproduisent les mêmes effets durables que les essais
+originaux. Le compte devient inactif, le job disparaît, l’unique activité de
+désactivation est attribuée et sa notification reste en attente à zéro tentative.
+Le témoin de libération conserve le compte actif et envoie une seule fois. Les cinq
+poses ont passé l’intégrité et le contrôle FK sur nouvelle connexion.
+
+## Revue de livraison
+
+La préparation propriétaire a précédé les essais et le changement. La correction du
+pilote consiste en une seule valeur attendue. La version et la date du constructeur
+distinguent cette candidate de la remise historique. Le test de régression exerce les
+deux modes, dont le refus de `skipped`. La revue du README produit, de la charte,
+des règles, de la DoD, de la stratégie de tests et de l’architecture/API ne relève
+aucun impact sur ces documents. Le mandat et cette preuve couvrent le diff. Les
+contrats applicatifs, les statuts canoniques et les protections SQLite conservent
+leur portée. Le plan Git classe les scripts de validation en exhaustif, avec les
+gates dépôt, backend, frontend et E2E avant publication. Les options B et C restent
+hors mandat et R3 demeure bloqué.
+
+Le visa demandé porte sur le correctif et les preuves de banc. Après visa, la
+publication suit le pré-push et la CI du SHA exact. Pour une remise v1.0.2, reconstruire
+depuis le SHA publié et vérifier à nouveau les empreintes, le manifeste et les reçus selon
+le [circuit MEP-071](../../mep-071/validation-banc.md#exécution-reproductible).

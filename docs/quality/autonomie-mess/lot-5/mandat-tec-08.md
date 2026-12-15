@@ -109,3 +109,5 @@ l’API de désactivation, Django, SQLite sur fichier et le relais fictif. Véri
 l’oracle isolé, puis ces intégrations et l’entrée normale de l’archive candidate. Le code
 applicatif, les contrats, les migrations et les parcours frontend/E2E restent hors du
 feedback ciblé. Les gates du diff réel s’appliqueront avant toute publication.
+
+[Résultats et candidat soumis à validation produit](preuve-tec-08.md).
