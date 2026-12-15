@@ -28,7 +28,7 @@ restent des décisions ultérieures.
 | --- | --- |
 | [Distribution](distribution.md) | Composants, versions, propriétaires, empreintes et remise hors ligne |
 | [Topologie et configuration](topologie.md) | Volumes, isolation, identités Windows, ACL et flux |
-| [Procédures et preuves antérieures](procedures.md) | Transfert, pose, état partiel, cycle, sauvegarde et reprise |
+| [Parcours de l’architecte organique](procedures.md#parcours-de-larchitecte-organique-du-mess) | Remise hors ligne, décision O08 R1, reprise et preuves attendues |
 | [Contrôles du Lot 3](banc.md) | Résultats après transfert, précontrôles et limites de banc |
 | [Paire TEC-16](tec-16.md) | Filiation, manifestes et archives ancrés, compatibilité et pièces TEC-17 |
 | [Comparatif O08](o08.md) | Partage du runtime en lecture seule retenu, avec chiffrage des deux options |

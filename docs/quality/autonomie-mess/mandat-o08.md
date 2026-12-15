@@ -1,6 +1,6 @@
-# Mandat proposé — Correction ciblée d’O08 autonome
+# Mandat — Correction ciblée d’O08 autonome
 
-**À autoriser séparément.** Le produit a retenu le partage sécurisé du runtime en lecture
+**Visa produit accordé pour R1.** Le produit a retenu le partage sécurisé du runtime en lecture
 seule. Estimation **3–5 jours-personnes** pour réalisation et validation, hors disponibilité
 ou qualification du site MESS. [Décision du Lot 3](lot-3/README.md#décision-produit-du-14-décembre-2026) ·
 [Comparatif et hypothèses](lot-3/o08.md).
@@ -57,8 +57,8 @@ suspendues du Lot 4. Respecter le plafond de deux chantiers actifs pour les deux
 
 Le [socle indépendant du Lot 4](lot-4/README.md#décision-produit-du-14-décembre-2026)
 fournit les états initiaux, les 39 points O07 ancrés et les preuves de banc.
-Après validation de la correction O08, reprendre les variantes qui requièrent une
-restauration autonome avec un seul runtime admis.
+Après livraison de R1 et réussite de la CI du SHA publié, reprendre les variantes
+qui requièrent une restauration autonome avec un seul runtime admis.
 
 - **J2.** Identifier le point O07 et son ancre. Vérifier l’absence de SQLite et de ses
   auxiliaires à destination, l’identité du schéma, l’empreinte et la préservation de la
@@ -70,3 +70,15 @@ restauration autonome avec un seul runtime admis.
 Ces preuves relèvent du suivi de R1 et des variantes J2/J3 concernées. Les relever avant
 de soumettre l’acceptation complète de ces deux besoins. La qualification MESS conserve
 son propre périmètre et ses visas.
+
+## Visa produit du 15 décembre 2026
+
+Le produit approuve R1 sur la base du commit
+`44768aaefdd2cfb5613826b64d7e2db05efae18a` et de la preuve Windows présentée.
+La publication exige un pré-push exhaustif et une CI verte sur le SHA publié.
+Les comptes dédiés d’exploitation, I01 et I03 restent ouverts sur le candidat MESS exact.
+
+J2 et J3 restent à instruire avec les témoins et contrôles indiqués ci-dessus.
+Le visa de R1 n’accorde aucun verdict sur ces variantes. R3 demeure bloqué et les
+options B et C restent hors exécution. [Parcours de l’architecte organique](lot-3/procedures.md#parcours-de-larchitecte-organique-du-mess) ·
+[Procédure et preuves O08 R1](../../operations/sqlite-restore-shared-runtime.md).

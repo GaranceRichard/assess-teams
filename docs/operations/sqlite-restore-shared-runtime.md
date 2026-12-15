@@ -19,6 +19,8 @@
 - Fichier : `backend/tests/test_distribution_restore_acl.py`
 
 
+[Parcours de l’architecte organique du MESS](../quality/autonomie-mess/lot-3/procedures.md#parcours-de-larchitecte-organique-du-mess).
+
 ## Décision et fenêtre de maintenance
 
 L’autorité habilitée fournit le SHA-256 d’un JSON UTF-8 par canal de confiance. Elle
@@ -62,7 +64,14 @@ les ACL effectives du lot, du parent, de la pose et du répertoire de données.
 Utiliser le vérificateur MEP-024 authentifié indépendamment pour vérifier l’intégrité
 du package d’outillage avant d’utiliser son lanceur. O08 vérifie séparément la
 release posée et ses wheels. Le lot peut donc conserver la release qui l’a produit.
-Fournir un tableau vide pour un lot sans externe.
+Préparer les variables depuis le bordereau et la décision.
+
+| Variables | Provenance |
+| --- | --- |
+| `$toolsPackage`, `$toolsSourceCommit`, `$toolsManifestSha`, `$verifier` | Arbre extrait, identité et ancre du package d’outillage, vérificateur authentifié séparément. Les valeurs concordent avec les champs `tools*` de la décision. |
+| `$decision`, `$decisionSha` | JSON UTF-8 approuvé et SHA-256 transmis par l’autorité par canal de confiance indépendant. |
+| `$admission`, `$admissionSha` | Dossier I01 et ancre indépendante concordant avec `runtimeAdmissionSha256`. |
+| `$cloneRequiredFiles` | Tableau PowerShell des chemins absolus des externes restitués dans l’ordre O07. Utiliser `@()` si le lot n’en déclare aucun. |
 
 ```powershell
 & $verifier -IntegrityOnly -Package $toolsPackage -Source $toolsSourceCommit -ManifestSha256 $toolsManifestSha
@@ -108,7 +117,7 @@ Le 15 décembre 2026, le banc Windows AMD64 10.0.26300 a utilisé un seul CPytho
 avec `NETWORK_ATTEMPTS=0`. Le correctif a été exercé depuis un package de banc distinct.
 Le lot fictif a été fermé par O07 et vérifié avant transfert puis sur la copie.
 Le Planificateur a exécuté les services sous le jeton interactif non élevé du banc.
-Les comptes dédiés d’exploitation et les habilitations MESS relèvent de la recette cible.
+Les réserves sur les comptes dédiés, I01 et I03 restent ouvertes pour le MESS.
 
 | Témoin | Résultat |
 | --- | --- |
@@ -135,3 +144,10 @@ sans changement de contrat HTTP, du frontend ni des migrations. Les essais de d�
 ont donc visé SQLite, le package Windows, le cycle et le diagnostic. La matrice classe
 les scripts de distribution comme transverses et impose le périmètre complet au pré-push
 et à la CI sur le SHA publié. Le visa produit précède cette publication.
+
+Le visa du 15 décembre 2026 porte sur `44768aaefdd2cfb5613826b64d7e2db05efae18a`.
+Les huit fichiers techniques du banc ont les mêmes octets que ce commit. Le manifeste
+d’outillage du banc est `e74ee51cb91d7b52cfa00df84a3d58cd82f94eea5fb0a29177580e6eec32b013`.
+Le backend Windows a compté 1 996 réussites et un test réservé à POSIX ignoré sur dix
+partitions vérifiées, avec 97,19 % de couverture. Le pré-push et la CI restent exigés
+sur le candidat de livraison. [Visa et réserves](../quality/autonomie-mess/mandat-o08.md#visa-produit-du-15-décembre-2026).

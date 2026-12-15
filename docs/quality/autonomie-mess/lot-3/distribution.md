@@ -32,6 +32,22 @@ suffisent à la chaîne livrée, avec les composants Windows et les services int
 [Remise 071](../../mep-071/guide-remise.md) ·
 [Conditions de répétition](../criteres-sortie.md#2-contenu-à-remettre-à-lopérateur-de-répétition).
 
+## Remise documentaire hors ligne à l’architecte organique
+
+Inscrire le [parcours de l’architecte organique](procedures.md#parcours-de-larchitecte-organique-du-mess)
+au bordereau P0 comme point d’entrée de la reprise. Remettre le dossier documentaire
+local auxiliaire du ZIP MEP-024 avec son SHA Git et les empreintes de ses fichiers.
+Conserver l’arborescence `docs/` pour les liens relatifs. Inclure le [guide de reprise O08 R1](../../../operations/sqlite-restore-shared-runtime.md),
+les guides de pose et de cycle, les procédures O07/O08 et les prérequis d’admission.
+Joindre par canal habilité les ancres approuvées, la décision, l’inventaire ordonné
+des externes et les chemins des pièces privées.
+
+Depuis une copie locale isolée, ouvrir le point d’entrée et vérifier l’accès à la
+séquence de préparation, à la commande O08 R1 et aux critères d’arrêt. Le bordereau
+identifie la release à restaurer et le package d’outillage, chacun par son SHA Git
+et son ancre de manifeste. Toute pièce manquante relève du propriétaire indiqué
+dans le parcours. L’usage cible requiert ses preuves de comptes dédiés, I01 et I03.
+
 ## Bordereau pour l’exploitation
 
 Pour chaque paquet et dépendance externe, relever objet, version, fournisseur, référence de provenance,

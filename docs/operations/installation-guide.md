@@ -3,6 +3,8 @@
 [Critères F16](../backlog/source/mess/f16.md#mep-028--rédiger-le-guide-dinstallation) ·
 [Preuves MEP-028](installation-guide-validation.md) · [Recette TEC-01](../quality/technical-acceptance-installation.md#tec-01).
 
+Pour une reprise, partir du [parcours de l’architecte organique du MESS](../quality/autonomie-mess/lot-3/procedures.md#parcours-de-larchitecte-organique-du-mess).
+
 ## 1. Préparer et transférer le candidat
 
 Sur le **poste de préparation Windows**, partir d’un [package MEP-024 vérifié](autonomous-package/protocol.md).

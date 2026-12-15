@@ -38,7 +38,7 @@ de commit pendant une capture concurrente ne peut être tiré de la preuve G-R.
 
 | État | Pièces restantes et condition |
 | --- | --- |
-| Suspendu par O08 et R1 | Restauration J2 et double restauration J3 lorsqu’elles exigent O08 autonome. Reprendre les lots ancrés selon les [suites de R1](../mandat-o08.md#suites-de-r1-pour-le-lot-4). |
+| Variantes J2/J3 à instruire | Le [visa R1](../mandat-o08.md#visa-produit-du-15-décembre-2026) couvre le correctif. Exercer J2 avec un point ancré et le démarrage services seuls, puis les doubles restaurations J3 sur deux destinations vierges par jeu historique. Produire les comparaisons et faire valider chaque variante suivant les [suites de R1](../mandat-o08.md#suites-de-r1-pour-le-lot-4). |
 | Couverture de banc partielle | Les scénarios de défaut au contrôle final de purge, de longue durée et de transport réel utilisent leurs propres cartes. Les pièces négatives couvrent le score absent, la dernière série incomplète, l’origine attachée incohérente, l’altération de transfert et le fichier tronqué à l’entrée. La copie tronquée a échoué à la lecture d’intégrité. Son emploi par le cycle destinataire reste à vérifier. |
 | Exécution sur site | Visas I01 et I03, stockage et ACL destinataires, fenêtre quotidienne et présence en boîte lorsque requises, admission du candidat exact et valeurs C11. Le parcours G-R O06/065 exige ses propres pièces. R3 reste ouvert et bloqué. |
 
