@@ -30,13 +30,24 @@
   avant de reprendre sur une pose jetable distincte. Conserver les preuves privées hors Git.
 
 
-## Dossier à viser
+## Pièces approuvées
 
 - [Constitution et retour au point initial](constitution.md) pour J1/J2.
 - [Témoins historiques et calendrier](historique.md) pour J3/J4.
 - [Lectures et oracles indépendants](lectures.md) pour E1–E3.
 - [Résultats, DoD et écarts résiduels](banc.md) et [bordereau avec dictionnaires](bordereau.md).
 
-Le banc conserve les lots, les ancres et les preuves dans son espace dédié. Le destinataire
-reçoit les ancres par le canal de confiance et les fichiers protégés par le canal habilité.
-Cette soumission précède toute publication ou autorisation de remise MESS.
+## Décision produit du 14 décembre 2026
+
+Le produit approuve le socle indépendant du Lot 4 et autorise sa publication documentaire.
+Conserver les huit états initiaux reproduits, les 39 points O07, leurs ancres, les procédures
+de rejeu et les preuves associées. L’archive de revue approuvée porte le SHA-256
+`cf320e29359e3d69c37955246902828a22ce8f8adc6e2ccaa5b859a883c84935`.
+Les lots privés et les témoins négatifs sont conservés hors Git sous ACL, dans des espaces séparés.
+Le destinataire reçoit les ancres par le canal de confiance et les fichiers protégés par le canal habilité.
+
+Le chantier du socle est clos après le pré-push obligatoire, la réussite de la CI sur le SHA publié
+et la resynchronisation de `main`. J2 et J3 restent partiellement satisfaits. Leurs restaurations
+suspendues sont reportées dans les [suites de R1](../mandat-o08.md#suites-de-r1-pour-le-lot-4).
+La décision porte sur le banc projet. L’admission et la qualification MESS relèvent du candidat exact.
+I01, I03, C11 et R3 restent ouverts.

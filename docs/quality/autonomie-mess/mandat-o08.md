@@ -52,3 +52,21 @@ l’ajout d’un installateur et la création d’un PBI sont hors périmètre.
 Sortie à soumettre au produit avec le diff, les résultats nominaux et négatifs, la procédure,
 les limites, les réserves MESS et les conditions explicites pour reprendre les variantes
 suspendues du Lot 4. Respecter le plafond de deux chantiers actifs pour les deux mandats.
+
+## Suites de R1 pour le Lot 4
+
+Le [socle indépendant du Lot 4](lot-4/README.md#décision-produit-du-14-décembre-2026)
+fournit les états initiaux, les 39 points O07 ancrés et les preuves de banc.
+Après validation de la correction O08, reprendre les variantes qui requièrent une
+restauration autonome avec un seul runtime admis.
+
+- **J2.** Identifier le point O07 et son ancre. Vérifier l’absence de SQLite et de ses
+  auxiliaires à destination, l’identité du schéma, l’empreinte et la préservation de la
+  source. Prouver le démarrage en services seuls avant toute autorisation des passes.
+- **J3.** Pour chaque jeu historique qui l’exige, effectuer deux restaurations sur deux
+  destinations vierges distinctes. Comparer les dictionnaires, états et oracles des deux
+  copies fermées avec le relevé initial. Garder les témoins incompatibles en quarantaine.
+
+Ces preuves relèvent du suivi de R1 et des variantes J2/J3 concernées. Les relever avant
+de soumettre l’acceptation complète de ces deux besoins. La qualification MESS conserve
+son propre périmètre et ses visas.

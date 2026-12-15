@@ -17,7 +17,7 @@ avec sessions et CSRF. Les références TLS sont des témoins fictifs d’invent
 ne fournit aucune preuve de transport HTTPS, de tâches Windows ni d’admission I01.
 Les récepteurs SMTP de boucle locale apportent une preuve d’acceptation.
 
-## Résultats soumis au produit
+## Résultats de banc approuvés
 
 | Besoin | Résultat de banc |
 | --- | --- |
@@ -34,11 +34,11 @@ points `gr` et `e2` de la pose B participent au bordereau. Le calcul de concorda
 des comparaisons directes les dates, UUID et corrélations propres à chaque pose. Aucun ordre
 de commit pendant une capture concurrente ne peut être tiré de la preuve G-R.
 
-## Écarts et décision attendue
+## Écarts et suites
 
 | État | Pièces restantes et condition |
 | --- | --- |
-| Suspendu par O08 et R1 | Restauration J2 et double restauration J3 lorsqu’elles exigent O08 autonome. Après correction, reprendre les lots ancrés, vérifier destination vierge, empreinte, source intacte, services seuls et nouvelle destination pour la répétition. |
+| Suspendu par O08 et R1 | Restauration J2 et double restauration J3 lorsqu’elles exigent O08 autonome. Reprendre les lots ancrés selon les [suites de R1](../mandat-o08.md#suites-de-r1-pour-le-lot-4). |
 | Couverture de banc partielle | Les scénarios de défaut au contrôle final de purge, de longue durée et de transport réel utilisent leurs propres cartes. Les pièces négatives couvrent le score absent, la dernière série incomplète, l’origine attachée incohérente, l’altération de transfert et le fichier tronqué à l’entrée. La copie tronquée a échoué à la lecture d’intégrité. Son emploi par le cycle destinataire reste à vérifier. |
 | Exécution sur site | Visas I01 et I03, stockage et ACL destinataires, fenêtre quotidienne et présence en boîte lorsque requises, admission du candidat exact et valeurs C11. Le parcours G-R O06/065 exige ses propres pièces. R3 reste ouvert et bloqué. |
 
@@ -48,6 +48,6 @@ Le document de préparation a précédé les gestes et la construction du banc. 
 produit, des règles, de la charte, de la DoD, de la stratégie de tests, de l’architecture/API et
 des fiches propriétaires. Diff de prose, notices et bordereau. Le code, les migrations, les
 contrats, l’outillage du dépôt et les interfaces publiques conservent leur portée. Les gates
-applicatifs, la couverture et les E2E sont hors du plan de ce diff. Le pré-push et la CI du SHA
-exact restent dus après le visa produit. La couverture de banc et ses écarts sont soumis
-explicitement à ce visa. I01, I03, C11 et R3 restent ouverts.
+applicatifs, la couverture et les E2E sont hors du plan de ce diff. Le produit a validé le socle
+et ses limites. La livraison applique le pré-push et la CI du SHA exact selon le circuit de
+publication. I01, I03, C11 et R3 restent ouverts.
