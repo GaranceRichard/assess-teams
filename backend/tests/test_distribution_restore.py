@@ -55,6 +55,7 @@ def test_legacy_requires_disjoint_runtime_and_shared_point_recovers(
     moved = tmp_path / "transfer" / bundle.name
     from shutil import copytree
 
+    moved.parent.mkdir(mode=0o700)
     assert verify(bundle) == verify(copytree(bundle, moved))
     destination_check = partial(verify_destination, shared_runtime=runtime)
     report = restore(moved, *arguments[1:], destination_check=destination_check)

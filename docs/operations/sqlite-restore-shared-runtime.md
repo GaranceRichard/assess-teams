@@ -151,3 +151,18 @@ d’outillage du banc est `e74ee51cb91d7b52cfa00df84a3d58cd82f94eea5fb0a29177580
 Le backend Windows a compté 1 996 réussites et un test réservé à POSIX ignoré sur dix
 partitions vérifiées, avec 97,19 % de couverture. Le pré-push et la CI restent exigés
 sur le candidat de livraison. [Visa et réserves](../quality/autonomie-mess/mandat-o08.md#visa-produit-du-15-décembre-2026).
+
+
+## Préparation du changement — Témoin de transfert O07 sur POSIX
+
+- Périmètre : fixture du transfert O07 dans le test de restauration autonome.
+- Objectif : reproduire un parent de lot privé sur le runner Linux de la CI.
+- Effets attendus : vérifier avant et après transfert les octets du même lot sous un parent en mode 0700.
+- Risques : le mode créé implicitement sur POSIX déclenche le refus de stockage privé avant le contrôle attendu.
+- Vérification : rejouer le test de transfert, les suites backend et le pré-push exhaustif. Confirmer le SHA de correction dans la CI.
+- Fichier : `backend/tests/test_distribution_restore.py`
+
+Sur le SHA `9f58510efe9dc669169a76979e7d4b19d7976110`, la partition Linux 5/10 a
+renvoyé `PRIVATE_STORAGE_REQUIRED` sur le parent de transfert créé par la fixture.
+Les contrôles du produit ont exercé le refus attendu pour ce répertoire. La correction
+porte sur la préparation du témoin. [CI du premier push](https://github.com/GaranceRichard/assess-teams/actions/runs/49688965911).
