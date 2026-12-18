@@ -40,9 +40,8 @@ ou la restauration vérifiée prévue par sa fiche.
   O07 et relecture de copies fermées peuvent commencer après feu vert de lancement et autorisation
   du banc. Le nominal TEC-16, F3, R3 et C11 ne conditionnent pas ces gestes. Leur résultat
   reste une préparation de jeux fictifs.
-- Les preuves J2/J3 qui exigent O08 direct et les deux restaurations sur le montage à runtime
-  unique restent liées à R1. Distinguer dans les fiches la constitution rejouable par pose
-  neuve et le retour à un état restauré. Garder les variantes dépendantes en attente.
+- La livraison de R1 a permis la qualification des restaurations J2/J3 sur banc Windows.
+  Le [visa produit](../lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026) autorise le réemploi des jeux qualifiés.
 - Les gestes qui dépendent de fonctions instrumentées nécessitent le permis et la compatibilité
   071 pour les fonctions effectivement employées. Les gestes opératoires sans instrumentation
   peuvent avancer selon le lot autorisé.

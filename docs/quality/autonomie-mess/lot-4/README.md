@@ -57,4 +57,26 @@ I01, I03, C11 et R3 restent ouverts.
 
 Le [dossier du 18 décembre 2026](restaurations.md#dossier-soumis-au-visa-produit) établit
 le retour J2 sur G-R et les deux restaurations J3 de chacun des vingt points historiques.
-Le socle visé ci-dessus et ces résultats constituent la demande de visa du lot 4 complet.
+Le socle visé ci-dessus et ces résultats constituent le dossier soumis au produit.
+
+## Visa produit et clôture du 18 décembre 2026
+
+Le responsable produit accorde le visa de J2 et J3 et clôt le lot 4 dans le périmètre
+qualifié sur banc Windows. La décision s’appuie sur le dossier publié au commit
+`0a0e1db1bd6cb473dace9c75b558e55454e5860e` et sa [CI exacte réussie](https://github.com/GaranceRichard/assess-teams/actions/runs/50298057403).
+
+Le visa couvre le retour J2 au point G-R, l’intégrité et l’isolation des poses, ainsi que
+les 40 restaurations J3 des 20 points historiques sains et leur concordance avec les oracles.
+Le réemploi du socle visé et des 21 points O07 dérivés est autorisé dans les travaux
+résiduels de MESS 1.0, avec leurs ancres, les fiches et les règles de remise sous ACL.
+Les témoins incompatibles restent en quarantaine. [Dossier et procédure de réemploi](restaurations.md#réemploi-sur-banc).
+
+La disponibilité de jeux isolés et restaurables lève la dépendance J2/J3 pour les lots 5 à 8
+et leurs consommateurs, notamment les cartes G-J et G-R. Chaque campagne conserve ses
+autorisations et ses critères de recette. **I01, I03, C11 et R3 restent ouverts.**
+Le site et le candidat exact suivent leur propre qualification. [Plan de réalisation](../plan-realisation.md#suites-conditionnelles-par-capacité-commune).
+
+Revue du README produit, des règles qualité, de la DoD, de la stratégie de tests,
+de l’architecture et des contrats API. La décision et les renvois du backlog constituent
+un diff documentaire. Les preuves O07, O08, 071 et du cycle Windows restent rattachées
+au dossier qualifié. Les validations de ce changement portent sur les documents.

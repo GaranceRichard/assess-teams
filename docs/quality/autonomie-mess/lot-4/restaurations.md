@@ -132,7 +132,8 @@ Transmettre les ancres par le canal de confiance et les fichiers protégés par 
 habilité, conformément au visa du socle.
 
 La demande de visa porte sur J2/J3 sur banc et sur l’usage des jeux pour les travaux
-résiduels MESS 1.0. Le visa produit est à rendre. I01, I03, C11 et R3 restent ouverts.
+résiduels MESS 1.0. Le produit a accordé ce visa le 18 décembre 2026.
+I01, I03, C11 et R3 restent ouverts. [Décision de clôture](README.md#visa-produit-et-clôture-du-18-décembre-2026).
 Les campagnes et le GO/NO-GO MESS relèvent du candidat et du site exacts.
 
 ## Revue documentaire

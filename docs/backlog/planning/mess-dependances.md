@@ -59,7 +59,7 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-070 — Recette résultats](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | PV Results/Pilotage par rôle, compatible et contextualisé sans fuite |
 | [MEP-034 — Recette sécurité](../source/mess/f20.md) | Non prêt : 068 et environnement ; 031 et acquis sécurité conservés | TLS/CSRF/secrets/scopes/SMTP/purge et refus sans effet sur candidat |
 | [MEP-071 — Recette SQLite](../source/mess/f20.md) | Cycle 063 utilisable sur banc. Recette en attente de 068 et de l’environnement. 031/010/040 acquis | Protocole de référence, invariants sous charge et limites mesurées, aucune capacité MESS présumée |
-| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031, 064 et 065 acquis. [Dossier de qualification J2/J3 sur banc](../../quality/autonomie-mess/lot-4/restaurations.md). Attente de 068, de la clôture 027, du candidat et du clone de recette. I01 et I03 ouvertes | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
+| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031, 064 et 065 acquis. Dépendance aux jeux J2/J3 levée sur banc et [réemploi autorisé](../../quality/autonomie-mess/lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Attente de 068, de la clôture 027, du candidat et du clone de recette. I01, I03, C11 et R3 ouverts | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
 
 ## Gouvernance et décisions réservées
 

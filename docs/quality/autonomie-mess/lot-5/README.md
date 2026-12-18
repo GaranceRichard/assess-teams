@@ -9,7 +9,7 @@
 
 Le lancement du 14 décembre 2026 couvre la revue sur pièces de C1 à C4 et le réemploi S10 pour F6.
 Les points de départ du Lot 4 sont exploités via leurs fiches, leurs dictionnaires et leurs oracles.
-Les restaurations J2/J3 dépendantes d’O08 relèvent des [suites R1](../mandat-o08.md#suites-de-r1-pour-le-lot-4).
+Les jeux restaurés J2/J3 sont [autorisés au réemploi](../lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026) dans leur périmètre de banc.
 La comparaison porte sur les sources et preuves versionnées. La base documentaire
 `e20fe5d0e1d44328474ea72c782d4d49d0437cc5` inclut le visa du socle Lot 4. Les octets des lots
 privés et les extraits détaillés restent sous la garde du banc.
