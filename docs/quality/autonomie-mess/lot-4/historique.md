@@ -22,6 +22,9 @@ emploi avec O08 et ne pas appeler de service normal dessus. Les preuves de refus
 O07, le témoin altéré de transfert et le SQLite historiquement incompatible
 restent trois pièces distinctes.
 
+La [qualification J3](restaurations.md#résultat-j3--doubles-restaurations) relie les points
+sains et les relevés approuvés aux deux destinations indépendantes.
+
 ## D, échéances et passes
 
 - Fixer D à la date locale du backend `America/Toronto`. Noter l’ancrage UTC et la fenêtre

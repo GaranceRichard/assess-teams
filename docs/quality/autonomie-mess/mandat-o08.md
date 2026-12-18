@@ -67,6 +67,7 @@ qui requièrent une restauration autonome avec un seul runtime admis.
   destinations vierges distinctes. Comparer les dictionnaires, états et oracles des deux
   copies fermées avec le relevé initial. Garder les témoins incompatibles en quarantaine.
 
+Le [dossier résiduel J2/J3](lot-4/restaurations.md) consigne la qualification des variantes.
 Ces preuves relèvent du suivi de R1 et des variantes J2/J3 concernées. Les relever avant
 de soumettre l’acceptation complète de ces deux besoins. La qualification MESS conserve
 son propre périmètre et ses visas.

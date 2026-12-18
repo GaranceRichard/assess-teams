@@ -35,7 +35,8 @@
 - [Constitution et retour au point initial](constitution.md) pour J1/J2.
 - [Témoins historiques et calendrier](historique.md) pour J3/J4.
 - [Lectures et oracles indépendants](lectures.md) pour E1–E3.
-- [Résultats, DoD et écarts résiduels](banc.md) et [bordereau avec dictionnaires](bordereau.md).
+- [Résultats, DoD et écarts du socle](banc.md) et [bordereau avec dictionnaires](bordereau.md).
+- [Qualification résiduelle J2/J3 après O08 R1](restaurations.md).
 
 ## Décision produit du 14 décembre 2026
 
@@ -51,3 +52,9 @@ et la resynchronisation de `main`. J2 et J3 restent partiellement satisfaits. Le
 suspendues sont reportées dans les [suites de R1](../mandat-o08.md#suites-de-r1-pour-le-lot-4).
 La décision porte sur le banc projet. L’admission et la qualification MESS relèvent du candidat exact.
 I01, I03, C11 et R3 restent ouverts.
+
+## Soumission des restaurations résiduelles
+
+Le [dossier du 18 décembre 2026](restaurations.md#dossier-soumis-au-visa-produit) établit
+le retour J2 sur G-R et les deux restaurations J3 de chacun des vingt points historiques.
+Le socle visé ci-dessus et ces résultats constituent la demande de visa du lot 4 complet.

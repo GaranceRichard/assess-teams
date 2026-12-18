@@ -1,6 +1,6 @@
 # Bordereau de banc et dictionnaires des ID
 
-[Dossier Lot 4](README.md) · [Preuves de banc](banc.md)
+[Dossier Lot 4](README.md) · [Preuves du socle](banc.md) · [Points dérivés et restaurations](restaurations.md)
 
 ## Points O07
 

@@ -55,5 +55,5 @@ nécessaires pour l’inspection et le seul droit d’écriture dans le dossier 
 Si le scénario est rejouable, repartir d’une autre pose neuve et reprendre les gestes jusqu’au
 point initial. Comparer par alias, appartenance, ordre des questions et état. Conserver les ID
 bruts, dates, UUID, lignées et corrélations avant de les rapprocher. Une copie de lecture reste
-fermée. Les rétablissements qui exigent O08 autonome attendent la levée de R1 et doivent encore
-prouver destination vierge, empreinte admise, source intacte et services seuls avant passes.
+fermée. La [qualification J2](restaurations.md#résultat-j2--retour-au-point-g-r) illustre la
+restauration R1 avec destination vierge, empreinte admise, source intacte et services seuls.

@@ -34,6 +34,8 @@ points `gr` et `e2` de la pose B participent au bordereau. Le calcul de concorda
 des comparaisons directes les dates, UUID et corrélations propres à chaque pose. Aucun ordre
 de commit pendant une capture concurrente ne peut être tiré de la preuve G-R.
 
+La [qualification J2/J3 après R1](restaurations.md) complète ce relevé du socle.
+
 ## Écarts et suites
 
 | État | Pièces restantes et condition |
