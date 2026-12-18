@@ -1,6 +1,6 @@
 # Backlog opérationnel — chemin vers une version installable MESS
 
-Suivi actualisé le 2026-12-11 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
+Suivi actualisé le 2026-12-18 après la refonte du 2026-11-14 sur `c82f4e4`. Consulter les [sources](../README.md#source-fonctionnelle-détaillée), le [registre canonique](../tracking/pbis.md), les [indicateurs](../synthese.md) et les [aptitudes](mess-dependances.md).
 Les huit PBI Job 1, MEP-041 archivé et le jalon MEP-035 restent hors du dénominateur actif.
 
 ## Préparation de la remise en cohérence — 2026-11-14
@@ -54,6 +54,12 @@ I03 porte la qualification du candidat avec ce runtime sur l’hôte MESS et sou
 d’exploitation. La clôture fonctionnelle relève d’une décision distincte, consignée au registre.
 
 ## Chemin technique et travaux parallèles
+
+Pour MESS 1.0, utiliser le [backlog résiduel et les estimations](mess-10-residuel.md),
+le [schéma de réalisation](../../quality/autonomie-mess/plan-realisation.md#ordre-et-capacité)
+et les [arbitrages R3, TEC-16 F3 et lot 5](../../quality/autonomie-mess/arbitrages.md).
+Les travaux de préparation peuvent avancer en parallèle des démarches de site.
+La séquence ci-dessous décrit les dépendances de qualification des PBI.
 
 1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.
 2. **Installation**. Les étapes publiées suivent 058 + 059 + 021 + 022 → 024, puis 060 (avec

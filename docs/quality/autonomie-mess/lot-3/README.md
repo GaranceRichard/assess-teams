@@ -52,8 +52,9 @@ après publication, CI réussie sur le SHA exact et resynchronisation sûre de `
 - **Lot 4.** Principe de démarrage autorisé sur poses neuves, O07 et copies fermées.
   Les variantes dépendantes d’O08 restent suspendues. [Mandat du Lot 4 soumis](../mandat-lot-4.md)
 
-Les deux mandats demandent chacun un feu vert de lancement. Le plafond reste de deux
-chantiers actifs. Les options A+B du Lot 1 restent non engagées et son option C non
+Les deux mandats exigeaient chacun un feu vert de lancement. La contrainte de capacité
+de cette étape est levée dans le [plan courant](../plan-realisation.md#ordre-et-capacité).
+À la date de cette décision, les options A+B du Lot 1 restent non engagées et son option C non
 autorisée. R3 reste ouvert et bloqué. I01, I03 et C11 restent ouverts. Les huit recettes
 restent **Ouvertes, date N/A**.
 

@@ -5,6 +5,7 @@ Les repères E/F et NN.NN sont des alias de navigation, pas de nouveaux identifi
 Les tailles sont des recommandations XS/S ; aucun modèle n’est affecté.
 Ouvert ne signifie pas prêt : consulter les dépendances de la source et le [plan](../planning/pre-mep.md).
 Aptitudes et ordre : recommandations du plan, sans nouveau statut ni prérequis implicite ; dates et preuves conservées.
+[MESS 1.0, travaux résiduels par lot et par PBI](../planning/mess-10-residuel.md).
 Guides et cahier consomment les sorties réelles ; les PV restent distincts du développement.
 [Entrées et preuves par PBI](../planning/mess-dependances.md) ; profil de référence et site réel séparés,
 ARB-ORG-005 applicable à 033, protocole d’exploitation MEP-022 applicable aux mesures.
@@ -24,4 +25,4 @@ ARB-ORG-005 applicable à 033, protocole d’exploitation MEP-022 applicable aux
 | 19.03 | [MEP-070 — Vérifier les parcours de consultation des résultats](../source/mess/f19.md) | FEAT-067 — Recette fonctionnelle et UX | S | À définir | Ouvert | Non prêt : MEP-068/environnement ; cahiers et UX acquis, recette Results sur candidat distincte | N/A |
 | 20.01 | [MEP-034 — Vérifier la sécurité et l’isolation des organisations](../source/mess/f20.md) | FEAT-068 — Recette technique et reprise après incident | S | À définir | Ouvert | Non prêt : MEP-068 et environnement ; MEP-031 et prérequis sécurité acquis, F04 au GO sans attente 043 | N/A |
 | 20.02 | [MEP-071 — Vérifier la concurrence et la stabilité SQLite](../source/mess/f20.md) | FEAT-068 — Recette technique et reprise après incident | S | À définir | Ouvert | Non prêt : MEP-068/063 et environnement ; MEP-031 acquis, protocole du projet, intégrité et limites mesurées | N/A |
-| 20.03 | [MEP-072 — Exercer la sauvegarde, la restauration et le rollback](../source/mess/f20.md) | FEAT-068 — Recette technique et reprise après incident | S | À définir | Ouvert | Non prêt : MEP-068/027, candidat et clone isolé. MEP-031/064/065 acquis. Dépendance jeux J2/J3 levée sur banc, [réemploi autorisé](../../quality/autonomie-mess/lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). I01, I03, C11 et R3 ouverts. Les mesures de banc restent des observations | N/A |
+| 20.03 | [MEP-072 — Exercer la sauvegarde, la restauration et le rollback](../source/mess/f20.md) | FEAT-068 — Recette technique et reprise après incident | S | À définir | Ouvert | Non prêt : MEP-068/027, candidat et clone isolé. MEP-031/064/065 acquis. Dépendance jeux J2/J3 levée sur banc, [réemploi autorisé](../../quality/autonomie-mess/lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). I01, I03 et C11 ouverts. [R3 et TEC-16 F3](../../quality/autonomie-mess/arbitrages.md) bloquent leurs variantes. Les mesures de banc restent des observations | N/A |

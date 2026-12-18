@@ -46,6 +46,12 @@ autorisées et **R3 demeure bloqué**. Les marqueurs entre deux pairs, les état
 et le témoin G-R ne permettent pas de classer les commits pendant O07. Le
 [constat du Lot 1](../lot-1-capture.md) s’applique. Aucun statut canonique ne change.
 
+## Suite du raffinement du 18 décembre 2026
+
+Le [backlog 5a/5b](../../../backlog/planning/mess-10-residuel.md) distingue les preuves du chantier
+TEC-08 et leur intégration dans la remise. Les [choix restants](../arbitrages.md) s’appuient
+sur les coûts par ordre et les gardes ci-dessus. Aucun visa supplémentaire par cette mise à jour.
+
 ## Revue documentaire
 
 La lecture préalable a couvert le mandat, le dossier canonique, les sources du kit et les

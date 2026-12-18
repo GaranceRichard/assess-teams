@@ -5,8 +5,9 @@
 **Inventaire et principe du plan approuvés par le produit.** La pose, le cycle, la capture et une partie
 des observations sont réutilisables. Il manque des états initiaux reproductibles, des moyens de provoquer
 et de constater certains incidents, et une preuve de l’ordre des écritures pendant O07. La [matrice](matrice.md) distingue ces écarts.
-Les [deux premiers lots](plan-realisation.md) étudient la concurrence et la reprise. Le lancement
-des mandats est soumis séparément, avec deux lots actifs au maximum. Aucun développement autorisé.
+Les deux études sont terminées. Le [plan courant](plan-realisation.md#ordre-et-capacité) s’applique
+sans quota de lots. Les [travaux résiduels](../../backlog/planning/mess-10-residuel.md) déduisent
+les acquis intervenus depuis cet inventaire. Chaque lancement reste soumis à décision.
 
 Base vérifiée de `main` et `origin/main`, également source de l’instrument v1.0.1,
 `e012f5535e26a0f6e9bc87e3d941ceeb2facbe7e`. Le candidat applicatif et sa précédente restent à désigner.

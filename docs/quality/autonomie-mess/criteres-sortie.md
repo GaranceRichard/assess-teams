@@ -7,23 +7,12 @@ du plan. Les huit PBI restent Ouverts, date N/A. I01, I03 et C11 restent ouverts
 L’opérateur doit pouvoir effectuer la séquence complète, reconnaître un refus, préserver la preuve
 et revenir à un état sûr avec la seule remise et les ressources approuvées.
 
-## Du chantier d’inventaire aux deux mandats d’étude
+## Des études aux décisions résiduelles
 
-Clore l’inventaire après publication documentaire, CI réussie sur le SHA exact et synchronisation sûre
-de `main`. Soumettre les [deux mandats](plan-realisation.md) pour lancement. Deux lots actifs au maximum.
-Mutualiser les procédures et configurations. Aucun développement, essai cible ou changement de contrat
-n’est autorisé. Examiner les résultats suivants avant de décider des compléments.
-
-- **Lot 1.** Fiche par ordre et par effet C-n, pièces réutilisables, lacunes et limites. Séparer retour HTTP,
-  valeur durable finale, commit individuel et position par rapport à la copie. Présenter options, coûts
-  et influence sur la mesure. Aucune journalisation transactionnelle permanente, modification SQLite
-  ou réduction de protection.
-- **Lot 2.** Concordance des packages, ancres, migrations, schémas et chemins sous la contrainte d’un
-  unique runtime Python privé admis. Conclure sur la disponibilité d’une paire authentifiée présentant
-  un écart réel, sans migration artificielle. Distinguer admissibilité du nominal et du refus TEC-16 F3.
-
-Un constat d’impossibilité motivé et chiffré peut conclure une étude. Il laisse la variante en cause
-bloquée et doit être soumis au produit avant toute suite technique.
+Les études des lots 1 et 2 sont terminées. Le [plan courant](plan-realisation.md#ordre-et-capacité)
+autorise la préparation en parallèle selon les seules entrées nécessaires. Les [arbitrages](arbitrages.md)
+R3 et TEC-16 F3 restent ouverts. Une remise intermédiaire pour revue inventorie ses manques et ses
+restrictions. Elle ne satisfait pas la sortie complète.
 
 ## 1. Avant d’engager la répétition générale
 

@@ -51,7 +51,7 @@ l’ajout d’un installateur et la création d’un PBI sont hors périmètre.
 
 Sortie à soumettre au produit avec le diff, les résultats nominaux et négatifs, la procédure,
 les limites, les réserves MESS et les conditions explicites pour reprendre les variantes
-suspendues du Lot 4. Respecter le plafond de deux chantiers actifs pour les deux mandats.
+suspendues du Lot 4. Pour la suite, appliquer le [plan courant](plan-realisation.md#ordre-et-capacité).
 
 ## Suites de R1 pour le Lot 4
 

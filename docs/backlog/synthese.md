@@ -117,7 +117,9 @@ raffinées et les limites explicites des PBIs restent hors du dénominateur.
 | JOURNAL-002 — Consulter les logs applicatifs | Réalisé | 2026-09-29 | capture HTTP exhaustive, contexte sûr, dix filtres et cloisonnement ; extension 2026-10-05 |
 
 
-## Préparation MESS — suivi au 2026-11-30
+## Préparation MESS — suivi au 2026-12-18
+
+[Travaux résiduels MESS 1.0 et estimations](planning/mess-10-residuel.md) · [Décisions R3, F3 et concurrence](../quality/autonomie-mess/arbitrages.md)
 
 La [référence opérationnelle](source/07-pre-mep.md) porte quatre Epics, vingt Features raffinées et
 62 PBI actifs après audit du 2026-10-14 ; les 63 points initiaux restent couverts, dont 03.01 acquis. Les Epics/Features fonctionnels généraux restent conservés.

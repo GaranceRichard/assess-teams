@@ -1,9 +1,13 @@
 # Dépendances et disponibilité du backlog
 
-État courant du 2026-12-11 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
+État courant du 2026-12-18 ; [ordre par valeur](pre-mep.md), [sources](../README.md#source-fonctionnelle-détaillée)
 et [registre canonique](../tracking/pbis.md). Cette vue couvre les **24 PBI non réalisés**. Les 80 PBI réalisés
 restent acquis, avec leurs critères, preuves et dates. Les attentes documentaires des anciens audits ne
 s’ajoutent pas aux champs Dépendances des sources. « Prêt » est une aptitude de planification.
+
+Le [raffinement MESS 1.0](mess-10-residuel.md) distingue les entrées de préparation des lots 5 à 9
+et les prérequis de recette ci-dessous. [Arbitrages et charges](../../quality/autonomie-mess/arbitrages.md)
+et [convergence vers la remise](../../quality/autonomie-mess/plan-realisation.md#ordre-et-capacité).
 
 ## Relations corrigées et contraintes conservées
 
@@ -59,7 +63,7 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-070 — Recette résultats](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | PV Results/Pilotage par rôle, compatible et contextualisé sans fuite |
 | [MEP-034 — Recette sécurité](../source/mess/f20.md) | Non prêt : 068 et environnement ; 031 et acquis sécurité conservés | TLS/CSRF/secrets/scopes/SMTP/purge et refus sans effet sur candidat |
 | [MEP-071 — Recette SQLite](../source/mess/f20.md) | Cycle 063 utilisable sur banc. Recette en attente de 068 et de l’environnement. 031/010/040 acquis | Protocole de référence, invariants sous charge et limites mesurées, aucune capacité MESS présumée |
-| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031, 064 et 065 acquis. Dépendance aux jeux J2/J3 levée sur banc et [réemploi autorisé](../../quality/autonomie-mess/lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Attente de 068, de la clôture 027, du candidat et du clone de recette. I01, I03, C11 et R3 ouverts | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
+| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031, 064 et 065 acquis. Dépendance aux jeux J2/J3 levée sur banc et [réemploi autorisé](../../quality/autonomie-mess/lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Attente de 068, de la clôture 027, du candidat et du clone de recette. I01, I03 et C11 ouverts. R3 et TEC-16 F3 bloquent leurs variantes | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
 
 ## Gouvernance et décisions réservées
 

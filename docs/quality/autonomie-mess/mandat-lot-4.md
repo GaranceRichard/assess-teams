@@ -47,5 +47,5 @@ Maintenir la liste des variantes suspendues avec motif, précondition et preuve 
   socle, pré-push et CI selon le diff réel. Restituer séparément la preuve de banc et
   les pièces requises pour une future qualification cible.
 
-Le Lot 4 et la correction O08 peuvent être instruits indépendamment, avec deux chantiers
-actifs au maximum. Un feu vert de lancement est requis pour chaque mandat.
+Le Lot 4 et la correction O08 peuvent être instruits indépendamment.
+Un feu vert de lancement est requis pour chaque mandat.
