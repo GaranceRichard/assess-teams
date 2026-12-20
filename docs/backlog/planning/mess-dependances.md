@@ -70,6 +70,9 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 Les décisions produit précises et options restent dans le [plan](pre-mep.md#décisions-qui-restent-réellement-nécessaires).
 C01/C02/C03 restent des décisions produit distinctes. C05 et son découpage sont approuvés, avec PLAN-003 sur le chemin critique. L’annulation automatique des intentions et les modalités d’I3 restent réservées. ARB-ORG-005 a été décidé
 séparément par le responsable produit le 2026-11-14, sans validation externe MESS, sous rétentions existantes.
+Les [moyens du lot 6](../../quality/autonomie-mess/lot-6/README.md) sont soumis au visa pour 033, 069, 070 et 034.
+Les deux poses de banc étayent les profils H2, les contrôles HTTP et les deux pairs T2.
+Restent les confirmations sur profils autorisés, les cellules UX manuelles et M1 selon variante.
 La recette 033/034 et le GO vérifient la politique réellement protégée sur leur candidat ; aucune clôture implicite.
 C04 est décidé, TEAM-002/003/005 réalisés ; aucune qualification supplémentaire de ces PBI n’est relancée.
 C21 reste une acceptation visuelle distincte ; aucune inclusion ou exclusion au candidat déduite de CI.

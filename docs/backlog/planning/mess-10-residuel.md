@@ -32,8 +32,8 @@ Elle ne constitue ni réception autonome, ni qualification du site, ni décision
   et les deux relectures corrigées sur banc. Sa candidate de 80 403 octets est distincte de la
   remise finale. À la base `7756be5`, le [pilote](../../../scripts/recette_mep071/contention.py)
   attendait encore `skipped`. Vérifier l’intégration et le bordereau du ZIP final en 5a.
-- Lot 6 en réalisation. Aucune clôture ni pièce de qualification du lot 6 intégrée sur cette base.
-  Reprendre ses résultats variante par variante dès publication. Les réserves ci-dessous couvrent
+- [Lot 6 soumis au visa le 19 décembre](../../quality/autonomie-mess/lot-6/README.md). Deux poses sur banc.
+  Décompter les résultats acceptés par variante après visa. Les réserves ci-dessous couvrent
   les lacunes éventuelles, sans créer de deuxième mandat sur les mêmes fiches.
 
 ## Backlog de préparation sur banc
@@ -53,9 +53,9 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | Socle · Distribution et Exploitation | Actualiser P1/P2/P5/P6, I1–3, N1–2 du lot 3 et les fiches J/E du lot 4 sur la remise pilote | Reçus, 15 wheels, permis, installation, diagnostic, cycle et flux hors ligne reliés aux clones. Substitution, mauvais droit et défauts 21/22/30/33 distingués. N2 utilise M1. | 3–5 |
 | 5a · Recette | À l’intégration du kit 071 par son chantier, vérifier la remise réellement disponible pour C2 | CI du SHA, double assemblage et vérification hors checkout. Deux reprises après désactivation donnent `discarded`, zéro envoi, `skipped` refusé pour ce job admissible, témoin `sent` une fois. | 0,5–1 |
 | 5b · Recette | Maintenant, rapprocher C1–4 et F6 des entrées du candidat, compléter au gel | Plans des huit variantes TEC-08, douze combinaisons E/F, 21 ordres TEC-09 et index des 22 cas S10. Pour chaque fait garder la preuve ou l’écart. Refuser un perdant sans preuve d’absence d’effet. | 1,5–3 |
-| 6a · Recette | H1/H2, profil réseau et clone autorisé. Vérifier les cartes livrées avant tout ajout | Distinguer refus réels et simulés. PATCH palette 500, PUT note 400, GET retardé puis 500, aucune mutation transmise, retour nominal après retrait. | 0–3 |
-| 6b · Recette UX | F1–18 et U1 sur les jeux visés. M1 pour remises, H2 pour cellules simulées seulement | Quatre rôles et refus, S10 indexé, G4 15c A3/v2 de 6 à 5 à rang constant et A2/v1 refusée. Mesures contraste, focus, zoom, tactile par cellule. Ne pas confondre 16b et 18b. | 0–4 |
-| 6c · Sécurité | T1–6 sur profils autorisés. T2 après témoin TLS, T3/T5/T6 avec appels H1 et états F1/F5 selon cas | Distinguer frontal, Waitress et Django, observer les deux pairs si nécessaire. Refus TLS, CSRF et hors périmètre sans fuite ni effet, rotation vérifiée et profils retirés. | 0–3 |
+| 6a · Recette | [H1/H2 sur deux poses](../../quality/autonomie-mess/lot-6/banc.md). Reste à vérifier le client natif en HTTPS, la latence du poste et G4 | Distinguer refus réels et simulés. PATCH palette 500, PUT note 400, GET retardé puis 500, aucune mutation transmise, retour nominal après retrait. | 0–3 |
+| 6b · Recette UX | [F1–18](../../quality/autonomie-mess/lot-6/parcours.md) et [U1](../../quality/autonomie-mess/lot-6/ux.md) sur les jeux visés. Compléter les cellules manuelles. M1 pour remises, H2 pour cellules simulées seulement | Quatre rôles et refus, S10 indexé, G4 15c A3/v2 de 6 à 5 à rang constant et A2/v1 refusée. Mesures contraste, focus, zoom, tactile par cellule. Ne pas confondre 16b et 18b. | 0–4 |
+| 6c · Sécurité | [T1–6](../../quality/autonomie-mess/lot-6/securite.md). Reprendre les deux modes T2 après témoin TLS, T3/T5/T6 avec appels H1 et états F1/F5 selon cas | Distinguer frontal, Waitress et Django, observer les deux pairs si nécessaire. Refus TLS, CSRF et hors périmètre sans fuite ni effet, rotation vérifiée et profils retirés. | 0–3 |
 | 7a · Exploitation | M1 dès G-N et relais confiné disponibles. Alimente aussi 5, 6 et 8 | Pour chacune des deux files relier intention, passe, Message-ID, acceptation et boîte. Un 250 seul ne démontre pas la livraison. | 1–2 |
 | 7b · Exploitation | M2 après 7a, réemploi F10 pour les archives | Éprouver 4xx, 5xx, délai, épuisement et double passe. Une seule réservation du job, arrêt borné, archive protégée sans envoi. | 2–3 |
 | 7c · Exploitation | M3 après 7a et P6. Réutiliser les témoins SMTP 071 | Ajouter uniquement les coupures manquantes, dont récupération après acceptation. PID et phase prouvés, `sending` → `unknown`, trois dispositions O04 sans doublon. | 2–4 |
