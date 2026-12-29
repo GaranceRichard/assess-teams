@@ -17,6 +17,8 @@ from inputs import (
 )
 from inspect_db import configure_django
 from peers import emit, receive
+from tec09_boundaries import CASES, TransactionProbe
+from tec09_effects import response_facts
 
 
 def client_session(permit, actor):
@@ -58,10 +60,16 @@ def app_peer(channel, permit, backend, dependencies, actor, operation, hold):
         emit(channel, "ready")
         receive(channel, 120, "go")
         permit.check_database()
-        boundary = Boundaries(channel, connection, hold)
+        boundary = (
+            TransactionProbe(channel, connection, hold, permit)
+            if hold in CASES
+            else Boundaries(channel, connection, hold)
+        )
         logger.addHandler(logs)
         with ExitStack() as stack:
             observe_smtp(stack, channel, connection, hold)
+            if hold == "double_finalize":
+                boundary.observe_reads(stack)
             if hold == "source":
                 observe_source(stack, channel)
             stack.enter_context(connection.execute_wrapper(boundary.sql))
@@ -78,7 +86,9 @@ def app_peer(channel, permit, backend, dependencies, actor, operation, hold):
                 )
             )
             try:
-                result = perform(session, operation)
+                result = perform(
+                    session, operation, hold in {"double_finalize", "repeat_finalize"}
+                )
             except OperationalError as error:
                 require(is_sqlite_busy(error), "UNEXPECTED_SQLITE_ERROR")
                 worker_contention(error, operation[0])
@@ -89,7 +99,7 @@ def app_peer(channel, permit, backend, dependencies, actor, operation, hold):
         connections.close_all()
 
 
-def perform(session, operation):
+def perform(session, operation, check_completion=False):
     kind, *parameters = operation
     if kind == "http":
         method, path, payload = parameters
@@ -107,7 +117,13 @@ def perform(session, operation):
             else {}
         )
         detail = body.get("detail") if isinstance(body, dict) else None
+        facts = (
+            response_facts(body, result.wsgi_request.user)
+            if check_completion and result.status_code == 200
+            else {}
+        )
         return {
+            **facts,
             "status": result.status_code,
             "busy": detail == BUSY_MESSAGE,
             "correlation": correlation(result.headers.get("X-Correlation-ID")),

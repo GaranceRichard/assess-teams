@@ -150,3 +150,38 @@ collectes O03 sont identifiées comme telles.
   faire attester l’inventaire final. Garder le clone suspect isolé. Préserver
   les fichiers auxiliaires SQLite et les tables, puis utiliser uniquement un
   autre clone initial autorisé après diagnostic.
+
+
+## Compléments TEC-09 sur banc
+
+Candidate 1.1.0-rc1, visa à obtenir. Après P0 et 08-A, isoler chaque pose fictive, arrêter
+les autres écrivains et vérifier le fichier commun, les ancres, la place et les deux ouvertures.
+Employer le [guide](guide-remise.md), ses chemins relatifs privés et le Python admis.
+Ne jamais injecter sur copie fermée. Vérifier les droits et IDs du plan avant le gel.
+
+```powershell
+Invoke-Recette071 inject @permitArgs @runtimeArgs --plan plan.json --case double_finalize --evidence double_finalize
+# Sur une autre pose, avec son permis et son plan
+Invoke-Recette071 inject @permitArgs @runtimeArgs --plan plan.json --case commit_rollback --evidence commit_rollback
+```
+
+1. Double finalisation. Exemple G3, Coach assigné puis Admin de son organisation, notes 5 et 7.
+   Dans `events.jsonl`, exiger deux PID et deux `run_read` du même ID en cours avec notes
+   présentes et aucune manquante avant le premier `write_attempt`. Le pilote libère le premier,
+   attend les retours de l’UPDATE et du Journal, puis retient le commit. Le second doit rencontrer
+   BUSY sur son UPDATE, annuler et rendre 500 avant le commit réussi et le 200 du premier.
+   Comparer les deux `before-repeat-*.json` et l’état final. Chaque répétition rend 200.
+   Vérifier séparément les droits `is_assignee` et `can_revise` de chaque réponse.
+   Le reste du corps a la même empreinte, y compris auteur, date et notes.
+2. Annulation. Exemple G2/G3, Admin, v1 validée et deux questions, run lié avec [5, null].
+   Le lecteur reste tenu depuis `lock_held` jusqu’après le 500. Vérifier les retours SQL,
+   puis dans `before_commit.state` le compteur avancé, le brouillon, ses questions avec
+   lignées et repères, et l’activité attribuée. Exiger BUSY sur `commit_attempt`,
+   `rolled_back`, diagnostic, refus et libération approuvée. Aucune différence durable.
+3. Dans les deux cas conserver plan sous ACL, identité, cible, avant, événements, résultats et
+   après. Rapprocher PID, acteur, ID, diagnostic natif HTTP non rejoué, tentative 1 et corrélation.
+   Le Log HTTP séparé peut lui-même être bloqué. Contrôler les sorties jointes, intégrité, FK,
+   invariants et files sur connexion neuve. Pauses et verrou bornés à 30 s. Au moindre écart,
+   suspendre, vérifier le retrait des pairs et appliquer R0. Conserver toute trace incomplète
+   comme telle. Les pauses et lectures supplémentaires modifient la durée de contention.
+   Ces appels Django internes ne mesurent ni le frontal ni l’ordre d’une charge libre.

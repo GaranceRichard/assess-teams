@@ -29,6 +29,9 @@ MODULES = (
     "run.py",
     "scenarios.py",
     "snapshot.py",
+    "tec09.py",
+    "tec09_boundaries.py",
+    "tec09_effects.py",
     "workload.py",
 )
 DOCUMENTS = (
@@ -43,8 +46,8 @@ DOCUMENTS = (
     "pv.md",
 )
 LEGAL = ("LICENSE", "NOTICE")
-VERSION = "1.0.2"
-DATE = (2026, 12, 15, 0, 0, 0)
+VERSION = "1.1.0-rc1"
+DATE = (2026, 12, 29, 0, 0, 0)
 
 
 def inventory(source_sha, files):

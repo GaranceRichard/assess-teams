@@ -162,6 +162,11 @@ autorisé pour interpréter une acceptation.
 }
 ```
 
+La candidate 1.1.0-rc1 du banc précise deux cas dans le
+[mode opératoire](mode-operatoire.md#compléments-tec-09-sur-banc). Garder `second` vide.
+Pour `double_finalize`, deux acteurs et le même `run` complet en cours.
+Pour `commit_rollback`, un acteur, `evaluation` et son `run` en cours déjà noté en partie.
+
 Le tableau indique les champs conditionnels à renseigner, avec les IDs de la
 matrice. Les clés de `second` remplacent les mêmes clés de `first` pour l’acteur 2.
 

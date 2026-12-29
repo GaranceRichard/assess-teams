@@ -7,6 +7,9 @@ from inputs import require, require_clone
 from inspect_db import report
 from metrics import common
 from peers import Peers
+from tec09 import double_finalize, rollback
+from tec09_boundaries import CASES
+from tec09_effects import durable, precondition
 
 TECHNICAL = {
     "write_short",
@@ -104,18 +107,13 @@ def technical(pool, args, permit, plan, case):
             api(kind, data),
             201 if kind == "create_team" else 204,
         )
-    if case in {"write_short", "write_busy", "commit_rollback", "api_commit_rollback"}:
+    if case in {"write_short", "write_busy", "api_commit_rollback"}:
         mode = {
             "write_short": "short",
             "write_busy": "writer",
-            "commit_rollback": "reader",
             "api_commit_rollback": "reader",
         }[case]
-        kind = (
-            "copy"
-            if case == "commit_rollback"
-            else data.get("operation", "create_team")
-        )
+        kind = data.get("operation", "create_team")
         require(kind in {"copy", "create_team", "archive"}, "INVALID_CONTENTION_ACTION")
         return api_lock(
             pool,
@@ -157,15 +155,33 @@ def execute(args, permit, source, evidence, plan):
     before = report(permit, args.backend, full=True)
     require(before["ok"], "SQLITE_INTEGRITY")
     evidence.save("before", before)
+    expected = before["state"]
+    if case in CASES:
+        precondition(case, plan, expected)
+        evidence.save(
+            "target",
+            {
+                "actors": [actor["id"] for actor in actors],
+                "run": plan["first"]["run"],
+                "evaluation": plan["first"].get("evaluation")
+                if case == "commit_rollback"
+                else None,
+            },
+        )
     try:
         with Peers(evidence) as pool:
-            results = (
-                paired(pool, args, permit, plan, case)
-                if case in PAIRS
-                else technical(pool, args, permit, plan, case)
-            )
+            if case == "double_finalize":
+                results, expected = double_finalize(pool, args, permit, plan, before)
+            elif case == "commit_rollback":
+                results = rollback(pool, args, permit, plan, expected)
+            elif case in PAIRS:
+                results = paired(pool, args, permit, plan, case)
+            else:
+                results = technical(pool, args, permit, plan, case)
     finally:
         after = report(permit, args.backend, full=True)
         evidence.save("after", after)
     evidence.save("results", results)
+    if case in CASES:
+        durable(before, after, expected)
     check_post_state(case, before, after, plan["first"])
