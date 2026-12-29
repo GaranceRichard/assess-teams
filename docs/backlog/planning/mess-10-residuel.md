@@ -12,7 +12,8 @@ de banc, la remise et les PV du site. Éviter de financer deux fois une preuve o
 Vérifier la couverture des besoins, les coûts, le graphe des prérequis, les liens et les contrôles
 documentaires. Ce mandat de planification conserve les contrats et les statuts.
 
-**Décision proposée.** Préparer immédiatement les moyens indépendants des lots 5 à 9, ouvrir
+**Raffinement publié à `1f86c26`, validé par le produit le 29 décembre 2026.**
+Préparer immédiatement les moyens indépendants des lots 5 à 9, ouvrir
 les arbitrages R3 et F3 ensemble et réserver les fenêtres. Au contrat actuel, la remise complète
 est bloquée. Une revue intermédiaire du dossier local par l’architecte peut exposer les manques.
 Elle ne constitue ni réception autonome, ni qualification du site, ni décision MEP-035.
@@ -28,13 +29,12 @@ Elle ne constitue ni réception autonome, ni qualification du site, ni décision
   restaurés chacun deux fois. Reprendre les lectures E1–E3, le reçu G-J en pause et les oracles G-N.
   Vérifier ancres, droits, schéma, identités et date D à chaque utilisation. Isoler les négatifs.
 - [Lot 5 A approuvé](../../quality/autonomie-mess/lot-5/README.md). Les rapprochements historiques
-  servent aux choix par ordre. Le dossier de travail TEC-08 consigne le visa v1.0.2 du 15 décembre
-  et les deux relectures corrigées sur banc. Sa candidate de 80 403 octets est distincte de la
-  remise finale. À la base `7756be5`, le [pilote](../../../scripts/recette_mep071/contention.py)
-  attendait encore `skipped`. Vérifier l’intégration et le bordereau du ZIP final en 5a.
-- [Lot 6 soumis au visa le 19 décembre](../../quality/autonomie-mess/lot-6/README.md). Deux poses sur banc.
-  Décompter les résultats acceptés par variante après visa. Les réserves ci-dessous couvrent
-  les lacunes éventuelles, sans créer de deuxième mandat sur les mêmes fiches.
+  servent aux choix par ordre. La [remise définitive TEC-08 v1.0.2](../../quality/mep-071/validation-banc.md#autorisation-et-remise-v102)
+  solde 5a. Le bordereau relie le ZIP final à la CI, au double assemblage, à la vérification hors
+  checkout et aux trois témoins. Les choix par ordre et le rapprochement du candidat restent en 5b.
+- [Lot 6 visé sur les deux poses](../../quality/autonomie-mess/lot-6/README.md). Les fiches, oracles,
+  appels H1, quatre interceptions H2 avec retrait et traces T2 par mode et pair sont réutilisables
+  dans leur périmètre démontré. Les charges 6a–c couvrent uniquement les compléments ci-dessous.
 
 ## Backlog de préparation sur banc
 
@@ -51,11 +51,10 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | Travail et pilote | Pourquoi et quand | Livrable vérifiable et refus | j-p |
 | --- | --- | --- | ---: |
 | Socle · Distribution et Exploitation | Actualiser P1/P2/P5/P6, I1–3, N1–2 du lot 3 et les fiches J/E du lot 4 sur la remise pilote | Reçus, 15 wheels, permis, installation, diagnostic, cycle et flux hors ligne reliés aux clones. Substitution, mauvais droit et défauts 21/22/30/33 distingués. N2 utilise M1. | 3–5 |
-| 5a · Recette | À l’intégration du kit 071 par son chantier, vérifier la remise réellement disponible pour C2 | CI du SHA, double assemblage et vérification hors checkout. Deux reprises après désactivation donnent `discarded`, zéro envoi, `skipped` refusé pour ce job admissible, témoin `sent` une fois. | 0,5–1 |
 | 5b · Recette | Maintenant, rapprocher C1–4 et F6 des entrées du candidat, compléter au gel | Plans des huit variantes TEC-08, douze combinaisons E/F, 21 ordres TEC-09 et index des 22 cas S10. Pour chaque fait garder la preuve ou l’écart. Refuser un perdant sans preuve d’absence d’effet. | 1,5–3 |
-| 6a · Recette | [H1/H2 sur deux poses](../../quality/autonomie-mess/lot-6/banc.md). Reste à vérifier le client natif en HTTPS, la latence du poste et G4 | Distinguer refus réels et simulés. PATCH palette 500, PUT note 400, GET retardé puis 500, aucune mutation transmise, retour nominal après retrait. | 0–3 |
-| 6b · Recette UX | [F1–18](../../quality/autonomie-mess/lot-6/parcours.md) et [U1](../../quality/autonomie-mess/lot-6/ux.md) sur les jeux visés. Compléter les cellules manuelles. M1 pour remises, H2 pour cellules simulées seulement | Quatre rôles et refus, S10 indexé, G4 15c A3/v2 de 6 à 5 à rang constant et A2/v1 refusée. Mesures contraste, focus, zoom, tactile par cellule. Ne pas confondre 16b et 18b. | 0–4 |
-| 6c · Sécurité | [T1–6](../../quality/autonomie-mess/lot-6/securite.md). Reprendre les deux modes T2 après témoin TLS, T3/T5/T6 avec appels H1 et états F1/F5 selon cas | Distinguer frontal, Waitress et Django, observer les deux pairs si nécessaire. Refus TLS, CSRF et hors périmètre sans fuite ni effet, rotation vérifiée et profils retirés. | 0–3 |
+| 6a · Recette | [H1/H2 sur deux poses](../../quality/autonomie-mess/lot-6/banc.md). Reste à vérifier le client natif en HTTPS, la latence du poste et G4 | Confirmer le trajet PowerShell sous la confiance autorisée, le retard natif et le GET 500 de G4 au changement de version 15d. | 1–2 |
+| 6b · Recette UX | [F1–18](../../quality/autonomie-mess/lot-6/parcours.md) et [U1](../../quality/autonomie-mess/lot-6/ux.md) sur les jeux visés. Compléter les cellules manuelles. M1 pour remises, H2 pour cellules simulées seulement | Quatre rôles et refus, S10 indexé, G4 15c A3/v2 de 6 à 5 à rang constant et A2/v1 refusée. Mesures contraste, focus, zoom, tactile par cellule. Ne pas confondre 16b et 18b. | 1–3 |
+| 6c · Sécurité | [T1–6](../../quality/autonomie-mess/lot-6/securite.md). Confirmer les frontières T2 sur les profils autorisés après témoin TLS, T3/T5/T6 avec appels H1 et états F1/F5 selon cas | Distinguer frontal, Waitress et Django, observer les deux pairs si nécessaire. Refus TLS, CSRF et hors périmètre sans fuite ni effet, rotation vérifiée et profils retirés. | 1–2 |
 | 7a · Exploitation | M1 dès G-N et relais confiné disponibles. Alimente aussi 5, 6 et 8 | Pour chacune des deux files relier intention, passe, Message-ID, acceptation et boîte. Un 250 seul ne démontre pas la livraison. | 1–2 |
 | 7b · Exploitation | M2 après 7a, réemploi F10 pour les archives | Éprouver 4xx, 5xx, délai, épuisement et double passe. Une seule réservation du job, arrêt borné, archive protégée sans envoi. | 2–3 |
 | 7c · Exploitation | M3 après 7a et P6. Réutiliser les témoins SMTP 071 | Ajouter uniquement les coupures manquantes, dont récupération après acceptation. PID et phase prouvés, `sending` → `unknown`, trois dispositions O04 sans doublon. | 2–4 |
@@ -79,8 +78,8 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 
 | Panier | Calcul en j-p | Portée |
 | --- | --- | --- |
-| Préparation et répétition | 3–5 + 2–4 + 0–10 + 9–17 + 9–17 + 12–21 = **35–74** | Socle, puis lots 5 à 9. Si tout le lot 6 est repris, **35–64**. Réserve 6 bornée aux compléments de fiches et vérifications, tout nouvel outil est à rechiffrer. |
-| Scénario avec B complet, C et R10 | 35–74 + 7–11 + 11–18 + 2–4 = **55–107** | Suppose la faisabilité de C et un delta déjà disponible. Ne pas rajouter la première tranche de C ni le socle de B. |
+| Préparation et répétition | 3–5 + 1,5–3 + 3–7 + 9–17 + 9–17 + 12–21 = **37,5–70** | Socle, puis lots 5 à 9. 5a soldé. Estimation résiduelle du lot 6 répartie entre profils natifs, cellules manuelles et sécurité. Tout nouvel outil est à rechiffrer. |
+| Scénario avec B complet, C et R10 | 37,5–70 + 7–11 + 11–18 + 2–4 = **57,5–103** | Suppose la faisabilité de C et un delta déjà disponible. Ne pas rajouter la première tranche de C ni le socle de B. |
 | Variables hors scénario | [TEC-08, F6 et autres options](../../quality/autonomie-mess/arbitrages.md) selon décisions | Ajouter notamment 3–5 h pour 08-F si le verrou est admis. Option D si externes requis, +2–4 j-p pour transmission ordonnée et refus d’une liste divergente. |
 
 C8 (10-S) reste hors campagne sauf décision Produit/D5 fixant durée, charge et seuils.

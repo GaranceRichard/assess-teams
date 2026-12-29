@@ -3,7 +3,7 @@
 [Inventaire](inventaire.md) · [Matrice](matrice.md) · [Critères de sortie](criteres-sortie.md)
 
 **Le produit a approuvé l’inventaire et le principe du plan initial.** Le raffinement des lots 5 à 9
-est soumis à décision. La publication est documentaire.
+publié à `1f86c26` est validé le 29 décembre 2026. La publication est documentaire.
 Les 74 besoins relèvent des huit PBI existants. Deux s’emploient directement, 57 demandent une procédure
 ou une configuration, 10 nécessitent un apport technique et 5 relèvent du MESS. Mutualiser les procédures
 et configurations par capacité. Le nombre de besoins ne mesure pas l’avancement des recettes.
@@ -40,8 +40,8 @@ remplacent les tailles initiales pour planifier la suite. Les [arbitrages](arbit
 | --- | --- | --- |
 | 3 · Distribution | [Paire nominale, procédures et topologie](lot-3/README.md) disponibles. Actualiser P1/P2/P5/P6, I1–3 et N1–2 au changement de remise. | R1 visé sur banc. I01 et I03 pour le site. |
 | 4 · Données | [Clos sur banc Windows](lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Réemploi J1–4 et E1–3, dont points J2/J3 autorisés. | Recontrôler les jeux à la date et sur la version de chaque essai. |
-| 5 · Recette | [A approuvée](lot-5/README.md). Rapprocher le kit TEC-08, décider B par ordre et C séparément. | C1–4 et F6 sur jeux prêts. R3 concerne la charge de reprise. |
-| 6 · Recette et Sécurité | [Dossier soumis au visa](lot-6/README.md). F1–18, U1, H1–2 et T1–6 par variante. | Profils, clients, jeux et témoins ciblés. Aucun besoin d’attendre tout le lot 5. |
+| 5 · Recette | [A approuvée](lot-5/README.md). Réutiliser la remise définitive TEC-08 v1.0.2, décider B par ordre et C séparément. | C1–4 et F6 sur jeux prêts. R3 concerne la charge de reprise. |
+| 6 · Recette et Sécurité | [Moyens visés sur banc](lot-6/README.md). F1–18, U1, H1–2 et T1–6 par variante. | Profils, clients, jeux et témoins ciblés. Aucun besoin d’attendre tout le lot 5. |
 | 7 · Exploitation et Données | M1–3 et L1–3 pour les deux files et la purge. | G-N, G-J, relais, habilitations et seuls points de synchronisation utiles. |
 | 8 · Exploitation et Distribution | C5–8, R2–10 pour charge, incidents et retour. | G-R et paire du lot 3. Consommer les preuves de 5 et 7 par scénario. |
 | 9 · Recette et Distribution | P3/P4, répétition et remise à l’architecte. | Index et PV en parallèle. Couverture complète avant répétition générale. |
@@ -63,8 +63,8 @@ Un seul runtime Python privé admis par hôte. Aucune deuxième chaîne supposé
 **À préparer en parallèle dès maintenant**, sous les autorisations propres à chaque chantier
 
 - Produit et Recette peuvent instruire R3, F3 et les faits manquants de TEC-08/09 simultanément.
-  Comparer le kit 071 à la remise disponible (5a), dresser les plans C1–4 (5b) et intégrer
-  les [preuves du lot 6](lot-6/banc.md) après décision par variante. G4, G5 et les contrôles de rôle sont disponibles.
+  Réutiliser la remise 071 v1.0.2 (5a soldé), dresser les plans C1–4 (5b) et intégrer
+  les [preuves du lot 6](lot-6/banc.md) dans le périmètre visé par variante. G4, G5 et les contrôles de rôle sont disponibles.
 - Exploitation peut réserver le relais et préparer M1 (7a), reprendre G-J pour L1 (7d),
   isoler le verrou de L3 et préparer la sonde C6 (8a). Aucun de ces gestes ne consomme R3.
 - Distribution peut inventorier les externes R2, préparer les refus 8e et les sources R8

@@ -3,8 +3,11 @@
 [Plan](../plan-realisation.md) · [27 besoins](../matrice.md) · [Visa des jeux](../lot-4/README.md) ·
 [Conditions de sortie](../criteres-sortie.md)
 
-**Dossier soumis au visa produit le 19 décembre 2026.** La décision demandée concerne
-le réemploi des moyens et les réserves par variante. Le lot reste ouvert en attente du visa.
+**Visa produit du 29 décembre 2026 sur le dossier publié à `b4ea7e6`.** Le produit approuve
+les fiches et oracles F1–F18, U1, H1–H2 et T1–T6 pour préparer la recette. Sur les poses C et D,
+il accepte H1 pour les appels authentifiés et refus réels avec relecture, H2 pour les quatre profils
+interceptés et leur retrait avec retour nominal, et T2 pour les deux pairs en modes pose et cycle
+avec localisation du premier refus. Les vérifications restantes sont attribuées ci-dessous.
 Les PV MESS demeurent vierges. [Résultats des deux répétitions sur banc](banc.md).
 
 ## Choisir la fiche
@@ -63,9 +66,9 @@ Les PV MESS demeurent vierges. [Résultats des deux répétitions sur banc](banc
   ou preuve exigée défaillante. **Passé** uniquement sur concordance complète et R0,
   y compris pour un refus attendu. Une réserve n’est jamais un succès par défaut.
 
-## Décisions à prendre et dépendances résiduelles
+## Suivi des réserves après visa
 
-- **Produit.** Viser séparément les cartes, la démonstration H1/H2 et les traces T2.
+- **Recette.** Réutiliser les cartes et les démonstrations visées à entrées identiques.
   Conserver la portée historique [F6](../lot-5/tec-08-s10.md), sans déduire de course cible.
   Les oracles G4, G5, S07, R7 et les autres gestes non rejoués ici restent liés aux preuves
   du lot 4 et aux matrices. Toute différence d’entrée exige une nouvelle vérification.

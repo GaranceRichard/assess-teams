@@ -82,7 +82,7 @@ sans ajout. Les montants suivants sont marginaux, en heures, hors répétition e
 | --- | --- | --- |
 | 08-B | Établir la rencontre réelle du verrou à 200 ms. Si les signaux ne suffisent pas, opposer un départ tardif qui doit être refusé. | 3–5 h si nécessaire |
 | 08-D | Mutualiser avec `commit_rollback` si même action, Journal écrit puis rollback intégral au commit. | 0 si commun, sinon 2–3 h sur socle B |
-| 08-E | Rapprocher les deux relectures du correctif visé et le témoin de libération. | Intégration dans 5a. Ne pas ajouter les 7–12 h historiques. |
+| 08-E | Rapprocher les deux relectures du correctif visé et le témoin de libération. | 5a soldé par la remise définitive v1.0.2. Ne pas ajouter les 7–12 h historiques. |
 | 08-F | Retenir la vraie commande due sous verrou borné L3, sortie non nulle, `CommandError`, aucun callback ni rejeu. | 3–5 h après disponibilité du verrou |
 | 08-E/F | Éprouver les douze combinaisons. Si des pauses restent indémontrables, séparer sommeil, barrière et budget de 6 s. | 4–7 h communes puis 1–2 h par combinaison non résolue |
 | 08-G/H | Rapprocher l’unique acceptation via M3 et les gardes internes via 010. Identifier les branches simulées. | Inclus en 7c et 5b |

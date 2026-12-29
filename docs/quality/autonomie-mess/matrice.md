@@ -2,7 +2,7 @@
 
 [Base et pièces vérifiées](inventaire.md) · [Plan](plan-realisation.md) · [Sortie](criteres-sortie.md)
 
-[Dossier et décision du Lot 3](lot-3/README.md) · [Entrée du Lot 4](lot-3/lot-4.md) · [Cartes F1–18, U1, H1–2 et T1–6 soumises au visa](lot-6/README.md)
+[Dossier et décision du Lot 3](lot-3/README.md) · [Entrée du Lot 4](lot-3/lot-4.md) · [Cartes F1–18, U1, H1–2 et T1–6 visées sur banc](lot-6/README.md)
 Les numéros à trois chiffres désignent les MEP. Les identifiants de scénario renvoient à la ligne
 homonyme de la matrice propriétaire liée en tête de section, y compris rôles, refus et sous-variantes.
 Le produit approuve l’inventaire et le principe du [plan](plan-realisation.md). Les 74 besoins se
