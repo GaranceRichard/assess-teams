@@ -3,8 +3,8 @@
 [Travail restant et charges](../../backlog/planning/mess-10-residuel.md) ·
 [Chemin critique](plan-realisation.md#ordre-et-capacité) · [Sortie attendue](criteres-sortie.md)
 
-**Avis du 18 décembre 2026, à décider par le produit.** Garder les critères actuels. Financer d’abord
-la vérification de faisabilité de R3 et instruire en parallèle le choix de version pour F3.
+**Mise à jour du 29 décembre 2026.** La [première tranche de C](r3-option-c.md) est étudiée.
+La couverture transactionnelle manque toujours pour R3. Le choix de version pour F3 reste ouvert.
 Ces deux points empêchent aujourd’hui une répétition complète. La publication de cette analyse
 ne lance ni prototype, ni campagne, ni modification du protocole.
 
@@ -20,18 +20,17 @@ de la charge HTTPS. R3 désigne ici le besoin transversal de TEC-14/15, pour les
 | Choix | Faisabilité et charge supplémentaire | Impact architectural, risque et conséquence |
 | --- | --- | --- |
 | Garder l’existant | Immédiat, 0 j-p. Conserver exclusions certaines, appels, états et incertitudes. | Aucun changement. Deux histoires compatibles suffisent à bloquer R3 et le verdict nominal de reprise. |
-| C en deux décisions, recommandée | Incertaine. [Estimation du lot 1](lot-1.md) de 11–18 j-p dont 2–3 pour vérifier la couverture, puis 9–15 pour réaliser et vérifier si admissible. Six fenêtres en plus. | Observation temporaire locale hors base, sur clone seulement. Suppose des points d’observation accessibles dans le cycle authentifié. Risque de modifier la contention ou de perdre le retour de commit. Une réussite reste à démontrer. |
+| C en deux décisions | [Étude rendue](r3-option-c.md), arrêt recommandé. [Estimation du lot 1](lot-1.md) de 11–18 j-p dont 2–3 pour vérifier la couverture, puis 9–15 pour réaliser et vérifier si admissible. Six fenêtres en plus. | Observation temporaire locale hors base, sur clone seulement. Suppose des points d’observation accessibles dans le cycle authentifié. Risque de modifier la contention ou de perdre le retour de commit. Une réussite reste à démontrer. |
 | Historique durable dans chaque transaction | Envisageable uniquement avec changement d’architecture. Hors mandat. Ordre de grandeur de cadrage 3–5 j-p, réalisation à réestimer après conception. | Schéma, chemins d’écriture, confidentialité, rétention, sauvegarde et performance à requalifier. Un nouvel écrivain de traces séparé ne garantirait pas l’atomicité. Écarter cette voie sous les décisions actuelles. |
 | Réduire la preuve à des états observables | Rédaction et revue estimées 1–2 j-p si le produit rouvre explicitement le contrat. | Sans effet sur le runtime. Perte de garantie sur écrasements, ordre, provenance et mesure de perte. Exigerait révision de 031, 072, PV et sortie. Inacceptable au contrat courant. |
 
-**Décision R3 à consigner.** Autoriser seulement les 2–3 j-p de C ou maintenir le blocage.
-L’option C, y compris sa préparation technique, reste non autorisée sans ce visa. Pour cette tranche,
-Recette et Exploitation doivent démontrer sur pièces l’accès aux frontières nécessaires de B
-sans attendre ses 18 variantes. Lister tous les écrivains du même fichier, services, tâches,
-connexions, transactions externes et sauvegarde, liaisons client/serveur même sans réponse,
-précision des horloges et pertes détectables. Arrêter si une frontière manque, si le package
-doit être modifié, si les ACL ou paramètres SQLite changent ou si le retrait ne peut être prouvé.
-Rendre la carte de couverture et les tolérances proposées avant une seconde décision.
+**Mandat produit du 29 décembre 2026.** Seule la faisabilité sur pièces a été autorisée.
+La [carte de couverture](r3-couverture.md) établit que les pairs de B ne couvrent ni Waitress
+ni les trois commandes du cycle authentifié. Certaines validations sont implicites.
+L’[étude de C](r3-option-c.md) recommande l’arrêt à cette frontière. **R3 reste bloqué.**
+Le produit peut maintenir ce constat ou rouvrir le dossier sur preuve d’un accès admissible,
+exhaustif et réversible. Aucune préparation technique, réalisation ou campagne autorisée.
+Les tolérances proposées et les 9–15 j-p conditionnels exigent un visa distinct.
 
 **Seconde tranche si acceptée.** Sur clones équivalents, relier la prise d’écriture réussie,
 la mutation et ses effets à chaque commit ou rollback effectif, y compris les annulations internes.
@@ -104,4 +103,4 @@ Les [détails TEC-08 et S10](lot-5/tec-08-s10.md) précisent les conditions de c
 
 Pour chaque arbitrage, inscrire au dossier propriétaire date, décideur, variante, option retenue,
 fait exigé, preuve admise, plafond de charge, responsable, critère d’arrêt et condition de réouverture.
-En attente de ces décisions, B et C restent non engagées et les critères de sortie inchangés.
+La réalisation de B et de C reste non engagée. Les critères de sortie sont inchangés.

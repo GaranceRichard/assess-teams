@@ -13,8 +13,8 @@ Vérifier la couverture des besoins, les coûts, le graphe des prérequis, les l
 documentaires. Ce mandat de planification conserve les contrats et les statuts.
 
 **Raffinement publié à `1f86c26`, validé par le produit le 29 décembre 2026.**
-Préparer immédiatement les moyens indépendants des lots 5 à 9, ouvrir
-les arbitrages R3 et F3 ensemble et réserver les fenêtres. Au contrat actuel, la remise complète
+Préparer les moyens indépendants des lots 5 à 9, poursuivre l’arbitrage F3 et réserver
+les fenêtres des travaux autorisés. Au contrat actuel, la remise complète
 est bloquée. Une revue intermédiaire du dossier local par l’architecte peut exposer les manques.
 Elle ne constitue ni réception autonome, ni qualification du site, ni décision MEP-035.
 
@@ -35,6 +35,19 @@ Elle ne constitue ni réception autonome, ni qualification du site, ni décision
 - [Lot 6 visé sur les deux poses](../../quality/autonomie-mess/lot-6/README.md). Les fiches, oracles,
   appels H1, quatre interceptions H2 avec retrait et traces T2 par mode et pair sont réutilisables
   dans leur périmètre démontré. Les charges 6a–c couvrent uniquement les compléments ci-dessous.
+- [R3, faisabilité de C](../../quality/autonomie-mess/r3-option-c.md) remise au produit le
+  29 décembre 2026. Les 2–3 j-p estimés pour cette étude sortent du reste à faire. La
+  [couverture des écrivains](../../quality/autonomie-mess/r3-couverture.md) est insuffisante.
+  Le classement des C-n de chaque capture reste obligatoire.
+
+## R3 bloqué avant réalisation
+
+L’étude recommande l’arrêt de C dans le cycle actuel. Réouverture par le produit
+avec Recette et Exploitation sur preuve d’un accès exhaustif et réversible, y compris aux validations implicites,
+sans modifier le package, les ACL ni SQLite. Visa distinct requis avant toute réalisation.
+Les 9–15 j-p et six fenêtres de comparaison restent conditionnels. Réestimer tout autre moyen.
+8a, 8b et la préparation R2 de 8d peuvent avancer. Le verdict de reprise sur chacune des trois
+copies en 8f et 9c, le dossier complet 9b et la remise 9d restent bloqués. F3 demeure indépendant.
 
 ## Backlog de préparation sur banc
 
@@ -79,7 +92,7 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | Panier | Calcul en j-p | Portée |
 | --- | --- | --- |
 | Préparation et répétition | 3–5 + 1,5–3 + 3–7 + 9–17 + 9–17 + 12–21 = **37,5–70** | Socle, puis lots 5 à 9. 5a soldé. Estimation résiduelle du lot 6 répartie entre profils natifs, cellules manuelles et sécurité. Tout nouvel outil est à rechiffrer. |
-| Scénario avec B complet, C et R10 | 37,5–70 + 7–11 + 11–18 + 2–4 = **57,5–103** | Suppose la faisabilité de C et un delta déjà disponible. Ne pas rajouter la première tranche de C ni le socle de B. |
+| Scénario conditionnel avec B complet, suite de C et R10 | 37,5–70 + 7–11 + 9–15 + 2–4 = **55,5–100** | Inaccessible en l’état. Suppose les obstacles de C levés sans surcoût et un delta disponible. Étude déduite, socle de B compté une fois. |
 | Variables hors scénario | [TEC-08, F6 et autres options](../../quality/autonomie-mess/arbitrages.md) selon décisions | Ajouter notamment 3–5 h pour 08-F si le verrou est admis. Option D si externes requis, +2–4 j-p pour transmission ordonnée et refus d’une liste divergente. |
 
 C8 (10-S) reste hors campagne sauf décision Produit/D5 fixant durée, charge et seuils.

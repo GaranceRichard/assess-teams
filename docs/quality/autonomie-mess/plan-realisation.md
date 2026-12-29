@@ -23,7 +23,8 @@ Les mandats des lots 1 et 2 ci-dessous sont conservés pour traçabilité. Les �
 
 [Lot 1 approuvé](lot-1.md). Distinguer réponse, état durable, commit individuel et position
 par rapport à la capture. Seul le [réemploi A](lot-5/README.md) est acquis parmi les options A à D.
-Le [dossier de décision](arbitrages.md) reprend les faits restant à démontrer.
+La [faisabilité de C](r3-option-c.md) a été étudiée sur mandat distinct. R3 reste bloqué
+faute de couverture des transactions du cycle. Aucun visa de réalisation.
 
 ### Lot 2 — Faisabilité de la reprise avec Python unique et écart de schéma réel
 
@@ -40,7 +41,7 @@ remplacent les tailles initiales pour planifier la suite. Les [arbitrages](arbit
 | --- | --- | --- |
 | 3 · Distribution | [Paire nominale, procédures et topologie](lot-3/README.md) disponibles. Actualiser P1/P2/P5/P6, I1–3 et N1–2 au changement de remise. | R1 visé sur banc. I01 et I03 pour le site. |
 | 4 · Données | [Clos sur banc Windows](lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Réemploi J1–4 et E1–3, dont points J2/J3 autorisés. | Recontrôler les jeux à la date et sur la version de chaque essai. |
-| 5 · Recette | [A approuvée](lot-5/README.md). Réutiliser la remise définitive TEC-08 v1.0.2, décider B par ordre et C séparément. | C1–4 et F6 sur jeux prêts. R3 concerne la charge de reprise. |
+| 5 · Recette | [A approuvée](lot-5/README.md). Réutiliser la remise définitive TEC-08 v1.0.2, décider B par ordre. Arrêt de C recommandé après étude. | C1–4 et F6 sur jeux prêts. R3 concerne la charge de reprise. |
 | 6 · Recette et Sécurité | [Moyens visés sur banc](lot-6/README.md). F1–18, U1, H1–2 et T1–6 par variante. | Profils, clients, jeux et témoins ciblés. Aucun besoin d’attendre tout le lot 5. |
 | 7 · Exploitation et Données | M1–3 et L1–3 pour les deux files et la purge. | G-N, G-J, relais, habilitations et seuls points de synchronisation utiles. |
 | 8 · Exploitation et Distribution | C5–8, R2–10 pour charge, incidents et retour. | G-R et paire du lot 3. Consommer les preuves de 5 et 7 par scénario. |
@@ -62,7 +63,7 @@ Un seul runtime Python privé admis par hôte. Aucune deuxième chaîne supposé
 
 **À préparer en parallèle dès maintenant**, sous les autorisations propres à chaque chantier
 
-- Produit et Recette peuvent instruire R3, F3 et les faits manquants de TEC-08/09 simultanément.
+- Produit et Recette peuvent examiner l’avis R3, F3 et les faits manquants de TEC-08/09 simultanément.
   Réutiliser la remise 071 v1.0.2 (5a soldé), dresser les plans C1–4 (5b) et intégrer
   les [preuves du lot 6](lot-6/banc.md) dans le périmètre visé par variante. G4, G5 et les contrôles de rôle sont disponibles.
 - Exploitation peut réserver le relais et préparer M1 (7a), reprendre G-J pour L1 (7d),
@@ -88,7 +89,7 @@ flowchart LR
   S -->|M3| H["8c · incidents avec 8a"]
   H --> I
   C --> R["8d · capture R2"]
-  B["Frontières nécessaires de B"] --> T["Méthode R3 éprouvée sur banc"]
+  B["R3 bloqué · accès exhaustif et visa requis"] --> T["Méthode R3 éprouvée sur banc"]
   R --> V["8f · restauration R5"]
   T --> V
   M --> V
@@ -122,8 +123,9 @@ flowchart LR
 
 **Chemin critique résiduel au contrat actuel.** Le plus tardif des deux blocages pilote la date
 si les autres moyens sont prêts. La branche à délai non borné est l’obtention du couple à delta
-réel → R10 (2–4 j-p) → 9b → 9c → 9d. L’autre branche critique est l’accès aux frontières
-de B → C (11–18 j-p, faisabilité comprise) → R5 après R2/M1/L1 → même convergence.
+réel → R10 (2–4 j-p) → 9b → 9c → 9d. L’autre branche est également sans délai connu.
+Il manque une preuve d’accès à tous les écrivains du cycle et un visa distinct avant
+C (9–15 j-p sous les hypothèses initiales) → R5 après R2/M1/L1 → même convergence.
 Si le couple devient disponible tôt, la preuve transactionnelle ou les fenêtres peuvent dominer.
 Comparer aussi la fin des autres branches obligatoires, dont les moyens du lot 6 et la purge.
 Le délai jusqu’à la remise reste indéterminé tant que ces entrées ne sont pas datées.
