@@ -1,6 +1,11 @@
 # Lot 5 — Réemploi des preuves de concurrence
 
-**Option A approuvée pour publication documentaire. R3 reste bloqué.**
+**Option A approuvée. Deux ordres B soumis au visa produit. R3 reste bloqué.**
+
+Le mandat du 29 décembre 2026 limite B à [deux ordres et leur socle](tec-09-b.md).
+La candidate du banc conserve la remise TEC-08 v1.0.2 comme référence historique.
+Les [estimations résiduelles](ordres.md#reste-par-ordre-au-29-décembre-2026)
+distinguent les trois passages sans ajout et les seize décisions encore ouvertes.
 
 [Plan canonique](../plan-realisation.md) · [Arbitrages du Lot 1](../lot-1.md) ·
 [Les 21 ordres et leurs arbitrages](ordres.md) · [TEC-08 et les 22 cas S10](tec-08-s10.md)

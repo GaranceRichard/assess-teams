@@ -105,18 +105,15 @@ sans ajout. Les montants suivants sont marginaux, en heures, hors répétition e
 
 **TEC-09.** Garder les 21 dossiers. Proposer les trois passages `stale_score`, `stale_copy`
 et `writer_timeout` sans instrumentation supplémentaire, sous les conditions de leur fiche.
-Pour chacun des 18 autres, vérifier d’abord le manque sur le candidat. Le [tableau par ordre](lot-5/ordres.md) fait foi pour l’oracle, le
-fait manquant et le coût. Soumettre en premier `double_finalize` (4–6 h) pour les deux lectures
-avant toute écriture et `commit_rollback` (2–3 h) pour l’annulation après Journal. Une fois les points communs définis, les familles passation, versions et dernier Admin sont indépendantes.
-Une lecture absente ou inversée doit être rejetée. Aucune autorisation globale par famille.
-
-Les 18 ajouts représentent 31–50 h, plus un seul socle de 18–27 h à ajuster selon sélection,
-soit **49–77 h (7–11 j-p)** au complet. Ne pas additionner les deux priorités à ce total.
-Si seules ces deux priorités sont retenues pour commencer, compter 6–9 h marginales,
-soit 24–36 h avec le socle entier avant ajustement.
+Le 29 décembre 2026, le produit a autorisé B pour `double_finalize`, `commit_rollback`
+et leur socle nécessaire. [Preuves et limites du banc](lot-5/tec-09-b.md) soumises au visa.
+Le [reste par ordre](lot-5/ordres.md#reste-par-ordre-au-29-décembre-2026) remplace le chiffrage
+global de 49–77 h sous réserve de ce visa. Pour les seize autres compléments, décider séparément
+après rapprochement du candidat. Leurs 21–37 h et les 5–8 h communes aux deux familles
+si toutes deux retenues donnent **26–45 h**. Aucun engagement supplémentaire.
 Si le produit écarte un ajout, consigner la preuve équivalente ou laisser l’ordre ouvert.
 Les [détails TEC-08 et S10](lot-5/tec-08-s10.md) précisent les conditions de chaque coût.
 
 Pour chaque arbitrage, inscrire au dossier propriétaire date, décideur, variante, option retenue,
 fait exigé, preuve admise, plafond de charge, responsable, critère d’arrêt et condition de réouverture.
-La réalisation de B et de C reste non engagée. Les critères de sortie sont inchangés.
+La suite de B et la réalisation de C restent hors autorisation. Les critères de sortie sont inchangés.

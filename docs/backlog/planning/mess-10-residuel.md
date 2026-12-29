@@ -31,7 +31,8 @@ Elle ne constitue ni réception autonome, ni qualification du site, ni décision
 - [Lot 5 A approuvé](../../quality/autonomie-mess/lot-5/README.md). Les rapprochements historiques
   servent aux choix par ordre. La [remise définitive TEC-08 v1.0.2](../../quality/mep-071/validation-banc.md#autorisation-et-remise-v102)
   solde 5a. Le bordereau relie le ZIP final à la CI, au double assemblage, à la vérification hors
-  checkout et aux trois témoins. Les choix par ordre et le rapprochement du candidat restent en 5b.
+  checkout et aux trois témoins. Le [dossier B limité](../../quality/autonomie-mess/lot-5/tec-09-b.md) soumet au visa
+  `double_finalize` et `commit_rollback`. Les 21 rapprochements restent en 5b.
 - [Lot 6 visé sur les deux poses](../../quality/autonomie-mess/lot-6/README.md). Les fiches, oracles,
   appels H1, quatre interceptions H2 avec retrait et traces T2 par mode et pair sont réutilisables
   dans leur périmètre démontré. Les charges 6a–c couvrent uniquement les compléments ci-dessous.
@@ -75,7 +76,7 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | Travail et pilote | Pourquoi et quand | Livrable vérifiable et refus | j-p |
 | --- | --- | --- | ---: |
 | Socle · Distribution et Exploitation | Actualiser P1/P2/P5/P6, I1–3, N1–2 du lot 3 et les fiches J/E du lot 4 sur la remise pilote | Reçus, 15 wheels, permis, installation, diagnostic, cycle et flux hors ligne reliés aux clones. Substitution, mauvais droit et défauts 21/22/30/33 distingués. N2 utilise M1. | 3–5 |
-| 5b · Recette | Maintenant, rapprocher C1–4 et F6 des entrées du candidat, compléter au gel | Plans des huit variantes TEC-08, douze combinaisons E/F, 21 ordres TEC-09 et index des 22 cas S10. Pour chaque fait garder la preuve ou l’écart. Refuser un perdant sans preuve d’absence d’effet. | 1,5–3 |
+| 5b · Recette | Maintenant, rapprocher C1–4 et F6 des entrées du candidat, compléter au gel | Plans des huit variantes TEC-08, douze combinaisons E/F, 21 ordres TEC-09 et index des 22 cas S10. [Deux compléments au visa, trois sans ajout prévu et seize à arbitrer](../../quality/autonomie-mess/lot-5/ordres.md#reste-par-ordre-au-29-décembre-2026). Refuser un perdant sans preuve d’absence d’effet. | 1,5–3 |
 | 6a · Recette | [H1/H2 sur deux poses](../../quality/autonomie-mess/lot-6/banc.md). Reste à vérifier le client natif en HTTPS, la latence du poste et G4 | Confirmer le trajet PowerShell sous la confiance autorisée, le retard natif et le GET 500 de G4 au changement de version 15d. | 1–2 |
 | 6b · Recette UX | [F1–18](../../quality/autonomie-mess/lot-6/parcours.md) et [U1](../../quality/autonomie-mess/lot-6/ux.md) sur les jeux visés. Compléter les cellules manuelles. M1 pour remises, H2 pour cellules simulées seulement | Quatre rôles et refus, S10 indexé, G4 15c A3/v2 de 6 à 5 à rang constant et A2/v1 refusée. Mesures contraste, focus, zoom, tactile par cellule. Ne pas confondre 16b et 18b. | 1–3 |
 | 6c · Sécurité | [T1–6](../../quality/autonomie-mess/lot-6/securite.md). Confirmer les frontières T2 sur les profils autorisés après témoin TLS, T3/T5/T6 avec appels H1 et états F1/F5 selon cas | Distinguer frontal, Waitress et Django, observer les deux pairs si nécessaire. Refus TLS, CSRF et hors périmètre sans fuite ni effet, rotation vérifiée et profils retirés. | 1–2 |
@@ -109,7 +110,8 @@ exact n’ajoute aucune charge O07 ou D.
 | Panier | Calcul en j-p | Portée |
 | --- | --- | --- |
 | Préparation et répétition | 3–5 + 1,5–3 + 3–7 + 9–17 + 6,5–14 + 12–21 = **35–67** | Socle, puis lots 5 à 9. 5a soldé. Estimation résiduelle du lot 6 répartie entre profils natifs, cellules manuelles et sécurité. Tout nouvel outil est à rechiffrer. |
-| Scénario conditionnel avec B complet, suite de C et R10 | 35–67 + 7–11 + 9–15 + 2–4 = **53–97** | Inaccessible en l’état. Suppose les obstacles de C levés sans surcoût et un delta disponible. Étude déduite, socle de B compté une fois. |
+| Reste B conditionnel | 21–37 h individuelles + 5–8 h communes = **26–45 h**, soit **4–6,5 j-p** au demi-jour supérieur | Sous réserve du visa des deux moyens et de décisions distinctes pour les seize autres. Hors rapprochement 5b. |
+| Scénario conditionnel avec reste B, suite de C et R10 | 35–67 + 4–6,5 + 9–15 + 2–4 = **50–92,5** | Inaccessible en l’état. Suppose les obstacles de C levés sans surcoût et un delta disponible. Étude déduite, socle B déjà réalisé exclu. |
 | Variables hors scénario | [TEC-08, F6 et autres options](../../quality/autonomie-mess/arbitrages.md) selon décisions | Ajouter notamment 3–5 h pour 08-F si le verrou est admis. Option D seulement si un externe obligatoire non couvert est identifié, +2–4 j-p pour transmission ordonnée et refus d’une liste divergente. |
 
 C8 (10-S) reste hors campagne sauf décision Produit/D5 fixant durée, charge et seuils.

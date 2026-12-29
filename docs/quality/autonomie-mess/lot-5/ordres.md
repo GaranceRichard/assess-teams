@@ -10,6 +10,10 @@ le kit existant et les contrôles indépendants. Dans les autres, ne soumettre B
 précis qui resterait à prouver sur le candidat. Une conclusion instrumentale sur banc exige son
 propre rapprochement avant tout usage en qualification.
 
+Les montants des trois tableaux ci-dessous sont les **estimations initiales** de l’option A.
+Consulter le [reste par ordre](#reste-par-ordre-au-29-décembre-2026) après les deux
+[qualifications instrumentales soumises au visa](tec-09-b.md).
+
 ## Jeux et conditions communes
 
 | Jeu réutilisé | Point de départ et adaptation du plan de recette |
@@ -72,7 +76,7 @@ Chaque coût ci-dessous couvre la variante propre, avec le socle commun mutualis
 | `put_deactivate_demote` | 200/400, désactivation PUT, activité et invariant identiques à POST. | Vérifier identité/adresse conservées par lecture protégée, intention et signal du gagnant, état du perdant. | Rattacher la relecture du dernier Admin au commit de désactivation via PUT. **1–2 h**. |
 | `compatible_admins` | 200/200 avec trois Admins initiaux, un restant, deux activités et deux intentions. | Vérifier les trois actifs initiaux d’Alpha, puis identifier les deux activités, signaux et intentions de chaque cible. | Attester que le second voit précisément les deux Admins restants après le premier commit, puis rattacher son succès et ses effets à son propre commit. **2–3 h**. |
 
-## Budget et règle de décision
+## Budget initial et règle de décision
 
 | Périmètre TEC-09 | Charge soumise à arbitrage |
 | --- | ---: |
@@ -87,3 +91,49 @@ contention. Avant d’accepter un complément, comparer aux oracles sans ajout e
 un contre-exemple dans sa famille, ordre inversé, lecture manquante, mauvaise cible ou rollback après
 écriture. Un même socle n’est payé qu’une fois. Une décision sur un ordre n’emporte aucun autre
 ordre ni la correction TEC-08.
+
+
+## Reste par ordre au 29 décembre 2026
+
+Hypothèse de chiffrage pour Recette, sous réserve du visa des deux moyens sur le même périmètre.
+Heures marginales de réalisation et contre-épreuve sur banc. Zéro signifie aucun développement
+supplémentaire identifié. Les 21 rapprochements et les passages sur cible restent nécessaires.
+Les lignes « à décider » sont des hypothèses de réemploi, sans code ni essai B pour ces ordres.
+
+| Ordre | Reste (h) | Pièce réutilisable et limite |
+| --- | ---: | --- |
+| `double_finalize` | 0 | Deux acquittements, BUSY avant commit et deux répétitions vérifiés. Visa attendu. |
+| `finalize_score` | 1–2 | Réutiliser la barrière de complétion. À décider, identifier la note et le snapshot du PUT perdant. |
+| `score_finalize` | 1,5–2,5 | Réutiliser la lecture de complétude. À décider, observer l’UPDATE 9 et l’état durable intermédiaire. |
+| `stale_score` | 0 | Séquence série 040 et refus motivé à recouper, aucun besoin nouveau. |
+| `copy_finalize` | 1,5–2,5 | À décider, réunir les deux chemins observés et rattacher la lecture de v1 au verrou après complétion. |
+| `double_copy` | 1,5–2,5 | À décider, ordonner deux acquisitions et deux relectures du compteur, avec deux effets attribués. |
+| `copy_validate` | 1,5–2,5 | À décider, recouper la copie avec v2 relue validée, après verrou. |
+| `validate_copy_archived` | 1,5–2,5 | À décider, distinguer v1 archivée de v2 active à la relecture du copieur. |
+| `double_validate` | 1–2 | À décider, prouver le motif de refus après relecture du statut. Aucun gain propre à la copie. |
+| `validate_edit` | 1–2 | À décider, identifier la relecture de l’éditeur et le motif d’immutabilité. |
+| `copy_edit` | 1,5–2,5 | À décider, lier le contenu renommé à la relecture puis à la copie observée. |
+| `stale_copy` | 0 | Garder la séquence 040 sous réserve d’isoler la cause du 404. |
+| `writer_timeout` | 0 | Garder la tenue et le BUSY du kit, sans déduire le temps interne SQLite. |
+| `commit_rollback` | 0 | État transitoire, refus natif au commit et annulation vérifiés. Visa attendu. |
+| `double_deactivate` | 1–2 | À décider, dernier actif après désactivation et signal du gagnant. |
+| `double_demote` | 1–2 | À décider, rôle Coach du gagnant et relecture du dernier Admin. |
+| `deactivate_demote` | 1–2 | À décider, désactivation vue par le rétrogradant. |
+| `detach_deactivate` | 2–3 | À décider, relecture des membres et identité détachée via E2. |
+| `delete_demote` | 1–2 | À décider, relecture après DELETE logique et conservation des liens. |
+| `put_deactivate_demote` | 1–2 | À décider, relecture après PUT et contrôle de l’identité. |
+| `compatible_admins` | 2–3 | À décider, deux actifs relus, deux commits et deux intentions à attribuer. |
+
+Les deux priorités retirent 6–9 h des 31–50 h unitaires. Estimation de gain supplémentaire
+de 1 h sur la barrière gagnante de `finalize_score` et 0,5 h sur la lecture de
+`score_finalize` et chacune des cinq copies restantes. Ce sont des économies de montage
+estimées, sans mesure de productivité. Les refus de validation et les sept cas Admin gardent
+leurs coûts individuels. Total des seize compléments **21–37 h** (2,5–4,5 + 9,5–16,5 + 9–16).
+
+Le pilote borné, les retours SQL, la confrontation avant commit, le diagnostic et la
+relecture indépendante sont disponibles. Prévoir une seule fois par famille retenue
+**2–3 h** pour observer la relecture de version sous verrou et la contredire,
+**3–5 h** pour le verrou d’identité, les membres et le contrôle E2/E3 avec contre-épreuve.
+Ces extensions communes restent à autoriser. Le reste B complet serait **26–45 h**
+(4–6,5 j-p arrondis au demi-jour supérieur). Aucun ajout du socle historique de 18–27 h.
+Rechiffrer si le candidat, les preuves admises ou les conditions du banc changent.
