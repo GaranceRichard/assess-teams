@@ -33,7 +33,11 @@ résolution, d’épuisement, de budget écoulé et de non-rejeu selon la branch
 
 ## TEC-09 — Conflits et provenance
 
-Exiger 08-A nominal puis les ordres de la [matrice canonique MEP-040](../../operations/sqlite/critical-conflicts-matrix.md).
+Après 08-A nominal, appliquer le [périmètre 1.0](../autonomie-mess/arbitrages.md).
+Sur site, jouer `double_finalize`, `commit_rollback` et les trois ordres sans ajout
+`stale_score`, `stale_copy`, `writer_timeout`. Tout ordre requis non prouvé reste bloqué.
+Les seize autres lignes restent des oracles de non-régression. Leurs compléments B sont
+hors périmètre, sans succès cible implicite. Conserver la [matrice canonique MEP-040](../../operations/sqlite/critical-conflicts-matrix.md).
 Les noms ci-dessous reprennent ses [21 cas de développement](../../operations/sqlite/critical-conflicts-validation.md#matrice-des-observations-exigées-par-les-tests).
 Les codes et preuves correspondent à l’ordre indiqué. Les refus métier, BUSY et
 erreurs inattendues ont des issues distinctes.

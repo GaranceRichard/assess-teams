@@ -126,7 +126,7 @@ Déclencher un chronomètre monotone à l'incident simulé, relever son UTC et
 journaliser décision, vérification/copie, arrêt, diagnostic et contrôle final
 des données. Le journal MEP-065 fournit les étapes de commande et les durées O08.
 Comparer le jalon A récupéré, B/U absents et l'inventaire des autres commits
-et effets externes. Calculer l'écart à l'UTC du dernier commit retrouvé, consigner
+et effets externes. Calculer l'écart à l’UTC du dernier jalon validé retrouvé, consigner
 la fenêtre O07, la précision retenue et les bornes des sondes d'interruption.
 Un refus donne le temps écoulé et la phase. Le temps de reprise observé inclut la
 décision et le dernier contrôle réussi. [Mesures de référence](operations-continuity.md#mesures-et-bornes).

@@ -4,7 +4,9 @@
 de tous les commits est **infaisable avec les moyens admis du cycle actuel**. Aucun point
 autorisé ne couvre à la fois les connexions de l’API et celles des trois workers. Même
 une trace complète des validations pourrait laisser plusieurs positions possibles pour O07.
-**R3 reste bloqué.** Conserver les rapprochements partiels, sans engager la réalisation de C.
+L’ancien critère R3 restait donc bloqué. Le [contrat du 30 décembre](arbitrages.md)
+retient les effets observables et la restauration effective. C n’est pas engagée.
+Les estimations et conditions de réalisation ci-dessous restent celles de l’étude.
 
 [Carte des écrivains et des preuves](r3-couverture.md) · [Backlog et coût résiduel](../../backlog/planning/mess-10-residuel.md)
 

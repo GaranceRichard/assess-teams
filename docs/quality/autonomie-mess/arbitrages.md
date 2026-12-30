@@ -1,12 +1,15 @@
-# MESS 1.0 — Décisions à rendre avant la répétition
+# MESS 1.0 — Arbitrages de qualification
 
 [Travail restant et charges](../../backlog/planning/mess-10-residuel.md) ·
 [Chemin critique](plan-realisation.md#ordre-et-capacité) · [Sortie attendue](criteres-sortie.md)
 
-**Mise à jour du 29 décembre 2026.** La [première tranche de C](r3-option-c.md) est étudiée.
-La couverture transactionnelle manque toujours pour R3. Le choix de version pour F3 reste ouvert.
-Ces deux points empêchent aujourd’hui une répétition complète. La publication de cette analyse
-ne lance ni prototype, ni campagne, ni modification du protocole.
+## Préparation et mandat du 30 décembre 2026
+
+Acter les décisions Produit sur la remise autonome à l’architecte organique du MESS.
+Aligner le cahier 031, les recettes 071/072, la reprise, les critères de sortie et le backlog.
+Préserver les visas, les preuves et les refus applicables. Distinguer une limite de mesure
+d’une incohérence et un report d’un succès. Vérifier ces frontières, les dépendances, les liens
+et le devis après réconciliation du visa TEC-09. Périmètre documentaire uniquement.
 
 ## R2 — Couverture du lot fermé et du package
 
@@ -22,44 +25,31 @@ Exploitation et Données visent la liste d’externes de chaque instance avant c
 Suspendre si le package manque, si sa vérification échoue ou si la concordance ne peut être établie.
 Si un externe obligatoire est découvert et que le déclencheur 071 ne le transmet pas, suspendre
 R2 et rouvrir l’arbitrage sur sa transmission ordonnée. L’option D reste conditionnelle dans ce cas
-(+2–4 j-p à viser séparément). Les trois captures sous charge et leurs contrôles restent dus.
+(+2–4 j-p à viser séparément). Les trois captures sous charge restent au protocole du site.
 
-## R3 — Peut-on attribuer chaque transaction à la copie ?
+## R3 — Intégrité et restauration effective
 
-Le [constat du lot 1](lot-1-capture.md) reste déterminant. Pour la séquence 5 → 9 → 0, la copie à 9
-et la source à 0 ne donnent ni le rang global des validations ni le sort d’une autre écriture écrasée.
-Un PUT sans réponse a pu réussir. Le Log est écrit séparément. Le repère +60 s déclenche O07,
-la copie s’étend sur un intervalle. Un point G-R restauré prouve une filiation. Les barrières
-de TEC-09 imposent un ordre à des pairs de test. Aucun de ces témoins ne situe à lui seul les C-n
-de la charge HTTPS. R3 désigne ici le besoin transversal de TEC-14/15, pour les **trois** répétitions.
+**Décision Produit du 30 décembre 2026.** Retirer de MESS 1.0 la reconstitution exhaustive
+de l’ordre des commits et le classement de chaque transaction concurrente C-n par rapport à O07.
+L’[exemple 5 → 9 → 0](lot-1-capture.md) admet plusieurs histoires. Une réponse perdue peut
+cacher un succès. Le Log, la réponse HTTP et le déclenchement à +60 s ne datent pas le commit.
+Les [écrivains du cycle](r3-couverture.md) incluent Waitress et des validations implicites
+hors de portée des pairs de test. L’[étude de C](r3-option-c.md) est close. **Option C non engagée**,
+aucune sonde de plus, aucune modification de SQLite, des transactions, de la journalisation ou des droits.
 
-| Choix | Faisabilité et charge supplémentaire | Impact architectural, risque et conséquence |
-| --- | --- | --- |
-| Garder l’existant | Immédiat, 0 j-p. Conserver exclusions certaines, appels, états et incertitudes. | Aucun changement. Deux histoires compatibles suffisent à bloquer R3 et le verdict nominal de reprise. |
-| C en deux décisions | [Étude rendue](r3-option-c.md), arrêt recommandé. [Estimation du lot 1](lot-1.md) de 11–18 j-p dont 2–3 pour vérifier la couverture, puis 9–15 pour réaliser et vérifier si admissible. Six fenêtres en plus. | Observation temporaire locale hors base, sur clone seulement. Suppose des points d’observation accessibles dans le cycle authentifié. Risque de modifier la contention ou de perdre le retour de commit. Une réussite reste à démontrer. |
-| Historique durable dans chaque transaction | Envisageable uniquement avec changement d’architecture. Hors mandat. Ordre de grandeur de cadrage 3–5 j-p, réalisation à réestimer après conception. | Schéma, chemins d’écriture, confidentialité, rétention, sauvegarde et performance à requalifier. Un nouvel écrivain de traces séparé ne garantirait pas l’atomicité. Écarter cette voie sous les décisions actuelles. |
-| Réduire la preuve à des états observables | Rédaction et revue estimées 1–2 j-p si le produit rouvre explicitement le contrat. | Sans effet sur le runtime. Perte de garantie sur écrasements, ordre, provenance et mesure de perte. Exigerait révision de 031, 072, PV et sortie. Inacceptable au contrat courant. |
+Appliquer le [contrat 031](../technical-acceptance-recovery.md) et le [PV 072](../mep-072/pv.md)
+à chaque point exercé. Rapprocher les appels et effets observables, la source, le lot fermé puis
+le clone réellement restauré. Vérifier intégrité, clés étrangères, schéma, provenance, métier,
+Journal, intentions, fichiers, services et files. Exiger A complet, B absent, et U absent au retour.
+Tout effet partiel, perte non autorisée ou divergence inexpliquée échoue. L’impossibilité de
+vérifier un invariant requis bloque. L’ordre seul indéterminé se consigne sans bloquer la reprise.
 
-**Mandat produit du 29 décembre 2026.** Seule la faisabilité sur pièces a été autorisée.
-La [carte de couverture](r3-couverture.md) établit que les pairs de B ne couvrent ni Waitress
-ni les trois commandes du cycle authentifié. Certaines validations sont implicites.
-L’[étude de C](r3-option-c.md) recommande l’arrêt à cette frontière. **R3 reste bloqué.**
-Le produit peut maintenir ce constat ou rouvrir le dossier sur preuve d’un accès admissible,
-exhaustif et réversible. Aucune préparation technique, réalisation ou campagne autorisée.
-Les tolérances proposées et les 9–15 j-p conditionnels exigent un visa distinct.
+Mesurer la durée effective et l’écart au dernier jalon validé retrouvé, avec fenêtre et incertitude.
+Lister absences établies et effets externes, séparer les écritures non attribuables ou écrasées.
+Impossible d’en déduire le dernier commit global, le volume exact perdu, une perte nulle ou un RPO
+garanti. Une exigence C11 applicable non démontrable reste sans verdict favorable.
 
-**Seconde tranche si acceptée.** Sur clones équivalents, relier la prise d’écriture réussie,
-la mutation et ses effets à chaque commit ou rollback effectif, y compris les annulations internes.
-Comparer les préfixes compatibles avec les bornes élargies et l’état vérifié, puis relire la restauration.
-Exiger un rang et une classification uniques par C-n, y compris « inclus puis écrasé ».
-Éprouver réécriture identique, réponse perdue, rollback et trace trouée. Plusieurs solutions bloquent,
-aucune exige investigation, un effet partiel avéré échoue. Aucun rejeu pour lever un doute.
-Appliquer les [trois comparaisons appariées](lot-1.md#protocole-proposé-pour-vérifier-lincidence-sans-exécution-dans-ce-lot)
-sans/avec observation, à charge égale. Arrêter si latences, erreurs, BUSY, drainage ou durée O07
-sont perturbés au-delà des tolérances approuvées ou si l’effet reste indécidable. Vérifier le retrait.
-Aucun rang transféré d’un essai à l’autre, aucune garantie C11 déduite.
-
-## R10 — Quelle paire peut démontrer TEC-16 F3 ?
+## R10 — Report de TEC-16 F3
 
 La [recherche historique close](lot-3/f3.md) exclut le départ pré-`journals.0011`, antérieur aux
 capacités de distribution et de reprise requises. La dernière migration sur la base examinée reste
@@ -67,15 +57,11 @@ capacités de distribution et de reprise requises. La dernière migration sur la
 Le [visa O08 R1](mandat-o08.md#visa-produit-du-15-décembre-2026) lève la contrainte de montage
 sur banc avec un seul Python privé en lecture seule. L’écart authentique manque toujours.
 
-| Choix | Faisabilité et charge | Impact et risque |
-| --- | --- | --- |
-| Attendre la prochaine évolution nécessaire, recommandé par défaut | 0 j-p de nouvelle recherche. Délai inconnu, puis 2–4 j-p pour le montage et la preuve après disponibilité des deux remises. | Conserve le chemin de production. F3 reste bloqué sans date. Préparer le nominal à graphe égal indépendamment. |
-| Avancer une évolution métier déjà justifiée | Possible seulement si le produit identifie et accepte un besoin réel. Prévoir 1–2 j-p de sélection et étude de compatibilité, puis devis du changement et 2–4 j-p de preuve. Aucun besoin de ce type présumé. | Nouveau candidat, migrations, filiation, compatibilité O06 et retour, requalification des preuves touchées. Peut allonger le délai. Aucune migration de circonstance ni rétroportage fictif. |
-| Reporter F3 hors de 1.0 | 1–2 j-p de révision documentaire si la portée est formellement rouverte. Aucune preuve produite. | Sans changement applicatif. Risque résiduel de compatibilité non exercée. Décision explicite sur 031, 072, PV, sortie et obligation à la première évolution réelle. Le report ne vaut jamais un succès. |
-
-**Décision F3 à consigner.** Confirmer l’attente ou nommer l’évolution et son responsable.
-Si le délai prime, statuer séparément sur la portée de la remise. Sans évolution ni révision admise,
-seule une remise partielle identifiée comme telle peut être présentée pour revue.
+**Décision Produit du 30 décembre 2026.** Reporter uniquement TEC-16 F3, non exécuté, sans
+succès acquis. Le refus de l’ancien code face au nouveau schéma reste à démontrer.
+Distribution doit obtenir et joindre le PV concluant **avant de livrer la première évolution
+réelle du schéma**, y compris si elle intervient avant le gel prévu. Sans preuve, bloquer
+cette livraison. Aucune migration artificielle. Conserver toutes les gardes et les autres refus.
 
 Distribution vérifie filiation, packages, ancres, reçus, qualification exacte, migrations appliquées
 et schémas réellement différents, compatibilité de marche avant et admission du runtime unique.
@@ -87,33 +73,41 @@ aucun démarrage de l’ancienne version. Un autre refus ne conclut pas. Le tém
 de TEC-15 F3 vérifie O08. Le mauvais point F5 vérifie la provenance. Le nominal vérifie le retour
 065 après O06. Aucun ne remplace cette comparaison, qui peut se faire avant les trois retours.
 
-## Lot 5 — Quels compléments financer ?
+## TEC-09 — Portée de la preuve de concurrence
 
-Le [visa A](lot-5/README.md) conserve les oracles MEP-010, les 21 ordres MEP-040 sur deux
-environnements et les 22 cas S10. Les trois témoins partiels du kit ne sont pas les trois ordres
-sans ajout. Les montants suivants sont marginaux, en heures, hors répétition et qualification cible.
+**Décision Produit du 30 décembre 2026.** Maintenir les protections et tous les tests de
+non-régression, dont les [21 ordres MEP-040 dans deux environnements](lot-5/README.md).
+Les rapprochements portent sur le candidat et les entrées réelles. Une preuve historique ne
+donne aucun verdict sur site. Le [dossier des deux compléments](lot-5/tec-09-b.md) fait foi
+pour leur visa, leurs limites et la version de l’outil. La présente décision ne modifie aucun visa.
 
-| Décision séparée | Proposition et critère de sortie | Charge additionnelle |
-| --- | --- | --- |
-| 08-B | Établir la rencontre réelle du verrou à 200 ms. Si les signaux ne suffisent pas, opposer un départ tardif qui doit être refusé. | 3–5 h si nécessaire |
-| 08-D | Mutualiser avec `commit_rollback` si même action, Journal écrit puis rollback intégral au commit. | 0 si commun, sinon 2–3 h sur socle B |
-| 08-E | Rapprocher les deux relectures du correctif visé et le témoin de libération. | 5a soldé par la remise définitive v1.0.2. Ne pas ajouter les 7–12 h historiques. |
-| 08-F | Retenir la vraie commande due sous verrou borné L3, sortie non nulle, `CommandError`, aucun callback ni rejeu. | 3–5 h si le complément est retenu, avec le [verrou L3 visé](lot-7/README.md) |
-| 08-E/F | Éprouver les douze combinaisons. Si des pauses restent indémontrables, séparer sommeil, barrière et budget de 6 s. | 4–7 h communes puis 1–2 h par combinaison non résolue |
-| 08-G/H | Rapprocher l’unique acceptation via M3 et les gardes internes via 010. Identifier les branches simulées. | Inclus en 7c et 5b |
-| F6 | Conserver S10 et contrôler la concordance du candidat. Si deux courses équipe/DELETE sur cible sont exigées, vérifier les deux sens, sans orphelin. | 0 par défaut. Sur pairs B, 1–2 j-p communs et 1–1,5 par sens, soit 3–5 j-p pour les deux |
+| Ordres | Traitement MESS 1.0 |
+| --- | --- |
+| `double_finalize`, `commit_rollback` | Conserver les deux compléments réalisés, leurs contre-épreuves et leurs limites. Exiger les lectures avant écriture et l’unicité durable, ou l’écriture suivie du rollback intégral au commit. |
+| `stale_score`, `stale_copy`, `writer_timeout` | Conserver les trois contrôles possibles sans ajout, en distinguant refus métier, source disparue et BUSY réel. |
+| [Seize autres ordres](lot-5/ordres.md#reste-par-ordre-au-29-décembre-2026) | Exclure les seize compléments B et leurs extensions communes de 1.0. Conserver les oracles et tests historiques. Aucun passage instrumenté additionnel exigé du projet ou du MESS pour combler ces lacunes. |
 
-**TEC-09.** Garder les 21 dossiers. Proposer les trois passages `stale_score`, `stale_copy`
-et `writer_timeout` sans instrumentation supplémentaire, sous les conditions de leur fiche.
-Le 29 décembre 2026, le produit a autorisé B pour `double_finalize`, `commit_rollback`
-et leur socle nécessaire. [Preuves et limites du banc](lot-5/tec-09-b.md) soumises au visa.
-Le [reste par ordre](lot-5/ordres.md#reste-par-ordre-au-29-décembre-2026) remplace le chiffrage
-global de 49–77 h sous réserve de ce visa. Pour les seize autres compléments, décider séparément
-après rapprochement du candidat. Leurs 21–37 h et les 5–8 h communes aux deux familles
-si toutes deux retenues donnent **26–45 h**. Aucun engagement supplémentaire.
-Si le produit écarte un ajout, consigner la preuve équivalente ou laisser l’ordre ouvert.
-Les [détails TEC-08 et S10](lot-5/tec-08-s10.md) précisent les conditions de chaque coût.
+Les seize lignes à coût marginal positif couvrent les deux courses note/finalisation, les sept
+ordres de copie, validation ou édition et les sept transitions Admin. Sans observation interne
+supplémentaire, un résultat plausible ne certifie ni la lecture sous verrou, ni la séquence
+intermédiaire, ni l’attribution de tous les effets sur cible. Un écart d’ordonnancement propre
+au site peut échapper aux essais. Aucune ligne exclue ne reçoit de succès cible. Toute régression,
+double effet, atteinte au dernier Admin, perte de provenance ou effet indu du perdant reste bloquant.
 
-Pour chaque arbitrage, inscrire au dossier propriétaire date, décideur, variante, option retenue,
-fait exigé, preuve admise, plafond de charge, responsable, critère d’arrêt et condition de réouverture.
-La suite de B et la réalisation de C restent hors autorisation. Les critères de sortie sont inchangés.
+## Autres moyens du lot 5
+
+Réutiliser la [remise TEC-08 v1.0.2](../mep-071/validation-banc.md#autorisation-et-remise-v102),
+les [oracles MEP-010 et les 22 cas S10](lot-5/tec-08-s10.md) et les moyens M1–3 et L1–3 visés.
+Conserver les contrôles des reprises bornées, du refus au commit, du non-rejeu SMTP et de
+l’intégrité référentielle. Distinguer fonction simulée, commande réelle et résultat observé.
+Les options de montage chiffrées antérieurement ne sont pas des travaux de remise.
+Si une preuve indispensable manque, consigner le blocage dans son périmètre, sans lancer d’outil.
+
+## Revue de cohérence
+
+La préparation précède la révision documentaire. Les 21 lignes de la fiche des ordres
+se répartissent en cinq contrôles sur site et seize compléments exclus. Les quatre postes
+du lot 9 donnent 7 à 12 j-p. L’examen croisé de 031, 071, 072 et des procédures de reprise
+distingue perte non autorisée, ordre indécidable et refus de schéma reporté. Aucun statut
+de recette ni succès de qualification déduit. Le contrôle documentaire ciblé a réussi.
+Les visas et résultats de banc restent dans leurs dossiers propriétaires.

@@ -58,7 +58,8 @@ d’exploitation. La clôture fonctionnelle relève d’une décision distincte,
 Pour MESS 1.0, utiliser le [backlog résiduel et les estimations](mess-10-residuel.md),
 le [schéma de réalisation](../../quality/autonomie-mess/plan-realisation.md#ordre-et-capacité)
 et les [arbitrages R3, TEC-16 F3 et lot 5](../../quality/autonomie-mess/arbitrages.md).
-Les travaux de préparation peuvent avancer en parallèle des démarches de site.
+Le projet consolide le lot 9, vérifie l’autonomie puis qualifie et publie le SHA exact.
+Le MESS porte les qualifications propres au site. La remise ne vaut pas GO.
 La séquence ci-dessous décrit les dépendances de qualification des PBI.
 
 1. **Distribution**. Traiter I01 pour l’admission du runtime de MEP-024. I02 reste traitée sur le sous-artefact C2 qualifié. I03 demeure à vérifier sur l’environnement cible.

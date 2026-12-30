@@ -1,43 +1,31 @@
-# Conditions de sortie et répétition générale hors ligne
+# MESS 1.0 — Conditions de sortie de la remise logicielle
 
-[Inventaire](inventaire.md) · [Matrice des besoins](matrice.md) · [Lots et arbitrages](plan-realisation.md)
+[Inventaire](inventaire.md) · [Matrice](matrice.md) · [Arbitrages](arbitrages.md) · [Lot 9](../../backlog/planning/mess-10-residuel.md)
 
-**Inventaire approuvé et publication documentaire autorisée.** L’approbation porte aussi sur le principe
-du plan. Les huit PBI restent Ouverts, date N/A. I01, I03 et C11 restent ouverts.
-L’opérateur doit pouvoir effectuer la séquence complète, reconnaître un refus, préserver la preuve
-et revenir à un état sûr avec la seule remise et les ressources approuvées.
+Le projet remet à l’architecte organique un logiciel vérifiable et exploitable hors ligne,
+ses preuves et les moyens de réaliser la recette. La vérification proportionnée ci-dessous
+remplace la répétition générale des huit recettes sur banc. La qualification exhaustive
+du SHA de livraison demeure obligatoire. Aucune de ces étapes ne signe un PV du site.
 
-## Des études aux décisions résiduelles
+## 1. Entrées du lot 9 et responsabilités
 
-Les études des lots 1 et 2 sont terminées. Le [plan courant](plan-realisation.md#ordre-et-capacité)
-autorise la préparation en parallèle selon les seules entrées nécessaires. Les [arbitrages](arbitrages.md)
-R3 et TEC-16 F3 restent ouverts. Une remise intermédiaire pour revue inventorie ses manques et ses
-restrictions. Elle ne satisfait pas la sortie complète.
-
-## 1. Avant d’engager la répétition générale
-
-Le responsable de recette et le relecteur examinent les pièces ci-dessous. Pour chaque ligne,
-consigner référence, version, résultat du contrôle, responsable, réserve et décision. Un moyen indispensable
-absent empêche la répétition complète. Un essai partiel peut éclairer une décision, avec sa portée indiquée.
-
-| Condition d’entrée | Preuve à exiger du projet sur banc isolé |
+| Responsable | Contrôle et conséquence |
 | --- | --- |
-| Couverture | Chaque ligne et sous-variante des huit matrices est reliée à un moyen de la matrice commune, une procédure figée, un témoin et une pièce attendue. Arbitrages tracés, dont F6, F15, C4, R1–3 et R10. |
-| Remise pilote | Version et SHA du banc, deux packages authentifiés de répétition avec leurs reçus, liste des migrations et compatibilité, preuves de sélection et d’intégrité. Références distinctes du futur choix final. |
-| Environnement | Hôte vierge, destinations restaurables, stockage suffisant pour sources, lots, journaux et preuves. Identités et ACL exercées, horloges, flux autorisés et règles de coupure vérifiés. Autorités du banc désignées. |
-| Runtime | Une seule distribution privée admissible par hôte, préprovisionnée, vérifiée selon le cadre autorisé du banc. Versions et limites documentées. Aucun Python de contribution substitué à I01. |
-| Instruments | ZIP 071 intact, compléments approuvés séparément, versions, empreintes, sources de confiance, notices et plans par clone. Essai nominal, véritable refus et arrêt borné pour chaque moyen à risque. |
-| Données | Chaque état G0–G6 et G-A/S/N/J/R requis peut être reproduit, contrôlé et retrouvé. Inventaires d’alias, ID, rôles, relations, dates, états, volumes, témoins protégés et négatifs séparés. |
-| Épreuves hors écran | Lecture indépendante avant/après, contrôles des textes et origines, incident de service avec statut observé, frontières TLS/proxy et CSRF, traces SMTP, arrêt ciblé, purge, barrières, ordre C-n et schémas démontrés dans la portée requise. |
-| Disponibilité et retour | Créneaux réels réservés, comptes distincts, relais confiné et boîtes, droit de lecture des traces, sauvegarde et restauration témoin réussies avant geste destructif, procédures d’urgence testées. |
-| Opérateur tiers | Personne n’ayant pas conçu les moyens, observateur, exploitant habilité et relecteur identifiés. Remise utilisable en lecture locale, aucune instruction orale indispensable. |
-| Dossier de preuve | Trame P0, exemples de refus et de retour sûr, PV vierges, bordereau d’empreintes et zone privée sous ACL. Un second lecteur sait retrouver une pièce depuis une variante et inversement. |
+| Distribution | Désigner le candidat et la précédente compatible. Vérifier SHA complets, archives, reçus, filiation, schémas, migrations, dépendances locales, licences, configuration et inventaire des externes. Conserver les ancres indépendantes. Un couple douteux bloque. |
+| Recette et Sécurité | Rattacher aux entrées exactes les preuves des lots 1–8 et les tests de non-régression. Réexaminer tout changement d’octets, de profil, de scénario ou de dépendance. Compléter uniquement les contrôles affectés ou manquants. Aucun transfert de verdict à un autre SHA. |
+| Exploitation projet | Hôte isolé autorisé, stockage local, identités et ACL minimales, données fictives, horloges, origines, PKI de banc, coupure Internet et procédure d’arrêt. Véritables refus sur copies jetables, sauvegarde vérifiée avant tout geste destructif. |
+| Opérateur tiers et relecteur | Utiliser la copie remise, sans appui oral des concepteurs. Conserver les gestes, résultats et preuves expurgées, y compris en cas d’échec. |
+| MESS | Fournir et autoriser les ressources du site D1–5, décider des paramètres institutionnels et signer ses propres PV. Les habilitations et résultats du banc restent limités au banc. |
 
-Les habilitations de banc couvrent exclusivement le banc. Les [réserves I01 et I03](../../operations/installation-prerequisites.md)
-restent du ressort du MESS. Documenter les différences entre banc et cible. C11 ouvert interdit de promettre
-des objectifs non décidés. Une exigence de site décidée devient une entrée de la variante correspondante.
+**I01, I03 et C11 restent ouverts.** [Prérequis et responsabilités](../../operations/installation-prerequisites.md).
+Aucune installation sans admission vérifiée du seul runtime Python privé pour l’environnement
+concerné. Refuser avant toute mutation si le permis manque ou diverge. Ne pas distribuer
+les octets refusés du banc. La remise hors runtime peut précéder I01, qui conditionne
+toute installation MESS. I03 qualifie la pose et les services sur l’infrastructure réelle.
+C11 relève des autorités du site. Sans objectif décidé, publier les observations et leurs
+limites. Un objectif applicable non démontré interdit la conclusion de conformité correspondante.
 
-## 2. Contenu à remettre à l’opérateur de répétition
+## 2. Contenu à remettre à l’opérateur
 
 - **Entrée locale.** Sommaire par PBI et scénario, ordre des opérations, glossaire des chemins et variables,
   version, taille, empreinte de chaque pièce et liste des références de traçabilité sans action requise.
@@ -49,7 +37,7 @@ des objectifs non décidés. Une exigence de site décidée devient une entrée 
   [028](../../operations/installation-guide.md), [066](../../operations/operations-guide.md), 024, 025,
   063, O01–O08, 065, [CHG](../../operations/operations-load-protocol.md), [REP](../../operations/operations-continuity.md),
   notices des instruments et procédure d’accès au schéma et à Swagger locaux.
-- **Par variante.** Une fiche avec acteur et identité OS, droits, clone, état de départ, valeurs de site
+- **Par variante applicable.** Une fiche avec acteur et identité OS, droits, clone, état de départ, valeurs de site
   à renseigner, commande exacte ou geste illustré, durée et borne d’arrêt, codes attendus, comparaison,
   preuve à conserver, diagnostic par phase, retrait du dispositif et R0. Les opérateurs renseignent les
   paramètres approuvés. Le projet fournit les plans, requêtes, contrôles et procédures prêts à appliquer.
@@ -57,44 +45,31 @@ des objectifs non décidés. Une exigence de site décidée devient une entrée 
   à part configuration, permis, accès, PKI, données, lots et témoins négatifs sous droits minimaux.
   Ne placer ni preuve ni pièce additionnelle dans une archive authentifiée, un lot O07 fermé ou sa copie.
 
-## 3. Déroulé d’une répétition complète
+## 3. Vérification proportionnée hors ligne
 
-1. **Partir sans assistance.** L’opérateur reçoit uniquement les éléments contrôlés. Interdire Internet
-   avant la pose et pendant toute la campagne, y compris côté client. Vérifier les témoins de visibilité
-   et de blocage. Aucun assistant IA, checkout Git, environnement de développement, Node/npm, Docker,
-   deuxième Python, téléchargement ou compilation sur cible. Utiliser Windows, PowerShell, navigateur,
-   composants admis et dépendances locales du package. TEC-17 est produit en amont et relu hors ligne.
-2. **Poser et utiliser.** Refaire 032 sur état vierge, ses contrôles de relance et refus sur copies.
-   Après constat de pose, parcourir 068 depuis un profil froid jusqu’à R0, avec traces continues,
-   échéance due et remises réelles. Distinguer les défauts constatés A1/A2 ou R1/R2 des contre-épreuves
-   contrôlées. Ne pas introduire de dépendance extérieure pour créer un défaut.
-3. **Exercer les parcours.** Sur clones indépendants, dérouler 033, 069 et 070, refus inclus.
-   Pour reprendre FON-17, vérifier SHA, installation, configuration utile, rôles, états, date D et pièce.
-   Établir les attendus des résultats depuis les faits persistés avant lecture API puis UI.
-   Pour FON-15, séparer Analyse qui conserve la restitution et ouverture directe qui force Graphique.
-   En 15c, A3/v2 admissible passe de 6 à 5, A=2→0→5 et B=8→7. Vérifier ID, rang, date initiale,
-   provenance et nombre de points inchangés. Sur clone indépendant, exiger le refus PASS-003 de
-   révision de A2/v1 archivée et l’absence d’effet. Garder les deux verdicts séparés.
-4. **Exercer les observations UX.** Vérifier les vingt combinaisons thème/palette prévues, les dix choix,
-   les couleurs composées, le focus et les seuils 4,5:1, 3:1 et 1,15:1 selon leur usage. Mesurer aux tailles
-   du cahier, dont faible hauteur et passation étroite, zoom natif 100 → 200 → 100 et débordement.
-   Distinguer tactile manuel et émulation de notation. Conserver les états avant, refus, réessai et succès.
-5. **Sécurité.** Sur 034, constater le nominal de chaque frontière avant sa variation. Tester une cause
-   par copie. Documenter séparément client, frontal, pair et application. Pour 11.1, reprendre I2 seulement
-   si les deux files, tâches, réception, topologie et jeu concordent. Exercer les incidents, la purge
-   et ses refus sur clones dédiés avec les autorisations correspondantes.
-6. **Concurrence.** Séparer 08, les 21 ordres de 09, les neuf passages de 10-N et les quatre variantes
-   de 12. Laisser les workers prévus en nominal, les suspendre pour les injections selon la fiche.
-   Relever le calendrier et l’identité des cinq tâches, sans chevauchement ni rattrapage en rafale.
-   Conserver les observations du client indépendant pendant le redémarrage de l’hôte.
-7. **Reprise.** Trois chaînes de capture sous charge puis restauration du lot de même index.
-   Trois autres sources pour O06 puis retour sur précédente. Collecter A, B, U selon la chaîne,
-   les commits concurrents, les externes et la disposition SMTP. Vérifier les quatorze refus F1–F3,
-   F1–F6 et F1–F5 de TEC-14, 15 et 16, avec leurs sous-cas et copies propres.
-   Distinguer refus de schéma, de provenance, d’intégrité et de point. Aucune bascule réelle.
-8. **Conclure à deux.** Faire reconstituer une exécution, un refus et une interruption depuis les seules
-   pièces. Toute intervention d’un concepteur, improvisation de commande ou preuve introuvable est un écart
-   d’autonomie. Corriger en amont après accord et répéter les étapes dépendantes sur état initial vérifié.
+1. **Authentifier la copie.** Sur poste isolé, retrouver localement une procédure, un témoin,
+   un refus et sa preuve dans les deux sens. Contrôler bordereau, ancres et octets, montrer
+   le refus d’une substitution sur copie. Aucune aide IA, Internet, source Git, compilation,
+   Node/npm, Docker, téléchargement ou seconde installation Python sur cible.
+2. **Installer et démarrer.** À partir du dossier seul, sur état vierge admis, vérifier préflight,
+   droits, pose, configuration, initialisation et diagnostic. Observer HTTPS, statiques,
+   connexion et accès autorisé, puis un refus hors périmètre sans mutation. Contrôler les
+   tâches et les files, l’arrêt propre, le redémarrage sans doublon et l’absence de sortie Internet.
+3. **Vérifier la sécurité.** Rattacher les preuves à la version livrée pour secrets et rotation,
+   TLS, proxy, CSRF, sessions, permissions et isolation des organisations, stockage SQLite,
+   Journal, rétention, purge et non-rejeu SMTP. Refaire les contrôles affectés sur banc admis.
+   Une fuite, une autorisation indue ou une protection non démontrée bloque la remise.
+4. **Récupérer les données.** Sauvegarder par O07, vérifier avant et après transfert et
+   restaurer réellement par O08 sur clone neuf. Appliquer [R2 et R3](arbitrages.md).
+   Vérifier A, absence de B, schéma, intégrité/FK, provenance, Journal, fichiers, HTTPS,
+   files et trois tâches suspendues. Refuser un lot altéré avant effet. Retrouver la trace
+   O06 et la preuve de retour 065 au couple compatible, les refus et le traitement de B/U.
+   Rejouer la chaîne si le couple ou les entrées pertinentes changent. Aucun ancien service
+   sur schéma incompatible. TEC-16 F3 suit R10, sans équivalence avec TEC-15 F3.
+5. **Conclure à deux.** À partir des seules pièces, expliquer un incident, isoler l’échec,
+   trouver la reprise et vérifier R0. Un lien indispensable inaccessible, un secret exposé,
+   un geste improvisé ou une dépendance à l’auteur empêche la sortie. Corriger et revérifier
+   les étapes dépendantes. Ne jamais comptabiliser une lecture comme une exécution.
 
 ## 4. Arrêt, diagnostic et remise en état
 
@@ -111,25 +86,33 @@ des objectifs non décidés. Une exigence de site décidée devient une entrée 
 
 ## 5. Décision de sortie
 
-Un enregistrement par scénario, rôle, variante, ordre et répétition relie campagne, SHA, version, clone,
+Pour chaque contrôle exécuté, relier scénario, rôle, variante, ordre si applicable, SHA, version, clone,
 instrument, paramètres non sensibles, prévu, observé, preuve et signataires. Indiquer les sources UTC,
 écarts d’horloge et durées monotones. Conserver les traces expurgées et empreintes non sensibles sous ACL
 pour la durée décidée. Exclure cookies, secrets et leurs empreintes, jetons, liens signés, corps SMTP,
 captures réseau brutes et données réelles. Référencer séparément les pièces privées et leur détenteur.
 
-- Charge évaluée par fenêtre de départ, drainage et appels franchissant les bornes identifiés.
+- Pour les essais de charge du site, identifier départs, drainage et appels franchissant les bornes.
   Recalculer n, P50/P95 au rang supérieur et maximum par type et issue. Signaler les trous.
   Aucune extrapolation d’un débit nominal depuis une fenêtre interrompue.
 - Reprise mesurée du déclenchement au dernier contrôle réussi de service et données. Rapporter aussi
-  l’écart entre incident et dernier commit retrouvé, les absences autorisées, les incertitudes et les
-  bornes d’interruption. Sans corrélation suffisante, laisser la conclusion ouverte.
+  l’écart entre incident et dernier jalon validé retrouvé, les absences autorisées, les incertitudes et les
+  bornes d’interruption. Séparer la mesure de perte indéterminée du verdict d’intégrité.
 - **Non exécuté** sans observation. **Bloqué** si un prérequis ou une observation indispensable manque.
   **Échoué** si défaut, effet interdit, seuil applicable dépassé ou preuve exigée défaillante selon la fiche.
   **Passé** exige les preuves complètes et R0, y compris pour un refus au bon endroit sans effet interdit.
 
-**Constitution définitive proposée seulement après** répétition autonome complète, revue indépendante,
-aucune variante indispensable bloquée ou en échec, écarts corrigés et retestés, et visa produit.
-Au gel, désigner et authentifier le couple final, rapprocher les preuves par SHA, refaire les contrôles
-affectés par toute différence, vérifier la qualification exhaustive exacte et réouvrir le dossier local
-après transfert. L’ouverture cible reste soumise aux visas P0, I01/I03 et aux PV d’entrée propres à chaque
-recette. Les PV de répétition restent identifiés comme tels. Aucun GO de mise en production n’en découle.
+**Sortie du projet.** Exiger le compte rendu autonome, la revue indépendante et le visa
+produit, sans défaut bloquant ni preuve indispensable manquante. Figer les octets et rattacher
+CI verte, [qualification exhaustive réussie et promotion](../ci.md) au SHA complet exact,
+avec l’artefact correspondant. Vérifier le bordereau et l’ouverture locale après transfert.
+Tout changement impose de recontrôler ce qu’il affecte et de qualifier le SHA effectivement livré.
+
+**Qualification institutionnelle.** Le MESS exerce sous ses habilitations les contrôles réels
+de stockage, comptes, certificats, réseau, relais et postes, puis les recettes selon leurs
+[prérequis](../../backlog/planning/mess-dependances.md). Après 032 et 068, il consigne
+les PV métier et UX 033/069/070, sécurité 034, concurrence et charge 071 et reprise 072.
+Les fenêtres CHG, incidents, trois captures et restaurations REP et trois retours sur sources
+distinctes restent au site, avec les limites [TEC-09, R3 et R10](arbitrages.md).
+Aucune clôture automatique des PBI. Seul [MEP-035](../../backlog/tracking/mess-jalon.md)
+porte la décision institutionnelle. **La remise logicielle ne vaut pas GO de production.**

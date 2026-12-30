@@ -62,8 +62,8 @@ Les dépendances canoniques restent dans les sources. La vue distingue les entr�
 | [MEP-069 — Recette notation](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | Planification→passation→révision, saisie, versions/provenance et UX sur candidat |
 | [MEP-070 — Recette résultats](../source/mess/f19.md) | Non prêt : 068/environnement ; autres prérequis acquis | PV Results/Pilotage par rôle, compatible et contextualisé sans fuite |
 | [MEP-034 — Recette sécurité](../source/mess/f20.md) | Non prêt : 068 et environnement ; 031 et acquis sécurité conservés | TLS/CSRF/secrets/scopes/SMTP/purge et refus sans effet sur candidat |
-| [MEP-071 — Recette SQLite](../source/mess/f20.md) | Cycle 063 utilisable sur banc. Recette en attente de 068 et de l’environnement. 031/010/040 acquis | Protocole de référence, invariants sous charge et limites mesurées, aucune capacité MESS présumée |
-| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031, 064 et 065 acquis. Dépendance aux jeux J2/J3 levée sur banc et [réemploi autorisé](../../quality/autonomie-mess/lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Attente de 068, de la clôture 027, du candidat et du clone de recette. I01, I03 et C11 ouverts. [R3 bloqué après étude de C](../../quality/autonomie-mess/r3-option-c.md) et TEC-16 F3 en attente de deux schémas distincts | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
+| [MEP-071 — Recette SQLite](../source/mess/f20.md) | Cycle 063 utilisable sur banc. Recette en attente de 068 et de l’environnement. 031/010/040 acquis. [Cinq ordres TEC-09 sur site, seize compléments exclus](../../quality/mep-071/matrice.md) | Protocole de référence, invariants sous charge et limites mesurées, aucune capacité MESS présumée |
+| [MEP-072 — Exercice reprise](../source/mess/f20.md) | 031, 064 et 065 acquis. Dépendance aux jeux J2/J3 levée sur banc et [réemploi autorisé](../../quality/autonomie-mess/lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Attente de 068, de la clôture 027, du candidat et du clone de recette. I01, I03 et C11 ouverts. [R3 sur intégrité, cohérence et restauration effective. TEC-16 F3 reporté avant livraison de la première évolution réelle du schéma](../../quality/autonomie-mess/arbitrages.md) | Incident/upgrade/reprise exacts, intégrité/provenance et mesures selon C11 |
 
 ## Gouvernance et décisions réservées
 
@@ -72,7 +72,7 @@ C01/C02/C03 restent des décisions produit distinctes. C05 et son découpage son
 séparément par le responsable produit le 2026-11-14, sans validation externe MESS, sous rétentions existantes.
 Les [moyens du lot 6](../../quality/autonomie-mess/lot-6/README.md) sont visés dans le périmètre démontré sur banc pour 033, 069, 070 et 034.
 Les deux poses de banc étayent les profils H2, les contrôles HTTP et les deux pairs T2.
-Restent les confirmations sur profils autorisés et les cellules UX manuelles.
+Le MESS confirme les profils réels et les cellules UX manuelles sur site.
 [Lot 7 visé sur banc](../../quality/autonomie-mess/lot-7/README.md) sur les preuves de `d718ef4`.
 L’attente des moyens M1 (remises de 5/6 et 8b/8d/8f/8g), M3 (08-G et 8c) et L1 (8f) est levée
 pour la préparation. M2/M3 alimentent les incidents 034/071 et L1–3 la rétention 034/072.

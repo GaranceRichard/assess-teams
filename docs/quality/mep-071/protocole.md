@@ -14,7 +14,7 @@ date **N/A**. I01, I03 et les décisions contractuelles C11 restent ouvertes.
 
 ## Périmètre et preuve attendue
 
-Exercer TEC-08 (configuration, contention et rollback), TEC-09 (conflits et provenance),
+Exercer TEC-08 (configuration, contention et rollback), TEC-09 (conflits et provenance, [cinq ordres sur site](matrice.md)),
 TEC-10 (charge, stabilité et disponibilité) et le volet arrêt/redémarrage de TEC-12
 sur le fichier SQLite local du candidat, partagé par l’API et ses workers. Les succès
 autorisés persistent une fois avec leurs effets attendus. Toute corruption, perte,

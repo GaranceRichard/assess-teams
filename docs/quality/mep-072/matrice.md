@@ -4,7 +4,7 @@
 [MEP-031, TEC-14 à TEC-16](../technical-acceptance-recovery.md) ·
 [P0, G-R et R0](../technical-acceptance-protocol.md).
 
-Créer un PV par ligne et par répétition. Les variantes de refus sont indépendantes. Figer la
+Sur site, créer un PV par ligne applicable et par répétition. Les variantes de refus sont indépendantes. Figer la
 commande exacte, les valeurs, le code, le témoin, le point d’injection et sa limite avant action.
 Les diagnostics supposent que les entrées franchissent les contrôles qui précèdent la frontière visée.
 
@@ -12,8 +12,8 @@ Les diagnostics supposent que les entrées franchissent les contrôles qui préc
 
 | ID / répétitions | Actions | Attendu et pièces |
 | --- | --- | --- |
-| TEC-14 N / R1, R2, R3 | O07 create pendant CHG-REF-01 à deux clients, verify avant et après transfert du lot fermé. | Codes 0, UUID inédit, SHA exact, inventaire complet, ACL, octets identiques sur stockage distinct. Source cohérente, preuve des écritures concurrentes et temps séparés. Relier au TEC-15 N du même index. |
-| TEC-15 N / R1, R2, R3 | Incident simulé, point autorisé, O08 sur clone neuf, services seuls. | Codes 0, JSON `restored`, SQLite intègre, FK sans violation. A présent et B absent. Commits concurrents complets ou absents, avec leur provenance et leurs effets. HTTPS, données, fichiers, trois tâches suspendues, mesures et rapprochement SMTP. |
+| TEC-14 N / R1, R2, R3 | O07 create pendant CHG-REF-01 à deux clients, verify avant et après transfert du lot fermé. | Codes 0, UUID inédit, SHA exact, inventaire complet, ACL, octets identiques sur stockage distinct. Source cohérente, traces des appels et effets observables et temps séparés. Relier au TEC-15 N du même index. |
+| TEC-15 N / R1, R2, R3 | Incident simulé, point autorisé, O08 sur clone neuf, services seuls. | Codes 0, JSON `restored`, SQLite intègre, FK sans violation. A présent et B absent. Cohérence transactionnelle des effets observables, provenance et incertitudes documentées. HTTPS, données, fichiers, trois tâches suspendues, mesures et rapprochement SMTP. |
 | TEC-16 N / R1, R2, R3 | O06 de la précédente au candidat, sur trois autres sources. B/U distincts après le lot pré-upgrade. MEP-065 sur trois clones différents. | Codes 0, trace complète liée au lot, états de version/schéma/configuration/données attendus. A présent, B/U absents du clone et conservés sur source arrêtée. Reçu de la précédente, fichiers, sondes, files et mesures. |
 
 ## Refus et points d’arrêt
@@ -31,7 +31,7 @@ Les diagnostics supposent que les entrées franchissent les contrôles qui préc
 | TEC-15 F6 | Utiliser une destination témoin occupée, une fois avec une base, une fois avec un auxiliaire. | Code 1 `DESTINATION_EXISTS`. Empreinte à froid et état du témoin préservés. |
 | TEC-16 F1 | Altérer un fichier géré d’une copie jetable du package d’arrivée et appeler son vérificateur indépendant. Variante séparée : présenter une release précédente divergente à MEP-065. | Code 1 de l’entrée d’intégrité ou du rollback. Refus avant exécution du package non authentifié ou avant drainage/installation du clone, état SQLite préservé. |
 | TEC-16 F2 | Garder trace achevée et ancres, déplacer le lot attendu de la racine d’une source jetable vers la quarantaine privée. Lancer MEP-065. | Code 1, refus à la récupération du snapshot. Aucun drainage source ni copie installée, même si le contrôle du clone a une trace partielle. |
-| TEC-16 F3 | Appliquer la contre-épreuve code/schéma ci-dessous. Comparer le diagnostic de la version précédente sur son schéma puis sur celui du candidat. | Code 21 MEP-025 sur le témoin incompatible, vérifications de configuration, d’admission et de pose passées. Garder distincte la preuve du retour MEP-065 sur son lot lié à O06. |
+| TEC-16 F3 | Reporté en 1.0 sans écart réel, non exécuté. Appliquer la contre-épreuve code/schéma ci-dessous. Comparer le diagnostic de la version précédente sur son schéma puis sur celui du candidat. | Code 21 MEP-025 sur le témoin incompatible, vérifications de configuration, d’admission et de pose passées. Garder distincte la preuve du retour MEP-065 sur son lot lié à O06. |
 | TEC-16 F4 | Variante O06 : incompatibilité de migrations, échec transactionnel ou de service pendant O06 avec injection approuvée. | Code 1 sur refus contrôlé, phase et état effectif. Sur interruption externe, relever le mode d’arrêt et la dernière phase. Maintenir les barrières et appliquer O06. MEP-065 exige une trace achevée. |
 | TEC-16 F5 | Sur deux essais, fournir une empreinte attendue de trace erronée ou présenter un autre point valide à MEP-065. | Code 1, `upgrade-trace-anchor` ou `upgrade-point-mismatch`. Refus avant drainage ou installation SQLite, lots et témoins préservés. |
 
@@ -83,8 +83,8 @@ n’est démarré sur la nouvelle base.
   couvert par F5. Le lot à table indépendante est rejeté au plan O06 avant une trace achevée.
   Aucun de ces deux gestes ne démontre un refus de schéma par la commande rollback.
   Le diagnostic prouve le garde de schéma et le nominal MEP-065 prouve le chemin de retour.
-  Un écart réel non disponible laisse F3 bloqué. Toute exigence de preuve supplémentaire
-  en bout de chaîne reste à arbitrer avant la remise.
+  [R10](../autonomie-mess/arbitrages.md) impose un résultat concluant avant de livrer
+  la première évolution réelle du schéma. Un graphe identique ne prouve aucun refus.
 
 ## Diagnostic et comparaison
 
@@ -145,9 +145,10 @@ if ((Get-FileHash -Algorithm SHA256 -LiteralPath $fichierClone -ErrorAction Stop
 - Exiger exécution PowerShell sans erreur et empreinte identique. En cas d’échec, isoler le
   fichier du clone et suspendre la reprise. Conserver les références et pièces privées.
 - Relire connexion et résultats avec les rôles autorisés, puis notes, snapshots/lignées, auteurs,
-  Journal, fichiers et files avec les lectures approuvées à P0. Faire correspondre chaque commit
-  à sa mutation, son activité et son intention, quand présentes. Relever les absences approuvées
-  et les états Beta. L’absence d’un moyen de corrélation fiable bloque la preuve.
+  Journal, fichiers et files avec les lectures approuvées à P0. Rapprocher chaque mutation observable
+  de son activité et de son intention applicables. Vérifier les états Beta. Documenter
+  les absences autorisées et les écritures indécidables selon [R3](../autonomie-mess/arbitrages.md).
+  Un ordre inconnu seul ne bloque pas. Un invariant invérifiable bloque, un effet partiel échoue.
 - Rapprocher les intentions, états récupérés, identifiants de messages et acceptations du relais
   fictif. Une remise absente de la base reprise peut avoir été acceptée par le relais.
   Conserver le rapprochement et chaque incertitude selon [O04](../../operations/operations-lifecycle.md#o04--smtp-et-échéances).

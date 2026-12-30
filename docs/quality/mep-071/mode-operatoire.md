@@ -107,7 +107,7 @@ collectes O03 sont identifiées comme telles.
    signal de libération et le garde-fou du protocole. Exercer le refus au commit
    et les branches workers/SMTP. Collecter les diagnostics et états, libérer et
    joindre chaque pair. **Bloqué** sans inspecteur et injecteurs.
-2. **TEC-09.** Charger l’état initial par combinaison et les rôles indiqués.
+2. **TEC-09.** Pour les [cinq ordres retenus](matrice.md), charger l’état initial et les rôles indiqués.
    Déclencher les pairs selon la barrière prévue, consigner l’ordre effectif et
    comparer chaque invariant de la matrice après fermeture. **Bloqué** sans
    remise des barrières et du relevé de preuves.

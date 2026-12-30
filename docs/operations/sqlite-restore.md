@@ -108,8 +108,8 @@ Invoke-AssessCycle restart --services-only --runtime-admission $admission --ca-f
 
 Exiger `running-with-workers-suspended`, le succès des sondes MEP-025 et les trois
 tâches inactives et désactivées. Relire la base en lecture seule. Rapprocher le jalon A,
-l'absence de B et l'inventaire des commits concurrents avec les journaux, les lignées,
-les passations, les résultats, les files et les fichiers requis. Pour chaque commit,
+l'absence de B et les effets concurrents observables avec les journaux, les lignées,
+les passations, les résultats, les files et les fichiers requis. Pour chaque effet établi,
 vérifier que ses écritures, son activité et son intention sont présentes ensemble
 ou absentes ensemble. Consigner les écarts et leurs effets externes dans la preuve privée.
 
@@ -118,7 +118,8 @@ Selon [MEP-022](operations-continuity.md#mesures-et-bornes), démarrer un
 Relever les temps cumulés de décision, arrêt, vérification/copie, démarrage, sondes
 et contrôle final des données. Arrêter le chronomètre au dernier contrôle réussi.
 Sur un essai interrompu, relever la durée écoulée et la phase en cause.
-Identifier le dernier commit retrouvé par son UTC observée et calculer l'écart
+Consigner à part les écritures indéterminées selon [R3](../quality/autonomie-mess/arbitrages.md).
+Identifier le dernier jalon validé retrouvé par son UTC observée et calculer l'écart
 avec l'UTC de l'incident. Joindre la précision retenue, la fenêtre de capture,
 les observations d'interruption de service et les effets des commits absents.
 Ces mesures décrivent les essais. Les objectifs RPO/RTO MESS relèvent de C11.

@@ -29,16 +29,21 @@ L'[incident CI du 11 novembre 2026](ci-incident-20261111/sqlite.md) est document
 
 ## TEC-09
 
+En MESS 1.0, [l’arbitrage TEC-09](autonomie-mess/arbitrages.md) maintient les 21 ordres,
+leurs invariants et les tests MEP-040. Pour la recette cible, retenir les deux compléments
+réalisés et les trois ordres sans ajout de la [matrice 071](mep-071/matrice.md).
+Les seize compléments B exclus ne sont ni requis pour la remise ni réputés passés sur cible.
+
 | Champ | Contenu |
 | --- | --- |
 | Identifiant / objectif | TEC-09 — Exclure les doubles effets incompatibles en préservant opérations compatibles et provenance. |
 | Références | [MEP-040 : invariants](../operations/sqlite/critical-conflicts.md), [matrice exhaustive des combinaisons](../operations/sqlite/critical-conflicts-matrix.md), [méthode et preuves](../operations/sqlite/critical-conflicts-validation.md). |
 | Préconditions | P0 ; TEC-08 nominal, G-S avec clone par combinaison ; Superadmin pour dernier Admin, Admin/Coach selon droit ; harness cible à barrières MEP-071 approuvé, aucun `select_for_update` considéré comme verrou de ligne SQLite. |
 | Données | Run complétable, run commencé et note initiale, modèle source/copies/brouillon/active, organisations avec deux puis trois Admins ; relevé complet provenance, compteurs, questions/lignées, activités et intentions. |
-| Procédure | 1. Rejouer chaque ligne de la matrice MEP-040 en fixant l'ordre lecture/verrou/commit par barrières et en notant cet ordre. 2. Couvrir deux finalisations, finalisation/note, finalisation/copie ; deux copies, validation/copie source courante ou archivée, deux validations, validation/édition, renommage/copie, suppression source/copie. 3. Couvrir désactivation/rétrogradation/retrait/DELETE avec deux Admins, puis cas compatible avec trois. 4. Après fermeture des pairs, relire par connexion neuve les invariants de chaque ligne ; répéter la finalisation après commit pour distinguer idempotence et double effet. |
+| Procédure | Rapprocher les 21 lignes des preuves MEP-040. Sur site, jouer les cinq ordres retenus, relever lecture, verrou et commit selon le cas. Après fermeture des pairs, relire par connexion neuve les invariants de chaque ligne ; répéter la finalisation après commit pour distinguer idempotence et double effet. |
 | Injection | Chevauchements contrôlés et précondition modifiée avant engagement du service ; écrivain prolongé et lecteur empêchant commit selon TEC-08. Aucun changement de tests pour reproduire un résultat supposé de l'incident CI. |
 | Attendu | Résultats exacts par ligne : finalisation durable unique et répétition 200 sans nouvelle activité ; note tardive 400 ou BUSY documenté ; deux copies compatibles 201 avec numéros successifs, une active ; deux validations : 200 puis 400 ; source disparue : 404 sans numéro consommé ; dernier Admin protégé, un seul succès sur deux pertes incompatibles. |
-| Seuil | Invariants exacts MEP-040 pour chaque ligne et ordre prescrit, avec clone vierge par combinaison. Zéro double effet ni corruption ; consigner chaque exécution et chaque absence de preuve. Les trois répétitions par palier CHG-REF-01 concernent TEC-10. |
+| Seuil | Invariants exacts MEP-040 pour chaque ordre applicable, avec clone vierge par combinaison. Zéro double effet ni corruption ; consigner chaque exécution et chaque absence de preuve. Les trois répétitions par palier CHG-REF-01 concernent TEC-10. |
 | Refus | Perdant conserve note/identité/liens et ne produit ni copie partielle, numéro consommé, Journal ou notification de faux succès ; auteur/date/snapshots conservés. Deux 200 idempotents ne sont pas deux premières finalisations. Un refus artificiel de copie d'ancienne version est aussi un échec. |
 | Preuves | Tableau combinaison/ordre réel/statuts, barrières et corrélations, inventaire avant/après de tous les invariants de la matrice, intégrité finale. Refus métier distingué du BUSY technique. |
 | Remise en état | R0 ; conserver le clone de preuve de chaque combinaison, puis recréer un état initial identifié ; aucune édition manuelle de provenance ni réactivation cachée d'Admin. |

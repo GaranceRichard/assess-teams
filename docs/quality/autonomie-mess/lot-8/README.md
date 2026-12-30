@@ -8,7 +8,7 @@ La qualification du candidat et du site, les PV et la décision MEP-035 restent 
 | --- | --- | --- |
 | 8a · C6 | [Sonde locale HTTPS et cinq tâches](supervision.md), [89 mesures](mesures.md) et [contre-lecture](sonde.md). | Poste client physiquement distinct pendant redémarrage hôte, passes normales et collecte à la minute en charge. Conserver les trous et recalculer les mesures. |
 | 8e · R4, R6 et R7 | [Refus O07/O08](refus.md), dont calcul d’espace sur taille logique, Ctrl+C sur BUSY avant la première page, préfixe F5 sous R1 et témoin de table pour TEC-15 F3. | Quota ou volume dédié, interruption de la capture dans les conditions requises, diagnostics exacts et refus à confirmer sur le stockage et la remise retenus. |
-| 8g · R8 | [Une chaîne O06 puis retour MEP-065](reprise.md) sur la paire à graphe identique, avec SMTP sans relais. | Rapprochement M1 des deux files et trois chaînes sur de nouvelles sources admises, comptées en 9c. |
+| 8g · R8 | [Une chaîne O06 puis retour MEP-065](reprise.md) sur la paire à graphe identique, avec SMTP sans relais. | Rapprochement M1 des deux files et trois chaînes sur de nouvelles sources admises, en recette MESS sur site. |
 | 8h · R9 | [Cartes et témoins F1, F2, F4 et F5](reprise.md), dont le refus d’une ancre de trace erronée et celui d’un point substitué. | Rejouer les refus sur la remise retenue avec les comptes, autorisations et injections applicables. Maintenir la protection sur trace inachevée. TEC-16 F3 relève de R10. |
 
 L’[arbitrage R2](../arbitrages.md#r2--couverture-du-lot-fermé-et-du-package) accepte la
@@ -20,11 +20,11 @@ reste à figer et à signer par instance avant toute capture.
 - [Lot 7 visé sur banc](../lot-7/README.md), M1 pour les deux files en charge et en reprise,
   M3 pour la panne SMTP en 8c,
   L1 pour les journaux en R5. Les preuves de chaque scénario peuvent être consommées séparément.
-- 8b puis 8d pour les trois captures et transferts en charge. **R3 reste bloqué** faute
-  d’attribution de tous les commits C-n. Ni l’intégrité ni la présence des jalons ne
-  lèvent le blocage de R5. Aucune autorisation de réaliser C.
-- **TEC-16 F3 reste bloqué**. Les deux versions ont les mêmes migrations. R10 nécessite
-  une paire authentifiée avec un écart réel et le diagnostic 21 de la précédente.
+- En recette sur site, 8b puis 8d pour les trois captures et transferts en charge.
+  [R3 révisé](../arbitrages.md) impose l’intégrité, la cohérence transactionnelle et la
+  restauration effective en R5. L’ordre exhaustif des C-n est exclu. C n’est pas engagée.
+- **TEC-16 F3 reporté, non exécuté** à migrations identiques. Avant de livrer la première
+  évolution réelle du schéma, exiger la paire authentifiée et le diagnostic 21 de R10.
 - Conserver les décisions I01/I03 et C11, l’admission du couple final, les visas propres
   aux clones, les preuves du lot 7, les créneaux réels et la qualification du SHA exact.
   [Backlog résiduel](../../../backlog/planning/mess-10-residuel.md) · [Arbitrages](../arbitrages.md)

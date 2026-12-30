@@ -7,6 +7,11 @@ Préparation approuvée et publiable sur décision produit du 12 décembre 2026.
 
 ## Ouverture
 
+Les répétitions ci-dessous appartiennent à la qualification MESS sur site.
+Appliquer les [décisions R3 et R10](../autonomie-mess/arbitrages.md). La restauration effective
+et la cohérence transactionnelle restent dues sans classement exhaustif des commits.
+TEC-16 F3 est reporté et obligatoire avant livraison de la première évolution réelle du schéma.
+
 - MEP-031, MEP-064 et MEP-065 sont acquis au registre. Établir le PV MEP-068 du candidat exact et l’aptitude MEP-027 sur cette remise. Vérifier les interfaces MEP-026 et MEP-063 consommées. [Registre recette](../../backlog/tracking/mess-e04.md) · [registre exploitation](../../backlog/tracking/mess-e03.md).
 - Ouvrir chaque variante avec [P0](pv.md#dossier-douverture), rôles habilités, sources fictives et destinations distinctes sur NTFS local. Vérifier ACL effectives, place disponible, filtrage hors Internet, origines/ports propres, PKI et relais limité aux boîtes de recette.
 - Préparer deux chaînes pour chacune des trois répétitions indépendantes R1/R2/R3 : **candidat → O07 en écriture → clone O08**, et **précédente → O06 vers candidat → clone MEP-065 sur précédente**. Retrouver l’état initial indépendant à chaque répétition. Réserver des copies et destinations jetables pour les refus. Les bases des autres recettes sont exclues.
@@ -90,7 +95,7 @@ $manage = 'import sys; sys.path[:0]=sys.argv[1:3]; from django.core.management i
 
 ## TEC-14 — Capturer et vérifier O07
 
-1. Sur chaque source candidate, créer et relire A. Appliquer le palier à **deux Coachs** [CHG-REF-01](../../operations/operations-load-protocol.md#charge-applicative-définie), sessions/passations distinctes. Quatre lectures puis une note (0/5/10 en rotation), cadence maximale un cycle/s/client. Connexion hors mesure, échauffement 60 s, mesure 300 s, déclenchement O07 à +60 s de la mesure, puis drainage. Utiliser la [remise MEP-071](../mep-071/instruments.md#remise-hors-ligne-à-produire) une fois vérifiée. Prévoir une instance de chaque worker avec une passe par minute sans chevauchement et une échéance due au début de la fenêtre. Relever commits, passes, sondes O03 et décalage réel. Appliquer les bornes de CHG-REF-01.
+1. Sur chaque source candidate, créer et relire A. Appliquer le palier à **deux Coachs** [CHG-REF-01](../../operations/operations-load-protocol.md#charge-applicative-définie), sessions/passations distinctes. Quatre lectures puis une note (0/5/10 en rotation), cadence maximale un cycle/s/client. Connexion hors mesure, échauffement 60 s, mesure 300 s, déclenchement O07 à +60 s de la mesure, puis drainage. Utiliser la [remise MEP-071](../mep-071/instruments.md#remise-hors-ligne-à-produire) une fois vérifiée. Prévoir une instance de chaque worker avec une passe par minute sans chevauchement et une échéance due au début de la fenêtre. Relever appels, effets observables, passes, sondes O03 et décalage réel. Appliquer les bornes de CHG-REF-01.
 2. Exploitant O07, Python et wheels de la source. Geler version, configuration, migrations et fichiers externes, avec écritures SQLite actives. `$configuration` désigne la source et son `paths.backups` privé, séparé et inscriptible.
 
 ```powershell

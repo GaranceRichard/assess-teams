@@ -5,10 +5,10 @@
 [Première lecture Lot 1](../lot-1-ordres.md)
 
 Le réemploi porte sur les **effets vérifiés**, les **signaux réellement capturés** et l’oracle de
-chaque cas. Les 21 dossiers cibles restent à produire. Pour les trois lignes à 0 h, commencer par
-le kit existant et les contrôles indépendants. Dans les autres, ne soumettre B que pour le fait
-précis qui resterait à prouver sur le candidat. Une conclusion instrumentale sur banc exige son
-propre rapprochement avant tout usage en qualification.
+chaque cas. Conserver les 21 rapprochements documentaires du candidat et les tests.
+En [MESS 1.0](../arbitrages.md), seuls les deux compléments réalisés et les trois contrôles
+sans ajout appellent une preuve d’ordre sur site. Les seize autres compléments sont exclus.
+Un fait non observé n’est jamais présumé établi.
 
 Les montants des trois tableaux ci-dessous sont les **estimations initiales** de l’option A.
 Consulter le [reste par ordre](#reste-par-ordre-au-29-décembre-2026) après les deux
@@ -36,7 +36,7 @@ comparaison distincte. Un HTTP 400 générique ne distingue pas la règle réell
 
 ## Passations
 
-| Ordre | Réemploi MEP-040 et kit | Démonstration restante avec l’existant | Fait à arbitrer en B et coût marginal |
+| Ordre | Réemploi MEP-040 et kit | Démonstration restante avec l’existant | Hypothèse initiale en B et coût marginal |
 | --- | --- | --- | --- |
 | `double_finalize` | 040 et 071 observent une complétion 200, BUSY 500 et répétitions 200 à provenance stable, une activité. Les deux lancent le second après une écriture du premier. | G3 complet en cours, contrôler statuts, notes, auteur/date et Journal lors des répétitions des deux acteurs. | Acquitter les deux lectures métier du même run en cours et complet avant le moindre UPDATE. Puis confirmer réussite de la première écriture, BUSY et annulation du second avant le commit du premier. Refuser un départ après l’écriture, même avant commit. **4–6 h**. |
 | `finalize_score` | 040 suspend après l’activité écrite, puis obtient 200/500 BUSY et notes 4/4. | Sur G3, reprendre le contrôle du Journal unique et l’absence de mutation de la note après fermeture. | Rattacher la lecture du second au run encore vu en cours sous son snapshot et le BUSY à l’UPDATE de cette note. Confirmer le point d’écriture atteint par la complétion avant le refus. **2–3 h**. |
@@ -45,7 +45,7 @@ comparaison distincte. Un HTTP 400 générique ne distingue pas la règle réell
 
 ## Versions et verrou technique
 
-| Ordre | Réemploi MEP-040 et kit | Démonstration restante avec l’existant | Fait à arbitrer en B et coût marginal |
+| Ordre | Réemploi MEP-040 et kit | Démonstration restante avec l’existant | Hypothèse initiale en B et coût marginal |
 | --- | --- | --- | --- |
 | `copy_finalize` | 040 tient la complétion par le Journal, puis 200/201, FK v1 et snapshots conservés. | Appliquer G2 + G3, attribuer activités de complétion et copie, vérifier compteur et FK. | Établir le retour de l’UPDATE de verrou du copieur après la complétion et sa lecture effective de v1, reliée au numéro créé. **2–3 h**. |
 | `double_copy` | 040 prouve deux 201, deux copies exactes et activités, v2/v3 et compteur 4 dans sa fixture. 071 a un témoin durable de copie. | Sur G2, distinguer chaque auteur et numéro, comparer index, questions, repères et seule active au compteur initial. | Relier à chacun l’UPDATE de verrou réussi et la relecture source/compteur avant les deux commits. `write_attempt` précède l’exécution. **2–3 h**. |
@@ -66,7 +66,7 @@ actifs dans la projection. E2/E3 complète les relevés par identité, liens, si
 Le complément commun est la relecture après retour du verrou d’identité sous le même fichier.
 Chaque coût ci-dessous couvre la variante propre, avec le socle commun mutualisé.
 
-| Ordre | Réemploi MEP-040 | Démonstration restante avec l’existant | Fait à arbitrer en B et coût marginal |
+| Ordre | Réemploi MEP-040 | Démonstration restante avec l’existant | Hypothèse initiale en B et coût marginal |
 | --- | --- | --- | --- |
 | `double_deactivate` | 200/400, un actif, une désactivation et une intention. | Relire les cibles, l’état du perdant et le signal sur les responsabilités du gagnant. | Rattacher le refus à l’Admin restant vu à la relecture après la première désactivation. **1–2 h**. |
 | `double_demote` | 200/400, un Admin restant, activité de rôle et une intention, sans signal de désactivation. | Prouver gagnant encore actif devenu Coach, et perdant sans changement de rôle ni d’appartenance. | Rattacher le refus à la relecture sous verrou du seul Admin après passage du gagnant à Coach. **1–2 h**. |
@@ -97,32 +97,32 @@ ordre ni la correction TEC-08.
 
 Hypothèse de chiffrage pour Recette, sous réserve du visa des deux moyens sur le même périmètre.
 Heures marginales de réalisation et contre-épreuve sur banc. Zéro signifie aucun développement
-supplémentaire identifié. Les 21 rapprochements et les passages sur cible restent nécessaires.
-Les lignes « à décider » sont des hypothèses de réemploi, sans code ni essai B pour ces ordres.
+supplémentaire identifié. Les seize montants positifs et les extensions communes sont des coûts
+historiques écartés du budget terminal. Chaque ligne indique le fait restant non démontré.
 
 | Ordre | Reste (h) | Pièce réutilisable et limite |
 | --- | ---: | --- |
 | `double_finalize` | 0 | Deux acquittements, BUSY avant commit et deux répétitions vérifiés. Visa attendu. |
-| `finalize_score` | 1–2 | Réutiliser la barrière de complétion. À décider, identifier la note et le snapshot du PUT perdant. |
-| `score_finalize` | 1,5–2,5 | Réutiliser la lecture de complétude. À décider, observer l’UPDATE 9 et l’état durable intermédiaire. |
+| `finalize_score` | 1–2 | Réutiliser la barrière de complétion. Hors 1.0, identifier la note et le snapshot du PUT perdant. |
+| `score_finalize` | 1,5–2,5 | Réutiliser la lecture de complétude. Hors 1.0, observer l’UPDATE 9 et l’état durable intermédiaire. |
 | `stale_score` | 0 | Séquence série 040 et refus motivé à recouper, aucun besoin nouveau. |
-| `copy_finalize` | 1,5–2,5 | À décider, réunir les deux chemins observés et rattacher la lecture de v1 au verrou après complétion. |
-| `double_copy` | 1,5–2,5 | À décider, ordonner deux acquisitions et deux relectures du compteur, avec deux effets attribués. |
-| `copy_validate` | 1,5–2,5 | À décider, recouper la copie avec v2 relue validée, après verrou. |
-| `validate_copy_archived` | 1,5–2,5 | À décider, distinguer v1 archivée de v2 active à la relecture du copieur. |
-| `double_validate` | 1–2 | À décider, prouver le motif de refus après relecture du statut. Aucun gain propre à la copie. |
-| `validate_edit` | 1–2 | À décider, identifier la relecture de l’éditeur et le motif d’immutabilité. |
-| `copy_edit` | 1,5–2,5 | À décider, lier le contenu renommé à la relecture puis à la copie observée. |
+| `copy_finalize` | 1,5–2,5 | Hors 1.0, réunir les deux chemins observés et rattacher la lecture de v1 au verrou après complétion. |
+| `double_copy` | 1,5–2,5 | Hors 1.0, ordonner deux acquisitions et deux relectures du compteur, avec deux effets attribués. |
+| `copy_validate` | 1,5–2,5 | Hors 1.0, recouper la copie avec v2 relue validée, après verrou. |
+| `validate_copy_archived` | 1,5–2,5 | Hors 1.0, distinguer v1 archivée de v2 active à la relecture du copieur. |
+| `double_validate` | 1–2 | Hors 1.0, prouver le motif de refus après relecture du statut. Aucun gain propre à la copie. |
+| `validate_edit` | 1–2 | Hors 1.0, identifier la relecture de l’éditeur et le motif d’immutabilité. |
+| `copy_edit` | 1,5–2,5 | Hors 1.0, lier le contenu renommé à la relecture puis à la copie observée. |
 | `stale_copy` | 0 | Garder la séquence 040 sous réserve d’isoler la cause du 404. |
 | `writer_timeout` | 0 | Garder la tenue et le BUSY du kit, sans déduire le temps interne SQLite. |
 | `commit_rollback` | 0 | État transitoire, refus natif au commit et annulation vérifiés. Visa attendu. |
-| `double_deactivate` | 1–2 | À décider, dernier actif après désactivation et signal du gagnant. |
-| `double_demote` | 1–2 | À décider, rôle Coach du gagnant et relecture du dernier Admin. |
-| `deactivate_demote` | 1–2 | À décider, désactivation vue par le rétrogradant. |
-| `detach_deactivate` | 2–3 | À décider, relecture des membres et identité détachée via E2. |
-| `delete_demote` | 1–2 | À décider, relecture après DELETE logique et conservation des liens. |
-| `put_deactivate_demote` | 1–2 | À décider, relecture après PUT et contrôle de l’identité. |
-| `compatible_admins` | 2–3 | À décider, deux actifs relus, deux commits et deux intentions à attribuer. |
+| `double_deactivate` | 1–2 | Hors 1.0, dernier actif après désactivation et signal du gagnant. |
+| `double_demote` | 1–2 | Hors 1.0, rôle Coach du gagnant et relecture du dernier Admin. |
+| `deactivate_demote` | 1–2 | Hors 1.0, désactivation vue par le rétrogradant. |
+| `detach_deactivate` | 2–3 | Hors 1.0, relecture des membres et identité détachée via E2. |
+| `delete_demote` | 1–2 | Hors 1.0, relecture après DELETE logique et conservation des liens. |
+| `put_deactivate_demote` | 1–2 | Hors 1.0, relecture après PUT et contrôle de l’identité. |
+| `compatible_admins` | 2–3 | Hors 1.0, deux actifs relus, deux commits et deux intentions à attribuer. |
 
 Les deux priorités retirent 6–9 h des 31–50 h unitaires. Estimation de gain supplémentaire
 de 1 h sur la barrière gagnante de `finalize_score` et 0,5 h sur la lecture de
@@ -134,6 +134,6 @@ Le pilote borné, les retours SQL, la confrontation avant commit, le diagnostic 
 relecture indépendante sont disponibles. Prévoir une seule fois par famille retenue
 **2–3 h** pour observer la relecture de version sous verrou et la contredire,
 **3–5 h** pour le verrou d’identité, les membres et le contrôle E2/E3 avec contre-épreuve.
-Ces extensions communes restent à autoriser. Le reste B complet serait **26–45 h**
+Ces extensions communes sont exclues. Le coût écarté est de **26–45 h**
 (4–6,5 j-p arrondis au demi-jour supérieur). Aucun ajout du socle historique de 18–27 h.
-Rechiffrer si le candidat, les preuves admises ou les conditions du banc changent.
+Aucune modification des protections, de leurs tests ou des oracles de refus.

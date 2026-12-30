@@ -10,7 +10,7 @@ Trois sources distinctes `u1`, `u2`, `u3` sont parties d’une image fermée du
 `1cd9e46`. La première a servi à C6, la deuxième à la chaîne ci-dessous, la troisième au
 contrôle de préparation. Les pannes O06 ont leurs propres copies. Les trois passages
 nominaux de recette restent à faire sur **trois nouvelles sources** après les autorisations,
-le rapprochement M1 et les contrôles d’entrée. Les résultats ne se cumulent pas avec 9c.
+le rapprochement M1 et les contrôles d’entrée. Ces passages relèvent du MESS sur site, hors vérification 9c.
 
 Sur le banc, réutiliser les deux poses hors ligne vérifiées sous l’admission de banc.
 Vérifier les identités, les reçus, les arbres des dépendances et les migrations historiques.

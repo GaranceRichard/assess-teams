@@ -83,17 +83,18 @@ inventoriés ; les IDs réellement créés et les commandes finales des outils s
 
 1. Créer et relire un jalon métier A validé ; capturer l'état attendu et les heures de commit observées.
 2. Lancer O07 pendant les écritures du [profil de charge](operations-load-protocol.md), en journalisant
-   les commits fictifs par référence et ordre. Ne modifier ni version ni configuration pendant la copie.
+   les appels et leurs effets observables. Ne modifier ni version ni configuration pendant la copie.
 3. Fermer et vérifier la sauvegarde ; sur la source, créer ensuite un jalon B distinct et validé.
    Pour un retour de version, ajouter le jalon U après l'upgrade réel selon MEP-065.
 4. Déclencher l'incident simulé, relever le début ; l'autorité de recette choisit explicitement cette
-   sauvegarde et accepte seulement l'absence de B/U sur le clone, jamais une perte de données réelles.
-   Les commits concurrents absents sont également recensés avant autorisation du remplacement.
-5. Restaurer sur un clone distinct par O08 ; comparer A/B/U et chaque commit concurrent inventorié.
-   Un commit est entièrement présent avec son activité/intention, ou entièrement absent ; aucune
-   écriture partielle, note inventée ou provenance perdue n'est conforme.
+   sauvegarde et vise les absences établies sur le clone (dont B/U selon le cas), leurs effets
+   et les incertitudes avant reprise. Aucune autorisation de perte réelle.
+5. Restaurer sur un clone distinct par O08. Comparer A/B/U, le lot et les effets observables
+   selon [R3](../quality/autonomie-mess/arbitrages.md). Exiger A complet, B et le cas échéant U
+   absents du clone. Contrôler mutation, activité et intention ensemble quand applicables.
+   Toute écriture partielle, note inventée, perte non autorisée ou provenance perdue échoue.
 6. Relever la fin après contrôles de service et de données, puis répéter depuis l'état initial :
-   trois répétitions nominales indépendantes, sans réutiliser un clone contaminé.
+   trois répétitions nominales indépendantes sur site, sans réutiliser un clone contaminé.
 7. Sur copies séparées, parcourir les refus : empreinte altérée, fichier requis absent, schéma
    incompatible, point non autorisé, destination non inscriptible et interruption de sauvegarde.
    Comparer état témoin avant/après refus ; aucun faux succès ni écrasement de la source.
@@ -109,13 +110,14 @@ Ce protocole ne prétend pas que leur exécution est acquise dans MEP-022.
 | --- | --- |
 | Durée de sauvegarde | Horloge monotone : fin de fermeture de copie − début d'appel backup ; relever séparément durée de contrôle et transfert |
 | Durée de reprise observée | Horloge monotone : contrôles de service/données réussis − déclenchement de l'incident ; inclure décision, arrêt, copie, démarrage et contrôles ; détailler ces phases |
-| Point récupéré | Inventaire exact des jalons/commits retrouvés et absents, avec leur version/schéma et UTC de commit observée ; pas l'heure de copie du fichier |
+| Point récupéré | Jalons et effets établis, absents ou indéterminés, avec version/schéma et UTC observée ; pas l'heure de copie du fichier |
 | Écart temporel observé | UTC incident − UTC du dernier jalon validé retrouvé ; publier précision des horloges et intervalle de capture, sans prétendre identifier l'instant exact du snapshot |
 | Données non récupérées | Liste protégée des commits postérieurs absents (dont B/U), nombre/type et effets externes ; confrontation à la décision de recette |
 | Interruption de service | O03 : bornes UTC des probes et durée monotone si arrêt instrumenté ; publier pas d'échantillonnage et fenêtres inconnues |
 
 Une mesure interrompue n'a pas de durée de succès ; publier durée écoulée, phase et cause d'arrêt.
-Un jalon échantillonné ne prouve pas que tout le reste des données est récupéré : comparer l'inventaire.
+Consigner les écritures écrasées ou non attribuables sans supposer un ordre exhaustif.
+L’écart au jalon ne donne ni le dernier commit global ni le volume exact des pertes.
 Ces valeurs décrivent la référence observée ; aucun objectif contractuel RPO/RTO MESS n'est fixé.
 Fréquence, conservation et retrait des copies réelles restent à configurer/autoriser ; aucun nettoyage
 automatique n'est activé. Leur absence ne bloque pas l'exercice déclenché manuellement sur clone.

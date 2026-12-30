@@ -30,7 +30,7 @@ suffisent à la chaîne livrée, avec les composants Windows et les services int
 [Wheels et notices MEP-059](../../../operations/python-wheelhouse/protocol.md) ·
 [Contrat du manifeste](../../../operations/autonomous-package/protocol.md) ·
 [Remise 071](../../mep-071/guide-remise.md) ·
-[Conditions de répétition](../criteres-sortie.md#2-contenu-à-remettre-à-lopérateur-de-répétition).
+[Contenu de la remise](../criteres-sortie.md#2-contenu-à-remettre-à-lopérateur).
 
 ## Remise documentaire hors ligne à l’architecte organique
 

@@ -5,7 +5,9 @@
 [Protocole](protocole.md) · [Matrice](matrice.md) · [Mode opératoire](mode-operatoire.md) ·
 [P0, G, R0 et format de preuve MEP-031](../technical-acceptance-protocol.md#preuve-et-verdict).
 
-Dupliquer la fiche pour chaque variante et ordre de la matrice, et pour chacun
+Pour TEC-09, identifier les cinq ordres requis et référencer les seize autres avec
+la mention « complément exclu de 1.0, aucun verdict cible » et les preuves historiques.
+Dupliquer la fiche pour chaque variante et ordre applicable de la matrice, et pour chacun
 des neuf couples série/palier de TEC-10. Les champs vides sont des entrées
 à renseigner lors de la recette. Les métadonnées proviennent des pièces
 effectivement vérifiées.

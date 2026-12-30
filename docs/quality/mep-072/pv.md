@@ -38,9 +38,9 @@ fixe la méthode à appliquer et les preuves de compatibilité à réunir.
 
 | Responsable | À produire ou fournir | Preuve de disponibilité |
 | --- | --- | --- |
-| Projet, distribution et recette | Désigner et authentifier les deux remises, compiler le dossier P0, la matrice de compatibilité, les empreintes, reçus et preuves par SHA. Figer les lots et les commandes par variante. | Archive, reçu et ancres vérifiés, rôles des deux remises et visa de couple. Si le candidat ne donne pas un delta de schéma exploitable, consigner la limite de la contre-épreuve TEC-16 et obtenir son arbitrage avant départ. |
-| Projet, MEP-071 | Une interface de charge pour deux clients avec signal de début de fenêtre et déclenchement coordonné d’O07 à +60 s, état du générateur et arrêt/drainage. Une interface d’inspection en lecture seule sur clone ou lot fermé. Une interface de collecte horodatée et corrélée (commits, sondes, erreurs, phases, états métier et files). | Lot authentifié, version et compatibilité, commandes/arguments/codes exacts, formats expurgés, cadence, garde-fous et démonstration autonome hors ligne. Les contrôles techniques intégrité/FK/migrations complètent la preuve des effets G-R. [Mode opératoire MEP-071](../mep-071/mode-operatoire.md). |
-| Projet, préparation du banc | Fournir les deux fixtures du montage O08, les bases/couples authentiques pour la contre-épreuve MEP-025, les jeux G-R et le mode opératoire des montages de refus (ACL, espace, interruption O07, défaut O06). | Chaque variante a des entrées identifiées, commande, point d’arrêt, diagnostic et témoins attendus. Préparer et vérifier hors site le chemin vers le contrôle visé. Les fixtures, lots ou procédures restent à remettre. |
+| Projet, distribution et recette | Désigner et authentifier les deux remises, compiler le dossier P0, la matrice de compatibilité, les empreintes, reçus et preuves par SHA. Figer les lots et les commandes par variante. | Archive, reçu et ancres vérifiés, rôles des deux remises et visa de couple. Si le candidat ne donne pas un delta de schéma exploitable, consigner le report de TEC-16 F3 selon R10. |
+| Projet, MEP-071 | Une interface de charge pour deux clients avec signal de début de fenêtre et déclenchement coordonné d’O07 à +60 s, état du générateur et arrêt/drainage. Une interface d’inspection en lecture seule sur clone ou lot fermé. Une interface de collecte horodatée et corrélée (appels, états observés, sondes, erreurs, phases, états métier et files). | Lot authentifié, version et compatibilité, commandes/arguments/codes exacts, formats expurgés, cadence, garde-fous et démonstration autonome hors ligne. Les contrôles techniques intégrité/FK/migrations complètent la preuve des effets G-R. [Mode opératoire MEP-071](../mep-071/mode-operatoire.md). |
+| Projet, préparation du banc | Fournir les deux fixtures du montage O08, les bases authentiques pour MEP-025 lorsque R10 s’applique, les jeux G-R et le mode opératoire des montages de refus (ACL, espace, interruption O07, défaut O06). | Chaque variante a des entrées identifiées, commande, point d’arrêt, diagnostic et témoins attendus. Préparer et vérifier hors site le chemin vers le contrôle visé. Réutiliser les [témoins du lot 8](../autonomie-mess/lot-8/README.md) selon leurs limites. |
 | Projet, remise documentaire | Préparer le dossier contrôlé hors ligne à côté des packages. Inclure les trois fiches, P0/G-R/R0, REP-REF-01, CHG-REF-01, MEP-066, les guides de pose/reprise requis et le guide de l’instrumentation. | Inventaire versionné, empreintes indépendantes, ouverture des références et répétition technique de lecture du dossier hors ligne avant remise. L’assemblage MEP-024 fournit une partie des guides. |
 | Exploitation MESS | Fournir le runtime admis I01, l’hôte I03, les volumes NTFS et espaces dédiés, les deux comptes Windows et l’identité exploitant, les ACL, ports, PKI, DNS, filtrage et le relais de recette avec ses journaux. | Attestations et références protégées sur les ressources effectivement fournies. Exercer les droits des identités sur les clones, le stockage des lots et les traces. |
 | Exploitation et autorités MESS | Autoriser chacune des sources/destinations et les contraintes isolées, désigner décideurs O06/O08 et autoriser point, écarts fictifs et effets externes. Réserver les moyens d’observation et de rapprochement SMTP. | Visa P0 puis décision explicite au point de reprise avec inventaire des absences. Les objectifs de site éventuels restent soumis à C11. |
@@ -55,8 +55,9 @@ La [revue MEP-071 v1.0.0](../mep-071/interfaces-mess.md#réemploi-par-dossier-et
 précise les commandes communes. Le [correctif v1.0.1](../mep-071/validation-banc.md#correctif-v101-soumis-à-validation-produit)
 ajoute le registre des appels et le rapprochement des notes durables et des
 logs persistés autour de la copie O07. Le lot v1.0.1 est approuvé pour
-publication. La recette conserve les besoins résiduels du tableau ci-dessus,
-l’ordre exact des commits C-n et les effets indécidables à documenter.
+publication. Appliquer les contrôles du tableau avec les limites de mesure [R3](../autonomie-mess/arbitrages.md). Inscrire TEC-16 F3
+« reporté, non exécuté » à schéma identique. Exiger le PV concluant avant livraison
+de la première évolution réelle du schéma.
 [Inventaire partagé des besoins](../mep-071/interfaces-mess.md#réemploi-par-dossier-et-besoins-à-consolider).
 
 ## Dossier d’ouverture
@@ -69,12 +70,12 @@ Une entrée obligatoire absente donne **Bloqué**. Les chemins sont absolus et p
 | Identité du PV | Campagne, TEC/variante, R1/R2/R3 ou refus, UTC, exécutant, responsable recette, observateur, relecteur, exploitant et autorités O06/O08/données. |
 | Candidat | Version du manifeste, SHA Git complet `$source`, archive et son SHA-256, `$package` arbre authentifié, `$manifestSha256` indépendant, contrôle MEP-024, PV MEP-068, reçu `installation.json`, versions des outils. |
 | Précédente | Même relevé de version, SHA, archive, manifeste, contrôle et reçu. `$oldManifestSha256` est l’ancre recoupée avec le plan source. Référence de la décision de couple, preuve Git, absence de baisse de version, release précédente conservée par O06. |
-| Schéma | Listes `django_migrations` et empreintes schéma/migrations de la précédente, du candidat, du lot et du clone. Delta et ordre attendus, raison d’admissibilité et témoins de schéma incompatibles. |
+| Schéma | Listes `django_migrations` et empreintes schéma/migrations de la précédente, du candidat, du lot et du clone. Delta réel ou absence de delta, ordre des migrations, raison d’admissibilité et témoins de schéma incompatibles applicables. |
 | Poste et runtime | Hôte, clone, D01–D09, OS/build/CPU/RAM/disque/espace/NTFS, versions Python/Django/SQLite/Waitress/Caddy et client, `$runtime` racine privée, `$admission` JSON admis, `$admissionSha256` ancre indépendante, `$verifier` obtenu par le canal de confiance, `$ca` PEM de l’autorité approuvée. |
 | Chemins | `$configuration` JSON MEP-021, `$control` racine MEP-063, `$sourceControl` source mise à jour, `$release` sous `paths.releases/<manifestSha256>`, `$toolsBackend` backend de confiance compatible. Relever `sqlite.file`, `paths.backups`, répertoires des assets et `$transferRoot` stockage séparé et protégé. |
 | Configuration privée | Référence/édition expurgée, réglages et adaptations autorisées, ports, origines, filtrage, relais, politique de conservation. Compte API `services.account` et `$frontendAccount` distinct, ACL, exploitant et présence des secrets valides. Exclure valeurs et empreintes de secrets des pièces diffusées. |
 | Inventaire externe | Chaque fichier, source et emplacement de restitution, cause métier, taille, SHA non secret, références privées et gel des producteurs. `$requiredPaths` est le tableau des chemins absolus à utiliser, dans l’ordre de déclaration ou de restitution. |
-| Point, trace et autorisation | `$bundle` chemin du lot fermé, `$point` UUID, `$pointSha` ancre de capture, `$upgradeTraceName` nom seul de la trace achevée, `$upgradeTraceSha256` ancre hexadécimale minuscule, `$decisionReference` opaque. Joindre les identités, la destination, les commits absents, leurs effets et le visa explicite. |
+| Point, trace et autorisation | `$bundle` chemin du lot fermé, `$point` UUID, `$pointSha` ancre de capture, `$upgradeTraceName` nom seul de la trace achevée, `$upgradeTraceSha256` ancre hexadécimale minuscule, `$decisionReference` opaque. Joindre les identités, la destination, les absences établies et incertitudes, leurs effets et le visa explicite. |
 | Instruments et injection | Référence/version de MEP-071, des moyens de lecture et des sondes, identité, commande, UTC et précision, cadence/timeout, fenêtre et seuils d’arrêt. Relever l’injection exacte, les témoins et le diagnostic attendu. |
 | Ouverture | Visa P0, références des décisions, entrées applicables, états initiaux et rôles. Attester l’isolation et les contrôles avant de passer les confirmations CLI. |
 
@@ -88,8 +89,8 @@ montage fictif autorisé pour les témoins G-J, sans réutiliser une base d’un
 
 | Témoin | Préparation et oracle | Collation à consigner |
 | --- | --- | --- |
-| A | Créer et relire un jalon pré-capture stable hors boucle, par exemple la complétion autorisée d’une passation fictive dédiée. | ID privé, rôle, UTC du commit, notes, provenance, activité et intention éventuelle présents sur source et clone. |
-| Commits C-n | Une ligne par commit concurrent, avec ordre, réponse, corrélation et attendus mutation/activité/intention. | Complet ou absent. En cas de notes successivement écrasées, rapprocher traces corrélées et dernier état récupéré. Un seul état final laisse les commits intermédiaires non démontrés. |
+| A | Créer et relire un jalon pré-capture stable hors boucle, par exemple la complétion autorisée d’une passation fictive dédiée. | ID privé, rôle, UTC observée du jalon et précision, notes, provenance, activité et intention éventuelle présents sur source et clone. |
+| Écritures concurrentes C-n | Appels, réponses ou timeout, corrélation, états source, lot et clone. | Effets présents, absences établies et autorisées, écrasements ou positions indéterminés distingués. Vérifier atomicité, activité, intention et provenance. Aucun rang déduit du HTTP. |
 | B | Créer un témoin indépendant après fermeture et contrôle du lot choisi. | Présent sur source, absent du clone. Documenter UTC et effets externes. |
 | U | Créer un second témoin indépendant après O06 achevé. | Présent sur la source mise à jour, absent du point récupéré. UTC et effets. |
 | Témoins fixes | Beta hors portée, configuration et reçu, fichiers, schéma, ACL, ports, actifs et files. | Comparaison par point, avec adaptations autorisées et rapprochement du relais. Pour chaque remise, référencer l’intention et l’acceptation ou l’incertitude. |
@@ -106,7 +107,7 @@ de service et données réussi. En cas d’arrêt, renseigner durée écoulée, 
 | Sauvegarde | Temps monotone SQLite `backup_milliseconds` du relevé privé et durée totale create. Durées des deux verify et du transfert séparément. UTC début/fin du manifeste et décalage réel par rapport à +60 s. |
 | Reprise | UTC incident et points monotones de décision, arrêt, vérification/copie, démarrage, sondes et relecture finale. Total observé du déclenchement au dernier contrôle réussi. |
 | Interruption et incertitude | Dernière sonde réussie avant et première après, échecs et trous. Joindre pas de mesure, deadline, horloges/écarts, phases et fenêtre de capture. L’instant exact du snapshot reste indéterminé. |
-| Point et écart observé | Inventaire des commits récupérés et absents (dont B/U), version/schéma, UTC du dernier commit retrouvé, `UTC incident − UTC dernier commit retrouvé`, incertitude, types/nombres et effets externes absents. Comparer à la décision. |
+| Point et écart observé | Version, schéma, intervalle de capture, précision, UTC incident − UTC dernier jalon validé retrouvé. Absences établies (dont B/U), types, nombres observés, effets externes et confrontation au visa. Ni total exact des pertes ni RPO garanti. |
 | RPO/RTO | Si approuvés et applicables, référence, valeurs/unités, formule et comparaison. Sinon, mention « objectifs contractuels ouverts ». Les durées observées restent dans le relevé. |
 
 ## Résultat et visa
@@ -115,5 +116,5 @@ de service et données réussi. En cas d’arrêt, renseigner durée écoulée, 
 - Comparaisons avant/après, pièces et empreintes autorisées, référence protégée du rapprochement SMTP.
 - Écart, propriétaire existant et retest, R0 et état sûr, signatures exploitant et relecteur.
 - Verdict par ligne et itération. **Non exécuté** à la préparation. **Bloqué** si une entrée
-  empêche l’essai. **Passé** après preuves complètes du nominal ou du refus et de R0.
+  empêche l’essai ou si un invariant ne peut être vérifié. L’ordre seul indécidable est consigné sans bloquer. **Passé** après preuves complètes du nominal ou du refus et de R0.
   **Échoué** en cas d’effet interdit, de divergence ou de seuil applicable dépassé.

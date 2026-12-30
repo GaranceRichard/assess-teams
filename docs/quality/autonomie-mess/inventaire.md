@@ -2,10 +2,12 @@
 
 [Inventaire des besoins et responsables](matrice.md) · [Lots et décisions](plan-realisation.md) · [Conditions de sortie](criteres-sortie.md)
 
-**Inventaire et principe du plan approuvés par le produit.** La pose, le cycle, la capture et une partie
+**Inventaire initial approuvé par le produit.** À la date de référence, la pose, le cycle, la capture et une partie
 des observations sont réutilisables. Il manque des états initiaux reproductibles, des moyens de provoquer
 et de constater certains incidents, et une preuve de l’ordre des écritures pendant O07. La [matrice](matrice.md) distingue ces écarts.
-Les deux études sont terminées. Le [plan courant](plan-realisation.md#ordre-et-capacité) s’applique
+**Actualisation du 30 décembre 2026.** Les écarts ci-dessous décrivent le SHA initial.
+Les [arbitrages](arbitrages.md) retirent l’ordre exhaustif pendant O07, reportent TEC-16 F3
+et excluent seize compléments TEC-09. Les deux études sont terminées. Le [plan courant](plan-realisation.md#ordre-et-capacité) s’applique
 sans quota de lots. Les [travaux résiduels](../../backlog/planning/mess-10-residuel.md) déduisent
 les acquis intervenus depuis cet inventaire. Chaque lancement reste soumis à décision.
 
@@ -130,7 +132,7 @@ Les [tests du lot](../mep-071/revue-v1.0.0.md) démontrent seulement trois témo
 Les dix-huit autres ont une entrée instrumentée. Pour tous, comparer les [actions réelles](../../../scripts/recette_mep071/cases.py)
 aux [ordres exigés](../mep-071/matrice.md) et aux preuves de développement MEP-040.
 
-| Variantes | Preuve à compléter sur le banc de remise |
+| Variantes | Besoin observé lors de l’inventaire initial |
 | --- | --- |
 | `double_finalize` **banc**, `finalize_score`, `score_finalize`, `stale_score` | Observer les lectures et la première écriture des concurrents. Distinguer BUSY du refus après commit. Vérifier la note 9 si gagnante, l’auteur, la date et l’unique activité après répétition. |
 | `copy_finalize`, `double_copy` **banc**, `copy_validate`, `validate_copy_archived` | Établir version effectivement relue, FK du run, état archivé, numéros successifs, unique active, compteurs et lignées. |

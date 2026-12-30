@@ -46,8 +46,9 @@ approuvé pour une barrière, une observation de commit ou une mesure indispensa
 bloque la variante concernée. Si des écritures successives écrasent la même note,
 leur état final ne suffit pas à prouver chaque commit intermédiaire. Lier les
 réponses et traces transactionnelles vérifiées disponibles à chaque appel.
-Si leur couverture reste insuffisante, soumettre l’observation complémentaire
-à décision produit et tracer l’effet de tout ajout sur la mesure nominale.
+Pour O07, conserver les incertitudes selon [R3](../autonomie-mess/arbitrages.md).
+L’ordre exhaustif des commits ne conditionne pas la reprise. Aucun ajout pour les seize
+compléments TEC-09 exclus de MESS 1.0.
 
 Le responsable produit a autorisé ce périmètre et la publication des cinq documents
 après resynchronisation et contrôle documentaire. La décision exige un inspecteur en
