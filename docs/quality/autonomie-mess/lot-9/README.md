@@ -2,7 +2,8 @@
 
 **Copie pour vérification, sans autorisation de mise en service.** Lire le
 [bordereau](bordereau.md), les [résultats et arrêts](controle.md), puis ouvrir une
-[fiche de passage](passage.md). Les [arbitrages du 30 décembre](../arbitrages.md)
+[fiche de passage](passage.md). Le [relevé technique 9c](resultats-9c.md) distingue les
+observations du banc et les réserves au visa. Les [arbitrages du 30 décembre](../arbitrages.md)
 prévalent sur les réserves et versions des dossiers historiques. Les preuves de banc
 décrivent leurs entrées propres. Garder chaque PV institutionnel vierge jusqu’à sa recette.
 

@@ -22,7 +22,8 @@ React appelant les suites de développement ou E2E. La qualification de promotio
 [Guide opérateur](README.md) · [Identités et authentification](bordereau.md) ·
 [Relevé vierge de l’opérateur et du relecteur](passage.md)
 
-**9a consolidé, 9b assemblé pour contrôle, 9c bloqué avant pose.** Distribution conserve
+**État initial à `647d464`**. Le [passage technique ultérieur](resultats-9c.md) documente
+la levée de l’arrêt de banc et les réserves soumises au produit. Distribution conserve
 la copie locale `MESS-1.0-9abc-20261230` hors Git, accès restreint au détenteur et à SYSTEM.
 Le support documentaire, la zone de confiance à transmettre séparément et les pièces
 de travail sont distincts. Le regroupement local chez le préparateur ne prouve pas la
@@ -79,11 +80,11 @@ vérifié. Comparer avant reprise aux octets de la release capturée.
 - `backend/health/__init__.py` · `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
 - `backend/health/views.py` · `bbfc9958409d05b4570b3f0ba47376fcf57a7168909e944eaaf81d93e4b32279`
 
-## Arrêt 9c et revue documentaire
+## Arrêt initial de 9c et revue documentaire de préparation
 
-Aucun permis actuel de banc isolé, constat de coupure Internet, fenêtre ou opérateur tiers
+À l’assemblage, aucun permis de banc isolé, constat de coupure Internet, fenêtre ou opérateur tiers
 n’a été établi pour cette copie. Les anciennes décisions sont propres à leurs points et
-fenêtres. Aucun compte rendu indépendant disponible. Le passage 9c reste **non exécuté**. Il doit démontrer la pose vierge,
+fenêtres. À la préparation, le passage 9c était **non exécuté**. La fiche exige la pose vierge,
 la configuration effective, le diagnostic HTTPS, les droits et leurs refus, le cycle,
 le contrôle des tâches et des flux, la capture, le refus sans effet, la restauration et R0.
 La [fiche](passage.md) préserve les observations à produire, y compris le visa R1 avant O08.

@@ -55,22 +55,22 @@ Cette révision ne lance ni exécution ni développement. Aucun PV, visa ou stat
   Report obligatoire à la première évolution réelle du schéma, avec PV concluant avant livraison.
   Maintenir le retour nominal et les autres refus, notamment TEC-15 F3.
 
-## Reste à faire après constitution du dossier
+## Solde après le passage technique 9c
 
 [Entrée 9a](../../quality/autonomie-mess/lot-9/README.md) ·
 [Bordereau 9b](../../quality/autonomie-mess/lot-9/bordereau.md) ·
-[Contrôles et limites](../../quality/autonomie-mess/lot-9/controle.md)
+[Préparation](../../quality/autonomie-mess/lot-9/controle.md) ·
+[Résultats 9c soumis au visa](../../quality/autonomie-mess/lot-9/resultats-9c.md)
 
 Le corpus, les archives et les instruments sont réunis. L’assemblage propose le couple
 du lot 3 et l’outil R1 du lot 4. Les preuves des lots 1 à 8 gardent leurs limites.
 Aucun nouveau PBI. Les estimations initiales de 7 à 12 j-p couvraient les quatre étapes.
-Ne pas les reporter sur le solde.
+Ne pas les reporter sur le solde. La référence 9d reste de 1 à 2 j-p hors attente ou correction.
 
 | Étape | Condition restant à satisfaire | Responsable et pièce attendue |
 | --- | --- | --- |
-| Blocage 9c · accès au banc | Aucun dossier d’admission et de fenêtre présenté pour ce passage isolé, ni autorisation R1 propre au nouveau point. Aucun droit hérité d’un ancien essai. | Exploitation projet et autorité du banc établissent P0, puis visent le point et le clone avant O08. |
-| Blocage 9c · démonstration indépendante | Aucune observation autonome de la copie par un tiers ni contre-lecture signée. Le contrôle de préparation et les relectures historiques ne prouvent pas le cycle du destinataire. | Opérateur tiers et relecteur distinct renseignent la [fiche 9c](../../quality/autonomie-mess/lot-9/passage.md), avec pose, refus, restauration effective, incident et R0. Reprendre seulement les étapes affectées par un écart. |
-| 9d · après levée des blocages | Décider du visa et du gel, vérifier le transfert indépendant des ancres, la CI et la qualification exhaustive du SHA livré avec son artefact, puis la promotion et la publication. | Produit et Distribution, 1–2 j-p de référence hors attente ou correction. Toute divergence de pièce ou preuve indispensable manquante bloque. |
+| 9d · visa et gel | Le banc a démontré la pose, les refus et la reprise sous admission et permis propres à 9c. L’exécution et la contre-lecture assistées ne démontrent pas l’indépendance humaine. Hôte connecté, compte interactif unique et adaptation du cycle. | Produit statue explicitement sur ces limites avant gel. Si la vérification par deux personnes reste requise, joindre leurs constats réels sur la [fiche](../../quality/autonomie-mess/lot-9/passage.md). Aucun visa présumé. |
+| 9d · qualification et publication | Transfert authentifié des ancres non démontré. L’intégrité locale suffit au passage technique autorisé. La preuve de réception indépendante reste due pour la remise. | Distribution contrôle transfert et ouverture, CI et qualification exhaustive du SHA exact avec son artefact, puis promotion et publication après visa. Toute divergence de pièce ou absence de preuve requise bloque la remise. |
 
 Les huit recettes sur site ne conditionnent pas le passage projet. Aucune réouverture de C,
 des seize extensions B ou de TEC-16 F3 à graphe inchangé. Ne pas transmettre les lots
