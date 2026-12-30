@@ -8,6 +8,14 @@ La couverture transactionnelle manque toujours pour R3. Le choix de version pour
 Ces deux points empêchent aujourd’hui une répétition complète. La publication de cette analyse
 ne lance ni prototype, ni campagne, ni modification du protocole.
 
+## R2 — Quelle couverture exiger du lot fermé ?
+
+L’[inventaire du lot 8](lot-8/inventaire.md) retrouve 231 des 233 sources Python et JSON
+du backend dans O07. Les deux fichiers de santé sont récupérables avec la remise authentifiée.
+Produit et Distribution doivent décider si ce double support suffit ou si la couverture O07
+doit évoluer. Ne pas mobiliser D par défaut. En présence d’un externe obligatoire non transmis
+par le déclencheur 071, suspendre la capture et arbitrer la transmission ordonnée avant 8d.
+
 ## R3 — Peut-on attribuer chaque transaction à la copie ?
 
 Le [constat du lot 1](lot-1-capture.md) reste déterminant. Pour la séquence 5 → 9 → 0, la copie à 9

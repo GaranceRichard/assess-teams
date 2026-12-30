@@ -74,20 +74,25 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | 7d · Données | L1 dès maintenant avec G-J restauré et nouveau visa de destination | Vérifier reçu, UUID, seuil exact, ID tardif, activité et périmètres. Refuser la reprise sans visa. | 1–2 |
 | 7e · Exploitation | L2 après 7d pour conserver le même curseur | Simulation sans mutation, budget, pause et reprise sans double compte. Refuser changement de politique ou d’UUID non autorisé. | 1–2 |
 | 7f · Exploitation | L3 avec P6. Préparer le verrou borné dès maintenant, valider la reprise après L2 | Signal entre lots, concurrence et défauts initial/final distincts, dernier lot annulé si nécessaire, reçu en base, verrou libéré. Partager le seul verrou validé avec 08-F. | 2–4 |
-| 8a · Exploitation | C6 dès P5 et poste indépendant disponibles | Sonde HTTPS continue, PID et cinq tâches, dernier succès et premier retour bornés, trous signalés, percentiles recalculables. | 1–2 |
+| 8a · Exploitation | [C6 sur boucle locale](../../quality/autonomie-mess/lot-8/supervision.md), visa demandé | Confirmer le poste distinct, la continuité pendant panne hôte, les passes et la collecte minute en charge. Conserver les trous et refaire les calculs. | 1–2 |
 | 8b · Recette | C5 après J4, P6 et 7a, mesures avec 8a | Préparer neuf clones et fiches 1/2/4. Vérifier départs, issues, drainage et arrêt sur erreur sans rejeu. Réserver les passages complets à 9c. | 1–2 |
 | 8c · Exploitation | C7 avec 8a, 7c pour la panne SMTP | Quatre variantes TEC-12, transaction interrompue annulée, redémarrage sans double instance ni rafale, état durable relu. | 1–2 |
-| 8d · Exploitation | R2 inventaire immédiat, puis charge 8b et sonde 8a | Inventaire signé même si vide, capture unique à +60 s, A puis B, UUID et vérifications avant et après transfert. Suspendre si externe requis non couvert. | 1–2 |
-| 8e · Exploitation | R4/R6/R7 sur copies séparées dès R1 et J2 | Refus O07, interruption 130 et refus O08 avant écrasement. Pour TEC-15 F3, seul le lot à table indépendante donne `RELEASE_SCHEMA_MISMATCH`. | 1–2 |
+| 8d · Exploitation | [Inventaire R2](../../quality/autonomie-mess/lot-8/inventaire.md) rapproché sur deux poses. Décision sur les deux sources de santé, puis 8b et 8a | Signer la liste réelle même vide, suspendre si externe non couvert. Capture unique à +60 s, A puis B, UUID et vérifications avant et après transfert. | 1–2 |
+| 8e · Exploitation | [R4/R6/R7 exercés](../../quality/autonomie-mess/lot-8/refus.md), visa demandé | Statuer sur F2 par taille logique, F3 sur BUSY et F5 R1. Rejouer les variantes requises sur stockage réservé et remise retenue. La table indépendante vaut uniquement pour TEC-15 F3. | 1–2 |
 | 8f · Exploitation | R5 avec G-R, 7a/7d, 8d et méthode R3 admise. Verdict sur chaque passage en 9c | Rattacher à chaque point restauré A présent, B absent, C-n classés, intégrité et FK, fichiers, HTTPS, files et trois tâches suspendues. Refuser toute perte inexpliquée. | 1–2 |
-| 8g · Distribution | R8 sur paire nominale et G-R dès R1, avec 7a pour les remises | Préparer trois autres sources. Pour chaque O06 achevé, ancrer point antérieur et trace, récupérer par 065. B/U préservés sur source arrêtée et absents du clone, A retrouvé. | 2–3 |
-| 8h · Exploitation | R9 avec les pièces 8g requises par chaque refus | F1/F2/F4/F5 sur copies. Contrôler intégrité, indisponibilité, panne de service et mauvais point. Aucun retour sur trace inachevée, maintenir la maintenance. | 1–2 |
+| 8g · Distribution | [R8, trois sources préparées et une chaîne de banc](../../quality/autonomie-mess/lot-8/reprise.md) | Après M1, rapprocher les remises. Trois chaînes neuves en 9c, chacune avec sa trace achevée, son lot, A retrouvé, B/U absents du clone et conservés sur source arrêtée. | 2–3 |
+| 8h · Exploitation | [R9 sur copies](../../quality/autonomie-mess/lot-8/reprise.md), visa demandé | Reprendre F1/F2/F4/F5 sur la remise avec comptes de service, autorisations et injections du site. Maintenir les barrières sur trace inachevée. F3 relève de R10. | 1–2 |
 | 9a · Recette | P3/P4 dès maintenant à partir des huit trames | Index local, P0, PV vierges, incidents, exemple expurgé. Retrouver une preuve depuis la variante et inversement. Signaler tout lien indispensable absent. | 1–2 |
 | 9b · Distribution | Intégrer chaque fiche au fil de l’eau, fermer après couverture des moyens requis | Bordereau scellé, ancres séparées, dossiers privés sous ACL. Après copie vérifier navigation locale, intégrité et refus de substitution. | 2–3 |
 | 9c · Opérateur tiers et relecteur | Après 9b et conditions d’entrée satisfaites, exécuter la [répétition complète](../../quality/autonomie-mess/criteres-sortie.md) | 032 puis 068, six parcours sur clones, fenêtres et refus compris. Reconstituer succès, interruption et refus sans aide orale, Internet, dépôt, compilation ou second Python. Toute improvisation bloque l’autonomie. | 8–14 |
 | 9d · Distribution et Produit | Après répétition concluante et revue indépendante, figer la remise | Visa, couple final authentifié, preuves rapprochées, qualification exhaustive et promotion du SHA exact, bordereau revérifié hors ligne par le destinataire. Rejouer les écarts avant acceptation. | 1–2 |
 
 ## Budget de décision
+
+Le [dossier indépendant du lot 8](../../quality/autonomie-mess/lot-8/README.md) est soumis au visa produit.
+Les lignes 8a/d/e/g/h décrivent désormais le travail restant. Conserver provisoirement leurs
+enveloppes avant visa. Retrancher uniquement les preuves acceptées à périmètre inchangé.
+Les répétitions complètes relèvent de 9c. Toute extension O07 est à estimer séparément.
 
 | Panier | Calcul en j-p | Portée |
 | --- | --- | --- |
