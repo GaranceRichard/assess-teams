@@ -72,7 +72,11 @@ C01/C02/C03 restent des décisions produit distinctes. C05 et son découpage son
 séparément par le responsable produit le 2026-11-14, sans validation externe MESS, sous rétentions existantes.
 Les [moyens du lot 6](../../quality/autonomie-mess/lot-6/README.md) sont visés dans le périmètre démontré sur banc pour 033, 069, 070 et 034.
 Les deux poses de banc étayent les profils H2, les contrôles HTTP et les deux pairs T2.
-Restent les confirmations sur profils autorisés, les cellules UX manuelles et M1 selon variante.
+Restent les confirmations sur profils autorisés et les cellules UX manuelles.
+[Lot 7 soumis au visa](../../quality/autonomie-mess/lot-7/README.md). M1 rapproche les deux files
+sur boîte de banc. M2/M3 alimentent les incidents 034/071 et L1–3 la rétention 034/072.
+Le verrou L3 a éprouvé la commande due de 08-F. Les preuves dépendent du profil, de la copie,
+des visas de destination et de l’acceptation du réemploi par variante.
 La recette 033/034 et le GO vérifient la politique réellement protégée sur leur candidat ; aucune clôture implicite.
 C04 est décidé, TEAM-002/003/005 réalisés ; aucune qualification supplémentaire de ces PBI n’est relancée.
 C21 reste une acceptation visuelle distincte ; aucune inclusion ou exclusion au candidat déduite de CI.

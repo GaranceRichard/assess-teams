@@ -2,6 +2,8 @@
 
 [Matrice 11](matrice.md#smtp-et-journaux) · [MEP-004](../../architecture/email-notifications.md) · [Récupération](../../architecture/password-management.md) · [O04](../../operations/operations-lifecycle.md#o04--smtp-et-échéances).
 
+Les [cartes du lot 7](../autonomie-mess/lot-7/smtp.md) fournissent le pilote des deux files, le relais TLS confiné et la boîte de banc. Rapprocher leurs preuves du profil effectivement autorisé avant ouverture.
+
 ## Préparer relais, identités et décompte
 
 L’exploitant D08 et le responsable recette réservent le clone, des boîtes `@example.test`, un expéditeur autorisé et un relais TLS interne limité à ces destinations. Le compte API/workers est l’exécutant local. Un Superadmin distinct observe les deux files dans `/admin/` et exécute les actions administratives. L’opérateur SMTP conserve seulement l’heure UTC, l’alias du Message-ID et l’issue d’acceptation de l’enveloppe. Les corps et liens restent hors des traces. Rapprocher l’heure du relais et du clone. Vérifier avant incident que le relais peut reconnaître une acceptation et distinguer son absence démontrée d’une perte de preuve.
@@ -22,7 +24,7 @@ $LASTEXITCODE
 ```
 
 1. Inviter un compte fictif via Utilisateurs ou `POST /api/admin/users/` avec `identifier`, `email`, `role`. Attendre 201. Créer un planning via les [entrées PLAN-001](acces.md#tec-07--requêtes-et-invariants-de-scope), 201 et intention de confirmation. Pour l’échéance d’un planning admissible, viser un vrai jour dû. Relever planning, run et activité avant/après. Le worker génère une seule passation et avance une seule fois même si le relais est indisponible.
-2. Pour la file indépendante de récupération, dans un profil anonyme initialisé par `GET /api/session/` (403 et CSRF), saisir une adresse fictive active dans le parcours de récupération ou appeler `POST /api/password/recovery/` avec `{"email":"rec-coach-a@example.test"}`, jeton valide et origine du clone. Attendre 202 générique. Refaire le témoin avec adresse inexistante et vérifier la même réponse, sans intention supplémentaire. Séparer les alias de récupération des autres remises et archiver seulement la projection sûre des files.
+2. Pour la file indépendante de récupération, dans un profil anonyme initialisé par `GET /api/session/` (403 et CSRF), saisir une adresse fictive active dans le parcours de récupération ou appeler `POST /api/password/recovery/` avec `{"email":"rec-coach-a@example.test"}`, jeton valide et origine du clone. Attendre 202 générique. Refaire le témoin avec adresse inexistante et vérifier la même réponse. Hors limitation, l’adresse saisie entre en file avant contrôle du compte. Vérifier son retrait par la passe avec `discarded` et aucune soumission SMTP. Séparer les alias de récupération des autres remises et archiver seulement la projection sûre des files.
 3. Au nominal, corréler chaque intention et son acceptation. La remise générale devient `sent` après acceptation. La récupération acceptée disparaît de sa file. Les deux ne matérialisent à elles seules ni lecture ni remise finale. Pour l’usage hors Internet, le [PV MEP-068](../mep-068/protocole.md) est réutilisable si les conditions de la [préparation](protocole.md#ouvrir-p0-sur-le-candidat-retenu) sont satisfaites.
 
 ## Injecter chaque condition et observer sa reprise

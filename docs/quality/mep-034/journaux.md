@@ -2,6 +2,8 @@
 
 [Matrice 13](matrice.md#smtp-et-journaux) · [Contrat des journaux](../../architecture/journals-api.md) · [MEP-042](../../operations/configuration/journal-retention.md) · [MEP-020](../../operations/journal-purge.md).
 
+Les [cartes L1–L3 du lot 7](../autonomie-mess/lot-7/purge.md) complètent ces gestes par les oracles G-J, le signal entre lots, le verrou borné et les défauts isolés.
+
 ## Contrôler la séparation et la confidentialité
 
 1. Avec G-J, créer une équipe fictive puis tenter le doublon. Noter code 201/400 et `X-Correlation-ID` de chaque action. Rapprocher l’activité légitime (unicité, acteur, organisation, action, snapshot) et le Log HTTP de succès. Le refus laisse l’équipe et le Journal inchangés et ajoute seulement le Log technique du refus. Contrôler méthode, statut, source, niveau contrôlé, absence de corps ou credentials. Les GET de comparaison peuvent ajouter leurs propres Logs après la lecture.
@@ -29,7 +31,7 @@ Sur clone sain sous l’identité habilitée, vérifier sous P0 que le fichier S
 ```powershell
 $inventory = @'
 import json
-from django.core.serializers.json import DjangoJSONEncoder
+from datetime import datetime
 from django.db import connection
 from journals.models import ActivityEntry, LogEntry
 from journals.purge_models import JournalPurgeRun
@@ -42,14 +44,14 @@ with connection.cursor() as cursor:
 
 entry_fields = ('id', 'created_at', 'organization_id', 'organization_origin_id')
 receipt_fields = ('id', 'reference_at', 'cutoff', 'retention_days', 'upper_pk',
-                  'cursor', 'matched_count', 'deleted_count', 'batches',
+                  'max_rows', 'batch_size', 'cursor', 'matched_count', 'deleted_count', 'batches',
                   'simulation', 'status', 'outcome')
 print(json.dumps({
     'quick_check_ok': healthy, 'foreign_keys_ok': fk_ok,
     'logs': list(LogEntry.objects.order_by('id').values(*entry_fields)),
     'activity': list(ActivityEntry.objects.order_by('id').values(*entry_fields, 'action')),
     'receipts': list(JournalPurgeRun.objects.order_by('created_at').values(*receipt_fields)),
-}, cls=DjangoJSONEncoder))
+}, default=lambda v: v.isoformat(timespec='microseconds') if isinstance(v, datetime) else str(v)))
 '@
 Invoke-RecetteDjango shell --command $inventory
 $LASTEXITCODE

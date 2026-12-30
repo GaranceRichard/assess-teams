@@ -43,7 +43,7 @@ remplacent les tailles initiales pour planifier la suite. Les [arbitrages](arbit
 | 4 · Données | [Clos sur banc Windows](lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Réemploi J1–4 et E1–3, dont points J2/J3 autorisés. | Recontrôler les jeux à la date et sur la version de chaque essai. |
 | 5 · Recette | [A approuvée](lot-5/README.md). Réutiliser la remise définitive TEC-08 v1.0.2, décider B par ordre. Arrêt de C recommandé après étude. | C1–4 et F6 sur jeux prêts. R3 concerne la charge de reprise. |
 | 6 · Recette et Sécurité | [Moyens visés sur banc](lot-6/README.md). F1–18, U1, H1–2 et T1–6 par variante. | Profils, clients, jeux et témoins ciblés. Aucun besoin d’attendre tout le lot 5. |
-| 7 · Exploitation et Données | M1–3 et L1–3 pour les deux files et la purge. | G-N, G-J, relais, habilitations et seuls points de synchronisation utiles. |
+| 7 · Exploitation et Données | [M1–3 et L1–3 soumis au visa](lot-7/README.md). Deux files, purge et verrou éprouvé sur 08-F. | Revalider habilitations, G-N, G-J, relais et visas sur la destination. |
 | 8 · Exploitation et Distribution | [Moyens de banc visés](lot-8/README.md) pour C6, R4 et R6–9, couverture R2 arbitrée. Charge, incidents, captures et retours complets à exercer. | G-R et paire du lot 3. Consommer les preuves de 5 et 7 par scénario. |
 | 9 · Recette et Distribution | P3/P4, répétition et remise à l’architecte. | Index et PV en parallèle. Couverture complète avant répétition générale. |
 
@@ -66,8 +66,8 @@ Un seul runtime Python privé admis par hôte. Aucune deuxième chaîne supposé
 - Produit et Recette peuvent examiner l’avis R3, F3 et les faits manquants de TEC-08/09 simultanément.
   Réutiliser la remise 071 v1.0.2 (5a soldé), dresser les plans C1–4 (5b) et intégrer
   les [preuves du lot 6](lot-6/banc.md) dans le périmètre visé par variante. G4, G5 et les contrôles de rôle sont disponibles.
-- Exploitation peut réserver le relais et préparer M1 (7a), reprendre G-J pour L1 (7d),
-  isoler le verrou de L3 et confirmer C6 (8a) depuis un poste indépendant. Aucun de ces gestes ne consomme R3.
+- Exploitation peut rapprocher les [preuves du lot 7](lot-7/banc.md) des entrées de 5b et 8,
+  réserver le relais de site et confirmer C6 (8a) depuis un poste indépendant. Aucun de ces gestes ne consomme R3.
 - Distribution et Exploitation appliquent l’[arbitrage R2](arbitrages.md#r2--couverture-du-lot-fermé-et-du-package),
   visent l’inventaire par instance et préparent les compléments 8e et R8/R9 sur la remise retenue.
   Réserver les fenêtres de charge et les clones à date réelle selon les [réserves du lot 8](lot-8/README.md).
