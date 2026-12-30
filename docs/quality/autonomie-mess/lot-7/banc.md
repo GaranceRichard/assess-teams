@@ -1,6 +1,6 @@
 # Lot 7 — Relevé du banc Windows du 29 décembre 2026
 
-[Dossier pour décision](README.md) · [Remises](smtp.md) · [Purge](purge.md)
+[Visa produit et réserves](README.md) · [Remises](smtp.md) · [Purge](purge.md)
 
 ## Origine et portée
 

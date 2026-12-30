@@ -36,6 +36,9 @@ Elle ne constitue ni réception autonome, ni qualification du site, ni décision
 - [Lot 6 visé sur les deux poses](../../quality/autonomie-mess/lot-6/README.md). Les fiches, oracles,
   appels H1, quatre interceptions H2 avec retrait et traces T2 par mode et pair sont réutilisables
   dans leur périmètre démontré. Les charges 6a–c couvrent uniquement les compléments ci-dessous.
+- [Lot 7 visé sur banc](../../quality/autonomie-mess/lot-7/README.md) sur les preuves de `d718ef4`.
+  Retirer la fabrication et la démonstration des six moyens M1–M3 et L1–L3. Réutiliser le verrou
+  L3 pour TEC-08 F. Les entrées de banc sont acquises pour 5b, 6b, 8b–d et 8f–g.
 - [R3, faisabilité de C](../../quality/autonomie-mess/r3-option-c.md) remise au produit le
   29 décembre 2026. Les 2–3 j-p estimés pour cette étude sortent du reste à faire. La
   [couverture des écrivains](../../quality/autonomie-mess/r3-couverture.md) est insuffisante.
@@ -58,11 +61,6 @@ indépendamment, faute de paire authentifiée à écart réel de migrations.
 
 ## Backlog de préparation sur banc
 
-**Lot 7 soumis au visa le 29 décembre.** [Cartes, instruments et réserves](../../quality/autonomie-mess/lot-7/README.md)
-et [preuves sur G-N et G-J](../../quality/autonomie-mess/lot-7/banc.md) disponibles pour les six lignes.
-Les 9–17 j-p de 7a–f restent la référence avant décision. Ne décompter que les éléments visés,
-sans refacturer le verrou 08-F ou les mêmes remises aux lots 5, 6 et 8.
-
 Les repères locaux détaillent les huit PBI de recette. La [matrice](../../quality/autonomie-mess/matrice.md)
 précise chaque oracle et chaque rôle. Les tailles S du registre restent celles des PBI.
 Les fourchettes proposées en **jours-personnes de 7 h** couvrent préparation, essai ciblé,
@@ -80,19 +78,19 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | 6a · Recette | [H1/H2 sur deux poses](../../quality/autonomie-mess/lot-6/banc.md). Reste à vérifier le client natif en HTTPS, la latence du poste et G4 | Confirmer le trajet PowerShell sous la confiance autorisée, le retard natif et le GET 500 de G4 au changement de version 15d. | 1–2 |
 | 6b · Recette UX | [F1–18](../../quality/autonomie-mess/lot-6/parcours.md) et [U1](../../quality/autonomie-mess/lot-6/ux.md) sur les jeux visés. Compléter les cellules manuelles. M1 pour remises, H2 pour cellules simulées seulement | Quatre rôles et refus, S10 indexé, G4 15c A3/v2 de 6 à 5 à rang constant et A2/v1 refusée. Mesures contraste, focus, zoom, tactile par cellule. Ne pas confondre 16b et 18b. | 1–3 |
 | 6c · Sécurité | [T1–6](../../quality/autonomie-mess/lot-6/securite.md). Confirmer les frontières T2 sur les profils autorisés après témoin TLS, T3/T5/T6 avec appels H1 et états F1/F5 selon cas | Distinguer frontal, Waitress et Django, observer les deux pairs si nécessaire. Refus TLS, CSRF et hors périmètre sans fuite ni effet, rotation vérifiée et profils retirés. | 1–2 |
-| 7a · Exploitation | M1 sur boîte volatile distincte. Rapprocher les remises de site pour 5, 6 et 8 | Pour chacune des deux files relier intention, passe, Message-ID, acceptation et boîte. Un 250 seul ne démontre pas la livraison. | 1–2 |
-| 7b · Exploitation | M2 sur les deux files. Confirmer le profil autorisé et le réemploi F10 | Éprouver 4xx, 5xx, délai, épuisement et double passe. Une seule réservation du job, arrêt borné, archive protégée sans envoi. | 2–3 |
-| 7c · Exploitation | M3 après 7a et P6. Réutiliser les témoins SMTP 071 | Rapprocher coupures et arrêts des deux files du même incident 071. PID et phase prouvés, `sending` → `unknown`, trois dispositions O04 sans doublon. | 2–4 |
-| 7d · Données | L1 démontré sur G-J. Obtenir le nouveau visa de destination | Vérifier reçu, UUID, seuil exact, ID tardif, activité et périmètres. Refuser la reprise sans visa. | 1–2 |
-| 7e · Exploitation | L2 après 7d pour conserver le même curseur | Simulation avec reçu sans suppression, budget, pause et reprise sans double compte. Refuser changement de politique ou d’UUID non autorisé. | 1–2 |
-| 7f · Exploitation | L3 avec P6. Reprendre le verrou éprouvé sur la commande 08-F et la chaîne après L2 | Signal entre lots, concurrence et défauts initial/final distincts, dernier lot annulé si nécessaire, reçu en base, verrou libéré. Partager le seul verrou validé avec 08-F. | 2–4 |
+| 7a · Exploitation | M1 acquis sur G-N | Rapprocher les deux files, le Message-ID et la boîte distincte avec les entrées de la remise pilote. | 0,5–1 |
+| 7b · Exploitation | M2 acquis sur les deux files | Rapprocher profil, paramètres de reprise et témoin F10 de la remise pilote. | 0,5–1 |
+| 7c · Exploitation | M3 acquis sur les deux files | Rattacher les cartes O04 aux incidents 08-G et 12-C. Garder le même job, PID et stade pour chaque preuve. | 0,5–1 |
+| 7d · Données | L1 acquis sur G-J | Rapprocher reçu, UUID, seuil exact, ID tardif et périmètres. Exiger le visa propre à la destination. | 0,5–1 |
+| 7e · Exploitation | L2 acquis avec le curseur L1 | Rapprocher simulation, politique, budget et reprise du même reçu de la remise pilote. | 0,5–1 |
+| 7f · Exploitation | L3 et verrou 08-F acquis | Rapprocher les entrées des cartes de signal, concurrence et défauts. Renvoyer au même verrou pour 08-F. | 0,5–1 |
 | 8a · Exploitation | [C6 sur boucle locale](../../quality/autonomie-mess/lot-8/supervision.md) visé | Confirmer le poste distinct, la continuité pendant panne hôte, les passes et la collecte minute en charge. Conserver les trous et refaire les calculs. | 1–2 |
-| 8b · Recette | C5 après J4, P6 et 7a, mesures avec 8a | Préparer neuf clones et fiches 1/2/4. Vérifier départs, issues, drainage et arrêt sur erreur sans rejeu. Réserver les passages complets à 9c. | 1–2 |
-| 8c · Exploitation | C7 avec 8a, 7c pour la panne SMTP | Quatre variantes TEC-12, transaction interrompue annulée, redémarrage sans double instance ni rafale, état durable relu. | 1–2 |
-| 8d · Exploitation | [Inventaire R2](../../quality/autonomie-mess/lot-8/inventaire.md) rapproché sur deux poses, couverture santé visée. Après 8b, avec 8a et M1 | Vérifier la disponibilité, l’intégrité et la concordance du package exact. Signer la liste réelle même vide, suspendre si un prérequis manque ou si un externe requis n’est pas couvert. Capture unique à +60 s, A puis B, UUID et vérifications avant et après transfert. | 1–2 |
+| 8b · Recette | C5 après J4 et P6, mesures avec 8a. M1 visé disponible | Préparer neuf clones et fiches 1/2/4. Vérifier départs, issues, drainage et arrêt sur erreur sans rejeu. Réserver les passages complets à 9c. | 1–2 |
+| 8c · Exploitation | C7 avec 8a. Cartes M3 visées disponibles pour la panne SMTP | Quatre variantes TEC-12, transaction interrompue annulée, redémarrage sans double instance ni rafale, état durable relu. | 1–2 |
+| 8d · Exploitation | [Inventaire R2](../../quality/autonomie-mess/lot-8/inventaire.md) rapproché sur deux poses, couverture santé visée. Après 8b, avec 8a et les preuves M1 visées | Vérifier la disponibilité, l’intégrité et la concordance du package exact. Signer la liste réelle même vide, suspendre si un prérequis manque ou si un externe requis n’est pas couvert. Capture unique à +60 s, A puis B, UUID et vérifications avant et après transfert. | 1–2 |
 | 8e · Exploitation | [Moyens R4/R6/R7 visés](../../quality/autonomie-mess/lot-8/refus.md) | Adapter les cartes et confirmer le quota dédié, l’interruption requise et les refus sur la remise retenue, dont le diagnostic F5 sous R1. La table indépendante vaut uniquement pour TEC-15 F3. | 0,5–1,5 |
-| 8f · Exploitation | R5 avec G-R, 7a/7d, 8d et méthode R3 admise. Verdict sur chaque passage en 9c | Rattacher à chaque point restauré A présent, B absent, C-n classés, intégrité et FK, fichiers, HTTPS, files et trois tâches suspendues. Refuser toute perte inexpliquée. | 1–2 |
-| 8g · Distribution | [Chaîne R8 de banc visée](../../quality/autonomie-mess/lot-8/reprise.md) | Rapprocher les remises après M1 et contrôler les entrées de la paire retenue. Les trois chaînes sont chiffrées en 9c, avec trace achevée, lot propre, A retrouvé, B/U absents du clone et conservés sur source arrêtée. | 0,5–1 |
+| 8f · Exploitation | R5 avec G-R, 8d et méthode R3 admise. M1/L1 visés disponibles. Verdict sur chaque passage en 9c | Rattacher à chaque point restauré A présent, B absent, C-n classés, intégrité et FK, fichiers, HTTPS, files et trois tâches suspendues. Refuser toute perte inexpliquée. | 1–2 |
+| 8g · Distribution | [Chaîne R8 de banc visée](../../quality/autonomie-mess/lot-8/reprise.md) | Rapprocher les remises avec les preuves M1 visées et contrôler les entrées de la paire retenue. Les trois chaînes sont chiffrées en 9c, avec trace achevée, lot propre, A retrouvé, B/U absents du clone et conservés sur source arrêtée. | 0,5–1 |
 | 8h · Exploitation | [Moyens R9 visés sur copies](../../quality/autonomie-mess/lot-8/reprise.md) | Adapter et rejouer F1/F2/F4/F5 sur la remise avec comptes de service, autorisations et injections applicables. Maintenir les barrières sur trace inachevée. F3 relève de R10. | 0,5–1,5 |
 | 9a · Recette | P3/P4 dès maintenant à partir des huit trames | Index local, P0, PV vierges, incidents, exemple expurgé. Retrouver une preuve depuis la variante et inversement. Signaler tout lien indispensable absent. | 1–2 |
 | 9b · Distribution | Intégrer chaque fiche au fil de l’eau, fermer après couverture des moyens requis | Bordereau scellé, ancres séparées, dossiers privés sous ACL. Après copie vérifier navigation locale, intégrité et refus de substitution. | 2–3 |
@@ -100,6 +98,10 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | 9d · Distribution et Produit | Après répétition concluante et revue indépendante, figer la remise | Visa, couple final authentifié, preuves rapprochées, qualification exhaustive et promotion du SHA exact, bordereau revérifié hors ligne par le destinataire. Rejouer les écarts avant acceptation. | 1–2 |
 
 ## Budget de décision
+
+Le lot 7 passe de **9–17 à 3–6 j-p**. Compter 0,5–1 j-p par ligne pour rapprocher fiches,
+preuves et entrées de la remise pilote. La fabrication du verrou est soldée. Les essais intégrés
+sont portés par leurs parcours respectifs et les répétitions sur site par les PV cibles.
 
 Le lot 8 passe de **9–17 à 6,5–14 j-p**. Les cartes visées réduisent la préparation de
 8e et 8h à l’adaptation et à la vérification ciblée. En 8g, seul le rapprochement des pièces
@@ -109,10 +111,10 @@ exact n’ajoute aucune charge O07 ou D.
 
 | Panier | Calcul en j-p | Portée |
 | --- | --- | --- |
-| Préparation et répétition | 3–5 + 1,5–3 + 3–7 + 9–17 + 6,5–14 + 12–21 = **35–67** | Socle, puis lots 5 à 9. 5a soldé. Estimation résiduelle du lot 6 répartie entre profils natifs, cellules manuelles et sécurité. Tout nouvel outil est à rechiffrer. |
+| Préparation et répétition | 3–5 + 1,5–3 + 3–7 + 3–6 + 6,5–14 + 12–21 = **29–56** | Socle, puis lots 5 à 9. 5a soldé. Estimation résiduelle du lot 6 répartie entre profils natifs, cellules manuelles et sécurité. Tout nouvel outil est à rechiffrer. |
 | Reste B conditionnel | 21–37 h individuelles + 5–8 h communes = **26–45 h**, soit **4–6,5 j-p** au demi-jour supérieur | Sous réserve du visa des deux moyens et de décisions distinctes pour les seize autres. Hors rapprochement 5b. |
-| Scénario conditionnel avec reste B, suite de C et R10 | 35–67 + 4–6,5 + 9–15 + 2–4 = **50–92,5** | Inaccessible en l’état. Suppose les obstacles de C levés sans surcoût et un delta disponible. Étude déduite, socle B déjà réalisé exclu. |
-| Variables hors scénario | [TEC-08, F6 et autres options](../../quality/autonomie-mess/arbitrages.md) selon décisions | Ajouter notamment 3–5 h pour 08-F si le verrou est admis. Option D seulement si un externe obligatoire non couvert est identifié, +2–4 j-p pour transmission ordonnée et refus d’une liste divergente. |
+| Scénario conditionnel avec reste B, suite de C et R10 | 29–56 + 4–6,5 + 9–15 + 2–4 = **44–81,5** | Inaccessible en l’état. Suppose les obstacles de C levés sans surcoût et un delta disponible. Étude déduite, socle B déjà réalisé exclu. |
+| Variables hors scénario | [TEC-08, F6 et autres options](../../quality/autonomie-mess/arbitrages.md) selon décisions | Si la preuve complémentaire 08-F est retenue, compter 3–5 h pour la commande due et ses observations avec le verrou visé. Option D seulement si un externe obligatoire non couvert est identifié, +2–4 j-p pour transmission ordonnée et refus d’une liste divergente. |
 
 C8 (10-S) reste hors campagne sauf décision Produit/D5 fixant durée, charge et seuils.
 Prévoir 0,5–1 j-p de cadrage dans ce cas puis chiffrer l’essai selon la durée retenue.
@@ -152,5 +154,8 @@ ni suite applicative ne découle de cette revue.
 
 Le visa du lot 8 a été relu à partir des preuves de `029da5f` et rapproché de la matrice,
 de l’inventaire 8d et du chemin critique. Les enveloppes des compléments sont des
-estimations de planification. Les dépendances M1, M3 et L1, les réserves du banc, R3
-et TEC-16 F3 restent suivis. Le périmètre du visa porte sur la remise interne MESS.
+estimations de planification. Le périmètre du visa porte sur la remise interne MESS.
+
+Le visa du lot 7 solde l’attente des moyens M1, M3 et L1 sur banc. Les consommateurs doivent
+encore produire leurs observations sur le candidat et les copies requis. Les réserves du banc,
+R3 et TEC-16 F3 restent suivis.

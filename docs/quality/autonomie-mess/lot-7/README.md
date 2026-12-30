@@ -2,10 +2,12 @@
 
 [Plan](../plan-realisation.md) · [Matrice](../matrice.md) · [Backlog 7a–f](../../../backlog/planning/mess-10-residuel.md) · [Sortie](../criteres-sortie.md)
 
-**Soumis au visa produit.** Le dossier porte sur les moyens et les observations du banc
-du 29 décembre 2026. Le produit décide du réemploi par variante. Les PV MESS restent vierges.
+**Visa produit du 29 décembre 2026.** Les moyens et preuves M1–M3 et L1–L3 publiés à
+`d718ef4` sont approuvés dans le [périmètre démontré sur banc Windows](banc.md), sur copies
+fictives G-N et G-J. Le réemploi du [verrou L3 pour TEC-08 F](purge.md#verrou-commun-à-l3-et-tec-08-f)
+est autorisé sur la vraie commande due, à entrées identiques et avec libération contrôlée.
 
-| Besoin | Moyen prêt à remettre | Décision à vérifier |
+| Besoin | Moyen visé | Résultat couvert par le visa |
 | --- | --- | --- |
 | [7a · M1](smtp.md) | Pilote, relais TLS et boîte éphémère distincte | Une intention par effet, un PID de passe, DATA identifié, acceptation puis réception |
 | [7b · M2](smtp.md#cartes-par-file) | Port fermé, refus, retard, plafond, concurrence, F10 | Reprise à l’éligibilité, compteur borné, une seule réservation, aucun effet interdit |
@@ -68,18 +70,20 @@ du 29 décembre 2026. Le produit décide du réemploi par variante. Les PV MESS 
   **Échoué** si divergence, fuite, doublon, effet interdit ou absence de retour sûr.
   **Passé** exige concordance complète, y compris pour un refus attendu, et R0 à deux.
 
-## Décision demandée et dépendances résiduelles
+## Réserves de qualification
 
-- Produit, accepter ou réserver chaque ligne dans les limites du [banc](banc.md), y compris le
-  relais local, l’observation masquée et le SIGINT programmé. Le verrou est réutilisable pour
-  08-F. Les variantes 071 sous BUSY et les cycles réels restent distincts.
+- Le visa couvre le relais TLS en boucle locale, la boîte volatile, l’observation masquée,
+  les actions O04 hors navigateur et le SIGINT programmé. Restent à qualifier les variantes 071
+  sous BUSY, le Ctrl+C manuel, les tâches Windows et les cycles réels sur leur candidat.
+  Le témoin 08-F établit l’arrêt sans rejeu après fin de budget. Les douze combinaisons E/F
+  restent à rapprocher en 5b.
 - Exploitation et MESS, confirmer D1–5, I01/I03, C11, comptes, réseau, PKI, relais, boîtes,
   tâches, politiques, gels et visas de destination. Refaire les preuves de site sur le candidat
   qualifié, y compris l’expiration R, les autorisations réelles et les cartes non jouées sur banc.
 - Recette, rattacher les remises à 068, F1/F3/F9/F10, 08-G, 12-C, 14–16 et les reçus G-J
   aux restaurations. Pour le lot 9, contrôler ancres et index, puis répétition hors ligne
   par un tiers. R3 et TEC-16 F3 restent [suivis séparément](../arbitrages.md).
-  Aucun visa MESS, clôture des huit PBI ou GO ne découle de cette soumission.
+  Les PV MESS restent vierges, les PBI de recette restent ouverts et le GO relève de MEP-035.
 
 ## Préparation du changement — 29 décembre 2026
 
@@ -110,4 +114,6 @@ des paramètres du produit, des migrations, de la publication ou des tâches ins
 Les instruments sont des compléments autonomes et restent hors distribution applicative.
 Le référentiel 034 précise la file temporaire en récupération et conserve les microsecondes.
 Le backlog, le plan, la matrice et le rapprochement 08-F renvoient aux mêmes limites.
-Les [preuves et réserves](banc.md) sont soumises à la revue humaine du préalable et au visa.
+Le visa a été rapproché des [preuves et réserves](banc.md), du backlog, de la matrice et du
+protocole 08-F. Le diff documentaire ne change aucune information publique ni contrat du produit.
+La revue se limite aux pièces publiées. Aucun nouvel essai ni chantier n’est engagé.

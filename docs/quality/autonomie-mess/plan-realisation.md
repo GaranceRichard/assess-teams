@@ -43,7 +43,7 @@ remplacent les tailles initiales pour planifier la suite. Les [arbitrages](arbit
 | 4 · Données | [Clos sur banc Windows](lot-4/README.md#visa-produit-et-clôture-du-18-décembre-2026). Réemploi J1–4 et E1–3, dont points J2/J3 autorisés. | Recontrôler les jeux à la date et sur la version de chaque essai. |
 | 5 · Recette | [A approuvée](lot-5/README.md). Réutiliser la remise définitive TEC-08 v1.0.2, [Deux ordres B au visa](lot-5/tec-09-b.md), seize à décider, trois sans ajout prévu. Arrêt de C recommandé après étude. | C1–4 et F6 sur jeux prêts. R3 concerne la charge de reprise. |
 | 6 · Recette et Sécurité | [Moyens visés sur banc](lot-6/README.md). F1–18, U1, H1–2 et T1–6 par variante. | Profils, clients, jeux et témoins ciblés. Aucun besoin d’attendre tout le lot 5. |
-| 7 · Exploitation et Données | [M1–3 et L1–3 soumis au visa](lot-7/README.md). Deux files, purge et verrou éprouvé sur 08-F. | Revalider habilitations, G-N, G-J, relais et visas sur la destination. |
+| 7 · Exploitation et Données | [M1–3 et L1–3 visés sur banc](lot-7/README.md). Deux files, purge et réemploi du verrou autorisé pour 08-F. | Revalider habilitations, G-N, G-J, relais et visas sur la destination. |
 | 8 · Exploitation et Distribution | [Moyens de banc visés](lot-8/README.md) pour C6, R4 et R6–9, couverture R2 arbitrée. Charge, incidents, captures et retours complets à exercer. | G-R et paire du lot 3. Consommer les preuves de 5 et 7 par scénario. |
 | 9 · Recette et Distribution | P3/P4, répétition et remise à l’architecte. | Index et PV en parallèle. Couverture complète avant répétition générale. |
 
@@ -79,13 +79,13 @@ Les repères renvoient aux [fiches du backlog](../../backlog/planning/mess-10-re
 
 ```mermaid
 flowchart LR
-  J["Jeux et lectures du lot 4"] --> M["7a · M1"]
+  J["Jeux et lectures du lot 4"] --> M["M1 · acquis sur banc"]
   J --> N["6 · parcours et sécurité"]
   M -->|remises| N
   N --> I
-  J --> L["7d · L1"]
-  L --> P["7e · L2 puis 7f · L3"]
-  M --> S["7b · M2 et 7c · M3"]
+  J --> L["L1 · acquis sur banc"]
+  L --> P["L2 puis L3 · acquis sur banc"]
+  M --> S["M2 et M3 · acquis sur banc"]
   M --> C["8b · charge avec 8a"]
   S -->|M3| H["8c · incidents avec 8a"]
   H --> I
@@ -110,8 +110,9 @@ flowchart LR
 - **Fiches et incidents.** M1 permet d’attribuer les remises. Seules les variantes concernées
   de 5/6, M2 et M3 en dépendent. F10 apporte à M2 son témoin d’archive. M3 rend observable
   la phase SMTP de C7 et de 08-G. H2 conditionne les seules cellules simulées.
-  L1 fournit à L2 le reçu et le seuil, L2 à L3 l’état de reprise. Seul le verrou de L3
-  est requis pour la commande 08-F. Aucun arc entre la purge et l’ensemble de TEC-09.
+  Les moyens M1–M3 et L1–L3 sont visés et disponibles pour leurs consommateurs. Les flèches
+  conservent les entrées à rattacher sur chaque candidat. L1 fournit à L2 le reçu et le seuil,
+  L2 à L3 l’état de reprise. Seul le verrou visé de L3 est requis pour la commande 08-F. Aucun arc entre la purge et l’ensemble de TEC-09.
 - **Reprise.** C5 fournit la charge à R2 et C6 les mesures. Confirmer le package exact authentifié et
   l’inventaire signé avant capture. Un externe obligatoire non transmis bloque la capture.
   Pour chaque répétition, R5 consomme la copie de même index, le classement R3,

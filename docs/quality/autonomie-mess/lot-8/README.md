@@ -17,7 +17,8 @@ reste à figer et à signer par instance avant toute capture.
 
 ## Ce qui conditionne la suite
 
-- Lot 7, M1 pour les deux files en charge et en reprise, M3 pour la panne SMTP en 8c,
+- [Lot 7 visé sur banc](../lot-7/README.md), M1 pour les deux files en charge et en reprise,
+  M3 pour la panne SMTP en 8c,
   L1 pour les journaux en R5. Les preuves de chaque scénario peuvent être consommées séparément.
 - 8b puis 8d pour les trois captures et transferts en charge. **R3 reste bloqué** faute
   d’attribution de tous les commits C-n. Ni l’intégrité ni la présence des jalons ne

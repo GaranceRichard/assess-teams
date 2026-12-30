@@ -73,10 +73,11 @@ séparément par le responsable produit le 2026-11-14, sans validation externe M
 Les [moyens du lot 6](../../quality/autonomie-mess/lot-6/README.md) sont visés dans le périmètre démontré sur banc pour 033, 069, 070 et 034.
 Les deux poses de banc étayent les profils H2, les contrôles HTTP et les deux pairs T2.
 Restent les confirmations sur profils autorisés et les cellules UX manuelles.
-[Lot 7 soumis au visa](../../quality/autonomie-mess/lot-7/README.md). M1 rapproche les deux files
-sur boîte de banc. M2/M3 alimentent les incidents 034/071 et L1–3 la rétention 034/072.
-Le verrou L3 a éprouvé la commande due de 08-F. Les preuves dépendent du profil, de la copie,
-des visas de destination et de l’acceptation du réemploi par variante.
+[Lot 7 visé sur banc](../../quality/autonomie-mess/lot-7/README.md) sur les preuves de `d718ef4`.
+L’attente des moyens M1 (remises de 5/6 et 8b/8d/8f/8g), M3 (08-G et 8c) et L1 (8f) est levée
+pour la préparation. M2/M3 alimentent les incidents 034/071 et L1–3 la rétention 034/072.
+Le réemploi du verrou L3 pour 08-F est autorisé. Les essais sur le candidat, les profils, les copies
+et les visas de destination restent à confirmer.
 La recette 033/034 et le GO vérifient la politique réellement protégée sur leur candidat ; aucune clôture implicite.
 C04 est décidé, TEAM-002/003/005 réalisés ; aucune qualification supplémentaire de ces PBI n’est relancée.
 C21 reste une acceptation visuelle distincte ; aucune inclusion ou exclusion au candidat déduite de CI.
