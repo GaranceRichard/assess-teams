@@ -154,7 +154,8 @@ collectes O03 sont identifiées comme telles.
 
 ## Compléments TEC-09 sur banc
 
-Candidate 1.1.0-rc1, visa à obtenir. Après P0 et 08-A, isoler chaque pose fictive, arrêter
+Utiliser la [remise approuvée 1.1.0](validation-banc.md#remise-définitive-v110).
+Après P0 et 08-A, isoler chaque pose fictive, arrêter
 les autres écrivains et vérifier le fichier commun, les ancres, la place et les deux ouvertures.
 Employer le [guide](guide-remise.md), ses chemins relatifs privés et le Python admis.
 Ne jamais injecter sur copie fermée. Vérifier les droits et IDs du plan avant le gel.

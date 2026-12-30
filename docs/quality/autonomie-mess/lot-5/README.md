@@ -1,9 +1,11 @@
 # Lot 5 — Réemploi des preuves de concurrence
 
-**Option A approuvée. Deux ordres B soumis au visa produit. R3 révisé.**
+**Option A approuvée. Deux compléments B visés sur banc. R3 révisé.**
 
 Le mandat du 29 décembre 2026 limite B à [deux ordres et leur socle](tec-09-b.md).
-La candidate du banc conserve la remise TEC-08 v1.0.2 comme référence historique.
+Le [visa produit](tec-09-b.md#visa-produit-du-30-décembre-2026) autorise leur réemploi.
+La [remise 1.1.0](../../mep-071/validation-banc.md#remise-définitive-v110) porte ces deux compléments.
+La remise TEC-08 v1.0.2 reste la référence des témoins historiques.
 Les [estimations résiduelles](ordres.md#reste-par-ordre-au-29-décembre-2026)
 distinguent les trois passages sans ajout et les seize compléments [exclus de MESS 1.0](../arbitrages.md).
 Les décisions datées ci-dessous décrivent leurs périmètres historiques.

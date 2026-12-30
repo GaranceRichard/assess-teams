@@ -32,10 +32,10 @@ Cette révision ne lance ni exécution ni développement. Aucun PV, visa ou stat
 - [Lot 5 A approuvé](../../quality/autonomie-mess/lot-5/README.md). Les rapprochements historiques
   servent aux choix par ordre. La [remise définitive TEC-08 v1.0.2](../../quality/mep-071/validation-banc.md#autorisation-et-remise-v102)
   solde 5a. Le bordereau relie le ZIP final à la CI, au double assemblage, à la vérification hors
-  checkout et aux trois témoins. Le [dossier TEC-09](../../quality/autonomie-mess/lot-5/tec-09-b.md)
-  porte les résultats et le statut du visa de `double_finalize` et `commit_rollback`.
-  Garder les trois ordres sans ajout, les 21 oracles et les tests. Les seize autres compléments
-  B sont exclus, sans transfert de leur coût au MESS.
+  checkout et aux trois témoins. Le [visa B sur banc](../../quality/autonomie-mess/lot-5/tec-09-b.md#visa-produit-du-30-décembre-2026)
+  solde `double_finalize`, `commit_rollback` et leur socle. La [remise 1.1.0](../../quality/mep-071/validation-banc.md#remise-définitive-v110)
+  permet leur réemploi. Conserver les 21 oracles et tests, et les cinq passages du périmètre
+  sur site. Les seize autres compléments B restent non engagés et exclus de 1.0.
 - [Lot 6 visé sur les deux poses](../../quality/autonomie-mess/lot-6/README.md). Les fiches, oracles,
   appels H1, quatre interceptions H2 avec retrait et traces T2 par mode et pair sont réutilisables
   dans leur périmètre démontré. Rattacher ces preuves au dossier, cibler les écarts de sécurité.

@@ -78,12 +78,13 @@ de TEC-15 F3 vérifie O08. Le mauvais point F5 vérifie la provenance. Le nomina
 **Décision Produit du 30 décembre 2026.** Maintenir les protections et tous les tests de
 non-régression, dont les [21 ordres MEP-040 dans deux environnements](lot-5/README.md).
 Les rapprochements portent sur le candidat et les entrées réelles. Une preuve historique ne
-donne aucun verdict sur site. Le [dossier des deux compléments](lot-5/tec-09-b.md) fait foi
-pour leur visa, leurs limites et la version de l’outil. La présente décision ne modifie aucun visa.
+donne aucun verdict sur site. Le [visa des deux compléments](lot-5/tec-09-b.md#visa-produit-du-30-décembre-2026)
+autorise leur réemploi sur le périmètre de banc démontré. La
+[remise 1.1.0](../mep-071/validation-banc.md#remise-définitive-v110) porte ces acquis et préserve leurs limites.
 
 | Ordres | Traitement MESS 1.0 |
 | --- | --- |
-| `double_finalize`, `commit_rollback` | Conserver les deux compléments réalisés, leurs contre-épreuves et leurs limites. Exiger les lectures avant écriture et l’unicité durable, ou l’écriture suivie du rollback intégral au commit. |
+| `double_finalize`, `commit_rollback` | Réutiliser les deux compléments visés et conserver leurs contre-épreuves et leurs limites. Exiger les lectures avant écriture et l’unicité durable, ou l’écriture suivie du rollback intégral au commit. |
 | `stale_score`, `stale_copy`, `writer_timeout` | Conserver les trois contrôles possibles sans ajout, en distinguant refus métier, source disparue et BUSY réel. |
 | [Seize autres ordres](lot-5/ordres.md#reste-par-ordre-au-29-décembre-2026) | Exclure les seize compléments B et leurs extensions communes de 1.0. Conserver les oracles et tests historiques. Aucun passage instrumenté additionnel exigé du projet ou du MESS pour combler ces lacunes. |
 

@@ -9,11 +9,10 @@ besoin du droit de lecture du fichier et d’écriture dans le répertoire de pr
 
 ## Vérifier et ouvrir
 
-Pour TEC-08, utiliser la [remise v1.0.2 approuvée](validation-banc.md#autorisation-et-remise-v102).
-Renseigner les variables avec les entrées du bordereau lié au SHA de cette remise. Le SHA-256
-externe de l’archive, du manifeste et de chaque autorisation est transmis par
-un canal de confiance distinct. Les chemins vers le Python privé, le backend
-du candidat et les wheels posés sont ceux de l’installation vérifiée MEP-025.
+Pour les deux compléments TEC-09, utiliser la [remise v1.1.0](validation-banc.md#remise-définitive-v110).
+Pour les témoins TEC-08, utiliser la [v1.0.2 historique](validation-banc.md#autorisation-et-remise-v102)
+avec ses guides. Recevoir séparément, par un canal de confiance, version, SHA Git complet,
+SHA-256 du ZIP, du manifeste et de chaque permis. Utiliser les runtimes vérifiés par MEP-025.
 
 ```powershell
 if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $archiveSha) {
@@ -24,6 +23,10 @@ $manifest = Join-Path $kit 'manifest.json'
 if ((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifestSha) {
   throw 'Empreinte manifeste MEP-071 incorrecte'
 }
+$identity = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+if ($identity.version -cne '1.1.0' -or $identity.source_sha -cne $sourceSha) {
+  throw 'Version ou SHA source MEP-071 incorrect'
+}
 function Invoke-Recette071 {
   & $python -I -S -B (Join-Path $kit 'run.py') --manifest-sha256 $manifestSha @args
   if ($LASTEXITCODE -ne 0) { throw "MEP-071 a termine avec le code $LASTEXITCODE" }
@@ -33,10 +36,9 @@ Invoke-Recette071 cases
 ```
 
 Utiliser un répertoire d’extraction neuf, sous ACL. Garder le lot immuable. Créer
-les preuves sous le répertoire autorisé du clone. Le code 0 atteste la réussite
-de la commande. Le code 1 indique un refus ou un contrôle non conforme et le code
-130 un arrêt clavier. Les rapports constituent des pièces pour le verdict du
-responsable de recette. La réussite instrumentale ne clôture aucun TEC.
+les preuves sous le répertoire autorisé du clone. Codes de sortie : 0 réussite,
+1 refus ou contrôle non conforme, 130 arrêt clavier. Le responsable de recette
+établit le verdict TEC à partir des pièces et du PV cible.
 
 ## Identité du clone et entrée privée
 
@@ -162,7 +164,7 @@ autorisé pour interpréter une acceptation.
 }
 ```
 
-La candidate 1.1.0-rc1 du banc précise deux cas dans le
+La version approuvée 1.1.0 couvre les deux compléments de banc décrits dans le
 [mode opératoire](mode-operatoire.md#compléments-tec-09-sur-banc). Garder `second` vide.
 Pour `double_finalize`, deux acteurs et le même `run` complet en cours.
 Pour `commit_rollback`, un acteur, `evaluation` et son `run` en cours déjà noté en partie.

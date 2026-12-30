@@ -1,4 +1,4 @@
-# TEC-09 — Visa demandé pour deux ordres du lot 5
+# TEC-09 — Preuves de banc et visa de deux ordres du lot 5
 
 [Ordres et oracles](ordres.md) · [Matrice 071](../../mep-071/matrice.md) · [Backlog](../../../backlog/planning/mess-10-residuel.md)
 
@@ -32,9 +32,8 @@ le plan conservateur des scripts de validation. Le visa produit et le PV cible r
 
 ## Résultats soumis au visa du produit
 
-Recette propose d’accepter les deux moyens sur le banc Windows du 29 décembre 2026.
-Le visa demeure à rendre. La décision demandée porte sur les observations ci-dessous
-et leur réemploi conditionnel. Les 21 dossiers du candidat MESS restent à instruire.
+Recette a soumis les observations du banc Windows du 29 décembre 2026 et leur réemploi
+conditionnel. Les 21 oracles sont conservés, dont cinq ordres retenus sur cible.
 
 ### Conditions et témoins
 
@@ -114,7 +113,7 @@ Ces Logs distincts ne déterminent ni le verdict métier ni le rang du commit.
 La candidate instrumentale **1.1.0-rc1** est issue de
 `29aad026a2f529b78989edf685c6139839ca6ed6`. Deux assemblages avec `bundle.py`
 depuis ce SHA donnent le même ZIP. Le contrôle du manifeste et de ses 34 fichiers
-passe après extraction. Elle ne remplace pas la remise approuvée v1.0.2.
+passe après extraction. La v1.0.2 servait de témoin historique sur les deux autres poses.
 Conservation privée sous `MEP-071/v1.1.0-rc1/<SHA instrumental>` dans le répertoire
 de livraison. L’inventaire identifie 81 pièces, dont plans sans mots de passe,
 empreintes de permis, états, événements, relevés des Logs et témoins sur poses séparées.
@@ -144,6 +143,30 @@ Les lectures et pauses influencent les durées. Les projections autorisées et l
 natifs attestent l’annulation métier. Aucune égalité octet à octet du fichier, mesure
 de latence, généralisation au site, à R3 ou aux 19 autres ordres.
 
+## Visa produit du 30 décembre 2026
+
+Le responsable produit approuve les preuves publiées à
+[`6bec194`](https://github.com/GaranceRichard/assess-teams/commit/6bec194a3daa8eca41954c5cc713701b205150cb)
+et autorise le réemploi des deux moyens et de leur socle dans le périmètre démontré :
+
+- `double_finalize` : deux lectures complètes du même run avant écriture, refus BUSY
+  du second avant commit du gagnant, puis deux répétitions 200 avec notes, provenance
+  et activité unique préservées. Les droits sont contrôlés pour chaque acteur.
+- `commit_rollback` : lecteur maintenu, copie, questions, compteur et Journal déjà écrits
+  dans la transaction, refus BUSY au commit, puis annulation intégrale après fermeture.
+
+Recette emploie la [remise définitive v1.1.0](../../mep-071/validation-banc.md#remise-définitive-v110)
+sur poses fictives autorisées. Le réemploi exige le rapprochement du candidat exact, des
+entrées et de l’environnement selon la [politique de qualification](../../validation-costs.md#preuves-et-resynchronisation).
+Suspendre au premier écart de protection, d’ordre ou d’effet. Rouvrir le visa si une
+entrée probante change. Les deux compléments et leur socle sortent du reste à faire.
+Les seize autres compléments restent non engagés et exclus du périmètre MESS 1.0.
+
+Les 21 oracles et tests sont conservés. Les cinq passages sur site suivent le
+[périmètre MEP-071](../../mep-071/matrice.md), avec les PV, I01, I03, C11 et les
+répétitions de référence applicables. L’option C reste hors du chemin de remise.
+Les processus Django du banc ne couvrent ni le frontal HTTPS ni les workers du site.
+
 ## Revue de livraison
 
 Préparation consignée avant les changements techniques, ajustement de la comparaison
@@ -154,4 +177,12 @@ Python du kit passent, dont la régression par rôle et les refus de lecture abs
 cible ou acteur erroné, note manquante, mauvaise phase, corrélation divergente, annulation
 absente et effets partiels. Ruff et formatage conformes. Le pré-push et la CI restent
 obligatoires. [Coûts individuels et hypothèses](ordres.md#reste-par-ordre-au-29-décembre-2026).
-MEP-071 reste ouvert, sans date de clôture ni visa déduit de la publication.
+MEP-071 reste ouvert, date N/A, dans l’attente de la qualification sur cible.
+
+Pour la remise 1.1.0, la préparation a été consignée dans le dossier MEP-071 avant
+le changement de version. La revue couvre les mêmes documents de référence :
+aucun impact sur le README public, l’API, les migrations, les protections ou les
+parcours. La comparaison de l’archive avec la candidate vérifie les sources
+d’exécution et la conservation de ses pièces, avec les résultats de la remise
+consignés dans le bordereau privé. La resynchronisation sur `f2eb02b` réconcilie
+le visa avec les cinq passages retenus sur site et préserve les réserves de ce périmètre.

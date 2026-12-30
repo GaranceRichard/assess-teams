@@ -3,14 +3,15 @@
 Préparation locale amorcée le 11 décembre 2026 depuis `d1b64d2fc6e05459f44ae04bba52c091710c9f1c`.
 Branche resynchronisée le 12 décembre sur `a18a011ea5e3a68544e2f950ec882d57c1e337e8`.
 Ces SHA retracent la préparation et ses sources. **Le produit a approuvé le correctif TEC-08
-et le kit v1.0.2. La recette MESS reste à ouvrir.** MEP-071 reste **Ouvert**,
+en v1.0.2 et les deux compléments TEC-09 sur banc en v1.1.0. La recette MESS reste à ouvrir.**
+MEP-071 reste **Ouvert**,
 date **N/A**. I01, I03 et les décisions contractuelles C11 restent ouvertes.
 
 [F20](../../backlog/source/mess/f20.md#mep-071--vérifier-la-concurrence-et-la-stabilité-sqlite) ·
 [Contrat commun MESS](../../backlog/source/07-pre-mep.md#contrat-commun-des-pbi) ·
 [Registre](../../backlog/tracking/mess-e04.md) · [DoD](../definition-of-done.md) ·
 [Matrice](matrice.md) · [Trame de PV](pv.md) · [Inventaire et décision](instruments.md) ·
-[Mode opératoire](mode-operatoire.md) · [Remise v1.0.2](validation-banc.md#autorisation-et-remise-v102).
+[Mode opératoire](mode-operatoire.md) · [Remise TEC-09 v1.1.0](validation-banc.md#remise-définitive-v110).
 
 ## Périmètre et preuve attendue
 

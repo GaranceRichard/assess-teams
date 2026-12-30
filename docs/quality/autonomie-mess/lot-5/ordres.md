@@ -12,7 +12,7 @@ Un fait non observé n’est jamais présumé établi.
 
 Les montants des trois tableaux ci-dessous sont les **estimations initiales** de l’option A.
 Consulter le [reste par ordre](#reste-par-ordre-au-29-décembre-2026) après les deux
-[qualifications instrumentales soumises au visa](tec-09-b.md).
+[preuves instrumentales visées sur banc](tec-09-b.md#visa-produit-du-30-décembre-2026).
 
 ## Jeux et conditions communes
 
@@ -95,14 +95,14 @@ ordre ni la correction TEC-08.
 
 ## Reste par ordre au 29 décembre 2026
 
-Hypothèse de chiffrage pour Recette, sous réserve du visa des deux moyens sur le même périmètre.
+Les deux compléments et leur socle sont acquis sur banc. Le visa autorise leur réemploi.
 Heures marginales de réalisation et contre-épreuve sur banc. Zéro signifie aucun développement
 supplémentaire identifié. Les seize montants positifs et les extensions communes sont des coûts
 historiques écartés du budget terminal. Chaque ligne indique le fait restant non démontré.
 
 | Ordre | Reste (h) | Pièce réutilisable et limite |
 | --- | ---: | --- |
-| `double_finalize` | 0 | Deux acquittements, BUSY avant commit et deux répétitions vérifiés. Visa attendu. |
+| `double_finalize` | 0 | Acquis sur banc après visa : deux acquittements, BUSY avant commit et deux répétitions vérifiés. |
 | `finalize_score` | 1–2 | Réutiliser la barrière de complétion. Hors 1.0, identifier la note et le snapshot du PUT perdant. |
 | `score_finalize` | 1,5–2,5 | Réutiliser la lecture de complétude. Hors 1.0, observer l’UPDATE 9 et l’état durable intermédiaire. |
 | `stale_score` | 0 | Séquence série 040 et refus motivé à recouper, aucun besoin nouveau. |
@@ -115,7 +115,7 @@ historiques écartés du budget terminal. Chaque ligne indique le fait restant n
 | `copy_edit` | 1,5–2,5 | Hors 1.0, lier le contenu renommé à la relecture puis à la copie observée. |
 | `stale_copy` | 0 | Garder la séquence 040 sous réserve d’isoler la cause du 404. |
 | `writer_timeout` | 0 | Garder la tenue et le BUSY du kit, sans déduire le temps interne SQLite. |
-| `commit_rollback` | 0 | État transitoire, refus natif au commit et annulation vérifiés. Visa attendu. |
+| `commit_rollback` | 0 | Acquis sur banc après visa : état transitoire, refus natif au commit et annulation vérifiés. |
 | `double_deactivate` | 1–2 | Hors 1.0, dernier actif après désactivation et signal du gagnant. |
 | `double_demote` | 1–2 | Hors 1.0, rôle Coach du gagnant et relecture du dernier Admin. |
 | `deactivate_demote` | 1–2 | Hors 1.0, désactivation vue par le rétrogradant. |

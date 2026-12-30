@@ -116,6 +116,48 @@ Le correctif garde le contrat applicatif et les protections SQLite. Les options 
 restent hors mandat et R3 demeure bloqué. L'admission de site et la qualification MESS
 relèvent du candidat exact.
 
+## Préparation du changement — remise définitive TEC-09
+
+- Périmètre : promouvoir uniquement la candidate instrumentale 1.1.0-rc1 en 1.1.0 pour les deux compléments visés sur banc.
+- Objectif : identifier la remise définitive par sa version, le SHA Git complet publié et des empreintes externes de confiance.
+- Effets attendus : ZIP reproductible, manifeste vérifiable hors checkout, preuves de la candidate et témoins historiques toujours consultables sous ACL.
+- Risques : confondre le SHA de l’application, celui des preuves et celui du kit publié, modifier le comportement des pairs ou étendre le visa à la cible MESS.
+- Vérification : comparer les entrées du ZIP à la candidate qualifiée, vérifier l’inventaire historique, rebâtir deux fois et refuser un manifeste ou un fichier altéré hors checkout.
+- Fichier : `scripts/recette_mep071/bundle.py`
+
+Le feedback ciblé couvre les tests Python du kit, le lanceur, son catalogue et la chaîne
+ZIP/manifeste issue du même SHA, puis la vérification indépendante des pièces de banc.
+Les pairs Django et leurs dépendances SQLite, sessions/CSRF, passation, copie et Journal
+gardent les mêmes sources. Le delta de remise ne justifie ni nouvel essai de contention
+sur clone ni parcours navigateur ciblé. Le pré-push et la CI gardent le plan exhaustif
+imposé par la classification des scripts de validation.
+
+## Remise définitive v1.1.0
+
+Les [deux compléments TEC-09](../autonomie-mess/lot-5/tec-09-b.md#visa-produit-du-30-décembre-2026)
+sont visés dans leur périmètre de banc. La version **1.1.0** est l’instrument approuvé pour
+ces deux ordres. La [v1.0.2](#autorisation-et-remise-v102) reste la référence des témoins TEC-08.
+
+Le dossier privé `MEP-071/v1.1.0/<SHA publié>` contient l’archive, son manifeste et
+les guides du même SHA. `publication.json` identifie la CI réussie de ce SHA et les SHA
+distincts de la candidate instrumentale, des preuves publiées et de l’application de banc.
+`preuve-remise.json` consigne le double assemblage, les vérifications hors checkout et les
+contrôles de non-régression. Il rattache l’inventaire et le bundle source de la candidate
+conservés à leur emplacement d’origine.
+
+L’exploitation obtient la version, le SHA source et les SHA-256 de l’archive et du
+manifeste depuis le bordereau `empreintes.json` transmis par le détenteur de la remise
+sur un canal de confiance distinct. Appliquer le [guide](guide-remise.md) avant exécution.
+Au premier écart, refuser le kit. Les empreintes présentes dans l’archive ne suffisent
+pas à établir son authenticité.
+
+Pour reproduire l’archive, utiliser le script du SHA complet désigné dans le bordereau
+et le runtime d’assemblage indiqué dans `preuve-remise.json`. Chaque sortie est neuve.
+
+```powershell
+python -B scripts/recette_mep071/bundle.py --source-sha $sourceSha --output $archive
+```
+
 ## Limites de preuve
 
 Les témoins du banc exercent les capacités indiquées dans le tableau.

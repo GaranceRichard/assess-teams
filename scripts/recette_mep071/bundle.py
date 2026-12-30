@@ -46,7 +46,7 @@ DOCUMENTS = (
     "pv.md",
 )
 LEGAL = ("LICENSE", "NOTICE")
-VERSION = "1.1.0-rc1"
+VERSION = "1.1.0"
 DATE = (2026, 12, 29, 0, 0, 0)
 
 
