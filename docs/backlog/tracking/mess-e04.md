@@ -5,7 +5,7 @@ Les repères E/F et NN.NN sont des alias de navigation, pas de nouveaux identifi
 Les tailles sont des recommandations XS/S ; aucun modèle n’est affecté.
 Ouvert ne signifie pas prêt : consulter les dépendances de la source et le [plan](../planning/pre-mep.md).
 Aptitudes et ordre : recommandations du plan, sans nouveau statut ni prérequis implicite ; dates et preuves conservées.
-[MESS 1.0, travaux résiduels par lot et par PBI](../planning/mess-10-residuel.md).
+[MESS 1.0, bilan du projet et responsabilités du site](../planning/mess-10-residuel.md).
 Guides et cahier consomment les sorties réelles ; les PV restent distincts du développement.
 [Entrées et preuves par PBI](../planning/mess-dependances.md) ; profil de référence et site réel séparés,
 ARB-ORG-005 applicable à 033, protocole d’exploitation MEP-022 applicable aux mesures.

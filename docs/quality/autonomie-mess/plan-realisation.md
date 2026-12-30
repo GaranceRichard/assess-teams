@@ -12,7 +12,7 @@ et configurations par capacité. Le nombre de besoins ne mesure pas l’avanceme
 Sur G4 multiversion, réviser A3/v2 admissible de 6 à 5. A devient 2→0→5, B reste 8→7.
 Conserver les cinq observations, le run, son rang, sa provenance et sa date de complétion initiale.
 Vérifier séparément le refus sur A2/v1 archivée selon le [protocole 070](../mep-070/protocole.md).
-Maintenir un seul runtime Python privé admis. Voir l’[ordonnancement résiduel](#ordre-et-capacité).
+Maintenir un seul runtime Python privé admis. Voir l’[ordre de réalisation](#ordre-et-capacité).
 Les mandats des lots 1 et 2 ci-dessous sont conservés pour traçabilité. Les études sont terminées.
 
 ## Études terminées
@@ -33,8 +33,8 @@ nominale et la disponibilité d’un écart de schéma authentique pour TEC-16 F
 
 ## Suites conditionnelles par capacité commune
 
-Les lots désignent des capacités à réunir. Les [travaux résiduels chiffrés](../../backlog/planning/mess-10-residuel.md)
-remplacent les tailles initiales pour planifier la suite. Les [arbitrages](arbitrages.md) du 30 décembre 2026
+Les lots désignent des capacités à réunir. Le [bilan du projet](../../backlog/planning/mess-10-residuel.md)
+distingue le solde du projet des responsabilités du site. Les [arbitrages](arbitrages.md) du 30 décembre 2026
 prévalent sur les réserves historiques des lots. Les moyens sont regroupés dans le lot 9.
 
 | Lot | Acquis et reste à fournir | Entrées déterminantes |
@@ -45,7 +45,7 @@ prévalent sur les réserves historiques des lots. Les moyens sont regroupés da
 | 6 · Recette et Sécurité | [Moyens visés sur banc](lot-6/README.md). F1–18, U1, H1–2 et T1–6 par variante. | Profils, clients, jeux et témoins ciblés. Aucun besoin d’attendre tout le lot 5. |
 | 7 · Exploitation et Données | [M1–3 et L1–3 visés sur banc](lot-7/README.md). Deux files, purge et réemploi du verrou autorisé pour 08-F. | Revalider habilitations, G-N, G-J, relais et visas sur la destination. |
 | 8 · Exploitation et Distribution | [Moyens de banc visés](lot-8/README.md) pour C6, R4 et R6–9, couverture R2 arbitrée. Campagnes complètes de charge et de reprise au MESS. | G-R et paire du lot 3. Consommer les preuves de 5 et 7 par scénario. |
-| 9 · Recette et Distribution | [Copie 9a/9b et feuille de passage](lot-9/README.md). | [Passage technique 9c](lot-9/resultats-9c.md) soumis au produit. Visa, gel et qualification en 9d. |
+| 9 · Recette et Distribution | [Copie 9a/9b et feuille de passage](lot-9/README.md). | [Visa 9a–9c et réception](lot-9/visa-9d.md). Gel au SHA qualifié et promu. |
 
 ### Travaux à intégrer au Lot 3 après décision de lancement
 
@@ -61,9 +61,9 @@ Conserver les visas de mandat, les permis, l’isolation des jeux, des mesures e
 Si deux essais se disputent la même ressource, séparer les clones ou les créneaux concernés.
 Un seul runtime Python privé admis par hôte. Aucune deuxième chaîne supposée disponible.
 
-**Chemin critique du projet.** Le passage assisté est documenté sur la copie de contrôle.
-Le [solde du lot 9](../../backlog/planning/mess-10-residuel.md) porte sur la décision produit,
-la réception indépendante, le gel, la qualification et la publication en 9d.
+**Fin du projet.** La publication de `MESS-1.0` après les gates du SHA exact solde le
+[lot 9](../../backlog/planning/mess-10-residuel.md). Le MESS vérifie les ancres de façon
+indépendante à réception. Aucun chantier supplémentaire n’est engagé.
 
 ```mermaid
 flowchart LR

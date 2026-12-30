@@ -1,15 +1,15 @@
-# Bordereau P0 · MESS 1.0 proposé au visa
+# Bordereau P0 · MESS 1.0
 
-[Accueil](README.md) · [Contrôles](controle.md) · [Passage autonome](passage.md)
+[Accueil](README.md) · [Visa terminal](visa-9d.md) · [Contrôles](controle.md) · [Passage autonome](passage.md)
 
 ## Origine des octets
 
-Le support est un répertoire auxiliaire aux ZIP. La version produit proposée ne change pas
+Le support est un répertoire auxiliaire aux ZIP. La version produit ne change pas
 la version interne 0.0.0 des packages REF-WIN-01 format 2. Conserver `installable: false`.
 La [paire du lot 3](../lot-3/tec-16.md) fournit les deux arbres Git et les ancres historiques.
 Elle maintient les entrées de la chaîne 065. L’outil R1 livré à part permet le partage
-en lecture seule, sans remplacer les octets de la release capturée. Le SHA documentaire
-du support figure dans le bordereau externe. Il ne désigne aucun des trois packages.
+en lecture seule, sans remplacer les octets de la release capturée. Le SHA du gel identifie la documentation
+dans le bordereau externe et la qualification 9d sous `attestations`. Il ne désigne aucun des trois packages.
 
 | ZIP, fonction et source Git | Octets | SHA-256 archive | SHA-256 manifeste |
 | --- | ---: | --- | --- |
@@ -28,7 +28,7 @@ qualifications antérieures ne décident ni du gel ni de la promotion en 9d.
 
 ## Contrôle d’arrivée avant ouverture
 
-Distribution remet le répertoire `support` seul sur le support ordinaire et réserve
+Distribution remet le ZIP du support seul sur le support ordinaire et réserve
 `confiance` à un canal indépendant authentifié. Ne jamais transmettre le dossier parent.
 Obtenir par ce canal le SHA-256 de `bordereau.json`, le vérificateur indépendant et son
 ancre, les deux bordereaux 071, la décision et les identifiants attendus. Comparer

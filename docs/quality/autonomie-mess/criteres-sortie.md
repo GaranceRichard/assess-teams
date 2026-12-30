@@ -7,6 +7,11 @@ ses preuves et les moyens de réaliser la recette. La vérification proportionn�
 remplace la répétition générale des huit recettes sur banc. La qualification exhaustive
 du SHA de livraison demeure obligatoire. Aucune de ces étapes ne signe un PV du site.
 
+**Décision applicable à MESS 1.0.** Le [visa terminal](lot-9/visa-9d.md) accepte pour la remise
+projet les écarts au profil de banc, à la coupure réseau et à l’intervention de deux personnes
+prévus ci-dessous. La vérification par canal indépendant est obligatoire à la réception effective.
+La décision ne modifie ni les contrôles sur cible ni les exigences de qualification du SHA.
+
 ## 1. Entrées du lot 9 et responsabilités
 
 | Responsable | Contrôle et conséquence |
@@ -102,8 +107,8 @@ captures réseau brutes et données réelles. Référencer séparément les piè
   **Échoué** si défaut, effet interdit, seuil applicable dépassé ou preuve exigée défaillante selon la fiche.
   **Passé** exige les preuves complètes et R0, y compris pour un refus au bon endroit sans effet interdit.
 
-**Sortie du projet.** Exiger le compte rendu autonome, la revue indépendante et le visa
-produit, sans défaut bloquant ni preuve indispensable manquante. Figer les octets et rattacher
+**Sortie du projet.** Appliquer le visa produit au compte rendu 9c et à ses limites de revue.
+Tout défaut bloquant ou preuve requise manquante interdit le tag. Figer les octets et rattacher
 CI verte, [qualification exhaustive réussie et promotion](../ci.md) au SHA complet exact,
 avec l’artefact correspondant. Vérifier le bordereau et l’ouverture locale après transfert.
 Tout changement impose de recontrôler ce qu’il affecte et de qualifier le SHA effectivement livré.

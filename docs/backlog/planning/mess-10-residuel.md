@@ -1,4 +1,4 @@
-# MESS 1.0 — Travaux résiduels pour la remise autonome
+# MESS 1.0 — Clôture de la remise autonome
 
 [Ordre de réalisation](../../quality/autonomie-mess/plan-realisation.md) ·
 [Arbitrages produit](../../quality/autonomie-mess/arbitrages.md) ·
@@ -55,27 +55,26 @@ Cette révision ne lance ni exécution ni développement. Aucun PV, visa ou stat
   Report obligatoire à la première évolution réelle du schéma, avec PV concluant avant livraison.
   Maintenir le retour nominal et les autres refus, notamment TEC-15 F3.
 
-## Solde après le passage technique 9c
+## Solde du projet au gel MESS 1.0
 
-[Entrée 9a](../../quality/autonomie-mess/lot-9/README.md) ·
-[Bordereau 9b](../../quality/autonomie-mess/lot-9/bordereau.md) ·
-[Préparation](../../quality/autonomie-mess/lot-9/controle.md) ·
-[Résultats 9c soumis au visa](../../quality/autonomie-mess/lot-9/resultats-9c.md)
+Le [visa du 30 décembre 2026](../../quality/autonomie-mess/lot-9/visa-9d.md) accepte
+[9a](../../quality/autonomie-mess/lot-9/README.md), [9b](../../quality/autonomie-mess/lot-9/bordereau.md)
+et [9c](../../quality/autonomie-mess/lot-9/resultats-9c.md) avec les limites documentées.
+Les estimations de préparation sont historiques.
 
-Le corpus, les archives et les instruments sont réunis. L’assemblage propose le couple
-du lot 3 et l’outil R1 du lot 4. Les preuves des lots 1 à 8 gardent leurs limites.
-Aucun nouveau PBI. Les estimations initiales de 7 à 12 j-p couvraient les quatre étapes.
-Ne pas les reporter sur le solde. La référence 9d reste de 1 à 2 j-p hors attente ou correction.
-
-| Étape | Condition restant à satisfaire | Responsable et pièce attendue |
-| --- | --- | --- |
-| 9d · visa et gel | Le banc a démontré la pose, les refus et la reprise sous admission et permis propres à 9c. L’exécution et la contre-lecture assistées ne démontrent pas l’indépendance humaine. Hôte connecté, compte interactif unique et adaptation du cycle. | Produit statue explicitement sur ces limites avant gel. Si la vérification par deux personnes reste requise, joindre leurs constats réels sur la [fiche](../../quality/autonomie-mess/lot-9/passage.md). Aucun visa présumé. |
-| 9d · qualification et publication | Transfert authentifié des ancres non démontré. L’intégrité locale suffit au passage technique autorisé. La preuve de réception indépendante reste due pour la remise. | Distribution contrôle transfert et ouverture, CI et qualification exhaustive du SHA exact avec son artefact, puis promotion et publication après visa. Toute divergence de pièce ou absence de preuve requise bloque la remise. |
+**Backlog projet soldé à la publication du tag `MESS-1.0`.** La preuve de 9d est la publication
+elle-même avec le SHA complet, le Quality gate, la qualification exhaustive, son artefact,
+la promotion et le bordereau de remise. Le commit seul ne constate pas le succès des gates.
+Aucun PBI supplémentaire, développement ou programme de qualification projet.
+La vérification indépendante des ancres est due lors de la réception effective par le MESS.
 
 Les huit recettes sur site ne conditionnent pas le passage projet. Aucune réouverture de C,
 des seize extensions B ou de TEC-16 F3 à graphe inchangé. Ne pas transmettre les lots
 contenant le runtime de banc. Les jeux historiques destinés au site nécessitent des points
 compatibles avec l’admission correspondante et la vérification de leurs oracles.
+
+Les huit autres demandes du [registre général](mess-dependances.md) restent hors remise
+1.0, sans changement de statut ni mandat de réalisation. Le gel ne les déclare pas réalisées.
 
 ## Suivi distinct du MESS
 

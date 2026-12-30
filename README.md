@@ -126,7 +126,7 @@ sans Internet, Docker, Node.js, npm ni serveur Vite. SQLite est la base permanen
 partagée par l’API et les workers de cet hôte. Les [limites SQLite mesurées](docs/operations/sqlite/README.md)
 décrivent le banc et les conditions d’exploitation.
 
-- [Dossier autonome MESS 1.0](docs/quality/autonomie-mess/lot-9/README.md) pour contrôler la copie proposée et retrouver les huit dossiers de recette.
+- [Dossier autonome MESS 1.0](docs/quality/autonomie-mess/lot-9/README.md) et [visa de remise](docs/quality/autonomie-mess/lot-9/visa-9d.md) pour authentifier le support hors runtime et retrouver les huit dossiers de recette.
 - [Guide d’installation hors ligne MEP-028](docs/operations/installation-guide.md), du préflight au diagnostic.
 - [Guide d’exploitation MEP-066](docs/operations/operations-guide.md) pour le cycle, le diagnostic et la reprise.
 - [Prérequis REF-WIN-01](docs/operations/installation-prerequisites.md) pour l’hôte, le réseau, TLS,

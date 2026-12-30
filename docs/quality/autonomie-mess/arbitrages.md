@@ -1,6 +1,6 @@
 # MESS 1.0 — Arbitrages de qualification
 
-[Travail restant et charges](../../backlog/planning/mess-10-residuel.md) ·
+[Bilan du projet](../../backlog/planning/mess-10-residuel.md) ·
 [Chemin critique](plan-realisation.md#ordre-et-capacité) · [Sortie attendue](criteres-sortie.md)
 
 ## Préparation et mandat du 30 décembre 2026

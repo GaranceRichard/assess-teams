@@ -8,8 +8,8 @@ et de constater certains incidents, et une preuve de l’ordre des écritures pe
 **Actualisation du 30 décembre 2026.** Les écarts ci-dessous décrivent le SHA initial.
 Les [arbitrages](arbitrages.md) retirent l’ordre exhaustif pendant O07, reportent TEC-16 F3
 et excluent seize compléments TEC-09. Les deux études sont terminées. Le [plan courant](plan-realisation.md#ordre-et-capacité) s’applique
-sans quota de lots. Les [travaux résiduels](../../backlog/planning/mess-10-residuel.md) déduisent
-les acquis intervenus depuis cet inventaire. Chaque lancement reste soumis à décision.
+sans quota de lots. Le [bilan du projet](../../backlog/planning/mess-10-residuel.md) récapitule
+les acquis et le [bordereau final](lot-9/bordereau.md) désigne la paire retenue.
 
 Base vérifiée de `main` et `origin/main`, également source de l’instrument v1.0.1,
 `e012f5535e26a0f6e9bc87e3d941ceeb2facbe7e`. Le candidat applicatif et sa précédente restent à désigner.

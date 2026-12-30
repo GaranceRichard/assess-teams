@@ -27,7 +27,7 @@ la levée de l’arrêt de banc et les réserves soumises au produit. Distributi
 la copie locale `MESS-1.0-9abc-20261230` hors Git, accès restreint au détenteur et à SYSTEM.
 Le support documentaire, la zone de confiance à transmettre séparément et les pièces
 de travail sont distincts. Le regroupement local chez le préparateur ne prouve pas la
-réception par un canal indépendant. Le visa de sortie n’est pas acquis.
+réception par un canal indépendant. Le [visa 9d](visa-9d.md) est postérieur à ce constat.
 
 ## Vérifications de préparation exécutées
 

@@ -6,8 +6,8 @@
 Les numéros à trois chiffres désignent les MEP. Les identifiants de scénario renvoient à la ligne
 homonyme de la matrice propriétaire liée en tête de section, y compris rôles, refus et sous-variantes.
 Le produit approuve l’inventaire et le principe du [plan](plan-realisation.md). Les 74 besoins se
-regroupent par capacité commune sans quota de lots. Le [backlog chiffré](../../backlog/planning/mess-10-residuel.md)
-actualise les efforts après les visas. Les classes A–D et tailles initiales restent des repères.
+regroupent par capacité commune sans quota de lots. Le [bilan de remise](../../backlog/planning/mess-10-residuel.md)
+récapitule les visas. Les classes A–D et tailles initiales restent des repères.
 Les lignes décrivent les moyens de recette, pas une liste de travaux du projet.
 Les [arbitrages](arbitrages.md) et [conditions de sortie](criteres-sortie.md) du lot 9
 délimitent les preuves de remise. Le MESS exerce les variantes du site et les répétitions.
