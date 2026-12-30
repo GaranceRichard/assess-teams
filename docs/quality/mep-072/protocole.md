@@ -121,15 +121,12 @@ $bundle = $transferred
 
 ## TEC-15 — O08 et démarrage suspendu
 
-1. Déclencher l’incident pour chacun des lots TEC-14 vérifiés. Après lecture autorisée du lot fermé, faire viser point, destination et liste des absences/effets externes. Sans visa, arrêter avant l’appel. Préserver l’état antérieur, vérifier l’arrêt O02 des composants de la destination et limiter ses accès au contrôle. Poser les mêmes octets attendus, avec chemins propres, copie distincte du runtime et secrets valides. Rétablir les fichiers externes selon la matrice.
-2. Exploitant O08, console du clone, backend de confiance compatible `$toolsBackend`, backend installé `$backend`. Renseigner `$bundle`, `$point`, `$pointSha` autorisés et le `$required` du clone dans l’ordre privé.
-
-```powershell
-$restoreEntry = "import runpy,sys; sys.path[:0]=sys.argv[1:3]; del sys.argv[1:3]; runpy.run_module('tools.sqlite_restore',run_name='__main__')"
-& $python -I -S -B -c $restoreEntry $toolsBackend $wheels --bundle $bundle `
-  --point $point --expected-manifest-sha256 $pointSha --configuration $configuration `
-  --application $backend --isolated-private-destination-confirmed @required
-```
+1. Déclencher l’incident pour chacun des lots TEC-14 vérifiés. Après lecture autorisée du lot fermé, faire viser point, destination et liste des absences/effets externes. Sans visa, arrêter avant l’appel. Préserver l’état antérieur, vérifier l’arrêt O02 des composants de la destination et limiter ses accès au contrôle. Poser les mêmes octets attendus, avec chemins propres et secrets valides. Sur le même hôte MESS 1.0, partager en lecture seule le seul runtime privé admis. Rétablir les fichiers externes selon la matrice.
+2. Sur ce profil, appliquer la [décision et la commande R1](../../operations/sqlite-restore-shared-runtime.md)
+   avec le [bordereau des deux packages](../autonomie-mess/lot-9/bordereau.md), puis continuer à l’étape 3.
+   Sans admission ou décision valable, arrêter. Ne jamais installer un second runtime.
+   Pour les chemins disjoints historiques uniquement, voir la [commande O08](../../operations/sqlite-restore.md#restaurer-la-base).
+   Conserver dans chaque cas les externes du clone dans l’ordre privé du lot.
 
 3. Exiger code 0, `restored`, UUID et empreintes conformes. Sur 1, 2 ou 130, garder diagnostic/phase et vérifier les témoins avant d’isoler. Après copie, préparer le cycle avec ACL MEP-063, contrôle neuf et répertoire `frontend`. L’exploitant enregistre les deux comptes distincts via les invites Windows.
 

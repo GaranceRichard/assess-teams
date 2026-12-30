@@ -58,7 +58,7 @@ d’exploitation. La clôture fonctionnelle relève d’une décision distincte,
 Pour MESS 1.0, utiliser le [backlog résiduel et les estimations](mess-10-residuel.md),
 le [schéma de réalisation](../../quality/autonomie-mess/plan-realisation.md#ordre-et-capacité)
 et les [arbitrages R3, TEC-16 F3 et lot 5](../../quality/autonomie-mess/arbitrages.md).
-Le projet consolide le lot 9, vérifie l’autonomie puis qualifie et publie le SHA exact.
+La [copie du lot 9](../../quality/autonomie-mess/lot-9/README.md) est assemblée. Le passage indépendant 9c doit précéder le gel et la qualification 9d.
 Le MESS porte les qualifications propres au site. La remise ne vaut pas GO.
 La séquence ci-dessous décrit les dépendances de qualification des PBI.
 

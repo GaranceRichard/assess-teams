@@ -55,29 +55,27 @@ Cette révision ne lance ni exécution ni développement. Aucun PV, visa ou stat
   Report obligatoire à la première évolution réelle du schéma, avec PV concluant avant livraison.
   Maintenir le retour nominal et les autres refus, notamment TEC-15 F3.
 
-## Seul reste à faire du projet
+## Reste à faire après constitution du dossier
 
-Les repères du lot 9 découpent la remise sans créer de PBI. Appliquer les
-[conditions de sortie](../../quality/autonomie-mess/criteres-sortie.md). Les moyens de banc
-restent soumis aux visas, aux permis et au périmètre de leurs preuves.
+[Entrée 9a](../../quality/autonomie-mess/lot-9/README.md) ·
+[Bordereau 9b](../../quality/autonomie-mess/lot-9/bordereau.md) ·
+[Contrôles et limites](../../quality/autonomie-mess/lot-9/controle.md)
 
-| Étape et pilote | Valeur opérationnelle | Pièce de sortie et motif d’arrêt | j-p |
-| --- | --- | --- | ---: |
-| 9a · Recette | Permettre de trouver une procédure et sa preuve sans aide | Index local des huit dossiers, prérequis P0, PV vierges, exemples expurgés, incidents et retour R0. Distinguer acquis, réserves du site et exclusions. Un renvoi externe indispensable bloque. | 1–2 |
-| 9b · Distribution et Sécurité | Éviter une pose incomplète, altérée ou dangereuse | Désigner le couple, rapprocher les entrées des preuves réutilisées, contrôler dépendances, refus, sécurité et compatibilité. Bordereau, ancres séparées et pièces privées sous ACL. Bloquer toute lacune critique. | 2–3 |
-| 9c · Opérateur tiers et relecteur | Montrer que l’architecte peut installer, diagnostiquer, arrêter et restaurer seul | Sur copie transférée et banc admis, vérifier hors ligne la pose et le cycle, un refus de droit, la sauvegarde et la restauration réelles, un refus sans effet, la reprise et le retour sûr. Consigner les écarts et reprendre les étapes affectées. | 3–5 |
-| 9d · Distribution et Produit | Publier les octets vérifiés et permettre leur authentification | Relecture, visa, gel, CI et qualification exhaustive du SHA exact avec artefact et contrôle de promotion. Vérification après transfert. Une divergence, une preuve manquante ou une campagne rouge bloque. | 1–2 |
+Le corpus, les archives et les instruments sont réunis. L’assemblage propose le couple
+du lot 3 et l’outil R1 du lot 4. Les preuves des lots 1 à 8 gardent leurs limites.
+Aucun nouveau PBI. Les estimations initiales de 7 à 12 j-p couvraient les quatre étapes.
+Ne pas les reporter sur le solde.
 
-**Estimation projet de 7 à 12 jours-personnes de 7 h**, soit 49 à 84 h.
-Calcul par addition des quatre lignes, 1 + 2 + 3 + 1 au minimum, 2 + 3 + 5 + 2 au maximum.
-Reprendre les enveloppes d’indexation, d’assemblage et de gel du raffinement. En 9c, compter
-1–2 j-p pour la pose et le cycle, 1–2 pour les contrôles de reprise, 1 pour la contre-lecture.
-Les rapprochements sont mutualisés en 9b. L’ancienne estimation de 29–56 j-p comprenait
-une seconde campagne générale et des préparations par variante désormais retirées.
-Ne pas y ajouter les options non engagées, les preuves déjà produites ou les PV institutionnels.
-Hypothèses de banc disponible, jeux et moyens accessibles, candidat stable. Hors attente,
-correction d’un défaut ou changement de candidat nécessitant une nouvelle estimation.
-Il s’agit d’une charge de travail, sans engagement de délai.
+| Étape | Condition restant à satisfaire | Responsable et pièce attendue |
+| --- | --- | --- |
+| Blocage 9c · accès au banc | Aucun dossier d’admission et de fenêtre présenté pour ce passage isolé, ni autorisation R1 propre au nouveau point. Aucun droit hérité d’un ancien essai. | Exploitation projet et autorité du banc établissent P0, puis visent le point et le clone avant O08. |
+| Blocage 9c · démonstration indépendante | Aucune observation autonome de la copie par un tiers ni contre-lecture signée. Le contrôle de préparation et les relectures historiques ne prouvent pas le cycle du destinataire. | Opérateur tiers et relecteur distinct renseignent la [fiche 9c](../../quality/autonomie-mess/lot-9/passage.md), avec pose, refus, restauration effective, incident et R0. Reprendre seulement les étapes affectées par un écart. |
+| 9d · après levée des blocages | Décider du visa et du gel, vérifier le transfert indépendant des ancres, la CI et la qualification exhaustive du SHA livré avec son artefact, puis la promotion et la publication. | Produit et Distribution, 1–2 j-p de référence hors attente ou correction. Toute divergence de pièce ou preuve indispensable manquante bloque. |
+
+Les huit recettes sur site ne conditionnent pas le passage projet. Aucune réouverture de C,
+des seize extensions B ou de TEC-16 F3 à graphe inchangé. Ne pas transmettre les lots
+contenant le runtime de banc. Les jeux historiques destinés au site nécessitent des points
+compatibles avec l’admission correspondante et la vérification de leurs oracles.
 
 ## Suivi distinct du MESS
 
@@ -90,7 +88,7 @@ Il réalise ses campagnes fonctionnelles, UX, sécurité, charge et reprise sur 
 Les résultats du projet n’anticipent aucune de ces qualifications. La remise logicielle
 ne vaut pas GO de production. La décision relève de [MEP-035](../tracking/mess-jalon.md).
 
-## Revue documentaire
+## Revue documentaire du raffinement antérieur
 
 Le [mandat](../../quality/autonomie-mess/arbitrages.md) précède la révision de la planification,
 des critères, des contrats et des PV. Revue du README, des règles, de la charte, de la DoD,
