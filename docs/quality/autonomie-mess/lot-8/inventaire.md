@@ -3,7 +3,7 @@
 [Décision](README.md) · [O07](../../../operations/sqlite-backup.md) ·
 [Refus de banc et deux ancres](refus.md) · [REP-REF-01](../../mep-072/protocole.md)
 
-## Conclusion soumise à signature
+## Inventaire de banc et condition de signature
 
 Sur les deux poses G-R d’essai du 29 décembre, **zéro fichier persistant métier additionnel**
 à passer par `--required-file`. La liste ordonnée proposée est `[]` pour ces poses seulement.
@@ -37,24 +37,26 @@ Ajouter la marge réelle pour variations, stockage, temporaires, transfert et v�
 L’ancien G-R d’origine comportait 186 statiques. Le dérivé J2 et ces poses en comportent 349.
 Conserver le relevé de la pose réellement utilisée.
 
-## Arbitrages demandés
+## Couverture retenue pour R2
 
-1. Le premier rapprochement a identifié exactement `backend/health/__init__.py` et
-   `backend/health/views.py` hors de la sélection
-   [application_files](../../../../backend/tools/sqlite_backup_files.py).
-   La route de la [sonde](supervision.md) dépend du second. Les deux fichiers ont les mêmes
-   octets que le package sur les deux poses. Le contrôle du seul lot O07 ne prouve donc
-   pas leur identité. Faire décider par Produit et Distribution si la conservation obligatoire
-   du package authentifié couvre le besoin ou si O07 doit couvrir aussi ces deux sources.
-   Dans le second cas, mandat O07/O08 séparé, compatibilité des anciens points, refus
-   d’omission/substitution et requalification des captures et restaurations concernés.
-2. [Option D](../lot-1.md). Le [déclencheur 071](../../../../scripts/recette_mep071/backup_handoff.py)
-   confirme l’inventaire et ne transmet aucun externe. Si un fichier supplémentaire est requis,
-   y compris pour lever la réserve précédente par cette voie, suspendre R2. Soumettre la
-   transmission ordonnée, contrôle avant départ et refus de liste absente, permutée ou divergente
-   à visa (2–4 j-p conditionnels). Aucun ajout manuel postérieur à une capture.
-   O06 ajoute de son côté la release complète, le plan et la configuration Caddy, puis les
-   externes désignés. Sa capture ne remplace jamais celle de R2.
+`backend/health/__init__.py` et `backend/health/views.py` sont hors de la sélection
+[application_files](../../../../backend/tools/sqlite_backup_files.py).
+La route de la [sonde](supervision.md) dépend du second. Les deux fichiers ont les mêmes
+octets que le package sur les deux poses. Leur identité se vérifie dans le package,
+en complément des vérifications du lot O07.
+
+Le [visa R2](../arbitrages.md#r2--couverture-du-lot-fermé-et-du-package) retient le
+package exact authentifié pour ces fichiers. Avant d’autoriser la capture et lors de la
+reprise, vérifier sa disponibilité, son intégrité et sa concordance avec la pose et le
+point sélectionné. Consigner SHA, manifestes et empreintes des deux fichiers. Suspendre
+le geste si un de ces prérequis manque. Aucune extension d’O07 ni option D pour ce motif.
+
+Le [déclencheur 071](../../../../scripts/recette_mep071/backup_handoff.py) confirme
+l’inventaire et ne transmet aucun externe. Si un externe obligatoire non couvert est découvert,
+suspendre R2 et soumettre l’[option D](../lot-1.md) à visa (2–4 j-p conditionnels).
+Exiger une liste ordonnée vérifiée avant départ, avec refus si elle est absente, permutée
+ou divergente. Aucun ajout manuel après capture. O06 ajoute la release complète, le
+plan, la configuration Caddy et les externes désignés dans sa propre capture.
 
 ## Fiche à signer pour chaque capture
 

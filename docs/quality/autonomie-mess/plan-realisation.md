@@ -44,7 +44,7 @@ remplacent les tailles initiales pour planifier la suite. Les [arbitrages](arbit
 | 5 · Recette | [A approuvée](lot-5/README.md). Réutiliser la remise définitive TEC-08 v1.0.2, décider B par ordre. Arrêt de C recommandé après étude. | C1–4 et F6 sur jeux prêts. R3 concerne la charge de reprise. |
 | 6 · Recette et Sécurité | [Moyens visés sur banc](lot-6/README.md). F1–18, U1, H1–2 et T1–6 par variante. | Profils, clients, jeux et témoins ciblés. Aucun besoin d’attendre tout le lot 5. |
 | 7 · Exploitation et Données | M1–3 et L1–3 pour les deux files et la purge. | G-N, G-J, relais, habilitations et seuls points de synchronisation utiles. |
-| 8 · Exploitation et Distribution | [Dossier de banc soumis au visa](lot-8/README.md) pour C6, inventaire R2, R4 et R6–9. Charge, incidents et retours complets à exercer. | G-R et paire du lot 3. Consommer les preuves de 5 et 7 par scénario. |
+| 8 · Exploitation et Distribution | [Moyens de banc visés](lot-8/README.md) pour C6, R4 et R6–9, couverture R2 arbitrée. Charge, incidents, captures et retours complets à exercer. | G-R et paire du lot 3. Consommer les preuves de 5 et 7 par scénario. |
 | 9 · Recette et Distribution | P3/P4, répétition et remise à l’architecte. | Index et PV en parallèle. Couverture complète avant répétition générale. |
 
 ### Travaux à intégrer au Lot 3 après décision de lancement
@@ -68,8 +68,9 @@ Un seul runtime Python privé admis par hôte. Aucune deuxième chaîne supposé
   les [preuves du lot 6](lot-6/banc.md) dans le périmètre visé par variante. G4, G5 et les contrôles de rôle sont disponibles.
 - Exploitation peut réserver le relais et préparer M1 (7a), reprendre G-J pour L1 (7d),
   isoler le verrou de L3 et confirmer C6 (8a) depuis un poste indépendant. Aucun de ces gestes ne consomme R3.
-- Distribution peut faire viser l’inventaire R2, les refus 8e et la chaîne R8/R9
-  de la paire de banc. Reprendre les réserves du [lot 8](lot-8/README.md). Réserver les fenêtres de charge et les clones à date réelle.
+- Distribution et Exploitation appliquent l’[arbitrage R2](arbitrages.md#r2--couverture-du-lot-fermé-et-du-package),
+  visent l’inventaire par instance et préparent les compléments 8e et R8/R9 sur la remise retenue.
+  Réserver les fenêtres de charge et les clones à date réelle selon les [réserves du lot 8](lot-8/README.md).
 - Recette peut constituer l’index, les trames et les exemples (9a) et tester leur lecture locale.
   En parallèle, instruire D1–5 avec le MESS sans attendre la répétition du banc.
 
@@ -111,8 +112,9 @@ flowchart LR
   la phase SMTP de C7 et de 08-G. H2 conditionne les seules cellules simulées.
   L1 fournit à L2 le reçu et le seuil, L2 à L3 l’état de reprise. Seul le verrou de L3
   est requis pour la commande 08-F. Aucun arc entre la purge et l’ensemble de TEC-09.
-- **Reprise.** C5 fournit la charge à R2 et C6 les mesures. Une liste d’externes nécessaire
-  non transmise bloque la capture. Pour chaque répétition, R5 consomme la copie de même index, le classement R3,
+- **Reprise.** C5 fournit la charge à R2 et C6 les mesures. Confirmer le package exact authentifié et
+  l’inventaire signé avant capture. Un externe obligatoire non transmis bloque la capture.
+  Pour chaque répétition, R5 consomme la copie de même index, le classement R3,
   les états de files M1 et de journaux L1. Les refus de copie sur témoins isolés restent possibles.
   R9 utilise les pièces de R8 selon la phase, sans attendre les trois retours. R10 consomme
   les deux schémas propres au couple, indépendamment de la réussite du nominal.

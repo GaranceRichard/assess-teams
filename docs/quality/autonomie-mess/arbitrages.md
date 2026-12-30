@@ -8,13 +8,21 @@ La couverture transactionnelle manque toujours pour R3. Le choix de version pour
 Ces deux points empêchent aujourd’hui une répétition complète. La publication de cette analyse
 ne lance ni prototype, ni campagne, ni modification du protocole.
 
-## R2 — Quelle couverture exiger du lot fermé ?
+## R2 — Couverture du lot fermé et du package
 
-L’[inventaire du lot 8](lot-8/inventaire.md) retrouve 231 des 233 sources Python et JSON
-du backend dans O07. Les deux fichiers de santé sont récupérables avec la remise authentifiée.
-Produit et Distribution doivent décider si ce double support suffit ou si la couverture O07
-doit évoluer. Ne pas mobiliser D par défaut. En présence d’un externe obligatoire non transmis
-par le déclencheur 071, suspendre la capture et arbitrer la transmission ordonnée avant 8d.
+**Décision Produit du 29 décembre 2026.** L’[inventaire du lot 8](lot-8/inventaire.md),
+publié à `029da5f`, retrouve 231 des 233 sources Python et JSON du backend dans O07.
+La couverture de restauration des deux autres, `backend/health/__init__.py` et
+`backend/health/views.py`, est acceptée par conservation dans le package exact authentifié.
+Cette décision n’exige aucune extension d’O07 ni engagement de l’option D pour ces fichiers.
+
+Distribution contrôle la disponibilité du package pour la reprise, son intégrité et sa
+concordance avec la pose et le point sélectionné (SHA, manifestes et empreintes des deux fichiers).
+Exploitation et Données visent la liste d’externes de chaque instance avant capture, même vide.
+Suspendre si le package manque, si sa vérification échoue ou si la concordance ne peut être établie.
+Si un externe obligatoire est découvert et que le déclencheur 071 ne le transmet pas, suspendre
+R2 et rouvrir l’arbitrage sur sa transmission ordonnée. L’option D reste conditionnelle dans ce cas
+(+2–4 j-p à viser séparément). Les trois captures sous charge et leurs contrôles restent dus.
 
 ## R3 — Peut-on attribuer chaque transaction à la copie ?
 

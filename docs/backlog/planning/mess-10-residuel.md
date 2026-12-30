@@ -1,7 +1,7 @@
 # MESS 1.0 — Travaux résiduels pour la remise autonome
 
 [Ordre de réalisation](../../quality/autonomie-mess/plan-realisation.md) ·
-[Décisions soumises au produit](../../quality/autonomie-mess/arbitrages.md) ·
+[Arbitrages produit](../../quality/autonomie-mess/arbitrages.md) ·
 [74 besoins, variantes et responsables](../../quality/autonomie-mess/matrice.md)
 
 ## Préparation du raffinement du 18 décembre 2026
@@ -40,6 +40,11 @@ Elle ne constitue ni réception autonome, ni qualification du site, ni décision
   [couverture des écrivains](../../quality/autonomie-mess/r3-couverture.md) est insuffisante.
   Le classement des C-n de chaque capture reste obligatoire.
 
+- [Lot 8 visé sur banc](../../quality/autonomie-mess/lot-8/README.md) à partir des preuves de
+  `029da5f`. Réutiliser la sonde locale, les témoins et cartes de refus et la chaîne technique
+  O06/065. L’[arbitrage R2](../../quality/autonomie-mess/arbitrages.md#r2--couverture-du-lot-fermé-et-du-package)
+  retient le package exact authentifié pour les deux sources de santé.
+
 ## R3 bloqué avant réalisation
 
 L’étude recommande l’arrêt de C dans le cycle actuel. Réouverture par le produit
@@ -47,7 +52,8 @@ avec Recette et Exploitation sur preuve d’un accès exhaustif et réversible, 
 sans modifier le package, les ACL ni SQLite. Visa distinct requis avant toute réalisation.
 Les 9–15 j-p et six fenêtres de comparaison restent conditionnels. Réestimer tout autre moyen.
 8a, 8b et la préparation R2 de 8d peuvent avancer. Le verdict de reprise sur chacune des trois
-copies en 8f et 9c, le dossier complet 9b et la remise 9d restent bloqués. F3 demeure indépendant.
+copies en 8f et 9c, le dossier complet 9b et la remise 9d restent bloqués. TEC-16 F3 reste bloqué
+indépendamment, faute de paire authentifiée à écart réel de migrations.
 
 ## Backlog de préparation sur banc
 
@@ -74,14 +80,14 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 | 7d · Données | L1 dès maintenant avec G-J restauré et nouveau visa de destination | Vérifier reçu, UUID, seuil exact, ID tardif, activité et périmètres. Refuser la reprise sans visa. | 1–2 |
 | 7e · Exploitation | L2 après 7d pour conserver le même curseur | Simulation sans mutation, budget, pause et reprise sans double compte. Refuser changement de politique ou d’UUID non autorisé. | 1–2 |
 | 7f · Exploitation | L3 avec P6. Préparer le verrou borné dès maintenant, valider la reprise après L2 | Signal entre lots, concurrence et défauts initial/final distincts, dernier lot annulé si nécessaire, reçu en base, verrou libéré. Partager le seul verrou validé avec 08-F. | 2–4 |
-| 8a · Exploitation | [C6 sur boucle locale](../../quality/autonomie-mess/lot-8/supervision.md), visa demandé | Confirmer le poste distinct, la continuité pendant panne hôte, les passes et la collecte minute en charge. Conserver les trous et refaire les calculs. | 1–2 |
+| 8a · Exploitation | [C6 sur boucle locale](../../quality/autonomie-mess/lot-8/supervision.md) visé | Confirmer le poste distinct, la continuité pendant panne hôte, les passes et la collecte minute en charge. Conserver les trous et refaire les calculs. | 1–2 |
 | 8b · Recette | C5 après J4, P6 et 7a, mesures avec 8a | Préparer neuf clones et fiches 1/2/4. Vérifier départs, issues, drainage et arrêt sur erreur sans rejeu. Réserver les passages complets à 9c. | 1–2 |
 | 8c · Exploitation | C7 avec 8a, 7c pour la panne SMTP | Quatre variantes TEC-12, transaction interrompue annulée, redémarrage sans double instance ni rafale, état durable relu. | 1–2 |
-| 8d · Exploitation | [Inventaire R2](../../quality/autonomie-mess/lot-8/inventaire.md) rapproché sur deux poses. Décision sur les deux sources de santé, puis 8b et 8a | Signer la liste réelle même vide, suspendre si externe non couvert. Capture unique à +60 s, A puis B, UUID et vérifications avant et après transfert. | 1–2 |
-| 8e · Exploitation | [R4/R6/R7 exercés](../../quality/autonomie-mess/lot-8/refus.md), visa demandé | Statuer sur F2 par taille logique, F3 sur BUSY et F5 R1. Rejouer les variantes requises sur stockage réservé et remise retenue. La table indépendante vaut uniquement pour TEC-15 F3. | 1–2 |
+| 8d · Exploitation | [Inventaire R2](../../quality/autonomie-mess/lot-8/inventaire.md) rapproché sur deux poses, couverture santé visée. Après 8b, avec 8a et M1 | Vérifier la disponibilité, l’intégrité et la concordance du package exact. Signer la liste réelle même vide, suspendre si un prérequis manque ou si un externe requis n’est pas couvert. Capture unique à +60 s, A puis B, UUID et vérifications avant et après transfert. | 1–2 |
+| 8e · Exploitation | [Moyens R4/R6/R7 visés](../../quality/autonomie-mess/lot-8/refus.md) | Adapter les cartes et confirmer le quota dédié, l’interruption requise et les refus sur la remise retenue, dont le diagnostic F5 sous R1. La table indépendante vaut uniquement pour TEC-15 F3. | 0,5–1,5 |
 | 8f · Exploitation | R5 avec G-R, 7a/7d, 8d et méthode R3 admise. Verdict sur chaque passage en 9c | Rattacher à chaque point restauré A présent, B absent, C-n classés, intégrité et FK, fichiers, HTTPS, files et trois tâches suspendues. Refuser toute perte inexpliquée. | 1–2 |
-| 8g · Distribution | [R8, trois sources préparées et une chaîne de banc](../../quality/autonomie-mess/lot-8/reprise.md) | Après M1, rapprocher les remises. Trois chaînes neuves en 9c, chacune avec sa trace achevée, son lot, A retrouvé, B/U absents du clone et conservés sur source arrêtée. | 2–3 |
-| 8h · Exploitation | [R9 sur copies](../../quality/autonomie-mess/lot-8/reprise.md), visa demandé | Reprendre F1/F2/F4/F5 sur la remise avec comptes de service, autorisations et injections du site. Maintenir les barrières sur trace inachevée. F3 relève de R10. | 1–2 |
+| 8g · Distribution | [Chaîne R8 de banc visée](../../quality/autonomie-mess/lot-8/reprise.md) | Rapprocher les remises après M1 et contrôler les entrées de la paire retenue. Les trois chaînes sont chiffrées en 9c, avec trace achevée, lot propre, A retrouvé, B/U absents du clone et conservés sur source arrêtée. | 0,5–1 |
+| 8h · Exploitation | [Moyens R9 visés sur copies](../../quality/autonomie-mess/lot-8/reprise.md) | Adapter et rejouer F1/F2/F4/F5 sur la remise avec comptes de service, autorisations et injections applicables. Maintenir les barrières sur trace inachevée. F3 relève de R10. | 0,5–1,5 |
 | 9a · Recette | P3/P4 dès maintenant à partir des huit trames | Index local, P0, PV vierges, incidents, exemple expurgé. Retrouver une preuve depuis la variante et inversement. Signaler tout lien indispensable absent. | 1–2 |
 | 9b · Distribution | Intégrer chaque fiche au fil de l’eau, fermer après couverture des moyens requis | Bordereau scellé, ancres séparées, dossiers privés sous ACL. Après copie vérifier navigation locale, intégrité et refus de substitution. | 2–3 |
 | 9c · Opérateur tiers et relecteur | Après 9b et conditions d’entrée satisfaites, exécuter la [répétition complète](../../quality/autonomie-mess/criteres-sortie.md) | 032 puis 068, six parcours sur clones, fenêtres et refus compris. Reconstituer succès, interruption et refus sans aide orale, Internet, dépôt, compilation ou second Python. Toute improvisation bloque l’autonomie. | 8–14 |
@@ -89,16 +95,17 @@ preuve expurgée, retrait des moyens temporaires et retour sûr R0 ou mise en qu
 
 ## Budget de décision
 
-Le [dossier indépendant du lot 8](../../quality/autonomie-mess/lot-8/README.md) est soumis au visa produit.
-Les lignes 8a/d/e/g/h décrivent désormais le travail restant. Conserver provisoirement leurs
-enveloppes avant visa. Retrancher uniquement les preuves acceptées à périmètre inchangé.
-Les répétitions complètes relèvent de 9c. Toute extension O07 est à estimer séparément.
+Le lot 8 passe de **9–17 à 6,5–14 j-p**. Les cartes visées réduisent la préparation de
+8e et 8h à l’adaptation et à la vérification ciblée. En 8g, seul le rapprochement des pièces
+et des entrées reste chiffré, les trois chaînes relevant de 9c. Les enveloppes 8a et 8d
+couvrent les essais et contrôles encore dus. La couverture des fichiers de santé par le package
+exact n’ajoute aucune charge O07 ou D.
 
 | Panier | Calcul en j-p | Portée |
 | --- | --- | --- |
-| Préparation et répétition | 3–5 + 1,5–3 + 3–7 + 9–17 + 9–17 + 12–21 = **37,5–70** | Socle, puis lots 5 à 9. 5a soldé. Estimation résiduelle du lot 6 répartie entre profils natifs, cellules manuelles et sécurité. Tout nouvel outil est à rechiffrer. |
-| Scénario conditionnel avec B complet, suite de C et R10 | 37,5–70 + 7–11 + 9–15 + 2–4 = **55,5–100** | Inaccessible en l’état. Suppose les obstacles de C levés sans surcoût et un delta disponible. Étude déduite, socle de B compté une fois. |
-| Variables hors scénario | [TEC-08, F6 et autres options](../../quality/autonomie-mess/arbitrages.md) selon décisions | Ajouter notamment 3–5 h pour 08-F si le verrou est admis. Option D si externes requis, +2–4 j-p pour transmission ordonnée et refus d’une liste divergente. |
+| Préparation et répétition | 3–5 + 1,5–3 + 3–7 + 9–17 + 6,5–14 + 12–21 = **35–67** | Socle, puis lots 5 à 9. 5a soldé. Estimation résiduelle du lot 6 répartie entre profils natifs, cellules manuelles et sécurité. Tout nouvel outil est à rechiffrer. |
+| Scénario conditionnel avec B complet, suite de C et R10 | 35–67 + 7–11 + 9–15 + 2–4 = **53–97** | Inaccessible en l’état. Suppose les obstacles de C levés sans surcoût et un delta disponible. Étude déduite, socle de B compté une fois. |
+| Variables hors scénario | [TEC-08, F6 et autres options](../../quality/autonomie-mess/arbitrages.md) selon décisions | Ajouter notamment 3–5 h pour 08-F si le verrou est admis. Option D seulement si un externe obligatoire non couvert est identifié, +2–4 j-p pour transmission ordonnée et refus d’une liste divergente. |
 
 C8 (10-S) reste hors campagne sauf décision Produit/D5 fixant durée, charge et seuils.
 Prévoir 0,5–1 j-p de cadrage dans ce cas puis chiffrer l’essai selon la durée retenue.
@@ -129,8 +136,14 @@ consigne le GO/NO-GO attribué sur les PV du site et les autres conditions appli
 Préparation consignée avant rédaction, sans modification technique. Relecture des visas, sources,
 registres, README produit, règles, charte, DoD, stratégie de tests, architecture, API et OpenAPI.
 La planification modifie les renvois et les travaux de préparation, sans évolution publique,
-nouvel identifiant canonique, changement de contrat ni décision d’acceptation. Vérifier notamment
+nouvel identifiant canonique ni changement de contrat. Le visa des moyens du lot 8 et l’arbitrage R2
+sont consignés dans leurs documents propriétaires. Vérifier notamment
 que le refus O08 ne valide pas le diagnostic de l’ancienne version et qu’un succès HTTP
 ne prouve pas le rang d’un commit. Les contrôles portent
 sur le diff documentaire, avec pré-push et CI du SHA publié. Aucun essai de banc ou de site
 ni suite applicative ne découle de cette revue.
+
+Le visa du lot 8 a été relu à partir des preuves de `029da5f` et rapproché de la matrice,
+de l’inventaire 8d et du chemin critique. Les enveloppes des compléments sont des
+estimations de planification. Les dépendances M1, M3 et L1, les réserves du banc, R3
+et TEC-16 F3 restent suivis. Le périmètre du visa porte sur la remise interne MESS.

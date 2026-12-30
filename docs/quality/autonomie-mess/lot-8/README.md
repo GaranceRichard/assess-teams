@@ -1,14 +1,19 @@
 # Lot 8 — Supervision et reprise sur banc
 
-**Visa produit demandé pour les moyens indépendants du lot 8.** Cette revue du banc
-Windows ne clôt aucun PBI MESS. Aucun PV du site, engagement de disponibilité ou GO.
+**Visa produit du 29 décembre 2026.** Les moyens 8a, 8e, 8g et 8h sont approuvés
+dans le périmètre du [dossier publié à `029da5f`](https://github.com/GaranceRichard/assess-teams/commit/029da5f6de016c4dac0af05d9a4d340aa6741883).
+La qualification du candidat et du site, les PV et la décision MEP-035 restent dus.
 
-| Décision attendue | Preuve et limite |
-| --- | --- |
-| 8a · Accepter la mesure locale de C6 | [Sonde et cinq tâches](supervision.md), [89 mesures brutes](mesures.md) et [contre-lecture](sonde.md). Confirmer sur poste distinct pendant redémarrage hôte. |
-| 8d · Statuer sur la couverture du code de santé | [Inventaire R2](inventaire.md). Aucun externe métier supplémentaire sur les deux poses. Deux sources de santé nécessitent le package conservé. Décider si cette conservation suffit et signer la sélection de chaque instance. |
-| 8e · Accepter les moyens R4, R6 et R7 dans leur portée | [Refus et protection](refus.md). Examiner la taille logique faute de quota dédié, le signal sur BUSY et le préfixe de diagnostic sous R1. |
-| 8g et 8h · Accepter la chaîne technique et les cartes de refus | [O06 et MEP-065](reprise.md). Un retour, deux mauvais ancrages, défauts d’intégrité, point indisponible et panne du frontal. Le rapprochement des remises et les trois répétitions restent dus. |
+| Moyen visé | Preuve approuvée | Réserve à lever en qualification |
+| --- | --- | --- |
+| 8a · C6 | [Sonde locale HTTPS et cinq tâches](supervision.md), [89 mesures](mesures.md) et [contre-lecture](sonde.md). | Poste client physiquement distinct pendant redémarrage hôte, passes normales et collecte à la minute en charge. Conserver les trous et recalculer les mesures. |
+| 8e · R4, R6 et R7 | [Refus O07/O08](refus.md), dont calcul d’espace sur taille logique, Ctrl+C sur BUSY avant la première page, préfixe F5 sous R1 et témoin de table pour TEC-15 F3. | Quota ou volume dédié, interruption de la capture dans les conditions requises, diagnostics exacts et refus à confirmer sur le stockage et la remise retenus. |
+| 8g · R8 | [Une chaîne O06 puis retour MEP-065](reprise.md) sur la paire à graphe identique, avec SMTP sans relais. | Rapprochement M1 des deux files et trois chaînes sur de nouvelles sources admises, comptées en 9c. |
+| 8h · R9 | [Cartes et témoins F1, F2, F4 et F5](reprise.md), dont le refus d’une ancre de trace erronée et celui d’un point substitué. | Rejouer les refus sur la remise retenue avec les comptes, autorisations et injections applicables. Maintenir la protection sur trace inachevée. TEC-16 F3 relève de R10. |
+
+L’[arbitrage R2](../arbitrages.md#r2--couverture-du-lot-fermé-et-du-package) accepte la
+conservation des deux sources de santé dans le package exact authentifié. L’[inventaire 8d](inventaire.md)
+reste à figer et à signer par instance avant toute capture.
 
 ## Ce qui conditionne la suite
 
@@ -88,7 +93,7 @@ contrôler les manifestes et comparer les témoins sur copies privées avant tou
 
 La préparation a précédé les essais. Relecture du README, des règles, de la charte, de la DoD,
 de la stratégie de tests, des fondamentaux, du contrat API et OpenAPI, des guides O03, O06–08,
-des protocoles 071/072 et des visas antérieurs. L’écart d’inventaire est soumis à arbitrage.
+des protocoles 071/072 et des visas antérieurs. Cette revue a soumis l’écart d’inventaire à arbitrage.
 Les sources, contrats, migrations, packages distribués et parcours publics restent inchangés.
 Les deux exemples Python de la fiche C6 ont été exécutés sur le banc. Deux réponses valides
 et une erreur TLS sous un autre nom ont été observées. La contre-lecture retrouve les centiles
